@@ -2,7 +2,7 @@
 
 A single loading indicator with three visual variants (`spinner`, `dots`, `bar`), two layouts (`stacked`, `inline`), and an optional `|`-separated message that cycles on a fixed interval.
 
-`Loader` renders one of three CSS-animated indicators inside a shared root and an optional adjacent message. Messages are passed as a single string and split on `|`; with two or more entries the component cycles between them on `messageInterval` and applies a fade-in/out animation per swap. Whenever the `message` prop changes mid-rotation, the index resets to 0 in render via the "store info from previous renders" pattern — no extra render after the swap. All three variants share `--uxm-loader-color` / `--uxm-loader-track-color` / `--uxm-loader-size` so a single theme rule re-tints and resizes the indicator regardless of the chosen variant. Note: animation `speed` is not currently wired (the save-layer's `formatValue` would mis-emit unitless numbers as `Xpx`).
+`Loader` renders one of three CSS-animated indicators inside a shared root and an optional adjacent message. Messages are passed as a single string and split on `|`; with two or more entries the component cycles between them on `messageInterval` and applies a fade-in/out animation per swap. Whenever the `message` prop changes mid-rotation, the index resets to 0 in render via the "store info from previous renders" pattern — no extra render after the swap. All three variants share `--uxm-loader-color` / `--uxm-loader-track-color` / `--uxm-loader-size` so a single theme rule re-tints and resizes the indicator regardless of the chosen variant. `--uxm-loader-speed` sets the pace of all three: it is the spinner's turn, and the dots' and bar's cycles (and the dots' stagger) scale from it.
 
 ## Usage
 
@@ -51,6 +51,7 @@ type LoaderLayout = 'stacked' | 'inline';
 | `--uxm-loader-bar-width` | – | `200px` | Bar total width. |
 | `--uxm-loader-message-color` | `--color-text-muted` | – | Message text colour. |
 | `--uxm-loader-message-size` | – | `13px` | Message font size. |
+| `--uxm-loader-speed` | – | `800ms` | Spinner turn; the dots' cycle is ×1.6 (1280ms), the bar's ×2 (1600ms). |
 
 ## Design tokens (MODO-configurable)
 
@@ -65,9 +66,9 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 
 | State / variant | Trigger | Visual |
 |-----------------|---------|--------|
-| Variant: `spinner` | `variant="spinner"` (default) | Rotating arc — 3px ring with one coloured top border, 800ms linear infinite rotation. |
-| Variant: `dots` | `variant="dots"` | Three pulsing dots (diameter = `--uxm-loader-size / 3`) with staggered 1280ms ease-in-out animation. |
-| Variant: `bar` | `variant="bar"` | Indeterminate progress bar — 40%-wide pill sliding across a track, 1600ms cubic-bezier loop. |
+| Variant: `spinner` | `variant="spinner"` (default) | Rotating arc — 3px ring with one coloured top border, `--uxm-loader-speed` (800ms) linear infinite rotation. |
+| Variant: `dots` | `variant="dots"` | Three pulsing dots (diameter = `--uxm-loader-size / 3`) with a staggered ease-in-out animation of 1.6 × `--uxm-loader-speed` (1280ms). |
+| Variant: `bar` | `variant="bar"` | Indeterminate progress bar — 40%-wide pill sliding across a track, a cubic-bezier loop of 2 × `--uxm-loader-speed` (1600ms). |
 | Layout: `stacked` | `layout="stacked"` (default) | Indicator above message (`flex-direction: column`). |
 | Layout: `inline` | `layout="inline"` | Indicator next to message (`flex-direction: row`). |
 | Single message | `message` without `\|` | Static text alongside indicator. |

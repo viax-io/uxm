@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useCallback, useEffect, useReducer, useRef, type ReactNode } from 'react';
 
+import { RETIRED_KEYS } from '../persistence/generate-css-mapping';
 import { createReadOnlyPersistence } from '../persistence/read-only';
 
 import { getComponentDef, registry } from './registry';
@@ -136,6 +137,9 @@ function stripVariantKeysFromOverrides(
     const variantKeys = new Set([
       ...def.layoutVariants.map((v) => v.key),
       ...(RETIRED_VARIANT_KEYS[compId] ?? []),
+      // A retired style knob is dropped too: the panel no longer shows it, so
+      // left in it would only raise a phantom Reset on the component.
+      ...(RETIRED_KEYS[compId] ?? []),
     ]);
     const filtered: StyleOverrides = {};
     for (const [k, v] of Object.entries(compOverrides)) {

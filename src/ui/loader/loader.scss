@@ -55,10 +55,9 @@
 /* Loader — three variants share a single root. Saves on `.uxm-loader`
    set `--uxm-loader-*` vars that cascade into __spinner / __dots / __bar
    children. The dots and bar derive their dot/bar diameter from `size`
-   (size / ratio) so a single Size knob keeps proportions. Note: animation
-   durations (`speed`, `messageInterval`) aren't wired — the save layer's
-   formatValue currently emits unitless numbers as `Xpx`, which is wrong
-   for animation timing. Tracked as a separate formatValue concern. */
+   (size / ratio) so a single Size knob keeps proportions. `--uxm-loader-speed`
+   is the spinner's turn (800ms); the dots' (×1.6) and the bar's (×2) cycles,
+   and the dots' stagger, scale with it so the three variants keep pace. */
 
 .uxm-loader {
   align-items: center;
@@ -76,7 +75,7 @@
   }
 
   &__spinner {
-    animation: uxm-loader-spin 800ms linear infinite;
+    animation: uxm-loader-spin var(--uxm-loader-speed, 800ms) linear infinite;
     border: 3px solid var(--uxm-loader-track-color, color-mix(in srgb, var(--color-accent-bold) 18%, transparent));
     border-radius: 50%;
     border-top-color: var(--uxm-loader-color, var(--color-accent-bold));
@@ -89,7 +88,7 @@
     gap: 6px;
 
     & > span {
-      animation: uxm-loader-dot 1280ms ease-in-out infinite both;
+      animation: uxm-loader-dot calc(var(--uxm-loader-speed, 800ms) * 1.6) ease-in-out infinite both;
       background-color: var(--uxm-loader-color, var(--color-accent-bold));
       border-radius: 50%;
       display: inline-block;
@@ -98,11 +97,11 @@
     }
 
     & > span:nth-child(2) {
-      animation-delay: 130ms;
+      animation-delay: calc(var(--uxm-loader-speed, 800ms) * 0.1625);
     }
 
     & > span:nth-child(3) {
-      animation-delay: 260ms;
+      animation-delay: calc(var(--uxm-loader-speed, 800ms) * 0.325);
     }
   }
 
@@ -115,7 +114,7 @@
     width: var(--uxm-loader-bar-width, 200px);
 
     & > span {
-      animation: uxm-loader-bar 1600ms cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
+      animation: uxm-loader-bar calc(var(--uxm-loader-speed, 800ms) * 2) cubic-bezier(0.65, 0.05, 0.36, 1) infinite;
       background-color: var(--uxm-loader-color, var(--color-accent-bold));
       border-radius: 999px;
       height: 100%;

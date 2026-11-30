@@ -82,10 +82,10 @@ export const feedbackDefs: ComponentDef[] = [
       { key: 'size', label: 'Size', control: 'number', defaultValue: 24, min: 12, max: 64, step: 2, unit: 'px' },
       { key: 'color', label: 'Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'colors' },
       { key: 'trackColor', label: 'Track Color', control: 'color', defaultValue: 'color-mix(in srgb, var(--color-accent-bold) 18%, transparent)', section: 'colors' },
-      { key: 'speed', label: 'Speed (ms)', control: 'number', defaultValue: 800, min: 200, max: 2400, step: 50 },
+      { key: 'speed', label: 'Speed (ms)', control: 'number', defaultValue: 800, min: 200, max: 2400, step: 50, unit: 'ms' },
       { key: 'barWidth', label: 'Bar Width', control: 'number', defaultValue: 200, min: 80, max: 480, step: 10, unit: 'px' },
-      { key: 'message', label: 'Message', control: 'text', defaultValue: 'Loading…' },
-      { key: 'messageInterval', label: 'Cycle (ms)', control: 'number', defaultValue: 2400, min: 600, max: 8000, step: 100 },
+      { key: 'message', label: 'Message', control: 'text', defaultValue: 'Loading…', previewOnly: true },
+      { key: 'messageInterval', label: 'Cycle (ms)', control: 'number', defaultValue: 2400, min: 600, max: 8000, step: 100, previewOnly: true },
       { key: 'messageSize', label: 'Message Size', control: 'number', defaultValue: 13, min: 10, max: 18, step: 1, unit: 'px' },
       { key: 'messageColor', label: 'Message Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'colors' },
       { key: 'gap', label: 'Gap', control: 'number', defaultValue: 12, min: 4, max: 32, step: 2, unit: 'px' },
@@ -124,7 +124,7 @@ export const feedbackDefs: ComponentDef[] = [
       // consumer drives it via the `value` prop (the saved
       // `--uxm-progress-bar-value` is always overridden inline). The numeric
       // percentage label is always shown (determinate by nature).
-      { key: 'value', label: 'Value (%)', control: 'slider', defaultValue: 60, min: 0, max: 100, step: 1 },
+      { key: 'value', label: 'Value (%)', control: 'slider', defaultValue: 60, min: 0, max: 100, step: 1, previewOnly: true },
       { key: 'fillColor', label: 'Fill Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'colors' },
       { key: 'trackColor', label: 'Track Color', control: 'color', defaultValue: 'color-mix(in srgb, var(--color-accent-bold) 16%, transparent)', section: 'colors' },
       // ── Linear shape (showWhen variant=linear) ──
@@ -137,7 +137,7 @@ export const feedbackDefs: ComponentDef[] = [
       { key: 'valueColor', label: 'Value Color', control: 'color', defaultValue: 'var(--color-text)', section: 'value' },
       { key: 'valueSize', label: 'Value Size', control: 'number', defaultValue: 13, min: 10, max: 28, step: 1, unit: 'px', section: 'value' },
       // ── Caption + layout ──
-      { key: 'label', label: 'Caption', control: 'text', defaultValue: 'Uploading…' },
+      { key: 'label', label: 'Caption', control: 'text', defaultValue: 'Uploading…', previewOnly: true },
       { key: 'labelColor', label: 'Caption Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'colors' },
       { key: 'labelSize', label: 'Caption Size', control: 'number', defaultValue: 13, min: 10, max: 18, step: 1, unit: 'px' },
       { key: 'stackGap', label: 'Gap', control: 'number', defaultValue: 8, min: 0, max: 24, step: 2, unit: 'px' },
@@ -398,7 +398,7 @@ export const feedbackDefs: ComponentDef[] = [
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 10, min: 4, max: 24, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 6, min: 2, max: 16, step: 2, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 12, min: 10, max: 16, step: 1, unit: 'px' },
-      { key: 'showArrow', label: 'Show Arrow', control: 'toggle', defaultValue: true },
+      { key: 'showArrow', label: 'Show Arrow', control: 'toggle', defaultValue: true, previewOnly: true },
     ],
     layoutVariants: [],
   },

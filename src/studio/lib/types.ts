@@ -78,6 +78,12 @@ export interface StyleProperty {
    *  default. While the knob is untouched the preview doesn't receive it, so
    *  the canvas follows the brand as an app does. See `resolvePreviewStyles`. */
   followsBrand?: boolean;
+  /** A canvas control, not a style: a component prop the preview passes
+   *  (`Icon`'s `size`, `Tooltip`'s `showArrow`) or demo content (`Loader`'s
+   *  message). It stays in the properties panel, but a save never writes it
+   *  to CSS: `generateOverridesCss` skips every key listed in
+   *  `PREVIEW_ONLY_KEYS`, which a test keeps equal to the knobs flagged here. */
+  previewOnly?: boolean;
 }
 
 export interface LayoutVariant {
