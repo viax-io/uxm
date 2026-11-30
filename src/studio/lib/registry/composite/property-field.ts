@@ -7,9 +7,9 @@ export const propertyFieldDef: ComponentDef = {
   description: 'Single label + monospace value pair used for metadata readouts. The grid layout that arranges multiple PropertyFields is a separate atom (`property-grid`).',
   styleProperties: [
     { key: 'labelColor', label: 'Label Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'colors' },
-    { key: 'labelSize', label: 'Label Size', control: 'number', defaultValue: 10, min: 9, max: 14, step: 1, unit: 'px' },
+    { key: 'labelSize', label: 'Label Size', control: 'number', defaultValue: 11, min: 9, max: 14, step: 1, unit: 'px' },
     { key: 'valueColor', label: 'Value Color', control: 'color', defaultValue: 'var(--color-text)', section: 'colors' },
-    { key: 'valueSize', label: 'Value Size', control: 'number', defaultValue: 13, min: 11, max: 18, step: 1, unit: 'px' },
+    { key: 'valueSize', label: 'Value Size', control: 'number', defaultValue: 14, min: 11, max: 18, step: 1, unit: 'px' },
     { key: 'gap', label: 'Label/Value Gap', control: 'number', defaultValue: 4, min: 2, max: 12, step: 1, unit: 'px' },
   ],
   layoutVariants: [

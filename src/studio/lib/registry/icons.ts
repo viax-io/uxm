@@ -45,7 +45,7 @@ export const iconsDefs: ComponentDef[] = [
       // Shared style
       { key: 'size', label: 'Button Size', control: 'number', defaultValue: 32, min: 20, max: 48, step: 2, unit: 'px', showWhen: { variant: 'ghost' } },
       { key: 'iconSize', label: 'Icon Size', control: 'number', defaultValue: 16, min: 10, max: 28, step: 1, unit: 'px', showWhen: { variant: 'ghost' } },
-      { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 16, step: 1, unit: 'px', showWhen: { variant: 'ghost' } },
+      { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 6, min: 0, max: 16, step: 1, unit: 'px', showWhen: { variant: 'ghost' } },
       { key: 'strokeWidth', label: 'Stroke Width', control: 'slider', defaultValue: 1.75, min: 0.5, max: 3, step: 0.25, unit: 'px' },
       // `filled` variant — its own var set (`--uxm-icon-button-filled-*`), so a
       // saved ghost theme never leaks into the filled look. Defaults are the

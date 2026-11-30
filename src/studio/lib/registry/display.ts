@@ -243,7 +243,7 @@ export const displayDefs: ComponentDef[] = [
       // knob could only write the sibling atom's var, which loses to that atom's
       // own knob (a directly-set custom property beats an inherited one) and
       // would leak to every Stack/Cluster at any depth inside any card.
-      { key: 'gap', label: 'Header Gap', control: 'number', defaultValue: 20, min: 0, max: 48, step: 2, unit: 'px', section: 'spacing' },
+      { key: 'gap', label: 'Header Gap', control: 'number', defaultValue: 16, min: 0, max: 48, step: 2, unit: 'px', section: 'spacing' },
     ],
     // Content layout and its alignment are VARIANTS, not saved styles: the
     // preview swaps a nested Stack/Cluster to show each arrangement. Variant

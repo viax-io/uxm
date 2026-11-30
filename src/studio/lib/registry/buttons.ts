@@ -310,8 +310,8 @@ export const buttonsDefs: ComponentDef[] = [
       // `--color-border`) gives this atom a more visible outline without
       // the accent shout. Tertiary stays softer with the lightest grey border.
       { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'color', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-strong)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'borderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { state: 'default' } },
+      { key: 'color', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { state: 'default' } },
+      { key: 'borderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-border)', section: 'states', showWhen: { state: 'default' } },
       // Hover — a faint accent-subtle wash (like button-secondary), border to
       // accent and text to `--color-text`. Defaults mirror the atom's
       // `--uxm-button-with-icon-hover-*` fallbacks so the studio default equals

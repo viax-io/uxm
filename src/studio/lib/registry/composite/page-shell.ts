@@ -9,7 +9,7 @@ export const pageShellDef: ComponentDef = {
   styleProperties: [
     { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-surface)', section: 'colors' },
     { key: 'background', label: 'Background Image or Gradient', control: 'text', defaultValue: '', section: 'colors' },
-    { key: 'contentPadding', label: 'Content Padding', control: 'number', defaultValue: 32, min: 0, max: 64, step: 4, unit: 'px' },
+    { key: 'contentPadding', label: 'Content Padding', control: 'number', defaultValue: 0, min: 0, max: 64, step: 4, unit: 'px' },
   ],
   layoutVariants: [
     {

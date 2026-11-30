@@ -127,6 +127,9 @@ const STACK_AT: Record<string, DataTableStackAt | false> = { off: false, '320': 
 /** Must match `cellPaddingX`/`cellPaddingY` in the studio registry. */
 const CELL_PADDING_DEFAULT = 12;
 
+/** Must match `sortIconColor` in the studio registry. */
+const SORT_ICON_COLOR_DEFAULT = 'var(--color-text-muted)';
+
 function tableVars(styles: Styles): CSSProperties {
   return {
     '--uxm-data-table-header-bg': styles.headerBg as string,
@@ -156,7 +159,12 @@ function tableVars(styles: Styles): CSSProperties {
     '--uxm-data-table-sort-hover-color': styles.sortHoverColor as string,
     '--uxm-data-table-sort-active-color': styles.sortActiveColor as string,
     '--uxm-data-table-sort-focus-color': styles.sortFocusColor as string,
-    '--uxm-data-table-sort-icon-color': styles.sortIconColor as string,
+    // Omitted at the default: the stylesheet's fallback is `currentColor`, so
+    // the glyph follows the sort button through hover and the sorted state. A
+    // projected muted colour pinned it there, which an app never does.
+    ...(styles.sortIconColor !== SORT_ICON_COLOR_DEFAULT && {
+      '--uxm-data-table-sort-icon-color': styles.sortIconColor as string,
+    }),
   } as CSSProperties;
 }
 
