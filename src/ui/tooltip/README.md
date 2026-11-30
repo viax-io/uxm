@@ -48,7 +48,7 @@ Extends `HTMLAttributes<HTMLDivElement>` — all native div attributes are forwa
 
 ## Design tokens (MODO-configurable)
 
-`Tooltip` reads `--uxm-tooltip-background-color`, `--uxm-tooltip-color`, `--uxm-tooltip-font-size`, `--uxm-tooltip-padding-x`, `--uxm-tooltip-padding-y` and `--uxm-tooltip-border-radius`, each falling back to the global token below. `ContentTooltip` has its own `--uxm-content-tooltip-*` set. Note `--uxm-tooltip-border-radius` is not purely cosmetic: the arrow keeps itself clear of the corner it rounds.
+`Tooltip` reads `--uxm-tooltip-background-color`, `--uxm-tooltip-color`, `--uxm-tooltip-font-size`, `--uxm-tooltip-padding-x`, `--uxm-tooltip-padding-y` and `--uxm-tooltip-border-radius`, each falling back to the global token below. `ContentTooltip` has its own `--uxm-content-tooltip-*` set. Note `--uxm-tooltip-border-radius` is not purely cosmetic: the arrow keeps itself clear of the corner it rounds. The arrow takes `--uxm-tooltip-background-color` too, so it always matches the body.
 
 | Token | Group / name | Used for |
 |-------|--------------|----------|

@@ -1,30 +1,22 @@
 import type { PreviewProps } from '@/previews/types';
+import { Divider } from '@/ui';
 
+import type { CSSProperties } from 'react';
+
+/**
+ * Renders the real `Divider` and projects each registry knob onto the
+ * `--uxm-divider-*` variable a save writes, so the canvas runs divider.scss.
+ * `showLabel` is a canvas control: it picks the labelled form.
+ */
 export function DividerPreview({ styles }: PreviewProps) {
-  const showLabel = styles.showLabel as boolean;
-  const thickness = styles.thickness as number;
-  return (
-    <div style={{ width: 380, display: 'flex', flexDirection: 'column', gap: 28 }}>
-      {!showLabel && (
-        <div style={{
-          height: thickness,
-          backgroundColor: styles.color as string,
-          borderRadius: thickness > 1 ? thickness / 2 : 0,
-        }} />
-      )}
-      {showLabel && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: styles.gap as number }}>
-          <div style={{ flex: 1, height: thickness, backgroundColor: styles.color as string }} />
-          <span style={{
-            fontSize: styles.labelSize as number,
-            fontWeight: 'var(--font-weight-strong, 600)',
-            color: styles.labelColor as string,
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-          }}>Section</span>
-          <div style={{ flex: 1, height: thickness, backgroundColor: styles.color as string }} />
-        </div>
-      )}
-    </div>
-  );
+  const cssVars = {
+    '--uxm-divider-color': styles.color as string,
+    '--uxm-divider-thickness': `${styles.thickness}px`,
+    '--uxm-divider-label-color': styles.labelColor as string,
+    '--uxm-divider-label-size': `${styles.labelSize}px`,
+    '--uxm-divider-gap': `${styles.gap}px`,
+    width: 380,
+  } as CSSProperties;
+
+  return <Divider style={cssVars} label={styles.showLabel ? 'Section' : undefined} />;
 }

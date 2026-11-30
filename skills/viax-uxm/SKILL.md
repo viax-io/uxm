@@ -69,6 +69,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Tooltip:** the arrow now takes `--uxm-tooltip-background-color`, like the body. It was fixed at `--color-text`, so a tooltip given its own background kept a dark arrow.
+
 ## Workflow
 
 ### Where the documentation lives
