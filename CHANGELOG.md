@@ -1,3 +1,10 @@
+## [4.123.3](https://github.com/viax-io/uxm/compare/v4.123.2...v4.123.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* **studio:** radio card, color input and zoom divider saves write the vars their styles read ([683d6a1](https://github.com/viax-io/uxm/commit/683d6a1dd78a4a75eabc1baa268c815cc8efa936))
+
 ## [4.123.2](https://github.com/viax-io/uxm/compare/v4.123.1...v4.123.2) (2026-11-30)
 
 

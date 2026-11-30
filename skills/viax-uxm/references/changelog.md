@@ -2929,3 +2929,9 @@ reached the published library; now shipped in 2.8.0.
   the user empties the field by typing. Additive: without `onEmpty` an emptied field still reports
   `0` through `onChange`. The placeholder paints from the new
   `--uxm-number-stepper-placeholder-color` (Placeholder knob, default `--color-text-muted`).
+
+### New in 4.122.0
+
+- **TableCard / DataTable:** the card's `title` now names its table (`aria-labelledby`), so a screen reader no longer hears an unnamed table. New `DataTable` prop `tableLabelledBy` does the same for a bare table.
+- **Thumbnail:** with a non-empty `alt`, the placeholder of a missing or failed image is `role="img"` named by `alt` instead of `aria-hidden`.
+- **Studio:** the EditableCell Hover › Border Color and TableCard Divider Inset knobs now reach the canvas preview.
