@@ -13,6 +13,12 @@ const INTERACTIVE_TABS = [
   { key: 'settings', label: 'Settings', glyph: 'settings' },
 ];
 
+// Enough tabs to overflow the narrow frame below, so the "+n more" fold shows.
+const OVERFLOW_TABS = [
+  'Overview', 'Lines', 'Pricing', 'Participants', 'Lifecycle', 'Documents',
+  'History', 'Related', 'Integrations', 'Settings',
+].map((label) => ({ value: label.toLowerCase(), label }));
+
 /**
  * Project every registry knob as a `--uxm-tabs-underline-*` custom
  * property on the wrapper. Both views below read from the same vars —
@@ -97,6 +103,7 @@ function StaticShowcase({ state }: { state: string }) {
 export function TabsUnderlinePreview({ styles, variants }: PreviewProps) {
   const state = (variants.state as string) ?? 'default';
   const [active, setActive] = useState(INTERACTIVE_TABS[0].key);
+  const [overflowActive, setOverflowActive] = useState(OVERFLOW_TABS[0].value);
   const cssVars = buildVars(styles);
 
   const sectionLabel = {
@@ -131,6 +138,22 @@ export function TabsUnderlinePreview({ styles, variants }: PreviewProps) {
             disabled: state === 'disabled',
           }))}
         />
+      </div>
+
+      {/* overflow="menu" in a frame that can be dragged narrower or wider
+          (bottom-right corner): the tabs that don't fit fold into "+n more",
+          and the active one always stays in the row. */}
+      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
+        <div style={sectionLabel}>Overflow menu</div>
+        <div style={{ width: 420, minWidth: 160, maxWidth: '100%', resize: 'horizontal', overflow: 'auto', paddingBottom: 4 }}>
+          <TabsUnderline
+            overflow="menu"
+            aria-label="Record"
+            value={overflowActive}
+            onChange={setOverflowActive}
+            options={OVERFLOW_TABS}
+          />
+        </div>
       </div>
     </div>
   );
