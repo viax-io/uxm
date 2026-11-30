@@ -727,9 +727,9 @@ function OrderDetailPage({ order }: { order: Order }) {
 
       <PageHeader
         title={order.name}
-        // `meta` renders inside a <p> — pass INLINE content only (string, <span>,
-        // fragment). A block-level primitive like <Stack> here is invalid
-        // <div>-in-<p> nesting and throws a hydration warning.
+        // `meta` renders in a `div` (4.123.1), so block content such as a
+        // MetaRow fits. Before 4.123.1 it was a <p>: pass inline content only
+        // there (string, <span>, fragment), or a <div> logs a hydration warning.
         meta={<>{order.id} &middot; Created {order.createdAt}</>}
         actions={<Tag type="success">{order.status}</Tag>}
       />
