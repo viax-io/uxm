@@ -1,3 +1,10 @@
+## [4.123.5](https://github.com/viax-io/uxm/compare/v4.123.4...v4.123.5) (2026-11-30)
+
+
+### Bug Fixes
+
+* **studio:** untouched knobs that a brand token drives follow the brand on the canvas ([80b0589](https://github.com/viax-io/uxm/commit/80b05892455f968a951626e729e9ae344998ebb2))
+
 ## [4.123.4](https://github.com/viax-io/uxm/compare/v4.123.3...v4.123.4) (2026-11-30)
 
 
