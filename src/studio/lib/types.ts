@@ -73,6 +73,11 @@ export interface StyleProperty {
    *  of a `'a|b'` string, which is compared verbatim and can never match. */
   showWhen?: Record<string, string | string[]>;
   section?: string;
+  /** The stylesheet's fallback for this knob is a brand token (e.g.
+   *  `var(--font-weight-strong, 600)`), and `defaultValue` is that token's own
+   *  default. While the knob is untouched the preview doesn't receive it, so
+   *  the canvas follows the brand as an app does. See `resolvePreviewStyles`. */
+  followsBrand?: boolean;
 }
 
 export interface LayoutVariant {

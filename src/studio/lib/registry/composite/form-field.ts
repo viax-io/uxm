@@ -17,7 +17,7 @@ export const formFieldDef: ComponentDef = {
     // Typography — per label variant. The overline variant owns only its
     // size here (weight/letter-spacing stay token-level).
     { key: 'labelSize', label: 'Label Size', control: 'number', defaultValue: 13, min: 10, max: 18, step: 1, unit: 'px', showWhen: { labelVariant: 'default' } },
-    { key: 'labelWeight', label: 'Label Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600'], showWhen: { labelVariant: 'default' } },
+    { key: 'labelWeight', label: 'Label Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600'], showWhen: { labelVariant: 'default' } },
     { key: 'overlineSize', label: 'Label Size', control: 'number', defaultValue: 11, min: 9, max: 16, step: 1, unit: 'px', showWhen: { labelVariant: 'overline' } },
     // Hint — its own section, shared across every variant/tint (no showWhen
     // anywhere in it, so the panel labels it "Shared").

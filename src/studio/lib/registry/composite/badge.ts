@@ -38,7 +38,7 @@ export const badgeDef: ComponentDef = {
     // are provided, the root becomes a flex row containing dot + label.
     { key: 'dotSize', label: 'Dot Size', control: 'number', defaultValue: 8, min: 4, max: 16, step: 1, unit: 'px', showWhen: { mode: 'dot' } },
     { key: 'labelFontSize', label: 'Label Font Size', control: 'number', defaultValue: 13, min: 10, max: 18, step: 1, unit: 'px', showWhen: { mode: 'dot' } },
-    { key: 'labelFontWeight', label: 'Label Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600', '700'], showWhen: { mode: 'dot' } },
+    { key: 'labelFontWeight', label: 'Label Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600', '700'], showWhen: { mode: 'dot' } },
     { key: 'labelColor', label: 'Label Color', control: 'color', defaultValue: 'var(--color-text)', section: 'colors', showWhen: { mode: 'dot' } },
     { key: 'labelGap', label: 'Label Gap', control: 'number', defaultValue: 8, min: 2, max: 16, step: 1, unit: 'px', showWhen: { mode: 'dot' } },
     // Count mode — pill with min-width so single digits stay round.
@@ -46,7 +46,7 @@ export const badgeDef: ComponentDef = {
     { key: 'countPaddingY', label: 'Padding Y', control: 'number', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px', showWhen: { mode: 'count' } },
     { key: 'countMinWidth', label: 'Min Width', control: 'number', defaultValue: 18, min: 12, max: 36, step: 1, unit: 'px', showWhen: { mode: 'count' } },
     { key: 'countFontSize', label: 'Font Size', control: 'number', defaultValue: 11, min: 9, max: 16, step: 1, unit: 'px', showWhen: { mode: 'count' } },
-    { key: 'countFontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', options: ['400', '500', '600', '700'], showWhen: { mode: 'count' } },
+    { key: 'countFontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', followsBrand: true, options: ['400', '500', '600', '700'], showWhen: { mode: 'count' } },
     { key: 'countBorderRadius', label: 'Border Radius', control: 'number', defaultValue: 999, min: 0, max: 999, step: 1, unit: 'px', showWhen: { mode: 'count' } },
   ],
   layoutVariants: [

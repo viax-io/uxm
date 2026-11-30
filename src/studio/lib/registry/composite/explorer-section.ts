@@ -25,7 +25,7 @@ export const explorerSectionDef: ComponentDef = {
     { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 8, min: 0, max: 24, step: 2, unit: 'px' },
     { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 4, min: 0, max: 12, step: 1, unit: 'px' },
     { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 11, min: 9, max: 14, step: 1, unit: 'px' },
-    { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', options: ['500', '600', '700'] },
+    { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', followsBrand: true, options: ['500', '600', '700'] },
     { key: 'gap', label: 'Gap', control: 'number', defaultValue: 8, min: 2, max: 16, step: 1, unit: 'px' },
     // ── Chevron sub-element (shared across every state)
     { key: 'chevronColor', label: 'Chevron Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'chevron' },

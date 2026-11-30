@@ -28,7 +28,7 @@ export const sidebarNavItemDef: ComponentDef = {
     { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 4, max: 16, step: 1, unit: 'px' },
     { key: 'gap', label: 'Icon Gap', control: 'number', defaultValue: 10, min: 4, max: 20, step: 1, unit: 'px' },
     { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 11, max: 18, step: 1, unit: 'px' },
-    { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600', '700'] },
+    { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600', '700'] },
     // ── Icon tile (sub-element, shared across every state)
     { key: 'iconBg', label: 'Icon Tile Bg', control: 'color', defaultValue: 'color-mix(in srgb, var(--color-text) 6%, transparent)', section: 'icon' },
     { key: 'iconColor', label: 'Icon Color', control: 'color', defaultValue: 'var(--color-text)', section: 'icon' },

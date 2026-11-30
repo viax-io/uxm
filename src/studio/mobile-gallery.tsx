@@ -7,6 +7,7 @@ import { useStudioT } from './i18n';
 import { useUxm } from './lib/context';
 import { usePreviewShell } from './lib/preview-shell';
 import { registry, categoryColors } from './lib/registry';
+import { resolvePreviewStyles } from './lib/resolve-preview-styles';
 import { previewMap } from './shell/canvas';
 
 import type { ComponentDef } from './lib/types';
@@ -15,10 +16,7 @@ import type { ComponentDef } from './lib/types';
 type StyleMap = Record<string, string | number | boolean>;
 
 function resolveStylesAndVariants(def: ComponentDef, overrides: StyleMap): { styles: StyleMap; variants: Record<string, string> } {
-  const styles: StyleMap = {};
-  for (const prop of def.styleProperties) {
-    styles[prop.key] = overrides[prop.key] ?? prop.defaultValue;
-  }
+  const styles = resolvePreviewStyles(def, overrides);
   // Mobile gallery is a read-only display — there's no selection/variant
   // session here. Variants always resolve to their canonical default so
   // every atom shows its baseline look. Style overrides (real saves) still

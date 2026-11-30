@@ -16,7 +16,7 @@ export const backLinkDef: ComponentDef = {
     { key: 'disabledColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { state: 'disabled' } },
     // Shared style
     { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 18, step: 1, unit: 'px' },
-    { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600'] },
+    { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600'] },
     { key: 'gap', label: 'Icon Gap', control: 'number', defaultValue: 6, min: 2, max: 16, step: 1, unit: 'px' },
   ],
   layoutVariants: [

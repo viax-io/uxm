@@ -15,7 +15,7 @@ export const breadcrumbDef: ComponentDef = {
     { key: 'hoverText', label: 'Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'hover' } },
     { key: 'focusText', label: 'Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'focus' } },
     { key: 'activeText', label: 'Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'active' } },
-    { key: 'activeFontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', options: ['400', '500', '600', '700'], section: 'states', showWhen: { state: 'active' } },
+    { key: 'activeFontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', followsBrand: true, options: ['400', '500', '600', '700'], section: 'states', showWhen: { state: 'active' } },
     { key: 'disabledText', label: 'Color', control: 'color', defaultValue: 'var(--color-text-subtle)', section: 'states', showWhen: { state: 'disabled' } },
     { key: 'focusRing', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'focusState', showWhen: { state: 'focus' } },
     { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.5, min: 0.1, max: 1, step: 0.05, section: 'disabledState', showWhen: { state: 'disabled' } },
@@ -23,7 +23,7 @@ export const breadcrumbDef: ComponentDef = {
     { key: 'separatorColor', label: 'Separator Color', control: 'color', defaultValue: 'var(--color-text-subtle)', section: 'separator' },
     { key: 'separatorSize', label: 'Separator Size', control: 'number', defaultValue: 13, min: 8, max: 20, step: 1, unit: 'px', section: 'separator' },
     // ── Shared sizing + underline (applies across every state)
-    { key: 'linkWeight', label: 'Link Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600', '700'] },
+    { key: 'linkWeight', label: 'Link Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600', '700'] },
     { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 18, step: 1, unit: 'px' },
     { key: 'gap', label: 'Gap', control: 'number', defaultValue: 6, min: 2, max: 16, step: 1, unit: 'px' },
     { key: 'underlineOffset', label: 'Underline Offset', control: 'number', defaultValue: 3, min: 1, max: 8, step: 1, unit: 'px' },
