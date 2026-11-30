@@ -3,6 +3,9 @@ import { Tag, TimelineEntry } from '@/ui';
 
 import type { CSSProperties } from 'react';
 
+/** Must match `contentPadding` in the studio registry. */
+const CONTENT_PADDING_DEFAULT = 10;
+
 /**
  * Renders the real `TimelineEntry` and projects each registry knob onto the
  * `--uxm-timeline-entry-*` variable a save writes, so the canvas runs
@@ -21,7 +24,10 @@ export function TimelineEntryPreview({ styles, variants }: PreviewProps) {
     '--uxm-timeline-entry-content-bg': styles.contentBg as string,
     '--uxm-timeline-entry-content-border-color': styles.contentBorderColor as string,
     '--uxm-timeline-entry-content-radius': `${styles.contentRadius}px`,
-    '--uxm-timeline-entry-content-padding': `${styles.contentPadding}px`,
+    // Omitted at the default: the stylesheet's `6px 12px` has no single-number
+    // equivalent, so the canvas runs the fallback an app gets.
+    '--uxm-timeline-entry-content-padding':
+      styles.contentPadding === CONTENT_PADDING_DEFAULT ? undefined : `${styles.contentPadding}px`,
     '--uxm-timeline-entry-gap': `${styles.gap}px`,
     '--uxm-timeline-entry-title-size': `${styles.titleSize}px`,
     '--uxm-timeline-entry-title-color': styles.titleColor as string,

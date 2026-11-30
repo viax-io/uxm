@@ -5,6 +5,9 @@ import { Icon, ICONS, InputWithIcon, matchesIconQuery } from '@/ui';
 
 import type { CSSProperties } from 'react';
 
+/** Must match `color` in the studio registry's `icon` entry. */
+const COLOR_DEFAULT = 'var(--color-text)';
+
 /**
  * Renders the WHOLE icon set as a labelled, searchable grid rather than a
  * single glyph behind a select — so the panel answers "which icons exist
@@ -98,7 +101,9 @@ export function IconPreview({ styles }: PreviewProps) {
                 glyph={def.id}
                 size={size}
                 strokeWidth={strokeWidth}
-                style={{ ['--uxm-icon-color' as string]: color } as CSSProperties}
+                // Omitted at the default: the stylesheet's fallback is
+                // `inherit`, which no colour value can stand for.
+                style={color === COLOR_DEFAULT ? undefined : ({ ['--uxm-icon-color' as string]: color } as CSSProperties)}
               />
               <code
                 style={{

@@ -38,7 +38,7 @@ export const numberStepperDef: ComponentDef = {
     { key: 'inputWidth', label: 'Input Width', control: 'number', defaultValue: 64, min: 32, max: 160, step: 4, unit: 'px' },
     { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 6, min: 0, max: 12, step: 1, unit: 'px' },
     { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 8, min: 2, max: 16, step: 1, unit: 'px' },
-    { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 6, min: 2, max: 12, step: 1, unit: 'px' },
+    { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 4, min: 2, max: 12, step: 1, unit: 'px' },
     { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 12, min: 10, max: 18, step: 1, unit: 'px' },
     { key: 'gap', label: 'Gap', control: 'number', defaultValue: 4, min: 0, max: 12, step: 1, unit: 'px' },
     // ± step buttons compose the `IconButton` atom — their size /

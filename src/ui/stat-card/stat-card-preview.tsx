@@ -9,6 +9,9 @@ const stats = [
   { label: 'Churn Rate', value: '3.1%', trend: '+0.4%', up: false },
 ];
 
+/** Must match `padding` in the studio registry. */
+const PADDING_DEFAULT = 24;
+
 /**
  * Renders the real `StatCard` and projects each registry knob onto the
  * `--uxm-stat-card-*` variable a save writes, so the canvas runs stat-card.scss.
@@ -23,7 +26,9 @@ export function StatCardPreview({ styles }: PreviewProps) {
     '--uxm-stat-card-background': (styles.background as string) || undefined,
     '--uxm-stat-card-border-color': styles.borderColor as string,
     '--uxm-stat-card-border-radius': `${styles.borderRadius}px`,
-    '--uxm-stat-card-padding': `${styles.padding}px`,
+    // Omitted at the default: the stylesheet's `16px 20px` has no single-number
+    // equivalent, so the canvas runs the fallback an app gets.
+    '--uxm-stat-card-padding': styles.padding === PADDING_DEFAULT ? undefined : `${styles.padding}px`,
     '--uxm-stat-card-value-size': `${styles.valueSize}px`,
     '--uxm-stat-card-label-size': `${styles.labelSize}px`,
     '--uxm-stat-card-label-text-transform':
