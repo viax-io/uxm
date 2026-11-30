@@ -60,7 +60,7 @@ The `TimelineDotState` union (`'active' \| 'idle'`) is exported.
 | `--uxm-timeline-entry-dot-color` | `--color-accent` | – | Active dot fill. |
 | `--uxm-timeline-entry-dot-idle-color` | `--color-text-subtle` | – | Idle dot fill (non-text, so the 3:1 token is correct here). |
 | `--uxm-timeline-entry-dot-ring-color` | `--color-card` | – | The halo separating the dot from the line behind it. |
-| `--uxm-timeline-entry-dot-size` | – | 12px | Dot diameter. |
+| `--uxm-timeline-entry-dot-size` | – | 12px | Dot diameter. The rail is as wide as the dot, so the connector lines stay centred on it at any size. |
 | `--uxm-timeline-entry-content-bg` | `--color-card` | – | Content card background. |
 | `--uxm-timeline-entry-content-border-color` | `--color-border` | – | Content card border. |
 | `--uxm-timeline-entry-content-padding` | – | `6px 12px` | Content card padding. |
