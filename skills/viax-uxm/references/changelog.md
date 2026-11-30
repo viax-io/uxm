@@ -2939,3 +2939,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.122.1
 
 - **SideFlexpane:** browsers without `overflow: clip` (Safari < 16) now fall back to `overflow: hidden`, so the rounded frame still clips its content there.
+
+### New in 4.123.0
+
+- **Thumbnail:** new `--uxm-thumbnail-placeholder-scale` (unitless, default `0.45`) sets the share of the frame the placeholder glyph takes, and is the studio's Icon Size knob. `--uxm-thumbnail-placeholder-size` still fixes a length and wins.

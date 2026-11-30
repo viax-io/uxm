@@ -1,3 +1,15 @@
+# [4.124.0](https://github.com/viax-io/uxm/compare/v4.123.6...v4.124.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* **tabs-underline:** survive a shorter tab list, and fold without a ResizeObserver ([74492db](https://github.com/viax-io/uxm/commit/74492dbd7a4535fd73d8f433895c72fbf65baf8d))
+
+
+### Features
+
+* **tabs-underline:** fold the tabs that don't fit into a "+n more" menu ([5f842ef](https://github.com/viax-io/uxm/commit/5f842ef50ffaf2ef6fd555b7c04c9aa9b1e36d14))
+
 ## [4.123.6](https://github.com/viax-io/uxm/compare/v4.123.5...v4.123.6) (2026-11-30)
 
 
