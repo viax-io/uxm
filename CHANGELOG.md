@@ -1,3 +1,11 @@
+## [4.123.2](https://github.com/viax-io/uxm/compare/v4.123.1...v4.123.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* **studio:** the stat card, banner, error page and timeline entry previews use the components ([4963cd9](https://github.com/viax-io/uxm/commit/4963cd98a2a10d83e2540ca2a4be8902bcf1d6af))
+* **timeline-entry:** the rail follows the dot size, so the line stays centred on the dot ([0e687d1](https://github.com/viax-io/uxm/commit/0e687d1c4b6a47c8b8c4c4e21fa763460f4fe78f))
+
 ## [4.123.1](https://github.com/viax-io/uxm/compare/v4.123.0...v4.123.1) (2026-11-28)
 
 

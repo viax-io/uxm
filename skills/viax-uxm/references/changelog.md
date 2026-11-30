@@ -2921,3 +2921,11 @@ reached the published library; now shipped in 2.8.0.
 - **InlineAction** reads at the muted-text size by default: label 13px (was 10px), icon 12px
   (was 10px). Apps that set `--uxm-inline-action-font-size` / `--uxm-inline-action-icon-size`
   keep their value; drop a 13px override, it's now the default.
+
+### New in 4.121.0
+
+- **`NumberStepper` can be empty.** `value` takes `null` (the input shows the new `placeholder`
+  and either step button starts from 0, clamped to `min`/`max`), and the new `onEmpty` fires when
+  the user empties the field by typing. Additive: without `onEmpty` an emptied field still reports
+  `0` through `onChange`. The placeholder paints from the new
+  `--uxm-number-stepper-placeholder-color` (Placeholder knob, default `--color-text-muted`).
