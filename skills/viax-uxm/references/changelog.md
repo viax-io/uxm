@@ -2943,3 +2943,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.123.0
 
 - **Thumbnail:** new `--uxm-thumbnail-placeholder-scale` (unitless, default `0.45`) sets the share of the frame the placeholder glyph takes, and is the studio's Icon Size knob. `--uxm-thumbnail-placeholder-size` still fixes a length and wins.
+
+### New in 4.123.1
+
+- **Text slots take block content:** `PageHeader` `meta`, `TimelineEntry` `meta`, `DetailSection` `subtitle`, `SideFlexpane` `eyebrow` / `subtitle`, `Banner` `title`, `ErrorPage` `code` / `message`, `StatCard` `label`, `TypeOverviewCard` `label` / `value` and `LifecycleNodeCard` `kindLabel` / `title` render a `div` instead of a `<p>`, so a `MetaRow` there no longer logs "<div> cannot be a descendant of <p>" (a hydration error under Next.js). Same classes, same look; a selector naming the element (`p.uxm-page-header__meta`) should drop the `p`, and a test finding one by `getByRole('paragraph')` should use its text or class.

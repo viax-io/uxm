@@ -1,3 +1,10 @@
+# [4.125.0](https://github.com/viax-io/uxm/compare/v4.124.1...v4.125.0) (2026-11-30)
+
+
+### Features
+
+* **loader:** --uxm-loader-speed sets the animation pace; studio stops saving canvas controls ([d812ad0](https://github.com/viax-io/uxm/commit/d812ad058811f7ea006ef078aef4151a779b6a83))
+
 ## [4.124.1](https://github.com/viax-io/uxm/compare/v4.124.0...v4.124.1) (2026-11-30)
 
 
