@@ -13,8 +13,10 @@
     white-space: nowrap;
   }
 
+  // Same colour as the body, so a tooltip with its own background keeps an
+  // arrow that matches it. It used to be fixed at `--color-text`.
   &__arrow {
-    background-color: var(--color-text);
+    background-color: var(--uxm-tooltip-background-color, var(--color-text));
     height: 10px;
     position: absolute;
     width: 10px;
