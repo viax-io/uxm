@@ -65,28 +65,28 @@ export const displayDefs: ComponentDef[] = [
       { key: 'assistPaddingY', label: 'Padding Y', control: 'number', defaultValue: 4, min: 0, max: 12, step: 1, unit: 'px', showWhen: { mode: 'assist' } },
       { key: 'assistBorderRadius', label: 'Border Radius', control: 'number', defaultValue: 999, min: 0, max: 999, step: 1, unit: 'px', showWhen: { mode: 'assist' } },
       { key: 'assistFontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 16, step: 1, unit: 'px', showWhen: { mode: 'assist' } },
-      { key: 'assistFontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600'], showWhen: { mode: 'assist' } },
+      { key: 'assistFontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600'], showWhen: { mode: 'assist' } },
       { key: 'assistGap', label: 'Gap', control: 'number', defaultValue: 8, min: 2, max: 16, step: 1, unit: 'px', showWhen: { mode: 'assist' } },
       { key: 'assistIconSize', label: 'Icon Size', control: 'number', defaultValue: 16, min: 10, max: 24, step: 1, unit: 'px', showWhen: { mode: 'assist' } },
       { key: 'filterPaddingX', label: 'Padding X', control: 'number', defaultValue: 12, min: 4, max: 24, step: 1, unit: 'px', showWhen: { mode: 'filter' } },
       { key: 'filterPaddingY', label: 'Padding Y', control: 'number', defaultValue: 4, min: 0, max: 12, step: 1, unit: 'px', showWhen: { mode: 'filter' } },
       { key: 'filterBorderRadius', label: 'Border Radius', control: 'number', defaultValue: 999, min: 0, max: 999, step: 1, unit: 'px', showWhen: { mode: 'filter' } },
       { key: 'filterFontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 16, step: 1, unit: 'px', showWhen: { mode: 'filter' } },
-      { key: 'filterFontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600'], showWhen: { mode: 'filter' } },
+      { key: 'filterFontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600'], showWhen: { mode: 'filter' } },
       { key: 'filterGap', label: 'Gap', control: 'number', defaultValue: 8, min: 2, max: 16, step: 1, unit: 'px', showWhen: { mode: 'filter' } },
       { key: 'filterIconSize', label: 'Icon Size', control: 'number', defaultValue: 16, min: 10, max: 24, step: 1, unit: 'px', showWhen: { mode: 'filter' } },
       { key: 'inputPaddingX', label: 'Padding X', control: 'number', defaultValue: 12, min: 4, max: 24, step: 1, unit: 'px', showWhen: { mode: 'input' } },
       { key: 'inputPaddingY', label: 'Padding Y', control: 'number', defaultValue: 4, min: 0, max: 12, step: 1, unit: 'px', showWhen: { mode: 'input' } },
       { key: 'inputBorderRadius', label: 'Border Radius', control: 'number', defaultValue: 999, min: 0, max: 999, step: 1, unit: 'px', showWhen: { mode: 'input' } },
       { key: 'inputFontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 16, step: 1, unit: 'px', showWhen: { mode: 'input' } },
-      { key: 'inputFontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600'], showWhen: { mode: 'input' } },
+      { key: 'inputFontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600'], showWhen: { mode: 'input' } },
       { key: 'inputGap', label: 'Gap', control: 'number', defaultValue: 8, min: 2, max: 16, step: 1, unit: 'px', showWhen: { mode: 'input' } },
       { key: 'inputIconSize', label: 'Icon Size', control: 'number', defaultValue: 16, min: 10, max: 24, step: 1, unit: 'px', showWhen: { mode: 'input' } },
       { key: 'suggestionPaddingX', label: 'Padding X', control: 'number', defaultValue: 12, min: 4, max: 24, step: 1, unit: 'px', showWhen: { mode: 'suggestion' } },
       { key: 'suggestionPaddingY', label: 'Padding Y', control: 'number', defaultValue: 4, min: 0, max: 12, step: 1, unit: 'px', showWhen: { mode: 'suggestion' } },
       { key: 'suggestionBorderRadius', label: 'Border Radius', control: 'number', defaultValue: 999, min: 0, max: 999, step: 1, unit: 'px', showWhen: { mode: 'suggestion' } },
       { key: 'suggestionFontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 16, step: 1, unit: 'px', showWhen: { mode: 'suggestion' } },
-      { key: 'suggestionFontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600'], showWhen: { mode: 'suggestion' } },
+      { key: 'suggestionFontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600'], showWhen: { mode: 'suggestion' } },
       { key: 'suggestionGap', label: 'Gap', control: 'number', defaultValue: 8, min: 2, max: 16, step: 1, unit: 'px', showWhen: { mode: 'suggestion' } },
       { key: 'suggestionIconSize', label: 'Icon Size', control: 'number', defaultValue: 16, min: 10, max: 24, step: 1, unit: 'px', showWhen: { mode: 'suggestion' } },
       // Focus ring — one shared knob across every mode/state. The ring is
@@ -181,7 +181,7 @@ export const displayDefs: ComponentDef[] = [
       { key: 'mediumIconSize', label: 'Icon Size', control: 'number', defaultValue: 16, min: 10, max: 24, step: 1, unit: 'px', showWhen: { size: 'medium' } },
       // Shared across both sizes.
       { key: 'borderRadius', label: 'Border Radius', control: 'number', defaultValue: 999, min: 0, max: 999, step: 1, unit: 'px' },
-      { key: 'fontWeight',   label: 'Font Weight',   control: 'select', defaultValue: '500', options: ['400', '500', '600'] },
+      { key: 'fontWeight',   label: 'Font Weight',   control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600'] },
       { key: 'textTransform', label: 'Text Transform', control: 'select', defaultValue: 'inherit', options: ['inherit', 'none', 'uppercase', 'capitalize', 'lowercase'] },
       { key: 'letterSpacing', label: 'Letter Spacing', control: 'number', defaultValue: 0, min: -0.05, max: 0.2, step: 0.01, unit: 'em' },
     ],
@@ -440,7 +440,7 @@ export const displayDefs: ComponentDef[] = [
       // preset is how the initials end up against the rim.
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 16, min: 10, max: 32, step: 1, unit: 'px', section: 'text', showWhen: { type: 'text', sizePreset: 'medium' } },
       { key: 'smallFontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 8, max: 24, step: 1, unit: 'px', section: 'text', showWhen: { type: 'text', sizePreset: 'small' } },
-      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', options: ['400', '500', '600', '700'], section: 'text', showWhen: { type: 'text' } },
+      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', followsBrand: true, options: ['400', '500', '600', '700'], section: 'text', showWhen: { type: 'text' } },
     ],
     layoutVariants: [
       {
@@ -604,7 +604,7 @@ export const displayDefs: ComponentDef[] = [
     styleProperties: [
       { key: 'color', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'colors' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 11, max: 18, step: 1, unit: 'px' },
-      { key: 'lineHeight', label: 'Line Height', control: 'number', defaultValue: 1.5, min: 1.1, max: 2, step: 0.05 },
+      { key: 'lineHeight', label: 'Line Height', control: 'number', defaultValue: 1.5, followsBrand: true, min: 1.1, max: 2, step: 0.05 },
       { key: 'gap', label: 'Gap', control: 'number', defaultValue: 4, min: 0, max: 16, step: 1, unit: 'px' },
       // The link under the text. Colour is per state like the rest of the
       // family; size / weight / gap are shared across states.
@@ -612,7 +612,7 @@ export const displayDefs: ComponentDef[] = [
       { key: 'toggleHoverColor', label: 'Toggle Color', control: 'color', defaultValue: 'color-mix(in srgb, var(--color-accent-bold) 70%, var(--color-text))', section: 'colors', showWhen: { state: 'hover' } },
       { key: 'focusRing', label: 'Focus Ring', control: 'color', defaultValue: 'var(--color-accent)', section: 'colors', showWhen: { state: 'focus' } },
       { key: 'toggleFontSize', label: 'Toggle Font Size', control: 'number', defaultValue: 13, min: 11, max: 18, step: 1, unit: 'px' },
-      { key: 'toggleFontWeight', label: 'Toggle Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600'] },
+      { key: 'toggleFontWeight', label: 'Toggle Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600'] },
       { key: 'toggleGap', label: 'Toggle Gap', control: 'number', defaultValue: 4, min: 0, max: 12, step: 1, unit: 'px' },
     ],
     layoutVariants: [

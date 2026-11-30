@@ -29,7 +29,9 @@ function buildVars(styles: Styles): CSSProperties {
   return {
     '--uxm-expandable-text-color': styles.color as string,
     '--uxm-expandable-text-font-size': `${styles.fontSize}px`,
-    '--uxm-expandable-text-line-height': String(styles.lineHeight),
+    // Absent while untouched (`followsBrand`), so the brand's body line height
+    // reaches the canvas as it reaches an app.
+    '--uxm-expandable-text-line-height': styles.lineHeight != null ? String(styles.lineHeight) : undefined,
     '--uxm-expandable-text-gap': `${styles.gap}px`,
     '--uxm-expandable-text-toggle-color': styles.toggleColor as string,
     '--uxm-expandable-text-toggle-hover-color': styles.toggleHoverColor as string,

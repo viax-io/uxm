@@ -73,7 +73,7 @@ export const diagramDefs: ComponentDef[] = [
       { key: 'width', label: 'Width', control: 'number', defaultValue: 60, min: 40, max: 120, step: 4, unit: 'px' },
       { key: 'height', label: 'Height', control: 'number', defaultValue: 32, min: 20, max: 48, step: 2, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 18, step: 1, unit: 'px' },
-      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600', '700'] },
+      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600', '700'] },
     ],
     layoutVariants: [
       {
@@ -98,7 +98,7 @@ export const diagramDefs: ComponentDef[] = [
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 999, min: 4, max: 999, step: 1, unit: 'px' },
       { key: 'borderWidth', label: 'Border Width', control: 'number', defaultValue: 1, min: 0, max: 3, step: 1, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 12, min: 9, max: 16, step: 1, unit: 'px' },
-      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', options: ['400', '500', '600', '700'] },
+      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600', '700'] },
     ],
     layoutVariants: [
       {

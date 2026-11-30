@@ -54,7 +54,7 @@ export const menuDef: ComponentDef = {
     // `--color-surface-alt`. The knob stays so a designer can opt in; the
     // CSS rule order keeps hover on top of it either way.
     { key: 'itemCurrentBg', label: 'Background', control: 'color', defaultValue: 'transparent', section: 'itemState', showWhen: { state: 'current' } },
-    { key: 'itemCurrentFontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', options: ['400', '500', '600', '700'], section: 'itemState', showWhen: { state: 'current' } },
+    { key: 'itemCurrentFontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', followsBrand: true, options: ['400', '500', '600', '700'], section: 'itemState', showWhen: { state: 'current' } },
 
     // Leading icon colour at rest (tracks the row text colour when
     // active / danger — no separate knobs for those states).

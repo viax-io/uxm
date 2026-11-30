@@ -119,6 +119,7 @@ import { STUDIO_LOCALES, getStudioLocaleMeta, useStudioI18n, useStudioT } from '
 import { useUxm } from '../lib/context';
 import { usePreviewShell } from '../lib/preview-shell';
 import { getComponentDef } from '../lib/registry';
+import { resolvePreviewStyles } from '../lib/resolve-preview-styles';
 
 import { AccountMenu, type StudioAccount } from './account-menu';
 import { PreviewModal } from './preview-modal';
@@ -311,10 +312,7 @@ export function Canvas({
 
   const resolved = useMemo(() => {
     if (!def) return { styles: {}, variants: {} };
-    const styles: Record<string, string | number | boolean> = {};
-    for (const prop of def.styleProperties) {
-      styles[prop.key] = overrides[prop.key] ?? prop.defaultValue;
-    }
+    const styles = resolvePreviewStyles(def, overrides);
     // Variants read from ephemeral session state, NOT from overrides.
     // Variant selections decide which knobs are visible in the panel —
     // they don't persist and never get saved to components.css/json.

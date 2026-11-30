@@ -4,6 +4,7 @@ import { InlineAction } from '@/ui';
 import { SectionHeader } from '@/ui';
 
 import { useStudioT } from '../../i18n';
+import { resolvePreviewStyles } from '../../lib/resolve-preview-styles';
 
 import { VariantMatrix } from './variant-matrix';
 
@@ -48,10 +49,7 @@ export function DevTab({
   // defaults, same logic the canvas applies. Reused by every cell so
   // they all reflect the user's current theming, just with different
   // variant values locked in.
-  const resolvedStyles: Record<string, string | number | boolean> = {};
-  for (const prop of def.styleProperties) {
-    resolvedStyles[prop.key] = overrides[prop.key] ?? prop.defaultValue;
-  }
+  const resolvedStyles = resolvePreviewStyles(def, overrides);
   return (
     <div className="flex-1 overflow-y-auto px-5 py-4">
       {/* Bottom-dock (`orientation === "vertical"`) gives the pane the
