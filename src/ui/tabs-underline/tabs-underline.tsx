@@ -65,16 +65,20 @@ function sameMeasure(a: Measure | null, b: Measure) {
 }
 
 /**
- * Which tabs stay in the row, in display order, or `null` when they all fit.
- * Tabs go in order while they fit beside the trigger. The active one is
- * always kept: when it would fold it takes the last slot, dropping as many
- * tabs before it as its width needs.
+ * Which of `count` tabs stay in the row, in display order, or `null` when
+ * they all fit. Tabs go in order while they fit beside the trigger. The
+ * active one is always kept: when it would fold it takes the last slot,
+ * dropping as many tabs before it as its width needs.
+ *
+ * Measurements of a different number of tabs are stale (the options just
+ * changed, and the layout effect re-measures before paint): every tab shows
+ * meanwhile, so no index ever points past the list.
  */
-function fitTabs(m: Measure | null, activeIndex: number): number[] | null {
-  if (!m || m.widths.length === 0) return null;
+function fitTabs(m: Measure | null, count: number, activeIndex: number): number[] | null {
+  if (!m || count === 0 || m.widths.length !== count) return null;
   const span = (indices: number[]) =>
     indices.reduce((sum, i) => sum + m.widths[i], 0) + m.gap * Math.max(0, indices.length - 1);
-  const all = m.widths.map((_, i) => i);
+  const all = Array.from({ length: count }, (_, i) => i);
   // Half a pixel of slack: widths come back fractional, and a strip that fits
   // exactly must not fold its last tab over a rounding error.
   if (span(all) <= m.available + 0.5) return null;
@@ -124,8 +128,12 @@ export function TabsUnderline({
   const [measure, setMeasure] = useState<Measure | null>(null);
 
   // Measured before paint, and again whenever the strip or the hidden row
-  // changes size (a resize, a new label, a font that finished loading). The
-  // equality guard keeps a render from re-setting the same numbers.
+  // changes size (a resize, a new label, a font that finished loading). Re-run
+  // when the set of tabs changes, not on every render: an inline `options` or
+  // `moreLabel` would otherwise rebuild the observer and force a layout read
+  // each time. The equality guard keeps a read from re-setting the same
+  // numbers.
+  const tabsKey = options.map((opt) => opt.value).join('\u0000');
   useLayoutEffect(() => {
     if (!folds) return;
     const root = rootRef.current;
@@ -136,23 +144,30 @@ export function TabsUnderline({
       if (!row) return;
       const tabs = row.querySelectorAll<HTMLElement>('[data-measure="tab"]');
       const more = row.querySelector<HTMLElement>('[data-measure="more"]');
+      // The room is the content box: padding an app puts on the strip is
+      // not room for tabs.
+      const frame = getComputedStyle(root);
+      const padding = (parseFloat(frame.paddingLeft) || 0) + (parseFloat(frame.paddingRight) || 0);
       const next: Measure = {
         widths: Array.from(tabs, (el) => el.getBoundingClientRect().width),
         more: more?.getBoundingClientRect().width ?? 0,
         gap: parseFloat(getComputedStyle(row).columnGap) || 0,
-        available: root.getBoundingClientRect().width,
+        available: root.getBoundingClientRect().width - padding,
       };
       setMeasure((prev) => (sameMeasure(prev, next) ? prev : next));
     };
     read();
+    // No ResizeObserver (an old engine, or jsdom without a stub): the first
+    // read still fits the strip, it just doesn't refit on a resize.
+    if (typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(read);
     observer.observe(root);
     if (ruler.firstElementChild) observer.observe(ruler.firstElementChild);
     return () => observer.disconnect();
-  }, [folds, options, moreLabel]);
+  }, [folds, tabsKey]);
 
   const activeOption = Math.max(0, options.findIndex((opt) => opt.value === active));
-  const fitted = folds ? fitTabs(measure, activeOption) : null;
+  const fitted = folds ? fitTabs(measure, options.length, activeOption) : null;
   const visible = fitted ?? options.map((_, i) => i);
   const hidden = fitted ? options.map((_, i) => i).filter((i) => !fitted.includes(i)) : [];
 
@@ -263,6 +278,12 @@ export function TabsUnderline({
         <Menu
           items={menuItems}
           aria-label={moreAriaLabel}
+          onOpenChange={(open) => {
+            // A pick the app turned down (a controlled `value` that didn't
+            // follow) leaves nothing to focus later: forget it once the menu
+            // has closed and the pick's own update has had its turn.
+            if (!open) setTimeout(() => (focusAfterPick.current = null), 0);
+          }}
           className="uxm-tabs-underline__menu"
           renderTrigger={({ triggerProps }) => (
             <button

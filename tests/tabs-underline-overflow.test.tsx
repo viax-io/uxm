@@ -128,3 +128,101 @@ describe('TabsUnderline overflow="menu"', () => {
     expect(results.violations.map((v) => v.id)).toEqual([]);
   });
 });
+
+const mk = (n: number) =>
+  Array.from({ length: n }, (_, i) => ({ value: `t${i}`, label: `Tab ${i}` }));
+
+describe('TabsUnderline overflow="menu" — changes and edges', () => {
+  it('refits when the strip resizes', () => {
+    const observers: Array<() => void> = [];
+    const Original = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class {
+      constructor(private cb: () => void) {
+        observers.push(() => this.cb());
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver;
+    try {
+      render(strip());
+      expect(tabNames()).toEqual(['Alpha', 'Bravo']);
+      stripWidth = 1000;
+      act(() => observers.forEach((fire) => fire()));
+      expect(tabNames()).toHaveLength(5);
+      expect(trigger()).toBeNull();
+      stripWidth = 300;
+      act(() => observers.forEach((fire) => fire()));
+      expect(tabNames()).toEqual(['Alpha', 'Bravo']);
+    } finally {
+      globalThis.ResizeObserver = Original;
+    }
+  });
+
+  it('survives a shorter list while folded, and folds the new tabs of a longer one', () => {
+    // Three tabs in the row (380px leaves 290 beside the trigger), then a
+    // two-tab list: the old measurements still say five, and the row's third
+    // index is past the new list until they're re-read.
+    stripWidth = 380;
+    const { rerender } = render(strip());
+    expect(tabNames()).toEqual(['Alpha', 'Bravo', 'Charlie']);
+    rerender(strip({ options: OPTIONS.slice(0, 2) }));
+    expect(tabNames()).toEqual(['Alpha', 'Bravo']);
+    expect(trigger()).toBeNull();
+    stripWidth = 300;
+    rerender(strip({ options: mk(7) }));
+    expect(tabNames()).toEqual(['Tab 0', 'Tab 1']);
+    expect(trigger()).toHaveTextContent('+5 more');
+  });
+
+  it('works without a ResizeObserver', () => {
+    const Original = globalThis.ResizeObserver;
+    // @ts-expect-error -- an engine (or a consumer's jsdom) without it
+    delete globalThis.ResizeObserver;
+    try {
+      render(strip());
+      expect(tabNames()).toEqual(['Alpha', 'Bravo']);
+    } finally {
+      globalThis.ResizeObserver = Original;
+    }
+  });
+
+  it('does not count the strip’s own padding as room', () => {
+    // 380px with 40px each side leaves 300px: two tabs, as without padding.
+    stripWidth = 380;
+    render(strip({ style: { paddingLeft: 40, paddingRight: 40 } }));
+    expect(tabNames()).toEqual(['Alpha', 'Bravo']);
+  });
+
+  it('keeps a disabled tab disabled in the menu', async () => {
+    const user = userEvent.setup();
+    render(strip({ options: OPTIONS.map((o) => (o.value === 'delta' ? { ...o, disabled: true } : o)) }));
+    await user.click(trigger()!);
+    expect(screen.getByRole('menuitem', { name: 'Delta' })).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('falls back to the first tab when value matches none, and handles empty and single lists', () => {
+    const { rerender } = render(strip({ value: 'zulu' }));
+    expect(screen.getByRole('tab', { name: 'Alpha' })).toHaveAttribute('tabindex', '0');
+    rerender(strip({ options: [] }));
+    expect(screen.queryAllByRole('tab')).toHaveLength(0);
+    expect(trigger()).toBeNull();
+    rerender(strip({ options: OPTIONS.slice(0, 1), value: undefined }));
+    expect(tabNames()).toEqual(['Alpha']);
+    expect(trigger()).toBeNull();
+  });
+
+  it('does not pull focus later to a pick the app turned down', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(strip({ value: 'alpha', onChange: () => {} }));
+    await user.click(trigger()!);
+    await user.click(screen.getByRole('menuitem', { name: 'Delta' }));
+    expect(tabNames()).toEqual(['Alpha', 'Bravo']);
+    await new Promise((r) => setTimeout(r, 0));
+    // Later, and for its own reasons, the app selects Delta.
+    act(() => (document.activeElement as HTMLElement | null)?.blur());
+    rerender(strip({ value: 'delta', onChange: () => {} }));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(screen.getByRole('tab', { name: 'Delta' })).not.toHaveFocus();
+  });
+});

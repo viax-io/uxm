@@ -91,7 +91,7 @@ A long or open-ended set of tabs (a record with many sections, a tab per item) s
 - **Width.** The strip fills its container (`display: flex; width: 100%`); that is the width it folds to. Beside other content in a flex row, give it `flex: 1; min-width: 0`.
 - **What stays in the row.** Tabs in order, as many as fit beside the trigger. The active tab always stays: when it would fold, it takes the last slot and the tab it displaces goes into the menu. If every tab fits, there is no trigger.
 - **The menu** is the shipped `Menu`, listing the folded tabs in their order by label (a tab's `icon` is not shown there). Disabled tabs stay disabled. Picking one selects it, brings it into the row and moves focus to it.
-- **Measuring.** Every tab is measured in its bold active weight, so a tab never jumps when it becomes active, in a hidden row that never adds to a scrolling ancestor's overflow. A `ResizeObserver` refits on a resize, a new label or a late font. Before hydration every tab renders, as without `overflow`; the fold happens before the first paint after it.
+- **Measuring.** Every tab is measured in its bold active weight, so a tab never jumps when it becomes active, in a hidden row that never adds to a scrolling ancestor's overflow. A `ResizeObserver` refits on a resize, a new label or a late font (without one, the strip still fits once, on mount). The room is the strip's content box, so padding on it isn't counted. Server-rendered HTML can't measure, so it shows every tab, as without `overflow`, until hydration; the fold then happens before the next paint.
 - **Styling.** The trigger is a tab (`.uxm-tabs-underline__tab.uxm-tabs-underline__more`) with a chevron, so every `--uxm-tabs-underline-*` knob reaches it.
 
 ## Design tokens (MODO-configurable)
