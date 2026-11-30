@@ -756,3 +756,33 @@ Run it before (as a dry run if it needs the version) and keep only the
 version-dependent output step after. When a budget in `scripts/build-cdn.mjs`
 trips on a PR, raise it there on purpose with the reason in a comment and the
 commit message; don't merge around it.
+
+---
+
+## The Studio canvas can look right while the save never reaches the app
+
+A preview projects the variable the stylesheet reads, so turning a knob changes
+the canvas. A save goes through `generateOverridesCss` instead, which picks its
+own name (`--uxm-<id>-<kebab key>`, a `PER_COMPONENT_MAPPING` entry, or a bare
+property for a `REAL_CSS_PROPS` key). When the two disagree, the canvas changes
+and no app ever does. An audit of every knob (30-11-2026) found RadioGroup's
+card knobs saving `--uxm-radio-group-card-*` against a stylesheet reading
+`--uxm-radio-card-*`, ColorInput's surface knobs saving bare properties onto a
+wrapper whose field reads `--uxm-color-input-*`, and 32 registry defaults that
+differed from the CSS fallback. Studio never saves a value equal to its default,
+so those showed a canvas no app rendered (Timeline Entry's 8px dot against 12px).
+Hand-built preview copies hid more: a Tooltip arrow fixed at `--color-text`, a
+Timeline Entry rail that misaligned any dot that wasn't 12px.
+
+`npm run check:knob-defaults` (part of `check:drift`) now runs every knob's
+default through the real save path and checks the compiled `src/ui` styles: the
+saved variable must be read, a saved bare property must be one the root rule
+sets, and the default must equal the CSS fallback (a `followsBrand` knob's must
+equal its brand token's own default). Exceptions sit in the script's `ALLOWED`
+list, each with its reason, and an exception that no longer fails is reported.
+
+**How to apply:** when a knob is added or a default changes, let the gate say
+whether the save reaches the component. Fix the mapping or the default, don't
+extend `ALLOWED` to get green. A preview renders the component itself, never a
+copy, and leaves a variable unset at the default when the CSS default has no
+knob value (`currentColor`, `6px 12px`), so the canvas runs the same fallback.
