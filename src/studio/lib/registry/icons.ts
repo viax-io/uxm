@@ -17,8 +17,8 @@ export const iconsDefs: ComponentDef[] = [
     canvasAlign: 'top',
     styleProperties: [
       { key: 'color', label: 'Color', control: 'color', defaultValue: 'var(--color-text)', section: 'colors' },
-      { key: 'size', label: 'Size', control: 'number', defaultValue: 20, min: 10, max: 48, step: 1, unit: 'px' },
-      { key: 'strokeWidth', label: 'Stroke Width', control: 'slider', defaultValue: 1.5, min: 0.5, max: 3, step: 0.25, unit: 'px' },
+      { key: 'size', label: 'Size', control: 'number', defaultValue: 20, min: 10, max: 48, step: 1, unit: 'px', previewOnly: true },
+      { key: 'strokeWidth', label: 'Stroke Width', control: 'slider', defaultValue: 1.5, min: 0.5, max: 3, step: 0.25, unit: 'px', previewOnly: true },
     ],
     // No glyph picker: the preview renders the entire ICONS set as a grid, so
     // there's no single glyph to choose. (The icon-button entry below keeps its

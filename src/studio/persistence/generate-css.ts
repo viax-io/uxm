@@ -1,5 +1,5 @@
 import { safeFontFamily, safeFontWeight, safeLetterSpacing, safeLineHeight, safeMediumFontWeight, safeTextTransform, safeTokenKey, safeTokenValue, safeTypeScale, safeUrl } from './css-sanitizers';
-import { PER_COMPONENT_MAPPING, PER_COMPONENT_SELECTOR } from './generate-css-mapping';
+import { PER_COMPONENT_MAPPING, PER_COMPONENT_SELECTOR, PREVIEW_ONLY_KEYS, RETIRED_KEYS } from './generate-css-mapping';
 import { DARK_TOKENS_SELECTOR, LIGHT_TOKENS_SELECTOR } from './theme-selectors';
 
 import type { AllOverrides } from './types';
@@ -73,6 +73,8 @@ function formatValue(value: string | number | boolean, key: string): string {
     // this function, so units are decided by name here; tests/generate-css.test.ts
     // checks every registry knob that declares a `unit` against this output.
     if (/letterspacing$/i.test(key)) return `${value}em`;
+    // Animation timing (Loader's `speed`) is in milliseconds.
+    if (key === 'speed' || /(Speed|Duration)$/.test(key)) return `${value}ms`;
     return `${value}px`;
   }
   // String style-override values are user/attacker-controlled and persisted
@@ -278,7 +280,8 @@ export function generateOverridesCss(allOverrides: AllOverrides, brand: BrandCon
 
   for (const id of componentIds) {
     const overrides = allOverrides[id];
-    const entries = Object.entries(overrides);
+    const skip = [...(PREVIEW_ONLY_KEYS[id] ?? []), ...(RETIRED_KEYS[id] ?? [])];
+    const entries = Object.entries(overrides).filter(([key]) => !skip.includes(key));
     if (entries.length === 0) continue;
 
     // A value the sanitiser drops comes back as '', and is left out rather

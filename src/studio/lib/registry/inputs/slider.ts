@@ -29,9 +29,9 @@ export const sliderDef: ComponentDef = {
     // Thumb Size, which apply uniformly to both modes).
     { key: 'valueColor', label: 'Value Label Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'rangeOptions', showWhen: { mode: 'range' } },
     { key: 'valueSize', label: 'Value Label Size', control: 'number', defaultValue: 11, min: 9, max: 14, step: 1, unit: 'px', section: 'rangeOptions', showWhen: { mode: 'range' } },
-    { key: 'showStart', label: 'Show Start', control: 'toggle', defaultValue: false, section: 'rangeOptions', showWhen: { mode: 'range' } },
-    { key: 'showEnd', label: 'Show End', control: 'toggle', defaultValue: false, section: 'rangeOptions', showWhen: { mode: 'range' } },
-    { key: 'showRange', label: 'Show Range', control: 'toggle', defaultValue: false, section: 'rangeOptions', showWhen: { mode: 'range' } },
+    { key: 'showStart', label: 'Show Start', control: 'toggle', defaultValue: false, previewOnly: true, section: 'rangeOptions', showWhen: { mode: 'range' } },
+    { key: 'showEnd', label: 'Show End', control: 'toggle', defaultValue: false, previewOnly: true, section: 'rangeOptions', showWhen: { mode: 'range' } },
+    { key: 'showRange', label: 'Show Range', control: 'toggle', defaultValue: false, previewOnly: true, section: 'rangeOptions', showWhen: { mode: 'range' } },
   ],
   layoutVariants: [
     {

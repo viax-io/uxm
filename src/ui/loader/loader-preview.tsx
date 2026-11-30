@@ -7,10 +7,8 @@ import type { CSSProperties } from 'react';
 /**
  * Renders the real `Loader` and projects each styling knob onto the
  * `--uxm-loader-*` variable a save writes, so the canvas runs loader.scss.
- * `message` and `messageInterval` are the component's props.
- *
- * `speed` reaches nothing here: loader.scss fixes its animation durations,
- * so an app never sees the knob either (whether to wire or drop it is open).
+ * `message` and `messageInterval` are the component's props (preview-only
+ * knobs: a save never writes them).
  */
 export function LoaderPreview({ styles, variants }: PreviewProps) {
   const cssVars = {
@@ -21,6 +19,7 @@ export function LoaderPreview({ styles, variants }: PreviewProps) {
     '--uxm-loader-message-size': `${styles.messageSize}px`,
     '--uxm-loader-message-color': styles.messageColor as string,
     '--uxm-loader-gap': `${styles.gap}px`,
+    '--uxm-loader-speed': `${styles.speed}ms`,
   } as CSSProperties;
 
   return (

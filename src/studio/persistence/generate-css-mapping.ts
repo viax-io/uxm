@@ -32,6 +32,38 @@ export const PER_COMPONENT_SELECTOR: Record<string, string> = {
 // only use, and it was the wrong shape (see the `card` entry below), so the
 // mapping stays single-target on purpose — a knob that themes a SIBLING atom's
 // var cannot win against that atom's own knob.
+/**
+ * Keys a save carries that are not styles, so `generateOverridesCss` writes
+ * nothing for them. Two kinds:
+ *
+ * - Canvas controls (`previewOnly` in the registry): a component prop or demo
+ *   content the preview passes. Written as `--uxm-<id>-<key>`, nothing would
+ *   read them, and a text value (`Loader`'s message) would land in the sheet.
+ * - Retired knobs: removed from the registry, but configs saved before that
+ *   still carry them. Listed here they stay out of the sheet instead of
+ *   falling through to a dead variable or, worse, a real CSS property.
+ *
+ * Kept as data rather than read from the registry so this module, which apps
+ * load at runtime, doesn't pull the Studio registry in with it.
+ * tests/generate-css.test.ts keeps the canvas-control entries equal to the
+ * registry's `previewOnly` knobs.
+ */
+export const PREVIEW_ONLY_KEYS: Record<string, readonly string[]> = {
+  'content-tooltip': ['shadow'],
+  divider: ['showLabel'],
+  icon: ['size', 'strokeWidth'],
+  loader: ['message', 'messageInterval'],
+  'progress-bar': ['label', 'value'],
+  slider: ['showStart', 'showEnd', 'showRange'],
+  tooltip: ['showArrow'],
+};
+
+/** Knobs removed from the registry whose old saves must still write nothing. */
+export const RETIRED_KEYS: Record<string, readonly string[]> = {
+  // ContentTooltip has no title element: the content is the app's own.
+  'content-tooltip': ['titleSize'],
+};
+
 export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   'input-with-icon': {
     backgroundColor: '--uxm-input-with-icon-bg',

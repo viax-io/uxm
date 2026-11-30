@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { registry } from '@/studio/lib/registry';
 import type { BrandConfig } from '@/studio/lib/types';
 import { generateOverridesCss } from '@/studio/persistence/generate-css';
+import { PREVIEW_ONLY_KEYS, RETIRED_KEYS } from '@/studio/persistence/generate-css-mapping';
 
 
 const brand = {} as BrandConfig;
@@ -179,7 +180,8 @@ describe('generateOverridesCss', () => {
     // the real emitter at its default and must come out in its declared unit.
     const wrong = registry.flatMap((def) =>
       def.styleProperties
-        .filter((p) => (p.control === 'number' || p.control === 'slider') && p.unit && typeof p.defaultValue === 'number')
+        // A preview-only knob is never saved, so it has no unit to get wrong.
+        .filter((p) => !p.previewOnly && (p.control === 'number' || p.control === 'slider') && p.unit && typeof p.defaultValue === 'number')
         .flatMap((p) => {
           const css = generateOverridesCss({ [def.id]: { [p.key]: p.defaultValue } }, brand);
           const declared = css.split('\n').find((line) => line.trim().endsWith(';') && !line.includes('{'));
@@ -373,5 +375,38 @@ describe('page-header knob mapping', () => {
     // declared as a number. Without that rule a saved 1.3 publishes as
     // `1.3px`: a 1px line box, with the title's lines stacked on each other.
     expect(css({ titleLineHeight: 1.3 })).toContain('--uxm-page-header-title-line-height: 1.3;');
+  });
+});
+
+describe('preview-only and retired knobs', () => {
+  it('PREVIEW_ONLY_KEYS lists exactly the registry knobs flagged previewOnly', () => {
+    const flagged = Object.fromEntries(
+      registry
+        .map((def) => [def.id, def.styleProperties.filter((p) => p.previewOnly).map((p) => p.key).sort()] as const)
+        .filter(([, keys]) => keys.length),
+    );
+    const listed = Object.fromEntries(Object.entries(PREVIEW_ONLY_KEYS).map(([id, keys]) => [id, [...keys].sort()]));
+    expect(listed).toEqual(flagged);
+  });
+
+  it('RETIRED_KEYS names knobs the registry no longer declares', () => {
+    for (const [id, keys] of Object.entries(RETIRED_KEYS)) {
+      const declared = registry.find((def) => def.id === id)?.styleProperties.map((p) => p.key) ?? [];
+      for (const key of keys) expect(declared, `${id}.${key}`).not.toContain(key);
+    }
+  });
+
+  it('writes nothing for a canvas control or a retired knob, even from an old save', () => {
+    const css = generateOverridesCss(
+      {
+        loader: { message: 'Hold on; } body { display: none', messageInterval: 3000, speed: 1200 },
+        'content-tooltip': { titleSize: 18, shadow: false, padding: 16 },
+        icon: { size: 24, strokeWidth: 2 },
+      },
+      {} as BrandConfig,
+    );
+    expect(css).not.toMatch(/message|title-size|content-tooltip-shadow|\.uxm-icon\b/);
+    expect(css).toContain('--uxm-loader-speed: 1200ms;');
+    expect(css).toContain('--uxm-content-tooltip-padding: 16px;');
   });
 });

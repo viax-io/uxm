@@ -6,11 +6,10 @@ import type { CSSProperties } from 'react';
 /**
  * Renders the real `ContentTooltip` and projects each styling knob onto the
  * `--uxm-content-tooltip-*` variable a save writes, so the canvas runs
- * tooltip.scss. `shadow` is the component's prop.
+ * tooltip.scss. `shadow` is the component's prop (a preview-only knob).
  *
  * The body is the app's own content, so it uses library atoms with their
- * defaults. `titleSize` reaches nothing: ContentTooltip has no title element,
- * so an app never sees the knob either (whether to drop it is open).
+ * defaults.
  */
 export function ContentTooltipPreview({ styles }: PreviewProps) {
   const cssVars = {

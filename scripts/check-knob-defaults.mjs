@@ -40,21 +40,6 @@ const ALLOWED = {
   'lifecycle-group-box.targetColor': '`--color-drop-target` is itself `var(--color-accent)` in tokens.css',
   // ── Deliberate. ──
   'timeline-entry.dotColor': 'a11y: the Studio default is accent-bold on purpose (see the TimelineEntry README)',
-  // ── No production counterpart yet; wire or drop each (todo: Studio-vs-components stage 3). ──
-  'loader.speed': 'loader.scss fixes its animation durations',
-  'content-tooltip.titleSize': 'ContentTooltip has no title element',
-  'content-tooltip.shadow': 'a prop (`shadow`), not a variable',
-  'icon.size': 'a prop (`size`), not a variable',
-  'icon.strokeWidth': 'a prop (`strokeWidth`), not a variable',
-  'loader.message': 'a prop, saved as a variable nothing reads',
-  'loader.messageInterval': 'a prop, saved as a variable nothing reads',
-  'progress-bar.label': 'a prop, saved as a variable nothing reads',
-  'progress-bar.value': 'a prop, saved as a variable nothing reads',
-  'tooltip.showArrow': 'a prop, saved as a variable nothing reads',
-  'divider.showLabel': 'a canvas control, saved as a variable nothing reads',
-  'slider.showStart': 'a canvas control, saved as a variable nothing reads',
-  'slider.showEnd': 'a canvas control, saved as a variable nothing reads',
-  'slider.showRange': 'a canvas control, saved as a variable nothing reads',
 };
 
 // ── Sources ──────────────────────────────────────────────────────────────────
@@ -151,6 +136,8 @@ for (const def of registry) {
   if (!css.includes(`.uxm-${def.id}`) && !readdirSync(UI).includes(def.id)) continue;
   for (const p of def.styleProperties ?? []) {
     if (p.defaultValue === undefined || p.defaultValue === '') continue;
+    // A canvas control (a prop, demo content): a save writes no CSS for it.
+    if (p.previewOnly) continue;
     knobs++;
     const id = `${def.id}.${p.key}`;
     const fail = (msg) => (ALLOWED[id] ? stillNeeded.add(id) : findings.push(`${id}: ${msg}`));
