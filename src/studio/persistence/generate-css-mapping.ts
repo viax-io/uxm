@@ -78,8 +78,19 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   // Without this entry `fontSize` falls through REAL_CSS_PROPS and emits a
   // literal `font-size` on `.uxm-color-input`, which the atom's own children
   // (`__value-field`, `__format`) always beat — so the knob did nothing at all.
+  // The surface knobs below collide with REAL_CSS_PROPS too. Without them a
+  // save wrote `background-color`, `border-*`, `padding-*` and `color` onto the
+  // `.uxm-color-input` wrapper, while the field and the panel read
+  // `--uxm-color-input-*` (and set their own `color`), so the canvas changed
+  // and the app did not.
   'color-input': {
     fontSize: '--uxm-color-input-font-size',
+    backgroundColor: '--uxm-color-input-bg',
+    borderColor: '--uxm-color-input-border-color',
+    borderRadius: '--uxm-color-input-border-radius',
+    paddingX: '--uxm-color-input-padding-x',
+    paddingY: '--uxm-color-input-padding-y',
+    color: '--uxm-color-input-color',
   },
   // Every key here collides with REAL_CSS_PROPS, where the generic fallback
   // emits a REAL property on `.uxm-code-editor` instead of a var. That root is
@@ -290,8 +301,16 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
     lineHeight: '--uxm-expandable-text-line-height',
     gap: '--uxm-expandable-text-gap',
   },
+  // The card knobs read `--uxm-radio-card-*` (radio-group.scss styles the
+  // `uxm-radio--card` item, not the group), so the default
+  // `--uxm-radio-group-card-*` name reached nothing.
   'radio-group': {
     gap: '--uxm-radio-group-gap',
+    cardPadding: '--uxm-radio-card-padding',
+    cardRadius: '--uxm-radio-card-radius',
+    cardGap: '--uxm-radio-card-gap',
+    cardBorderWidth: '--uxm-radio-card-border-width',
+    cardBg: '--uxm-radio-card-bg',
   },
   loader: {
     color: '--uxm-loader-color',
@@ -686,6 +705,10 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
     color: '--uxm-lifecycle-zoom-color',
     buttonSize: '--uxm-lifecycle-zoom-button-size',
     iconColor: '--uxm-lifecycle-zoom-icon-color',
+    // The stylesheet reads the short `--uxm-lifecycle-zoom-*` prefix, like the
+    // knobs above; the default name, `--uxm-lifecycle-zoom-control-divider-height`,
+    // reached nothing.
+    dividerHeight: '--uxm-lifecycle-zoom-divider-height',
   },
   link: {
     fontSize: '--uxm-link-font-size',
