@@ -29,7 +29,7 @@ function Example() {
 
 ### `TabsUnderlineProps`
 
-Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div attribute is forwarded to the root `<div role="tablist">`.
+Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div attribute is forwarded to the root `<div role="tablist">`. With `overflow="menu"` the root is a frame around the tablist: attributes still go to the root, except `aria-label`, `aria-labelledby` and `aria-describedby`, which go to the tablist they name.
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -37,6 +37,9 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div 
 | `value` | `string` | – | Controlled active value. When set, internal state is ignored. |
 | `defaultValue` | `string` | first option's `value` | Initial active value for uncontrolled usage. |
 | `onChange` | `(value: string) => void` | – | Called with the next value on click. Fires for both controlled and uncontrolled modes. |
+| `overflow` | `'none' \| 'menu'` | `'none'` | `'menu'` fills the container's width and folds the tabs that don't fit into a "+n more" menu. See [Overflow](#overflow). |
+| `moreLabel` | `(count: number) => ReactNode` | `` count => `+${count} more` `` | `overflow="menu"` only: the trigger's text for `count` folded tabs. The library ships no translations for atoms, so an app passes its own wording. |
+| `moreAriaLabel` | `string` | `'More tabs'` | `overflow="menu"` only: the folded tabs menu's accessible name. |
 | `className` | `string` | – | Merged with the root class via `cn`. |
 
 ### `TabsUnderlineOption`
@@ -70,6 +73,27 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div 
 | `--uxm-tabs-underline-bar-height` | – | `2px` | Active underline bar thickness. |
 | `--uxm-tabs-underline-bar-radius` | – | `2px` | Active underline bar radius. |
 
+## Overflow
+
+A long or open-ended set of tabs (a record with many sections, a tab per item) shouldn't run past the edge or sit behind a horizontal scroll that nobody notices. With `overflow="menu"`, the tabs that don't fit fold into a "+n more" menu at the end of the row:
+
+```tsx
+<TabsUnderline
+  overflow="menu"
+  aria-label="Order"
+  value={tab}
+  onChange={setTab}
+  options={sections}
+  moreLabel={(n) => t('tabs.more', { count: n })}
+/>
+```
+
+- **Width.** The strip fills its container (`display: flex; width: 100%`); that is the width it folds to. Beside other content in a flex row, give it `flex: 1; min-width: 0`.
+- **What stays in the row.** Tabs in order, as many as fit beside the trigger. The active tab always stays: when it would fold, it takes the last slot and the tab it displaces goes into the menu. If every tab fits, there is no trigger.
+- **The menu** is the shipped `Menu`, listing the folded tabs in their order by label (a tab's `icon` is not shown there). Disabled tabs stay disabled. Picking one selects it, brings it into the row and moves focus to it.
+- **Measuring.** Every tab is measured in its bold active weight, so a tab never jumps when it becomes active, in a hidden row that never adds to a scrolling ancestor's overflow. A `ResizeObserver` refits on a resize, a new label or a late font (without one, the strip still fits once, on mount). The room is the strip's content box, so padding on it isn't counted. Server-rendered HTML can't measure, so it shows every tab, as without `overflow`, until hydration; the fold then happens before the next paint.
+- **Styling.** The trigger is a tab (`.uxm-tabs-underline__tab.uxm-tabs-underline__more`) with a chevron, so every `--uxm-tabs-underline-*` knob reaches it.
+
 ## Design tokens (MODO-configurable)
 
 | Token | Group / name | Used for |
@@ -87,11 +111,13 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div 
 | Hover | `:hover` | Text shifts to `--color-text` (0.15s transition). |
 | Active | `value === option.value` | Accent text + bottom bar (`::after`) overlapping the baseline rule. |
 | Disabled | `option.disabled` | Native `disabled` styling; click no-ops, removed from tab order. |
+| Overflow | `overflow="menu"`, tabs wider than the container | Tabs that don't fit fold into a "+n more" trigger styled as a tab, with a chevron; the active tab stays in the row. |
 
 ## Accessibility
 
 - Renders `role="tablist"` on the wrapper and `role="tab"` + `aria-selected` on each button.
 - No `aria-controls` wiring to a tab panel — consumers are responsible for that linkage and for marking the corresponding panel with `role="tabpanel"`.
-- Keyboard: each button is independently focusable via `Tab`/`Shift+Tab`; activation via `Enter`/`Space`. Arrow-key navigation between tabs is not implemented.
+- Keyboard: roving tabindex, so the strip is one Tab stop (the active tab). `ArrowLeft` / `ArrowRight` and `Home` / `End` move between tabs and select them, skipping disabled ones.
+- With `overflow="menu"`: the arrows move between the tabs in the row. The "+n more" trigger is the next Tab stop, a button with `aria-haspopup="menu"` beside the tablist (a tablist may only own tabs), and its menu takes the arrows, `Enter` and `Escape`. The hidden measuring row is `aria-hidden` and `inert`.
 - Disabled tabs use the native `disabled` attribute, which removes them from the tab order.
 - The active-state underline depends on colour; pair with the text-weight bump (already automatic) to communicate selection without colour alone.

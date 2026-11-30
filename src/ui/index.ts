@@ -250,7 +250,7 @@ export type { TableCardProps, TableCardVariant } from './table-card';
 export { Tabs } from './tabs';
 export type { TabsOption, TabsProps } from './tabs';
 export { TabsUnderline } from './tabs-underline';
-export type { TabsUnderlineOption, TabsUnderlineProps } from './tabs-underline';
+export type { TabsUnderlineOption, TabsUnderlineOverflow, TabsUnderlineProps } from './tabs-underline';
 export { Tag } from './tag';
 export type { TagProps, TagSize, TagType } from './tag';
 export { Thumbnail } from './thumbnail';

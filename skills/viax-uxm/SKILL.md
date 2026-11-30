@@ -69,6 +69,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **TabsUnderline:** new `overflow="menu"`. The strip fills its container and folds the tabs that don't fit into a "+n more" menu beside the tablist, instead of running past the edge or behind a horizontal scroll. The active tab always stays in the row (taking the last slot when it would fold), a tab picked from the menu comes into the row with focus, and arrow keys move between the tabs in the row. `moreLabel(count)` (default `+n more`) and `moreAriaLabel` (default `More tabs`) set the copy; `aria-label` names the tablist. Default `overflow="none"` is unchanged. In a flex row beside other content give it `flex: 1; min-width: 0`.
+
 ## Workflow
 
 ### Where the documentation lives
