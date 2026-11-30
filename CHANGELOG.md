@@ -1,3 +1,10 @@
+## [4.123.4](https://github.com/viax-io/uxm/compare/v4.123.3...v4.123.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* **studio:** knob defaults match what the components render with no override ([7347c05](https://github.com/viax-io/uxm/commit/7347c05ebe05ea2a2d45ea8f2f35b4a0f1c981b2))
+
 ## [4.123.3](https://github.com/viax-io/uxm/compare/v4.123.2...v4.123.3) (2026-11-30)
 
 
