@@ -19,7 +19,7 @@ npm run build:cdn   # dist-cdn/ — self-contained <script>-tag bundles (esm, st
 npm run typecheck   # tsc --noEmit for src + portal/tsconfig.json
 npm run lint        # eslint .
 npm run lint:fix    # eslint . --fix
-npm run check:drift # registry-vs-CSS state-var drift + type-scale + tokens.css↔themeTokens parity + studio-i18n + skill-catalog gates (also run in CI's test job)
+npm run check:drift # registry-vs-CSS state-var drift + knob-defaults (every Studio save reaches its component, with its CSS default) + type-scale + tokens.css↔themeTokens parity + studio-i18n + skill-catalog gates (also run in CI's test job)
 npm run i18n:extract # re-scan the registry + t() calls into src/studio/i18n/source-catalog.json
 npm run i18n:gen    # sync every studio dictionary to that catalog (new keys land as null)
 npm test            # Vitest smoke suite (tests/) — jsdom; `npm run test:watch` while iterating
