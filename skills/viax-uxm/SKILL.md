@@ -75,6 +75,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **TimelineEntry:** the rail is now as wide as the dot (`--uxm-timeline-entry-dot-size`), so the connector lines stay centred on a dot of any size. Before, the rail was a fixed 12px: a smaller dot sat left of the line, and the line below a larger dot started inside it.
+
 ## Workflow
 
 ### Where the documentation lives

@@ -5,10 +5,13 @@
   gap: var(--uxm-timeline-entry-gap, 12px);
   padding: 8px;
 
+  /* The rail is as wide as the dot, so the line (centred in the rail) stays
+     on the dot's centre at any Dot Size. A fixed 12px rail put an 8px dot's
+     centre 2px left of the line. */
   &__rail {
     flex-shrink: 0;
     position: relative;
-    width: 12px;
+    width: var(--uxm-timeline-entry-dot-size, 12px);
   }
 
   &__line {
@@ -25,7 +28,8 @@
 
     &--after {
       bottom: 0;
-      top: 20px;
+      /* Starts under the dot: its 8px offset plus its size. */
+      top: calc(8px + var(--uxm-timeline-entry-dot-size, 12px));
     }
   }
 
