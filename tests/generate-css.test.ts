@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { registry } from '@/studio/lib/registry';
@@ -119,6 +122,28 @@ describe('generateOverridesCss', () => {
     expect(css).toContain('  --uxm-table-card-radius: 8px;');
     expect(css).toContain('  --uxm-table-card-stripe-bg: #eee;');
     expect(css).not.toMatch(/^\s*padding-inline:/m);
+  });
+
+  // Each knob below saved under a name its stylesheet never reads, while the
+  // preview projected the right one, so the canvas changed and the app didn't.
+  // Every knob of these entries is checked against the stylesheet itself, so a
+  // new knob with the same mistake fails here too.
+  it.each([
+    ['radio-group', 'src/ui/radio-group/radio-group.scss'],
+    ['color-input', 'src/ui/color-input/color-input.scss'],
+    ['lifecycle-zoom-control', 'src/ui/lifecycle-zoom-control/lifecycle-zoom-control.scss'],
+  ])('saves every %s knob as a var its stylesheet reads, never a bare property', (id, scssPath) => {
+    const scss = readFileSync(resolve(process.cwd(), scssPath), 'utf8');
+    const def = registry.find((d) => d.id === id);
+    expect(def, `${id} is in the registry`).toBeDefined();
+    const values = Object.fromEntries(def!.styleProperties.map((p) => [p.key, p.defaultValue]));
+    const css = generateOverridesCss({ [id]: values }, brand);
+    const decls = [...css.matchAll(/^\s+([\w-]+):/gm)].map((m) => m[1]);
+    expect(decls.length).toBeGreaterThan(0);
+    for (const name of decls) {
+      expect(name, `${id} saves a bare \`${name}\``).toMatch(/^--uxm-/);
+      expect(scss, `${scssPath} never reads ${name}`).toMatch(new RegExp(`var\\(\\s*${name}[\\s,)]`));
+    }
   });
 
   it('adds px to lengths but never to weights or opacities', () => {

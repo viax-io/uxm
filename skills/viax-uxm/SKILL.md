@@ -75,6 +75,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Studio saves reach RadioGroup, ColorInput and LifecycleZoomControl:** the RadioGroup card knobs (padding, radius, gap, border width, background), the ColorInput surface knobs (background, border colour, radius, paddings, text colour) and the LifecycleZoomControl divider height used to save under a name the stylesheet never read, so the Studio canvas changed and the app didn't. They now save as `--uxm-radio-card-*`, `--uxm-color-input-*` and `--uxm-lifecycle-zoom-divider-height`. Saved configs store knob values, not CSS, so a theme that already set them starts applying them once the app updates — check those components after upgrading.
+
 ## Workflow
 
 ### Where the documentation lives
