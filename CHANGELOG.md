@@ -1,3 +1,10 @@
+## [4.124.1](https://github.com/viax-io/uxm/compare/v4.124.0...v4.124.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **studio:** the preview window renders the real atoms, themed by the css publish writes ([ace5514](https://github.com/viax-io/uxm/commit/ace5514b7ec110487f0212caf46d05c795a11919))
+
 # [4.124.0](https://github.com/viax-io/uxm/compare/v4.123.6...v4.124.0) (2026-11-30)
 
 
