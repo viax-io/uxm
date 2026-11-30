@@ -1,29 +1,53 @@
-import { useState, useMemo, useCallback, useEffect, type CSSProperties } from 'react';
+import { useState, useMemo, useCallback, useEffect, useId, type CSSProperties } from 'react';
 
-import { Banner } from '@/ui';
-import { ButtonPrimary } from '@/ui';
-import { Checkbox } from '@/ui';
-import { Chip } from '@/ui';
-import { Icon } from '@/ui';
-import { IconButton } from '@/ui';
-import { InputWithIcon } from '@/ui';
-import { Select, TextInput } from '@/ui';
-import { Tag, type TagType } from '@/ui';
-import { ToggleSwitch } from '@/ui';
+import {
+  Avatar,
+  Banner,
+  ButtonGroup,
+  ButtonPrimary,
+  ButtonSecondary,
+  ButtonTertiary,
+  Card,
+  Checkbox,
+  Chip,
+  DataTable,
+  FormField,
+  Icon,
+  IconButton,
+  IconTile,
+  InlineFilter,
+  InputWithIcon,
+  PageHeader,
+  SectionHeader,
+  Select,
+  StatCard,
+  Tabs,
+  Tag,
+  ToggleSwitch,
+  type DataTableColumn,
+  type TagType,
+} from '@/ui';
 
 import { useStudioT, useStudioTp } from '../i18n';
 import { useUxm } from '../lib/context';
-import { getComponentDef, registry } from '../lib/registry';
+import { registry } from '../lib/registry';
 import { useGlobalTheme } from '../lib/use-global-theme';
+import { generateOverridesCss } from '../persistence/generate-css';
 
 /**
- * This mock is the last thing a user sees before Publish, so it has to reflect
- * the brand the way the shipped atoms do. It hand-rolls its markup, which means
- * it does not inherit the stylesheets' chains — these mirror them by hand.
+ * This page is the last thing a user sees before Publish, so it has to show
+ * what an app will render after the save. It is built from the real atoms,
+ * and the component overrides reach them through `generateOverridesCss` —
+ * the exact CSS Publish writes — scoped to the page by `scopeComponentCss`.
+ * The brand layer (tokens, fonts, type roles) is already applied live by the
+ * studio, so only the per-component blocks are taken here.
  *
- * `scaled()` multiplies OUTSIDE any var(), the same rule the stylesheets follow,
- * and parenthesises derived sizes so an offset stays proportional instead of
- * shrinking away as text grows (a `-1px` at 150% should be `-1.5px`, not `-1px`).
+ * The page keeps no copy of any atom's styling: hover, pressed, focus and
+ * disabled states are the stylesheets', and a knob left at its default
+ * writes nothing, so the atom paints its CSS fallback exactly as an app does.
+ *
+ * `scaled()` sizes the few plain-text lines the page and the success screen
+ * set themselves, by the same `--type-scale` rule the stylesheets follow.
  */
 type TypeRole = 'display' | 'page-title' | 'section-title';
 
@@ -31,516 +55,173 @@ const scaled = (px: number | string, role?: TypeRole) => {
   const base = typeof px === 'number' ? `${px}px` : px;
   return `calc(${base}${role ? ` * var(--type-${role}-scale, 1)` : ''} * var(--type-scale, 1))`;
 };
-/** `<knob>px - offset`, scaled as one expression. */
-const derived = (px: number, offset: number) => scaled(`(${px}px - ${offset}px)`);
 const roleFont = (role: TypeRole) =>
   `var(--type-${role}-font, var(--brand-heading-font, inherit))`;
 const roleWeight = (role: TypeRole, fallback: number) =>
   `var(--type-${role}-weight, var(--brand-heading-weight, ${fallback}))`;
 
-function useResolved(componentId: string) {
-  const { getOverrides } = useUxm();
-  const def = getComponentDef(componentId);
-  const overrides = getOverrides(componentId);
+const PAGE_CLASS = 'uxm-studio-preview-page';
 
-  return useMemo(() => {
-    if (!def) return {};
-    const styles: Record<string, string | number | boolean> = {};
-    for (const prop of def.styleProperties) {
-      styles[prop.key] = overrides[prop.key] ?? prop.defaultValue;
-    }
-    return styles;
-  }, [def, overrides]);
+/**
+ * The per-component blocks of `css` (a `generateOverridesCss` output), each
+ * selector nested under `scope`. Blocks on anything but a `.uxm-*` selector —
+ * `:root` tokens, `body`, `@font-face`, the dark-theme token block — are
+ * dropped: the studio applies the brand layer live, and these must not leak
+ * onto the studio's own chrome, which is built from the same atoms.
+ */
+export function scopeComponentCss(css: string, scope: string): string {
+  const blocks: string[] = [];
+  for (const [, selector, body] of css.matchAll(/^([^\s@{}][^{}\n]*?)\s*\{\n([^{}]*)\}/gm)) {
+    const parts = selector.split(',').map((part) => part.trim());
+    if (!parts.every((part) => part.startsWith('.uxm-'))) continue;
+    blocks.push(`${parts.map((part) => `${scope} ${part}`).join(', ')} {\n${body}}`);
+  }
+  return blocks.join('\n');
 }
 
-// ── Inline mini-components that use resolved styles ──
+const RANGES = [
+  { value: 'day', label: 'Day' },
+  { value: 'week', label: 'Week' },
+  { value: 'month', label: 'Month' },
+];
+const TABS = [
+  { value: 'overview', label: 'Overview' },
+  { value: 'motions', label: 'Motions' },
+  { value: 'pipelines', label: 'Pipelines' },
+];
+const FILTERS = ['All', 'Active', 'Draft', 'Archived'];
 
-function MiniButton({
-  label, variant = 'primary', onClick, icon,
-}: {
-  label: string;
-  variant?: 'primary' | 'secondary' | 'tertiary' | 'ghost';
-  onClick?: () => void;
-  icon?: React.ReactNode;
-}) {
-  const [hover, setHover] = useState(false);
-  const [pressed, setPressed] = useState(false);
-  const sP = useResolved('button-primary');
-  const sS = useResolved('button-secondary');
-  const sT = useResolved('button-tertiary');
-  const sG = useResolved('button-ghost');
-  const s = variant === 'secondary' ? sS : variant === 'tertiary' ? sT : variant === 'ghost' ? sG : sP;
+interface Row { name: string; status: string; amount: string }
+const ROWS: Row[] = [
+  { name: 'Enterprise SaaS', status: 'Active', amount: '$84,500' },
+  { name: 'Product-Led Growth', status: 'Active', amount: '$215,000' },
+  { name: 'Channel Partner', status: 'Draft', amount: '$32,750' },
+];
+const STATUS_TAG: Record<string, TagType> = { Active: 'accent', Draft: 'warning' };
+const COLUMNS: DataTableColumn<Row>[] = [
+  { key: 'name', header: 'Name' },
+  {
+    key: 'status',
+    header: 'Status',
+    render: (r) => <Tag type={STATUS_TAG[r.status] ?? 'neutral'} size="small">{r.status}</Tag>,
+  },
+  { key: 'amount', header: 'Amount', align: 'right' },
+];
 
-  // Resolve the current visible color values per pointer state. Reads the
-  // per-state knobs (hover*/active*) added to each button atom — falls back
-  // to the default state's value when a state knob isn't defined yet, so
-  // designers can drop in a partial save without breaking the preview.
-  const fallback = <T,>(stateValue: T | undefined, base: T) =>
-    stateValue !== undefined ? stateValue : base;
-  const currentBg = pressed
-    ? fallback(s.activeBackgroundColor as string | undefined, s.backgroundColor as string)
-    : hover
-    ? fallback(s.hoverBackgroundColor as string | undefined, s.backgroundColor as string)
-    : (s.backgroundColor as string);
-  const currentColor = pressed
-    ? fallback(s.activeColor as string | undefined, s.color as string)
-    : hover
-    ? fallback(s.hoverColor as string | undefined, s.color as string)
-    : (s.color as string);
-  const currentBorderColor = pressed
-    ? fallback(s.activeBorderColor as string | undefined, s.borderColor as string)
-    : hover
-    ? fallback(s.hoverBorderColor as string | undefined, s.borderColor as string)
-    : (s.borderColor as string | undefined);
-
-  const border =
-    variant === 'secondary' ? `1.5px solid ${currentBorderColor}` :
-    variant === 'tertiary' ? `1px solid ${currentBorderColor}` :
-    'none';
-
-  const baseStyle: React.CSSProperties = {
-    backgroundColor: currentBg,
-    color: currentColor,
-    border,
-    borderRadius: s.borderRadius as number,
-    padding: `${s.paddingY}px ${s.paddingX}px`,
-    fontSize: scaled(`${s.fontSize}px`),
-    fontWeight: s.fontWeight as string,
-    cursor: 'pointer',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 6,
-    transition: 'background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.08s',
-    transform: pressed ? 'scale(0.97)' : 'none',
-  };
+/** The dashboard an app would render, live-interactive so states can be tried. */
+function DashboardPage({ logo }: { logo: string | undefined }) {
+  const [range, setRange] = useState('week');
+  const [tab, setTab] = useState('overview');
+  const [filter, setFilter] = useState('All');
+  const [segment, setSegment] = useState('Enterprise');
+  const [confirm, setConfirm] = useState(true);
+  const [autoPublish, setAutoPublish] = useState(false);
+  const [bannerVisible, setBannerVisible] = useState(true);
+  const nameId = useId();
+  const segmentId = useId();
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => { setHover(false); setPressed(false); }}
-      onMouseDown={() => setPressed(true)}
-      onMouseUp={() => setPressed(false)}
-      style={baseStyle}
-    >
-      {icon}
-      {label}
-    </button>
-  );
-}
+    <>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+        <img
+          src={logo || '/viax-logo.svg'}
+          alt="Logo"
+          style={{ height: 22, maxWidth: 140, objectFit: 'contain', flexShrink: 0 }}
+          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+        />
+        <div style={{ height: 22, width: 1, backgroundColor: 'var(--color-border)', flexShrink: 0 }} />
+        <PageHeader
+          style={{ flex: 1, minWidth: 0 }}
+          title={<span id="uxm-preview-modal-title">Dashboard</span>}
+          meta="Revenue overview for Q1 2026"
+          actions={
+            <>
+              <ButtonGroup options={RANGES} value={range} onChange={setRange} aria-label="Range" />
+              <ButtonSecondary>Export</ButtonSecondary>
+              <ButtonPrimary>New Report</ButtonPrimary>
+              <Avatar initials="LR" />
+            </>
+          }
+        />
+      </div>
 
-function MiniStatCard({ label, value, trend, up }: { label: string; value: string; trend: string; up: boolean }) {
-  const s = useResolved('stat-card');
-  const [hover, setHover] = useState(false);
-  return (
-    <div
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      style={{
-        backgroundColor: s.backgroundColor as string,
-        border: `1px solid ${hover ? 'var(--color-accent-light)' : s.borderColor}`,
-        borderRadius: s.borderRadius as number, padding: s.padding as number, flex: 1,
-        transition: 'border-color 0.15s, transform 0.15s',
-        transform: hover ? 'translateY(-1px)' : 'none',
-        cursor: 'default',
-      }}
-    >
-      <p style={{ fontSize: scaled(`${s.labelSize}px`), color: 'var(--color-text-muted)', fontWeight: 500, margin: 0 }}>{label}</p>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 6 }}>
-        <span style={{
-          fontFamily: roleFont('display'),
-          fontSize: scaled(`${(s.valueSize as number) * 0.8}px`, 'display'),
-          fontWeight: roleWeight('display', 700),
-          color: 'var(--color-text)',
-        }}>{value}</span>
-        <span style={{
-          fontSize: scaled(11), fontWeight: 600,
-          color: up ? (s.trendUpColor as string) : (s.trendDownColor as string),
-          display: 'inline-flex', alignItems: 'center', gap: 2,
-        }}>
-          <Icon
-            glyph="arrow-up"
-            size={10}
-            strokeWidth={2.5}
-            style={{ transform: up ? 'none' : 'rotate(180deg)' }}
+      <Tabs options={TABS} value={tab} onChange={setTab} style={{ marginBottom: 16 }} />
+
+      {bannerVisible && (
+        <div style={{ marginBottom: 16, animation: 'alertSlide 0.25s ease-out' }}>
+          <Banner
+            variant="success"
+            title="Q1 forecast beat target by 12%. Nice work."
+            onDismiss={() => setBannerVisible(false)}
           />
-          {trend}
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function MiniCard() {
-  const s = useResolved('card');
-  const [hover, setHover] = useState(false);
-  return (
-    <div
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      style={{
-        backgroundColor: s.backgroundColor as string, border: `1px solid ${s.borderColor}`,
-        borderRadius: s.borderRadius as number, padding: s.padding as number,
-        boxShadow: hover ? 'var(--shadow-md)' : (s.shadow ? 'var(--shadow-sm)' : 'none'),
-        transition: 'box-shadow 0.2s, transform 0.15s',
-        transform: hover ? 'translateY(-1px)' : 'none',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-        <div style={{ width: 32, height: 32, borderRadius: 8, backgroundColor: 'var(--color-accent-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--color-accent-bold)' }}>
-          <Icon glyph="bolt" size={16} />
         </div>
-        <div>
-          <h4 style={{
-            fontFamily: roleFont('section-title'),
-            textTransform: 'var(--brand-heading-text-transform)' as CSSProperties['textTransform'],
-            letterSpacing: 'var(--brand-heading-letter-spacing)',
-            fontSize: scaled(13, 'section-title'),
-            fontWeight: roleWeight('section-title', 600),
-            color: 'var(--color-text)', margin: 0,
-          }}>Quick Analytics</h4>
-          <p style={{ fontSize: scaled(11), color: 'var(--color-text-muted)', margin: 0 }}>Updated 2h ago</p>
-        </div>
-      </div>
-      <p style={{ fontSize: scaled(12), color: 'var(--color-text-muted)', lineHeight: 'var(--type-body-line-height, 1.5)', margin: 0 }}>
-        Track key metrics and performance across active motions.
-      </p>
-    </div>
-  );
-}
-
-function MiniInput({ label, placeholder, icon }: { label: string; placeholder: string; icon?: React.ReactNode }) {
-  // Render the real <TextInput> / <InputWithIcon> atom and project the
-  // full var set onto a wrapper. Atoms' own CSS handles :hover / :focus
-  // / :disabled — so edits to bg / border / padding flow through the
-  // cascade automatically, and focus / hover behaviour matches what
-  // ships to consumers. No more inline border-color juggling.
-  const id = icon ? 'input-with-icon' : 'input-text';
-  const s = useResolved(id);
-  const cssVars = (icon
-    ? {
-        '--uxm-input-with-icon-bg': s.backgroundColor as string,
-        '--uxm-input-with-icon-border-color': s.borderColor as string,
-        '--uxm-input-with-icon-color': s.color as string,
-        '--uxm-input-with-icon-radius': s.borderRadius != null ? `${s.borderRadius}px` : undefined,
-        '--uxm-input-with-icon-padding-x': s.paddingX != null ? `${s.paddingX}px` : undefined,
-        '--uxm-input-with-icon-padding-y': s.paddingY != null ? `${s.paddingY}px` : undefined,
-        '--uxm-input-with-icon-font-size': s.fontSize != null ? `${s.fontSize}px` : undefined,
-        '--uxm-input-with-icon-icon-color': s.iconColor as string,
-        '--uxm-input-with-icon-icon-size': s.iconSize != null ? `${s.iconSize}px` : undefined,
-        '--uxm-input-with-icon-icon-offset': s.iconOffset != null ? `${s.iconOffset}px` : undefined,
-        '--uxm-input-with-icon-hover-bg': s.hoverBg as string,
-        '--uxm-input-with-icon-hover-border': s.hoverBorder as string,
-        '--uxm-input-with-icon-focus-border': s.focusBorder as string,
-        '--uxm-input-with-icon-focus-ring': s.focusRing as string,
-        '--uxm-input-with-icon-disabled-bg': s.disabledBg as string,
-        '--uxm-input-with-icon-disabled-border': s.disabledBorder as string,
-        '--uxm-input-with-icon-disabled-color': s.disabledColor as string,
-        '--uxm-input-with-icon-disabled-opacity':
-          s.disabledOpacity != null ? String(s.disabledOpacity) : undefined,
-      }
-    : {
-        '--uxm-input-text-bg': s.backgroundColor as string,
-        '--uxm-input-text-border-color': s.borderColor as string,
-        '--uxm-input-text-color': s.color as string,
-        '--uxm-input-text-border-radius': s.borderRadius != null ? `${s.borderRadius}px` : undefined,
-        '--uxm-input-text-padding-x': s.paddingX != null ? `${s.paddingX}px` : undefined,
-        '--uxm-input-text-padding-y': s.paddingY != null ? `${s.paddingY}px` : undefined,
-        '--uxm-input-text-font-size': s.fontSize != null ? `${s.fontSize}px` : undefined,
-        '--uxm-input-text-hover-bg': s.hoverBg as string,
-        '--uxm-input-text-hover-border': s.hoverBorder as string,
-        '--uxm-input-text-focus-border': s.focusBorder as string,
-        '--uxm-input-text-focus-ring': s.focusRing as string,
-        '--uxm-input-text-disabled-bg': s.disabledBg as string,
-        '--uxm-input-text-disabled-border': s.disabledBorder as string,
-        '--uxm-input-text-disabled-color': s.disabledColor as string,
-        '--uxm-input-text-disabled-opacity':
-          s.disabledOpacity != null ? String(s.disabledOpacity) : undefined,
-      }) as unknown as CSSProperties;
-  return (
-    <div style={cssVars}>
-      <label style={{ fontSize: scaled(12), fontWeight: 500, color: (s.labelColor as string) ?? 'var(--color-text)', display: 'block', marginBottom: 5 }}>{label}</label>
-      {icon ? (
-        <InputWithIcon placeholder={placeholder} icon={icon} />
-      ) : (
-        <TextInput placeholder={placeholder} />
       )}
-    </div>
-  );
-}
 
-function MiniSelect({ label, options, initial }: { label: string; options: string[]; initial?: string }) {
-  // Same architecture as MiniInput / MiniCheckbox / MiniToggle — render
-  // the real <Select> atom and project the full `--uxm-select-dropdown-*`
-  // var set on a wrapper. The atom's own CSS owns :hover / :focus /
-  // :disabled, so live edits to the registry flow through automatically.
-  // Native <select> means clicking opens the platform picker, which is a
-  // small UX change from the prior custom popover but keeps the Mini in
-  // sync with the actual Select Dropdown atom we ship.
-  const s = useResolved('select-dropdown');
-  const [value, setValue] = useState(initial ?? options[0]);
-  const cssVars = {
-    '--uxm-select-dropdown-bg': s.backgroundColor as string,
-    '--uxm-select-dropdown-border-color': s.borderColor as string,
-    '--uxm-select-dropdown-color': s.color as string,
-    '--uxm-select-dropdown-border-radius': s.borderRadius != null ? `${s.borderRadius}px` : undefined,
-    '--uxm-select-dropdown-padding-x': s.paddingX != null ? `${s.paddingX}px` : undefined,
-    '--uxm-select-dropdown-padding-y': s.paddingY != null ? `${s.paddingY}px` : undefined,
-    '--uxm-select-dropdown-font-size': s.fontSize != null ? `${s.fontSize}px` : undefined,
-    '--uxm-select-dropdown-hover-bg': s.hoverBg as string,
-    '--uxm-select-dropdown-hover-border': s.hoverBorder as string,
-    '--uxm-select-dropdown-focus-border': s.focusBorder as string,
-    '--uxm-select-dropdown-focus-ring': s.focusRing as string,
-    '--uxm-select-dropdown-disabled-bg': s.disabledBg as string,
-    '--uxm-select-dropdown-disabled-border': s.disabledBorder as string,
-    '--uxm-select-dropdown-disabled-color': s.disabledColor as string,
-    '--uxm-select-dropdown-disabled-opacity':
-      s.disabledOpacity != null ? String(s.disabledOpacity) : undefined,
-  } as unknown as CSSProperties;
-  return (
-    <div style={cssVars}>
-      <label style={{ fontSize: scaled(12), fontWeight: 500, color: (s.labelColor as string) ?? 'var(--color-text)', display: 'block', marginBottom: 5 }}>{label}</label>
-      <Select value={value} onChange={(e) => setValue(e.target.value)}>
-        {options.map((o) => (
-          <option key={o} value={o}>{o}</option>
-        ))}
-      </Select>
-    </div>
-  );
-}
+      <div style={{ display: 'flex', gap: 14, marginBottom: 20 }}>
+        <StatCard style={{ flex: 1 }} label="Total Revenue" value="$48.2K" trend="+12.5%" trendDirection="up" />
+        <StatCard style={{ flex: 1 }} label="Active Users" value="2,847" trend="+8.2%" trendDirection="up" />
+        <StatCard style={{ flex: 1 }} label="Churn Rate" value="3.1%" trend="+0.4%" trendDirection="down" />
+      </div>
 
-function MiniCheckbox({ label, initial = false }: { label: string; initial?: boolean }) {
-  // Render the real Checkbox atom so its CSS (hover / focus / disabled,
-  // checked × unchecked × per-state colors) all exercise the same rules
-  // that ship to consumers. Project every relevant `--uxm-checkbox-*`
-  // custom prop onto a wrapper; the atom's styles.css rules read them
-  // and paint accordingly. No more hand-mirroring the registry shape.
-  const s = useResolved('checkbox');
-  const [checked, setChecked] = useState(initial);
-  const cssVars = {
-    '--uxm-checkbox-size': s.size != null ? `${s.size}px` : undefined,
-    '--uxm-checkbox-border-radius': s.borderRadius != null ? `${s.borderRadius}px` : undefined,
-    '--uxm-checkbox-gap': s.gap != null ? `${s.gap}px` : undefined,
-    '--uxm-checkbox-unchecked-bg': s.uncheckedBg as string | undefined,
-    '--uxm-checkbox-unchecked-border': s.uncheckedBorder as string | undefined,
-    '--uxm-checkbox-checked-bg': s.checkedBg as string | undefined,
-    '--uxm-checkbox-checked-border': s.checkedBorder as string | undefined,
-    '--uxm-checkbox-check-glyph-color': s.checkGlyphColor as string | undefined,
-    '--uxm-checkbox-hover-unchecked-bg': s.hoverUncheckedBg as string | undefined,
-    '--uxm-checkbox-hover-unchecked-border': s.hoverUncheckedBorder as string | undefined,
-    '--uxm-checkbox-hover-checked-bg': s.hoverCheckedBg as string | undefined,
-    '--uxm-checkbox-hover-checked-border': s.hoverCheckedBorder as string | undefined,
-    '--uxm-checkbox-hover-check-glyph-color': s.hoverCheckGlyphColor as string | undefined,
-    '--uxm-checkbox-focus-ring': s.focusRing as string | undefined,
-    '--uxm-checkbox-disabled-opacity':
-      s.disabledOpacity != null ? String(s.disabledOpacity) : undefined,
-    fontSize: scaled(12),
-  } as unknown as CSSProperties;
-  return (
-    <span style={cssVars}>
-      <Checkbox checked={checked} onChange={(v) => setChecked(v)}>{label}</Checkbox>
-    </span>
-  );
-}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: 16, marginBottom: 20 }}>
+        <div style={{ minWidth: 0 }}>
+          <InlineFilter
+            style={{ marginBottom: 10 }}
+            filters={
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {FILTERS.map((f) => (
+                  <Chip key={f} mode="filter" selected={filter === f} onClick={() => setFilter(f)}>{f}</Chip>
+                ))}
+              </div>
+            }
+          />
+          <DataTable columns={COLUMNS} rows={ROWS} rowKey={(r) => r.name} stackAt={false} />
+        </div>
 
-function MiniToggle({ label = 'Notifications', initial = true }: { label?: string; initial?: boolean }) {
-  // Same rationale as MiniCheckbox — render the real ToggleSwitch atom
-  // and project the full `--uxm-toggle-switch-*` var set on a wrapper.
-  // Keeps state-coverage (off / on × default / hover / focus + disabled)
-  // in sync with what consumers see, no hand-rolled track/thumb markup
-  // to drift out of date when the registry changes.
-  const s = useResolved('toggle-switch');
-  const [on, setOn] = useState(initial);
-  const cssVars = {
-    '--uxm-toggle-switch-width': s.width != null ? `${s.width}px` : undefined,
-    '--uxm-toggle-switch-height': s.height != null ? `${s.height}px` : undefined,
-    '--uxm-toggle-switch-off-track': s.offTrack as string | undefined,
-    '--uxm-toggle-switch-off-thumb': s.offThumb as string | undefined,
-    '--uxm-toggle-switch-on-track': s.onTrack as string | undefined,
-    '--uxm-toggle-switch-on-thumb': s.onThumb as string | undefined,
-    '--uxm-toggle-switch-hover-off-track': s.hoverOffTrack as string | undefined,
-    '--uxm-toggle-switch-hover-off-thumb': s.hoverOffThumb as string | undefined,
-    '--uxm-toggle-switch-hover-on-track': s.hoverOnTrack as string | undefined,
-    '--uxm-toggle-switch-hover-on-thumb': s.hoverOnThumb as string | undefined,
-    '--uxm-toggle-switch-focus-ring': s.focusRing as string | undefined,
-    '--uxm-toggle-switch-disabled-opacity':
-      s.disabledOpacity != null ? String(s.disabledOpacity) : undefined,
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: 8,
-    fontSize: scaled(12),
-    color: 'var(--color-text)',
-  } as unknown as CSSProperties;
-  return (
-    <span style={cssVars}>
-      <ToggleSwitch checked={on} onChange={(v) => setOn(v)} />
-      <span>{label}</span>
-    </span>
-  );
-}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <Card shadow>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+              <IconTile size={32} iconBg="var(--color-accent-subtle)" iconColor="var(--color-accent-bold)">
+                <Icon glyph="bolt" size={16} />
+              </IconTile>
+              <SectionHeader level={3} subtitle="Updated 2h ago">Quick Analytics</SectionHeader>
+            </div>
+            <p style={{ fontSize: scaled(12), color: 'var(--color-text-muted)', lineHeight: 'var(--type-body-line-height, 1.5)', margin: 0 }}>
+              Track key metrics and performance across active motions.
+            </p>
+          </Card>
+          <Card>
+            <SectionHeader level={3} style={{ marginBottom: 12 }}>Quick Add</SectionHeader>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <FormField label="Name" htmlFor={nameId}>
+                <InputWithIcon id={nameId} placeholder="Motion name" icon={<Icon glyph="pencil" />} />
+              </FormField>
+              <FormField label="Segment" htmlFor={segmentId}>
+                <Select id={segmentId} value={segment} onChange={(e) => setSegment(e.target.value)}>
+                  {['Enterprise', 'Mid-Market', 'SMB', 'Startup'].map((o) => (
+                    <option key={o} value={o}>{o}</option>
+                  ))}
+                </Select>
+              </FormField>
+              <Checkbox checked={confirm} onChange={setConfirm}>Send confirmation email</Checkbox>
+              <ToggleSwitch checked={autoPublish} onChange={setAutoPublish}>Auto-publish</ToggleSwitch>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+                <ButtonTertiary>Cancel</ButtonTertiary>
+                <ButtonPrimary>Create</ButtonPrimary>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </div>
 
-function MiniButtonGroup() {
-  const s = useResolved('button-group');
-  const opts = ['Day', 'Week', 'Month'];
-  const [active, setActive] = useState(1);
-  return (
-    <div style={{ display: 'inline-flex', border: `1px solid ${s.borderColor}`, borderRadius: s.borderRadius as number, overflow: 'hidden' }}>
-      {opts.map((o, i) => (
-        <button
-          key={o}
-          onClick={() => setActive(i)}
-          style={{
-            backgroundColor: i === active ? (s.activeBg as string) : (s.inactiveBg as string),
-            color: i === active ? (s.activeText as string) : (s.inactiveText as string),
-            padding: `${(s.paddingY as number) * 0.75}px ${(s.paddingX as number) * 0.85}px`,
-            fontSize: derived(s.fontSize as number, 1), fontWeight: i === active ? 600 : 500,
-            border: 'none', borderRight: i < 2 ? `1px solid ${s.borderColor}` : 'none', cursor: 'pointer',
-            transition: 'background-color 0.15s, color 0.15s',
-          }}
-        >{o}</button>
-      ))}
-    </div>
-  );
-}
-
-// MiniFilterChips renders the actual <Chip mode="filter"> atom — same way
-// InlineFilter composes chips in production. The previous hand-rolled
-// version read InlineFilter registry knobs (chipBg / chipActiveBg /
-// borderRadius / paddingX / paddingY / fontSize) that were removed when
-// InlineFilter was trimmed to layout-only; chip theming now lives on the
-// Chip atom's own registry. The undefined readbacks were producing
-// `NaN` for `fontSize: (s.fontSize as number) - 1`, which React rejects.
-// Switching to the real atom both silences the warning and lets editor
-// saves on the Chip registry flow into this preview row automatically.
-function MiniFilterChips() {
-  const s = useResolved('inline-filter');
-  const chips = ['All', 'Active', 'Draft', 'Archived'];
-  const [active, setActive] = useState(0);
-  return (
-    <div style={{ display: 'flex', gap: (s.gap as number) * 0.75 }}>
-      {chips.map((c, i) => (
-        <Chip
-          key={c}
-          mode="filter"
-          selected={i === active}
-          onClick={() => setActive(i)}
-        >
-          {c}
-        </Chip>
-      ))}
-    </div>
-  );
-}
-
-function MiniTabs() {
-  const s = useResolved('tabs');
-  const tabs = ['Overview', 'Motions', 'Pipelines'];
-  const [active, setActive] = useState(0);
-  return (
-    <div style={{
-      display: 'inline-flex',
-      padding: s.trackPadding as number,
-      backgroundColor: s.trackBg as string,
-      border: `1px solid ${s.trackBorder}`,
-      borderRadius: s.trackRadius as number,
-      gap: 2,
-    }}>
-      {tabs.map((t, i) => (
-        <button
-          key={t}
-          type="button"
-          onClick={() => setActive(i)}
-          style={{
-            backgroundColor: i === active ? (s.activeBg as string) : 'transparent',
-            color: i === active ? (s.activeText as string) : (s.inactiveText as string),
-            border: 'none',
-            borderRadius: s.tabRadius as number,
-            padding: `${s.paddingY}px ${s.paddingX}px`,
-            fontSize: derived(s.fontSize as number, 1), fontWeight: i === active ? 600 : 500, cursor: 'pointer',
-            boxShadow: i === active ? 'var(--shadow-xs)' : 'none',
-            transition: 'background-color 0.15s, color 0.15s',
-          }}
-        >{t}</button>
-      ))}
-    </div>
-  );
-}
-
-function MiniAvatar({ initials = 'LR' }: { initials?: string }) {
-  const s = useResolved('avatar');
-  const [hover, setHover] = useState(false);
-  return (
-    <button
-      type="button"
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      style={{
-        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        width: (s.size as number) * 0.75, height: (s.size as number) * 0.75,
-        borderRadius: s.borderRadius as number,
-        backgroundColor: s.backgroundColor as string,
-        color: s.color as string,
-        border: hover ? `2px solid var(--color-accent)` : '2px solid transparent',
-        fontSize: derived(s.fontSize as number, 2),
-        fontWeight: s.fontWeight as string,
-        cursor: 'pointer',
-        transition: 'border-color 0.15s',
-      }}
-    >
-      {initials}
-    </button>
-  );
-}
-
-
-function MiniTable() {
-  const s = useResolved('data-table');
-  const rows = [
-    { name: 'Enterprise SaaS', status: 'Active', amount: '$84,500' },
-    { name: 'Product-Led Growth', status: 'Active', amount: '$215,000' },
-    { name: 'Channel Partner', status: 'Draft', amount: '$32,750' },
-  ];
-  const [hoverRow, setHoverRow] = useState<number | null>(null);
-  const STATUS_TO_TAG_TYPE: Record<string, TagType> = {
-    Active: 'accent',
-    Draft: 'warning',
-  };
-  return (
-    <div style={{ border: `1px solid ${s.borderColor}`, borderRadius: s.borderRadius as number, overflow: 'hidden' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: derived(s.fontSize as number, 1) }}>
-        <thead>
-          <tr style={{ backgroundColor: s.headerBg as string }}>
-            {['Name', 'Status', 'Amount'].map((h) => (
-              <th key={h} style={{
-                textAlign: 'left', padding: `${(s.cellPaddingY as number) * 0.75}px ${s.cellPaddingX}px`,
-                fontWeight: 600, color: s.headerText as string, borderBottom: `1px solid ${s.borderColor}`, fontSize: derived(s.fontSize as number, 2),
-              }}>{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr
-              key={r.name}
-              onMouseEnter={() => setHoverRow(i)}
-              onMouseLeave={() => setHoverRow(null)}
-              style={{
-                backgroundColor: hoverRow === i ? 'var(--color-surface-alt)' : 'transparent',
-                cursor: 'pointer',
-                transition: 'background-color 0.12s',
-              }}
-            >
-              <td style={{ padding: `${(s.cellPaddingY as number) * 0.75}px ${s.cellPaddingX}px`, fontWeight: 500, color: 'var(--color-text)', borderBottom: `1px solid ${s.borderColor}` }}>{r.name}</td>
-              <td style={{ padding: `${(s.cellPaddingY as number) * 0.75}px ${s.cellPaddingX}px`, borderBottom: `1px solid ${s.borderColor}` }}>
-                <Tag type={STATUS_TO_TAG_TYPE[r.status] ?? 'neutral'} size="small">{r.status}</Tag>
-              </td>
-              <td style={{ padding: `${(s.cellPaddingY as number) * 0.75}px ${s.cellPaddingX}px`, fontWeight: 500, color: 'var(--color-text)', borderBottom: `1px solid ${s.borderColor}` }}>{r.amount}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <span style={{ fontSize: scaled(12), color: 'var(--color-text-muted)', marginRight: 4 }}>Tags:</span>
+        <Tag type="success">Active</Tag>
+        <Tag type="warning">Draft</Tag>
+        <Tag type="info">Q1 2026</Tag>
+        <Tag type="neutral">Revenue</Tag>
+      </div>
+    </>
   );
 }
 
@@ -604,7 +285,10 @@ export function PreviewModal({ onClose }: { onClose: () => void }) {
   const [built, setBuilt] = useState(false);
   const [building, setBuilding] = useState(false);
   const [buildError, setBuildError] = useState<string | null>(null);
-  const [bannerVisible, setBannerVisible] = useState(true);
+  const pageCss = useMemo(
+    () => scopeComponentCss(generateOverridesCss(getAllOverrides(), brand), `.${PAGE_CLASS}`),
+    [getAllOverrides, brand],
+  );
 
   // Escape-to-close — the modal has no focus trap, so this is the primary
   // keyboard dismissal path.
@@ -729,109 +413,10 @@ export function PreviewModal({ onClose }: { onClose: () => void }) {
               </IconButton>
             </div>
 
-            {/* Dashboard content */}
-            <div style={{ flex: 1, overflow: 'auto', padding: 24 }}>
-              {/* Top row: logo + title + actions + avatar */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, gap: 16 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
-                  <img
-                    src={activeLogo || '/viax-logo.svg'}
-                    alt="Logo"
-                    style={{ height: 22, maxWidth: 140, objectFit: 'contain', flexShrink: 0 }}
-                    onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-                  />
-                  <div style={{ height: 22, width: 1, backgroundColor: 'var(--color-border)', flexShrink: 0 }} />
-                  <div style={{ minWidth: 0 }}>
-                    <h3 id="uxm-preview-modal-title" style={{
-                      fontFamily: roleFont('page-title'),
-                      textTransform: 'var(--brand-heading-text-transform)' as CSSProperties['textTransform'],
-                      letterSpacing: 'var(--brand-heading-letter-spacing)',
-                      fontSize: scaled(18, 'page-title'),
-                      fontWeight: roleWeight('page-title', 700),
-                      color: 'var(--color-text)', margin: 0,
-                    }}>Dashboard</h3>
-                    <p style={{ fontSize: scaled(12), color: 'var(--color-text-muted)', margin: '2px 0 0' }}>Revenue overview for Q1 2026</p>
-                  </div>
-                </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <MiniButtonGroup />
-                  <MiniButton label="Export" variant="secondary" />
-                  <MiniButton label="New Report" />
-                  <MiniAvatar />
-                </div>
-              </div>
-
-              {/* Tabs row */}
-              <div style={{ marginBottom: 16 }}>
-                <MiniTabs />
-              </div>
-
-              {bannerVisible && (
-                <div style={{ marginBottom: 16, animation: 'alertSlide 0.25s ease-out' }}>
-                  {/* Banner: persistent status announcement inline in the dashboard */}
-                  <Banner
-                    variant="success"
-                    title="Q1 forecast beat target by 12%. Nice work."
-                    onDismiss={() => setBannerVisible(false)}
-                  />
-                </div>
-              )}
-
-              {/* Stats row */}
-              <div style={{ display: 'flex', gap: 14, marginBottom: 20 }}>
-                <MiniStatCard label="Total Revenue" value="$48.2K" trend="+12.5%" up />
-                <MiniStatCard label="Active Users" value="2,847" trend="+8.2%" up />
-                <MiniStatCard label="Churn Rate" value="3.1%" trend="+0.4%" up={false} />
-              </div>
-
-              {/* Main: table + sidebar */}
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 280px', gap: 16, marginBottom: 20 }}>
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-                    <MiniFilterChips />
-                  </div>
-                  <MiniTable />
-                </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  <MiniCard />
-                  <div style={{
-                    backgroundColor: 'var(--color-card)', border: '1px solid var(--color-border)', borderRadius: 10, padding: 16,
-                  }}>
-                    <h4 style={{
-                      fontFamily: roleFont('section-title'),
-                      textTransform: 'var(--brand-heading-text-transform)' as CSSProperties['textTransform'],
-                      letterSpacing: 'var(--brand-heading-letter-spacing)',
-                      fontSize: scaled(13, 'section-title'),
-                      fontWeight: roleWeight('section-title', 600),
-                      color: 'var(--color-text)', margin: '0 0 12px',
-                    }}>Quick Add</h4>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                      <MiniInput
-                        label="Name"
-                        placeholder="Motion name"
-                        icon={<Icon glyph="pencil" />}
-                      />
-                      <MiniSelect label="Segment" options={['Enterprise', 'Mid-Market', 'SMB', 'Startup']} />
-                      <MiniCheckbox label="Send confirmation email" initial />
-                      <MiniToggle label="Auto-publish" initial={false} />
-                      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-                        <MiniButton label="Cancel" variant="tertiary" />
-                        <MiniButton label="Create" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Footer tags */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: scaled(12), color: 'var(--color-text-muted)', marginRight: 4 }}>Tags:</span>
-                <Tag type="success">Active</Tag>
-                <Tag type="warning">Draft</Tag>
-                <Tag type="info">Q1 2026</Tag>
-                <Tag type="neutral">Revenue</Tag>
-              </div>
+            {/* The app's page: real atoms, themed by the CSS Publish writes. */}
+            <style>{pageCss}</style>
+            <div className={PAGE_CLASS} style={{ flex: 1, overflow: 'auto', padding: 24 }}>
+              <DashboardPage logo={activeLogo} />
             </div>
 
             {/* Build CTA — hidden in read-only mode (static portal) */}
