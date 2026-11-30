@@ -2935,3 +2935,7 @@ reached the published library; now shipped in 2.8.0.
 - **TableCard / DataTable:** the card's `title` now names its table (`aria-labelledby`), so a screen reader no longer hears an unnamed table. New `DataTable` prop `tableLabelledBy` does the same for a bare table.
 - **Thumbnail:** with a non-empty `alt`, the placeholder of a missing or failed image is `role="img"` named by `alt` instead of `aria-hidden`.
 - **Studio:** the EditableCell Hover › Border Color and TableCard Divider Inset knobs now reach the canvas preview.
+
+### New in 4.122.1
+
+- **SideFlexpane:** browsers without `overflow: clip` (Safari < 16) now fall back to `overflow: hidden`, so the rounded frame still clips its content there.

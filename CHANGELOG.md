@@ -1,3 +1,11 @@
+## [4.123.6](https://github.com/viax-io/uxm/compare/v4.123.5...v4.123.6) (2026-11-30)
+
+
+### Bug Fixes
+
+* **studio:** the divider, loader, toast and tooltip previews use the components ([07b8603](https://github.com/viax-io/uxm/commit/07b860331a8661d53e8d1ba1ab0c37cc14e80b13))
+* **tooltip:** the arrow takes the tooltip's background colour, not a fixed token ([0c860b8](https://github.com/viax-io/uxm/commit/0c860b85784e42e31429fcd6209dc658c0f2c8df))
+
 ## [4.123.5](https://github.com/viax-io/uxm/compare/v4.123.4...v4.123.5) (2026-11-30)
 
 
