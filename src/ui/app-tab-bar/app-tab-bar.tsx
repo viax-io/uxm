@@ -90,9 +90,17 @@ export function AppTabBar({
     }
   }, [total]);
 
-  const moreCurrent =
-    !!more &&
-    more.items.some((entry) => isMenuItem(entry) && (entry.current || (value !== undefined && entry.key === value)));
+  // A main item matching `value` wins: then nothing under More is current,
+  // even an entry the app marked `current`, so two items are never active.
+  // Otherwise an entry matching `value` is marked `current` in the menu (its
+  // row shows the check and `aria-current`), and More itself shows as current.
+  const mainCurrent = value !== undefined && items.some((item) => item.key === value);
+  const moreItems = more?.items.map((entry) => {
+    if (!isMenuItem(entry)) return entry;
+    const current = !mainCurrent && (entry.current || (value !== undefined && entry.key === value));
+    return current === !!entry.current ? entry : { ...entry, current };
+  });
+  const moreCurrent = !!moreItems?.some((entry) => isMenuItem(entry) && entry.current);
 
   const body = (glyph: string, label: string, count?: number, countMax = 99) => {
     const hasCount = typeof count === 'number' && count > 0;
@@ -181,7 +189,7 @@ export function AppTabBar({
       })}
       {more && (
         <Menu
-          items={more.items}
+          items={moreItems ?? []}
           placement="top-end"
           aria-label={more.label ?? 'More'}
           className="uxm-app-tab-bar__more"
@@ -189,6 +197,9 @@ export function AppTabBar({
             <button
               {...triggerProps}
               type="button"
+              // The current page is behind it: said to assistive tech too, not
+              // only by the indicator. `true`, not `page`: it opens a menu.
+              aria-current={moreCurrent ? 'true' : undefined}
               className={cn('uxm-app-tab-bar__item', moreCurrent && 'uxm-app-tab-bar__item--active')}
             >
               {body(more.icon ?? 'ellipsis-horizontal', more.label ?? 'More')}

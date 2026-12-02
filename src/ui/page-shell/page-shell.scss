@@ -57,12 +57,15 @@
   }
 }
 
-/* `bottomBarAt`: the bottom bar shows only at or below the width (the same
-   `max-width` edge as `AppTopBar`'s `collapseAt` and `hideSearchAt`, so the
-   two hand over at one width with no gap or overlap). One block per value: a
-   media query can't read a custom property. */
+/* `bottomBarAt`: the bottom bar shows only at or below the width. Hidden
+   above it by the exact complement of `AppTopBar`'s `max-width` blocks
+   (`collapseAt`, `hideSearchAt`), so the two hand over at one width with no
+   gap or overlap, fractional widths included. `not all and (max-width)`, not
+   range syntax (`width > N`): an engine without range syntax drops the whole
+   rule, which would show the bar on desktop. One block per value: a media
+   query can't read a custom property. */
 @each $bp in (640, 768, 960, 1024) {
-  @media (width > #{$bp}px) {
+  @media not all and (max-width: #{$bp}px) {
     .uxm-page-shell--bottom-bar-#{$bp} .uxm-page-shell__bottom-bar {
       display: none;
     }

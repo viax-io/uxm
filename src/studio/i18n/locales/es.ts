@@ -828,7 +828,7 @@ export const messages: StudioMessages = {
     'Pencil Color': 'Color del lápiz',
     'Picker Divider': 'Divisor del selector',
     'Picker Hover': 'Selector al pasar',
-    'Pill': 'Píldora',
+    'Pill': 'Cápsula',
     'Pill (group)': 'Píldora (grupo)',
     'Placeholder': 'Marcador de posición',
     'Placeholder Color': 'Color del marcador de posición',

@@ -822,7 +822,7 @@ export const messages: StudioMessages = {
     'Pencil Color': 'Potloodkleur',
     'Picker Divider': 'Scheidingslijn van de kiezer',
     'Picker Hover': 'Kiezer bij zweven',
-    'Pill': 'Pil',
+    'Pill': 'Capsule',
     'Pill (group)': 'Pil (groep)',
     'Placeholder': 'Tijdelijke tekst',
     'Placeholder Color': 'Kleur van de tijdelijke tekst',

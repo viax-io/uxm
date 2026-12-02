@@ -41,7 +41,8 @@
     text-decoration: none;
     transition: color 0.15s;
 
-    &:hover {
+    /* Disabled items stay dimmed and still: no hover. */
+    &:hover:not(:disabled):not(.uxm-app-tab-bar__item--disabled) {
       color: var(--uxm-app-tab-bar-item-hover-color, var(--color-text));
     }
 
@@ -58,7 +59,7 @@
     }
 
     &--active,
-    &--active:hover {
+    &--active:hover:not(:disabled):not(.uxm-app-tab-bar__item--disabled) {
       color: var(--uxm-app-tab-bar-item-active-color, var(--color-accent-bold));
     }
   }

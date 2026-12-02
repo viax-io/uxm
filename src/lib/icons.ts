@@ -388,7 +388,8 @@ export const ICONS: IconDef[] = [
     // body with text lines. `document-text` keeps the `scroll-text` keyword, so
     // the picker still finds it there too.
     body: '<path d="M6 4.5h10.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5"/><path d="M6 4.5A1.5 1.5 0 0 0 4.5 6v1.5H6"/><path d="M19.5 19.5H7.5A1.5 1.5 0 0 1 6 18V4.5"/><path d="M9 9h6M9 12h6M9 15h3.75"/>',
-  },  // The first stop of a phone tab bar (`AppTabBar`): Heroicons' outline house.
+  },
+  // The first stop of a phone tab bar (`AppTabBar`): Heroicons' outline house.
   { id: 'home', label: 'Home', keywords: ['house', 'start'], path: 'm2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25' },
   // `kebab` turned on its side: the "More" of a phone tab bar, where the three
   // dots run across. Heroicons' `ellipsis-horizontal`.

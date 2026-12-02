@@ -822,7 +822,7 @@ export const messages: StudioMessages = {
     'Pencil Color': 'Stiftfarbe',
     'Picker Divider': 'Auswahl-Trenner',
     'Picker Hover': 'Auswahl-Hover',
-    'Pill': 'Pille',
+    'Pill': 'Kapsel',
     'Pill (group)': 'Pille (Gruppe)',
     'Placeholder': 'Platzhalter',
     'Placeholder Color': 'Platzhalterfarbe',

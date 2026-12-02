@@ -822,7 +822,7 @@ export const messages: StudioMessages = {
     'Pencil Color': 'Kalem rengi',
     'Picker Divider': 'Seçici ayırıcısı',
     'Picker Hover': 'Üzerine gelince seçici',
-    'Pill': 'Hap',
+    'Pill': 'Kapsül',
     'Pill (group)': 'Hap (grup)',
     'Placeholder': 'Yer tutucu',
     'Placeholder Color': 'Yer tutucu rengi',

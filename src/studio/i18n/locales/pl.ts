@@ -834,7 +834,7 @@ export const messages: StudioMessages = {
     'Pencil Color': 'Kolor ołówka',
     'Picker Divider': 'Separator selektora',
     'Picker Hover': 'Selektor po najechaniu',
-    'Pill': 'Pigułka',
+    'Pill': 'Kapsuła',
     'Pill (group)': 'Pigułka (grupa)',
     'Placeholder': 'Tekst zastępczy',
     'Placeholder Color': 'Kolor tekstu zastępczego',

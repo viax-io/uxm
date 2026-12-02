@@ -62,7 +62,9 @@ describe('AppTabBar', () => {
     expect(orders).toHaveAttribute('data-router');
     await user.click(orders);
     expect(onSelect).toHaveBeenCalledTimes(1);
-    fireEvent.click(orders, { metaKey: true });
+    for (const modifier of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
+      fireEvent.click(orders, modifier);
+    }
     expect(onSelect).toHaveBeenCalledTimes(1);
   });
 
@@ -81,6 +83,16 @@ describe('AppTabBar', () => {
     const orders = screen.getByRole('link', { name: 'Orders' });
     expect(orders).not.toHaveAttribute('href');
     expect(orders).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('disables a button item: no click reaches onSelect', async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    render(bar({ items: [...ITEMS.slice(0, 3), { key: 'scan', label: 'Scan', icon: 'search', onSelect, disabled: true }] }));
+    const scan = screen.getByRole('button', { name: 'Scan' });
+    expect(scan).toBeDisabled();
+    await user.click(scan);
+    expect(onSelect).not.toHaveBeenCalled();
   });
 
   it('reads a count with its label, the badge hidden; caps it, and shows nothing for 0', () => {
@@ -118,8 +130,30 @@ describe('AppTabBar', () => {
     rerender(bar({ value: 'rebates', more: { label: 'Mehr', icon: 'kebab', items: [{ key: 'rebates', label: 'Rebates' }] } }));
     expect(more()).toHaveClass('uxm-app-tab-bar__item--active');
     expect(screen.getByRole('button', { name: 'Mehr' })).toBe(more());
-    // A button opening a menu isn't a page: it never carries aria-current.
-    expect(more()).not.toHaveAttribute('aria-current');
+    // Not only the indicator: `true`, not `page`, since it opens a menu.
+    expect(more()).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('marks the matching entry current in the menu, past separators', async () => {
+    const user = userEvent.setup();
+    render(bar({ value: 'rebates', more: { items: [{ key: 'deliveries', label: 'Deliveries' }, { key: 'sep', separator: true }, { key: 'rebates', label: 'Rebates' }] } }));
+    await user.click(screen.getByRole('button', { name: 'More' }));
+    expect(screen.getByRole('menuitem', { name: /Rebates/ })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('menuitem', { name: 'Deliveries' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('takes an entry the app marked current, unless a main item matches value', async () => {
+    const user = userEvent.setup();
+    const moreWith = { items: [{ key: 'rebates', label: 'Rebates', current: true }] };
+    const { rerender } = render(bar({ value: undefined, more: moreWith }));
+    expect(screen.getByRole('button', { name: 'More' })).toHaveAttribute('aria-current', 'true');
+    // A main item is current: it wins, so two items are never active.
+    rerender(bar({ value: 'quotes', more: moreWith }));
+    const more = screen.getByRole('button', { name: 'More' });
+    expect(more).not.toHaveAttribute('aria-current');
+    expect(more).not.toHaveClass('uxm-app-tab-bar__item--active');
+    await user.click(more);
+    expect(screen.getByRole('menuitem', { name: 'Rebates' })).not.toHaveAttribute('aria-current');
   });
 
   it('switches to the line indicator', () => {
@@ -136,7 +170,13 @@ describe('AppTabBar', () => {
   });
 
   it('has no axe violations', async () => {
-    const { container } = render(bar({ more: { items: [{ key: 'rebates', label: 'Rebates' }] } }));
+    const { container } = render(
+      bar({
+        indicator: 'line',
+        items: ITEMS.map((i) => (i.key === 'orders' ? { ...i, disabled: true } : i)),
+        more: { items: [{ key: 'rebates', label: 'Rebates' }] },
+      }),
+    );
     const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
     expect(results.violations.map((v) => v.id)).toEqual([]);
   });

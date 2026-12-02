@@ -816,7 +816,7 @@ export const messages: StudioMessages = {
     'Pencil Color': '鉛筆のカラー',
     'Picker Divider': 'ピッカーの区切り線',
     'Picker Hover': 'ピッカーのホバー',
-    'Pill': 'ピル',
+    'Pill': 'カプセル型',
     'Pill (group)': 'ピル（グループ）',
     'Placeholder': 'プレースホルダー',
     'Placeholder Color': 'プレースホルダーのカラー',

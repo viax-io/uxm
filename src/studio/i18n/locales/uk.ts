@@ -834,7 +834,7 @@ export const messages: StudioMessages = {
     'Pencil Color': 'Колір олівця',
     'Picker Divider': 'Роздільник вибору',
     'Picker Hover': 'Вибір при наведенні',
-    'Pill': 'Пігулка',
+    'Pill': 'Капсула',
     'Pill (group)': 'Пігулка (група)',
     'Placeholder': 'Заповнювач',
     'Placeholder Color': 'Колір заповнювача',

@@ -50,7 +50,7 @@ Extends `HTMLAttributes<HTMLElement>`: any standard attribute is forwarded to th
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `items` | `AppTabBarItem[]` | – | **Required.** Three to five destinations. Above five (More counted as one) a warning is logged outside production. |
-| `value` | `string` | – | The current item's key. A key from `more.items` marks More as current. Nothing is current when unset. |
+| `value` | `string` | – | The current item's key. A key from `more.items` marks More as current and that entry `current` in its menu (a check and `aria-current`). A main item's key wins over an entry the app marked `current` itself. Nothing is current when unset. |
 | `linkAs` | `ElementType` | `'a'` | The router's link for items with an `href` (`next/link`, or an `href` → `to` adapter for React Router). Same prop as `FilterTabs` and `AppSidebar`. |
 | `more` | `AppTabBarMore` | – | Adds a last item that opens the shipped `Menu` upward with the destinations that don't fit. |
 | `indicator` | `'pill' \| 'line'` | `'pill'` | How the current item is marked: a pill behind its icon, or a line along the bar's top edge. |
@@ -74,7 +74,7 @@ Extends `HTMLAttributes<HTMLElement>`: any standard attribute is forwarded to th
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| `items` | `MenuEntry[]` | – | **Required.** `Menu`'s own entries, so separators, `current`, subtitles and icons work as everywhere else. |
+| `items` | `MenuEntry[]` | – | **Required.** `Menu`'s own entries, so separators, `current`, subtitles and icons work as everywhere else. They are actions, not links: navigate in `onSelect` (`router.push`). A page under More therefore has no middle-click or open-in-new-tab; keep the destinations people open side by side in the main items. |
 | `label` | `string` | `'More'` | The trigger's label, and the menu's accessible name. |
 | `icon` | `string` | `'ellipsis-horizontal'` | The trigger's glyph. |
 
@@ -120,17 +120,17 @@ Extends `HTMLAttributes<HTMLElement>`: any standard attribute is forwarded to th
 |-----------------|---------|--------|
 | Default | – | Equal columns, icon over label in the muted colour, a hairline on top. |
 | Current | `value` is the item's key | Active colour, plus the pill behind the icon (or the line on top). |
-| More current | `value` is a key in `more.items`, or an entry is `current` | The More item is marked as current. |
+| More current | `value` is a key in `more.items`, or an entry is `current` (and no main item matches `value`) | The More item is marked as current (`aria-current="true"`), and the entry shows a check in the menu. |
 | Line indicator | `indicator="line"` | No pill; a line along the top of the current item. |
 | Count | `count > 0` | A solid badge on the icon's corner. |
-| Disabled | `disabled` | Dimmed and inert. |
+| Disabled | `disabled` | Dimmed and inert: no hover. |
 | Phone with a home indicator | the device reports a bottom safe-area inset | The bar pads its foot by it (`env(safe-area-inset-bottom)`); needs `viewport-fit=cover` in the page's viewport meta to be non-zero. |
 
 ## Accessibility
 
 - A `nav` landmark named by `aria-label`, holding links with `aria-current="page"` on the current one (buttons get `aria-current="true"`). Not a `tablist`: these are destinations, not tabs over one panel.
 - Labels are always visible, so nothing depends on recognising an icon.
-- More is a `<button>` with `aria-haspopup="menu"` and `aria-expanded`, and its menu keeps `Menu`'s keyboard handling (arrows, Enter, Escape).
+- More is a `<button>` with `aria-haspopup="menu"` and `aria-expanded`, and its menu keeps `Menu`'s keyboard handling (arrows, Enter, Escape). When the current page is under it, the button carries `aria-current="true"` and the page's row in the menu is marked current.
 - A count is read with its item's label ("Quotes 2"); the badge on the icon is `aria-hidden`, the sighted stand-in.
 - The current item is marked by its colour **and** the pill or line, never by colour alone.
 - The focus ring is drawn inside the item, since the bar runs edge to edge.

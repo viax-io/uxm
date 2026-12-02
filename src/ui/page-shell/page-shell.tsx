@@ -44,7 +44,7 @@ export interface PageShellProps extends HTMLAttributes<HTMLDivElement> {
    * A bar under the content, typically `<AppTabBar />` on a phone. It is the
    * shell's last row, so the content (the scroller) ends above it and nothing
    * is ever hidden under it. With `topBarPlacement="above"` it spans the full
-   * width; otherwise it heads the column beside the sidebar.
+   * width; otherwise it ends the column beside the sidebar.
    */
   bottomBar?: ReactNode;
   /**
