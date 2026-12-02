@@ -3,6 +3,7 @@
    Cascade order matches the original monolithic styles.css. */
 
 @import "./app-sidebar/app-sidebar.css";
+@import "./app-tab-bar/app-tab-bar.css";
 @import "./app-top-bar/app-top-bar.css";
 @import "./avatar/avatar.css";
 @import "./back-link/back-link.css";

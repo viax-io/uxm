@@ -130,3 +130,15 @@
     }
   }
 }
+
+/* `hideSearchAt`: at or below the width the `search` slot goes, typically
+   because a bottom `AppTabBar` carries the same nav there. After the
+   `collapseAt` blocks, so at equal specificity it wins and no empty second
+   row is left. */
+@each $bp in (640, 768, 960, 1024) {
+  @media (max-width: #{$bp}px) {
+    .uxm-app-top-bar--hide-search-#{$bp} .uxm-app-top-bar__search {
+      display: none;
+    }
+  }
+}

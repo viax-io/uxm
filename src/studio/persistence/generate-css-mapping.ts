@@ -394,6 +394,11 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
     gap: '--uxm-explorer-list-item-gap',
     borderRadius: '--uxm-explorer-list-item-border-radius',
   },
+  'app-tab-bar': {
+    backgroundColor: '--uxm-app-tab-bar-bg',
+    borderColor: '--uxm-app-tab-bar-border-color',
+    height: '--uxm-app-tab-bar-height',
+  },
   'app-top-bar': {
     borderColor: '--uxm-app-top-bar-border-color',
     backgroundColor: '--uxm-app-top-bar-background-color',

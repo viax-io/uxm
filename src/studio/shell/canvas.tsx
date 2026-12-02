@@ -6,6 +6,7 @@ import {
   BannerPreview,
   BulkActionBarPreview,
   AppSidebarPreview,
+  AppTabBarPreview,
   AppTopBarPreview,
   AvatarPreview,
   BackLinkPreview,
@@ -166,6 +167,7 @@ function isHighFrequencyTextEntry(el: HTMLElement | null): boolean {
 
 export const previewMap: Record<string, PreviewComponent> = {
   'app-sidebar': AppSidebarPreview,
+  'app-tab-bar': AppTabBarPreview,
   'app-top-bar': AppTopBarPreview,
   'button-primary': ButtonPreview,
   'button-secondary': ButtonPreview,

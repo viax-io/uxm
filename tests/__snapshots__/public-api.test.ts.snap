@@ -3,6 +3,7 @@
 exports[`@viax.io/uxm public surface > . exports the pinned names 1`] = `
 [
   "AppSidebar",
+  "AppTabBar",
   "AppTopBar",
   "Avatar",
   "BackLink",
@@ -169,6 +170,7 @@ exports[`@viax.io/uxm public surface > ./hooks exports the pinned names 1`] = `
 exports[`@viax.io/uxm public surface > ./previews exports the pinned names 1`] = `
 [
   "AppSidebarPreview",
+  "AppTabBarPreview",
   "AppTopBarPreview",
   "AvatarPreview",
   "BackLinkPreview",
@@ -334,6 +336,7 @@ exports[`@viax.io/uxm public surface > ./tokens exports the pinned names 1`] = `
 exports[`@viax.io/uxm public surface > ./ui exports the pinned names 1`] = `
 [
   "AppSidebar",
+  "AppTabBar",
   "AppTopBar",
   "Avatar",
   "BackLink",

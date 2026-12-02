@@ -39,6 +39,7 @@ Extends `HTMLAttributes<HTMLElement>` — any standard attribute (id, style, dat
 | _(any native HTMLElement attribute)_ | – | – | Spread onto the `<header>` root. |
 | `menuLabel` | `string` | `'Open navigation'` | Accessible name for the mobile menu trigger. |
 | `collapseAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which the bar grows a second row and moves the `search` slot onto it (full width, padded like the bar's sides). The first row keeps the bar's height, with the brand at the left and the actions at the right. Unset, the bar stays one row. |
+| `hideSearchAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which the `search` slot is hidden. For a phone layout whose nav moves into a bottom `AppTabBar`: pass the same value as `PageShell`'s `bottomBarAt`. It wins over `collapseAt`, so no empty second row is left. Unset, the slot shows at every width. |
 
 ### Collapsing on narrow screens
 
@@ -56,6 +57,20 @@ It's CSS only (one media query per value), so there's no script and no flash on 
 - **Height.** The first row keeps the wide bar's height, padding and border included (with `box-sizing: border-box`, which `@viax.io/uxm/base.css` and the common resets set), so the bar doesn't jump at the breakpoint; the search row adds its own height below.
 - **Use it with a brand or actions.** A bar with only a search slot has nothing to keep on the first row.
 - **Very narrow screens.** If the brand and the actions can't share the first row, the actions wrap onto a row of their own rather than overlap the brand. Shorten a long action label ("Viewing as: …") at that width.
+
+### Handing the nav to a bottom bar
+
+On a phone a customer-facing app's few destinations belong at the bottom of the screen, in an `AppTabBar`. Render the same nav twice, tabs in the top bar and an `AppTabBar` in `PageShell`'s `bottomBar`, and let one width hand over between them:
+
+```tsx
+<PageShell
+  topBar={<AppTopBar brand={<Logo />} search={<FilterTabs … />} actions={<PersonaMenu />} hideSearchAt={640} />}
+  bottomBar={<AppTabBar aria-label="Main" … />}
+  bottomBarAt={640}
+>
+```
+
+At or below 640px the top bar's tabs go and the bottom bar shows; above it, the reverse. CSS decides both (the same `max-width` edge), so there's no `matchMedia` and the first paint is already right.
 
 ## CSS variables
 
@@ -93,6 +108,7 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 | Menu hover | `:hover` on `__menu` | Background → `--color-surface`, text → `--color-text` with a 0.15s transition. |
 | No actions | `actions` omitted | The right-side `__actions` wrapper is not rendered at all (no empty flex cell). |
 | Collapsed | `collapseAt` set, viewport at or below it | Two rows: brand and actions on a bar-height first row, `search` full width on the second. |
+| Search hidden | `hideSearchAt` set, viewport at or below it | The `search` slot isn't shown (`display: none`), whatever `collapseAt` says. |
 
 ## Accessibility
 

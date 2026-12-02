@@ -1,0 +1,164 @@
+/* ── app-tab-bar ── */
+
+/* AppTabBar — a phone app's bottom navigation. Equal columns, icon over
+   label, the current item in the active colour with an indicator: a pill
+   behind its icon (default) or a line along the bar's top edge
+   (`--indicator-line`). The bar pads its foot by the phone's home-indicator
+   inset, so it sits flush with the screen's bottom edge. */
+
+.uxm-app-tab-bar {
+  background: var(--uxm-app-tab-bar-bg, var(--color-card));
+  border-top: 1px solid var(--uxm-app-tab-bar-border-color, var(--color-border));
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  /* Geometry, not a token: the device's own inset (0 on a screen without one). */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Menu's wrapper is `inline-flex`; as a column it stretches like an item. */
+  &__more {
+    display: flex;
+    min-width: 0;
+  }
+
+  &__item {
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: var(--uxm-app-tab-bar-item-color, var(--color-text-muted));
+    cursor: pointer;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    font: inherit;
+    gap: var(--uxm-app-tab-bar-item-gap, 4px);
+    justify-content: center;
+    /* 48px is the smallest tap target the bar may shrink to. */
+    min-height: max(48px, var(--uxm-app-tab-bar-height, 56px));
+    min-width: 0;
+    padding: var(--uxm-app-tab-bar-item-padding-y, 6px) var(--uxm-app-tab-bar-item-padding-x, 4px);
+    position: relative;
+    text-decoration: none;
+    transition: color 0.15s;
+
+    &:hover {
+      color: var(--uxm-app-tab-bar-item-hover-color, var(--color-text));
+    }
+
+    /* Inset: the bar runs edge to edge, so an outside ring would be cut off. */
+    &:focus-visible {
+      outline: 2px solid var(--uxm-app-tab-bar-focus-ring, var(--color-accent));
+      outline-offset: -2px;
+    }
+
+    &:disabled,
+    &--disabled {
+      cursor: default;
+      opacity: var(--uxm-app-tab-bar-disabled-opacity, 0.5);
+    }
+
+    &--active,
+    &--active:hover {
+      color: var(--uxm-app-tab-bar-item-active-color, var(--color-accent-bold));
+    }
+  }
+
+  &__icon {
+    align-items: center;
+    display: inline-flex;
+    height: var(--uxm-app-tab-bar-pill-height, 28px);
+    isolation: isolate;
+    justify-content: center;
+    position: relative;
+    width: var(--uxm-app-tab-bar-pill-width, 56px);
+
+    & > svg {
+      height: var(--uxm-app-tab-bar-icon-size, 22px);
+      width: var(--uxm-app-tab-bar-icon-size, 22px);
+    }
+
+    /* The pill: behind the icon, grown in from the middle when current. */
+    &::before {
+      background-color: var(--uxm-app-tab-bar-indicator-color, var(--color-accent-subtle));
+      border-radius: var(--uxm-app-tab-bar-pill-radius, 999px);
+      content: '';
+      inset: 0;
+      opacity: 0;
+      position: absolute;
+      transform: scaleX(0.5);
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: -1;
+    }
+  }
+
+  &__item--active &__icon::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* `indicator="line"`: no pill; a bar across the top of the current item,
+     in its active colour unless the line knob says otherwise. */
+  &--indicator-line &__icon::before {
+    content: none;
+  }
+
+  &--indicator-line &__item::before {
+    background-color: var(--uxm-app-tab-bar-line-color, currentColor);
+    border-radius: 0 0 2px 2px;
+    content: '';
+    height: var(--uxm-app-tab-bar-line-thickness, 3px);
+    left: var(--uxm-app-tab-bar-line-inset, 16px);
+    opacity: 0;
+    position: absolute;
+    right: var(--uxm-app-tab-bar-line-inset, 16px);
+    top: 0;
+    transition: opacity 0.2s;
+  }
+
+  &--indicator-line &__item--active::before {
+    opacity: 1;
+  }
+
+  /* A count on the icon's corner: a notch smaller than a standalone count,
+     solid through the Badge's accent knobs, as on AppSidebar's rail. */
+  &__count {
+    left: calc(50% + 4px);
+    position: absolute;
+    top: -2px;
+    --uxm-badge-count-font-size: 10px;
+    --uxm-badge-count-min-width: 16px;
+    --uxm-badge-count-padding-x: 4px;
+    --uxm-badge-count-padding-y: 0px;
+    --uxm-badge-accent-bg: var(--uxm-app-tab-bar-count-bg, var(--color-accent-bold));
+    --uxm-badge-accent-text: var(--uxm-app-tab-bar-count-text, var(--color-text-inverse));
+  }
+
+  &__label {
+    font-size: calc(var(--uxm-app-tab-bar-label-font-size, 12px) * var(--type-scale, 1));
+    font-weight: var(--uxm-app-tab-bar-label-font-weight, var(--font-weight-medium, 500));
+    line-height: 1.25;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: var(--uxm-app-tab-bar-label-text-transform, none);
+    white-space: nowrap;
+  }
+
+  /* Read, not seen: the count after the label. */
+  &__sr {
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uxm-app-tab-bar__item,
+  .uxm-app-tab-bar__icon::before,
+  .uxm-app-tab-bar__item::before {
+    transition: none;
+  }
+}
