@@ -29,6 +29,13 @@ export interface AppTopBarProps extends HTMLAttributes<HTMLElement> {
    * the bar stays one row at every width.
    */
   collapseAt?: AppTopBarCollapseAt;
+  /**
+   * Viewport width at or below which the `search` slot is hidden. For a phone
+   * layout that moves the tabs there into a bottom `AppTabBar`: pass the same
+   * value as `PageShell`'s `bottomBarAt`. It wins over `collapseAt`, so no
+   * empty second row is left. Unset, the slot shows at every width.
+   */
+  hideSearchAt?: AppTopBarCollapseAt;
 }
 
 export function AppTopBar({
@@ -38,12 +45,18 @@ export function AppTopBar({
   onMobileMenuClick,
   menuLabel = 'Open navigation',
   collapseAt,
+  hideSearchAt,
   className,
   ...rest
 }: AppTopBarProps) {
   return (
     <header
-      className={cn('uxm-app-top-bar', collapseAt !== undefined && `uxm-app-top-bar--collapse-${collapseAt}`, className)}
+      className={cn(
+        'uxm-app-top-bar',
+        collapseAt !== undefined && `uxm-app-top-bar--collapse-${collapseAt}`,
+        hideSearchAt !== undefined && `uxm-app-top-bar--hide-search-${hideSearchAt}`,
+        className,
+      )}
       {...rest}
     >
       <div className="uxm-app-top-bar__left">

@@ -9,6 +9,7 @@
 
 // ── Atom + sub-component previews (live next to their component) ──
 export { AppSidebarPreview } from '@/ui/app-sidebar/app-sidebar-preview';
+export { AppTabBarPreview } from '@/ui/app-tab-bar/app-tab-bar-preview';
 export { AppTopBarPreview } from '@/ui/app-top-bar/app-top-bar-preview';
 export { AvatarPreview } from '@/ui/avatar/avatar-preview';
 export { BackLinkPreview } from '@/ui/back-link/back-link-preview';

@@ -22,6 +22,10 @@
     flex-shrink: 0;
   }
 
+  &__bottom-bar {
+    flex-shrink: 0;
+  }
+
   &__content {
     flex: 1;
     min-height: 0;
@@ -50,5 +54,20 @@
 
   &--top-bar-above &__content {
     min-width: 0;
+  }
+}
+
+/* `bottomBarAt`: the bottom bar shows only at or below the width. Hidden
+   above it by the exact complement of `AppTopBar`'s `max-width` blocks
+   (`collapseAt`, `hideSearchAt`), so the two hand over at one width with no
+   gap or overlap, fractional widths included. `not all and (max-width)`, not
+   range syntax (`width > N`): an engine without range syntax drops the whole
+   rule, which would show the bar on desktop. One block per value: a media
+   query can't read a custom property. */
+@each $bp in (640, 768, 960, 1024) {
+  @media not all and (max-width: #{$bp}px) {
+    .uxm-page-shell--bottom-bar-#{$bp} .uxm-page-shell__bottom-bar {
+      display: none;
+    }
   }
 }

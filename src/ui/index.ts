@@ -7,6 +7,8 @@ export type {
   AppSidebarSection,
   AppSidebarToggle,
 } from './app-sidebar';
+export { AppTabBar } from './app-tab-bar';
+export type { AppTabBarIndicator, AppTabBarItem, AppTabBarMore, AppTabBarProps } from './app-tab-bar';
 export { AppTopBar } from './app-top-bar';
 export type { AppTopBarCollapseAt, AppTopBarProps } from './app-top-bar';
 export { Avatar } from './avatar';
@@ -176,7 +178,7 @@ export type { NumberStepperProps } from './number-stepper';
 export { PageHeader } from './page-header';
 export type { PageHeaderProps } from './page-header';
 export { PageShell } from './page-shell';
-export type { PageShellProps, PageShellTopBarPlacement, PageShellVariant } from './page-shell';
+export type { PageShellBottomBarAt, PageShellProps, PageShellTopBarPlacement, PageShellVariant } from './page-shell';
 export { CurrencyInput } from './currency-input';
 export type { CurrencyInputProps, CurrencyValue } from './currency-input';
 export { FileUpload } from './file-upload';

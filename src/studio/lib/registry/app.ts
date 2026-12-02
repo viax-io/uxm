@@ -205,4 +205,37 @@ export const appDefs: ComponentDef[] = [
       },
     ],
   },
+  {
+    id: 'app-tab-bar',
+    name: 'App Tab Bar',
+    category: 'App',
+    description: 'Bottom navigation for phones: three to five destinations, icon over label, with a More menu for the rest.',
+    styleProperties: [
+      { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'colors' },
+      { key: 'borderColor', label: 'Border', control: 'color', defaultValue: 'var(--color-border)', section: 'colors' },
+      { key: 'itemColor', label: 'Item Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'colors' },
+      { key: 'itemActiveColor', label: 'Current Item Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'colors' },
+      { key: 'indicatorColor', label: 'Indicator', control: 'color', defaultValue: 'var(--color-accent-subtle)', section: 'colors', showWhen: { indicator: 'pill' } },
+      { key: 'height', label: 'Height', control: 'number', defaultValue: 56, min: 48, max: 80, step: 2, unit: 'px' },
+      { key: 'iconSize', label: 'Icon Size', control: 'number', defaultValue: 22, min: 16, max: 28, step: 1, unit: 'px' },
+      { key: 'labelFontSize', label: 'Font Size', control: 'number', defaultValue: 12, min: 10, max: 14, step: 1, unit: 'px', section: 'text' },
+      { key: 'labelFontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600'], section: 'text' },
+      { key: 'labelTextTransform', label: 'Text Transform', control: 'select', defaultValue: 'none', options: ['none', 'uppercase', 'capitalize', 'lowercase'], section: 'text' },
+      { key: 'countBg', label: 'Background', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'tileCount' },
+      { key: 'countText', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'tileCount' },
+    ],
+    layoutVariants: [
+      {
+        // `indicator` prop: a pill behind the current item's icon, or a line
+        // along the bar's top edge in the current item's colour.
+        key: 'indicator',
+        label: 'Indicator',
+        options: [
+          { value: 'pill', label: 'Pill' },
+          { value: 'line', label: 'Line' },
+        ],
+        defaultValue: 'pill',
+      },
+    ],
+  },
 ];

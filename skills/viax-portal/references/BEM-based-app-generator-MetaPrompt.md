@@ -592,7 +592,7 @@ import { useBiTypesAccess } from '@/access/use-access'
 import { useT } from '@/i18n'
 
 // Icons are uxm <Icon> glyphs (AppSidebar items take a node) — no lucide or other icon set.
-// Use ids from the viax-uxm glyph registry: there is no `dashboard`, `package` or `home`.
+// Use ids from the viax-uxm glyph registry: there is no `dashboard` or `package`.
 export function useNavItems() {
   const t = useT('nav')   // labels are UI copy (with {{LOCALIZATION}} = no, English literals)
   const tb = useT('bi')
