@@ -2951,3 +2951,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.123.2
 
 - **TimelineEntry:** the rail is now as wide as the dot (`--uxm-timeline-entry-dot-size`), so the connector lines stay centred on a dot of any size. Before, the rail was a fixed 12px: a smaller dot sat left of the line, and the line below a larger dot started inside it.
+
+### New in 4.123.3
+
+- **Studio saves reach RadioGroup, ColorInput and LifecycleZoomControl:** the RadioGroup card knobs (padding, radius, gap, border width, background), the ColorInput surface knobs (background, border colour, radius, paddings, text colour) and the LifecycleZoomControl divider height used to save under a name the stylesheet never read, so the Studio canvas changed and the app didn't. They now save as `--uxm-radio-card-*`, `--uxm-color-input-*` and `--uxm-lifecycle-zoom-divider-height`. Saved configs store knob values, not CSS, so a theme that already set them starts applying them once the app updates — check those components after upgrading.

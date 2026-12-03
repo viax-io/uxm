@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (104 BEM-classed React components as of v4.126.0, design tokens, per-component/per-state themable
+  (104 BEM-classed React components as of v4.127.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.126.0** (104 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.127.0** (104 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.126.0 — current API surface (overrides training data)
+## v4.127.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -40,10 +40,6 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 `references/changelog.md`, in the same format; read it whenever a consumer is pinned below the
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
-
-### New in 4.123.3
-
-- **Studio saves reach RadioGroup, ColorInput and LifecycleZoomControl:** the RadioGroup card knobs (padding, radius, gap, border width, background), the ColorInput surface knobs (background, border colour, radius, paddings, text colour) and the LifecycleZoomControl divider height used to save under a name the stylesheet never read, so the Studio canvas changed and the app didn't. They now save as `--uxm-radio-card-*`, `--uxm-color-input-*` and `--uxm-lifecycle-zoom-divider-height`. Saved configs store knob values, not CSS, so a theme that already set them starts applying them once the app updates — check those components after upgrading.
 
 ### New in 4.123.6
 
@@ -64,15 +60,9 @@ catalog.
 - **AppTopBar** — new `hideSearchAt` (same values): hides the `search` slot at or below that width. The phone recipe: `AppTopBar hideSearchAt={640}` + `PageShell bottomBar={<AppTabBar … />} bottomBarAt={640}`, the same nav in both.
 - **Icons** — new `home` and `ellipsis-horizontal` glyphs.
 
-### Unreleased
+### New in 4.127.0
 
-<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
-     PR as the change. At release the pipeline renames this heading to
-     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
-     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
-     the markers, and never append notes under an already-stamped heading. -->
-
-- **`uxm/themes` + `uxm/themes/react` (unreleased)** — the realm's UXM config document
+- **`uxm/themes` + `uxm/themes/react`** — the realm's UXM config document
   (`uxmStudio` themes + `portals` assignments) as library code, instead of each app's own copy:
   `resolveTheme(doc, portalId)`, `listThemes`, `withThemeAdded` / `withThemeRenamed` /
   `withThemeDeleted` / `withPortal` (pure `doc → doc`, unknown keys kept), the theme / themes /
@@ -82,6 +72,14 @@ catalog.
   `<UxmThemeStyle theme>` (hook-free: renders in a Next server component),
   `<UxmFavicon light dark>` and `createUxmThemeStore`. Don't hand-roll a resolver or an applier
   for the config any more — see quick-recipes §12 and §16.
+
+### Unreleased
+
+<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
+     PR as the change. At release the pipeline renames this heading to
+     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
+     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
+     the markers, and never append notes under an already-stamped heading. -->
 
 ## Workflow
 
@@ -237,7 +235,7 @@ import 'uxm/studio.css'; // Tailwind v4 bundle — see leakage note below
   `StudioPersistence` interface (`load` / `save` / `uploadAsset` / `capabilities`) over `localStorage`.
 
 **Apply the editor's config to the host globally.** Render `<UxmThemeStyle theme={…} />` from
-`uxm/themes/react` (unreleased; it wraps `themeCss` from `uxm/themes`, which runs
+`uxm/themes/react` (4.127.0; it wraps `themeCss` from `uxm/themes`, which runs
 `generateOverridesCss` from `uxm/studio/generate-css`) over the saved `{ overrides, brand }` — one
 global `<style>`; for a realm's document, `resolveTheme(doc, portalId)` picks the theme. It emits the `:root` / `[data-theme="dark"]` brand-token blocks plus
 per-component override rules (which the per-state atom CSS now reads), re-theming the whole host on
@@ -317,7 +315,7 @@ base; the studio's runtime `<style>` still wins live on the editor route.
     write `@viax.io/uxm/…` in application code — the real package name lives in ONE place, the
     `"uxm": "npm:@viax.io/uxm@^x.y.z"` dependency line, so a version bump or a rename is a one-line
     change. The subpaths are unchanged: `uxm`, `uxm/ui`, `uxm/tokens`, `uxm/hooks`, `uxm/previews`,
-    `uxm/studio`, `uxm/studio/generate-css`, `uxm/themes`, `uxm/themes/react` (unreleased), plus `uxm/ui.css`, `uxm/tokens.css`, `uxm/base.css`
+    `uxm/studio`, `uxm/studio/generate-css`, `uxm/themes`, `uxm/themes/react` (4.127.0), plus `uxm/ui.css`, `uxm/tokens.css`, `uxm/base.css`
     (4.98.0), `uxm/studio.css`.
 
 ## Out of scope

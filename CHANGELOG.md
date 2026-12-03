@@ -1,3 +1,10 @@
+# [4.127.0](https://github.com/viax-io/uxm/compare/v4.126.0...v4.127.0) (2026-12-03)
+
+
+### Features
+
+* **themes:** shared uxmConfig document model, theme CSS and persistence adapters ([c1b6e7f](https://github.com/viax-io/uxm/commit/c1b6e7fa2a19e36e13c1e35a00a7f6690e4cab72))
+
 # [4.126.0](https://github.com/viax-io/uxm/compare/v4.125.0...v4.126.0) (2026-12-03)
 
 

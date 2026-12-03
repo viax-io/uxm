@@ -537,7 +537,7 @@ export function StylesPage() {
 ```
 
 Apply the saved config to the WHOLE host (all routes) via the same generator the backend uses —
-mount once at the app root (unreleased: `uxm/themes` + `uxm/themes/react`):
+mount once at the app root (4.127.0: `uxm/themes` + `uxm/themes/react`):
 
 ```tsx
 import { brandAsset, resolveTheme } from 'uxm/themes';
@@ -896,7 +896,7 @@ Optional per-row accent tint on the `Avatar` (paint each row with *that* theme's
 the currently-active one) via inline custom-property overrides:
 
 ```jsx
-// rows = listThemes(doc) from 'uxm/themes' (unreleased) — each row already carries
+// rows = listThemes(doc) from 'uxm/themes' (4.127.0) — each row already carries
 // `accent: { light, dark }`, `isDefault` and `wornBy`; no hand-rolled normaliser needed.
 const accentColor = row.accent[uiMode]; // 'light' | 'dark'
 const avatarStyle = accentColor

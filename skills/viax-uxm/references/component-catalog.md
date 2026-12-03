@@ -1,6 +1,6 @@
 # @viax.io/uxm — Component Catalog
 
-All 104 components exported from `@viax.io/uxm/ui` (as of v4.126.0) — imported as `uxm/ui` through the `uxm` alias (SKILL.md → "Before writing any code"), grouped by intent. Use this file
+All 104 components exported from `@viax.io/uxm/ui` (as of v4.127.0) — imported as `uxm/ui` through the `uxm` alias (SKILL.md → "Before writing any code"), grouped by intent. Use this file
 
 ## Deprecated (removed in the next major — do not use in new code)
 
