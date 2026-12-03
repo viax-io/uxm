@@ -87,7 +87,7 @@ export type { ExplorerSectionProps } from './explorer-section';
 export { FieldError } from './field-error';
 export type { FieldErrorProps } from './field-error';
 export { FilterTabs } from './filter-tabs';
-export type { FilterTabsOption, FilterTabsProps } from './filter-tabs';
+export type { FilterTabsMore, FilterTabsOption, FilterTabsProps } from './filter-tabs';
 export { Icon } from './icon';
 export type { IconProps } from './icon';
 export { IconButton } from './icon-button';

@@ -81,6 +81,14 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **`FilterTabs` `more`** — a navigation bar's last pill, inside the `nav`, opening a `Menu`
+  of the places that don't fit: `more={{ label?, items: MenuEntry[], placement? }}`. It shows
+  as current (the active tab look and `aria-current="true"`, the entry checked in the menu)
+  while `value` is one of its keys, unless an option matches `value`; the same rules as
+  `AppTabBar`'s More. A pick runs the entry's `onSelect`, then `onChange(key)`. Navigation
+  mode only (not rendered in tab mode, with a dev warning). No new knobs: it's a tab. Replaces
+  a `MenuButton` beside the bar, which can't show as current.
+
 ## Workflow
 
 ### Where the documentation lives

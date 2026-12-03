@@ -46,6 +46,36 @@ import NextLink from 'next/link';
 
 It looks exactly like the tab mode; only the semantics change. Links aren't tabs (a tab shows a panel, a link goes somewhere), so there's no `tablist` and no arrow-key roving: each link is its own Tab stop, as in any nav. A disabled option renders as `<span role="link" aria-disabled="true">`, with no `href`, out of the Tab order. An option without an `href` in a navigation bar renders as a plain button that only reports the pick, and carries `aria-current="true"` while picked. Without `value` or `defaultValue` no link is current (the bar can't know the route), unlike the tab mode, which selects the first tab. Keep navigation mode controlled, with the current route as `value`: a modified click (Cmd / Ctrl / Shift, middle button) opens the link elsewhere and doesn't change the selection.
 
+### With a More menu
+
+When a bar has more places than fit as pills, put the rest under `more`. It adds a last pill, inside the `nav`, that opens the shipped `Menu`. While the current page is one of its entries, the pill shows as current, like a current tab, and the entry is checked in the menu.
+
+```tsx
+<FilterTabs
+  aria-label="Main"
+  linkAs={NextLink}
+  value="finance-reviews"
+  options={[
+    { value: 'home', label: 'Home', href: '/' },
+    { value: 'subscriptions', label: 'Subscriptions', href: '/subscriptions' },
+    { value: 'products', label: 'Products', href: '/products' },
+  ]}
+  more={{
+    items: [
+      { key: 'quotes', label: 'Extended warranty quotes', onSelect: () => router.push('/quotes') },
+      { key: 'finance-reviews', label: 'Finance reviews', onSelect: () => router.push('/finance-reviews') },
+    ],
+  }}
+/>
+```
+
+The rules are `AppTabBar`'s:
+- An option matching `value` wins. Then nothing under More is current, even an entry marked `current`, so two pills are never current at once.
+- Otherwise, an entry whose `key` matches `value`, or that the app marked `current`, makes More current.
+- A pick runs the entry's `onSelect`, then `onChange(key)`. Uncontrolled, More then shows as current.
+
+The entries are actions, not links: navigate in `onSelect`. A page under More therefore has no middle-click or open-in-new-tab, so keep the places people open side by side as options. `more` works in navigation mode only; in tab mode it isn't rendered and a warning is logged outside production, because a menu button is not a tab. To fold filters by width, use `TabsUnderline` with `overflow="menu"`.
+
 ## Props
 
 ### `FilterTabsProps`
@@ -59,6 +89,7 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div 
 | `defaultValue` | `string` | first non-disabled option's `value` | Uncontrolled initial selection. Ignored when `value` is provided. |
 | `onChange` | `(value: string) => void` | – | Fires when a non-disabled tab is selected (in navigation mode, when a link is clicked). |
 | `linkAs` | `ElementType` | `'a'` | The router's link for options with an `href` (`next/link`, or an `href` → `to` adapter for React Router). Same prop as `Link`, `BackLink`, `Breadcrumb` and `AppSidebar`. |
+| `more` | `FilterTabsMore` | – | Navigation mode only: a last pill opening a menu of the places that don't fit (see [With a More menu](#with-a-more-menu)). |
 | `className` | `string` | – | Merged with the root class via `cn`. |
 | _(any native div attribute)_ | – | – | Spread onto the root: `<div role="tablist">`, or the `<nav>` in navigation mode. |
 
@@ -70,6 +101,16 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div 
 | `label` | `string` | yes | Visible tab text. |
 | `disabled` | `boolean` | no | Inert tab; selection is a no-op and the native `disabled` attribute is forwarded. |
 | `href` | `string` | no | Where the option navigates. On any option, it switches the bar to navigation mode (see [As navigation](#as-navigation)). |
+
+### `FilterTabsMore`
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `items` | `MenuEntry[]` | – | **Required.** `Menu`'s own entries, so separators, `current`, subtitles and icons work as everywhere else. Actions, not links: navigate in `onSelect`. |
+| `label` | `string` | `'More'` | The pill's label, and the menu's accessible name. |
+| `placement` | `PopoverPlacement` | `'bottom-end'` | Where the menu opens. |
+
+The More pill is a tab, so every knob below reaches it, the active look included. It adds a `chevron-down` sized in `em`, which follows `--uxm-filter-tabs-font-size` and turns while the menu is open. The menu itself takes `Menu`'s knobs.
 
 ## CSS variables
 
@@ -112,6 +153,7 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 | Active | `option.value === value` | Card-coloured pill behind label, `font-weight: 600`, `--shadow-xs` drop shadow. |
 | Hover | `:hover` on tab | Background/colour transition (0.15s); no explicit hover colour — relies on transition baseline. |
 | Disabled | `option.disabled` | Native `disabled` attribute; `onChange` not fired. |
+| More current | `value` is a key in `more.items`, or an entry is `current` (and no option matches `value`) | The More pill takes the active look and `aria-current="true"`; the entry shows a check in the menu. |
 
 ## Accessibility
 
@@ -119,5 +161,6 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 - Each tab is a native `<button type="button">` — `Space` / `Enter` activates, `Tab` / `Shift+Tab` moves focus.
 - Roving `tabindex`: only the active tab is a Tab stop; `ArrowLeft` / `ArrowRight` / `Home` / `End` move between tabs and select (automatic activation).
 - In navigation mode the bar is a `<nav>` of links with `aria-current="page"` on the active one; no tab roles, and each link is its own Tab stop.
+- With `more`, the More pill is a `<button>` inside the `nav`, with `aria-haspopup="menu"` and `aria-expanded`, and is its own Tab stop like the links. The menu keeps `Menu`'s keyboard handling. When the current page is under it, the pill carries `aria-current="true"` (not `page`: it opens a menu rather than going somewhere), so a screen reader hears "More, current", and the page's row in the menu is marked current. The chevron is decorative.
 - No `aria-controls` link to a tabpanel is rendered; if you're driving a panel, set `aria-controls` via the spread props or wrap the consumer in your own tabpanel structure.
 - Disabled tabs forward the native `disabled` attribute, so they're removed from the tab order and announced as unavailable.
