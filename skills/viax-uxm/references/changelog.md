@@ -2947,3 +2947,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.123.1
 
 - **Text slots take block content:** `PageHeader` `meta`, `TimelineEntry` `meta`, `DetailSection` `subtitle`, `SideFlexpane` `eyebrow` / `subtitle`, `Banner` `title`, `ErrorPage` `code` / `message`, `StatCard` `label`, `TypeOverviewCard` `label` / `value` and `LifecycleNodeCard` `kindLabel` / `title` render a `div` instead of a `<p>`, so a `MetaRow` there no longer logs "<div> cannot be a descendant of <p>" (a hydration error under Next.js). Same classes, same look; a selector naming the element (`p.uxm-page-header__meta`) should drop the `p`, and a test finding one by `getByRole('paragraph')` should use its text or class.
+
+### New in 4.123.2
+
+- **TimelineEntry:** the rail is now as wide as the dot (`--uxm-timeline-entry-dot-size`), so the connector lines stay centred on a dot of any size. Before, the rail was a fixed 12px: a smaller dot sat left of the line, and the line below a larger dot started inside it.

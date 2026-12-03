@@ -1,3 +1,15 @@
+# [4.126.0](https://github.com/viax-io/uxm/compare/v4.125.0...v4.126.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* **app-tab-bar:** say when the page is under More, and keep a disabled item still ([cdf7ee4](https://github.com/viax-io/uxm/commit/cdf7ee4f18c005e3f5a2bc24f7ab3e26fe75fa1c))
+
+
+### Features
+
+* **app-tab-bar:** a bottom tab bar for phones, with a page shell bottom bar ([ea47060](https://github.com/viax-io/uxm/commit/ea47060b9459ab1b02aca00bbc5f96e1cbca6091)), closes [#222](https://github.com/viax-io/uxm/issues/222)
+
 # [4.125.0](https://github.com/viax-io/uxm/compare/v4.124.1...v4.125.0) (2026-11-30)
 
 
