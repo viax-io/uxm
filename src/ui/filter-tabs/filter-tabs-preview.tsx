@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useState, type AnchorHTMLAttributes, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
 import type { PreviewProps } from '@/previews/types';
@@ -11,6 +11,17 @@ const INTERACTIVE_TABS = [
   { value: 'active', label: 'Active' },
   { value: 'draft', label: 'Draft' },
   { value: 'archived', label: 'Archived' },
+];
+
+/** Navigation with a More menu: the last two places sit under it. */
+const NAV_TABS = [
+  { value: 'home', label: 'Home', href: '#home' },
+  { value: 'subscriptions', label: 'Subscriptions', href: '#subscriptions' },
+  { value: 'products', label: 'Products', href: '#products' },
+];
+const NAV_MORE = [
+  { key: 'quotes', label: 'Quotes' },
+  { key: 'reviews', label: 'Reviews' },
 ];
 
 /**
@@ -84,6 +95,7 @@ function StaticShowcase({ state }: { state: string }) {
 export function FilterTabsPreview({ styles, variants }: PreviewProps) {
   const state = (variants.state as string) ?? 'default';
   const [active, setActive] = useState(INTERACTIVE_TABS[0].value);
+  const [page, setPage] = useState('reviews');
   const cssVars = buildVars(styles);
 
   const sectionLabel = {
@@ -118,6 +130,37 @@ export function FilterTabsPreview({ styles, variants }: PreviewProps) {
           }))}
         />
       </div>
+
+      {/* Navigation with `more`: the More pill is a tab like the others, and
+          shows as current while the page is one of its entries. The links
+          only report the pick here (the hash never changes the canvas). */}
+      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
+        <div style={sectionLabel}>Navigation with More</div>
+        <FilterTabs
+          aria-label="Preview navigation"
+          value={page}
+          onChange={setPage}
+          linkAs={PreviewLink}
+          options={NAV_TABS.map((t) => ({ ...t, disabled: state === 'disabled' }))}
+          more={{ items: NAV_MORE }}
+        />
+      </div>
     </div>
+  );
+}
+
+/** A link that reports the pick without moving the canvas. */
+function PreviewLink({ href, onClick, children, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <a
+      href={href}
+      onClick={(event) => {
+        onClick?.(event);
+        event.preventDefault();
+      }}
+      {...rest}
+    >
+      {children}
+    </a>
   );
 }

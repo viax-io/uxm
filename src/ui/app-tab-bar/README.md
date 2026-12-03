@@ -50,7 +50,7 @@ Extends `HTMLAttributes<HTMLElement>`: any standard attribute is forwarded to th
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `items` | `AppTabBarItem[]` | – | **Required.** Three to five destinations. Above five (More counted as one) a warning is logged outside production. |
-| `value` | `string` | – | The current item's key. A key from `more.items` marks More as current and that entry `current` in its menu (a check and `aria-current`). A main item's key wins over an entry the app marked `current` itself. Nothing is current when unset. |
+| `value` | `string` | – | The current item's key. A key from `more.items` marks More as current and that entry `current` in its menu (a check and `aria-current`). A main item's key wins over an entry the app marked `current` itself, and an entry's key wins over the `current` the app left on other entries, so one place is current at most. Nothing is current when unset. |
 | `linkAs` | `ElementType` | `'a'` | The router's link for items with an `href` (`next/link`, or an `href` → `to` adapter for React Router). Same prop as `FilterTabs` and `AppSidebar`. |
 | `more` | `AppTabBarMore` | – | Adds a last item that opens the shipped `Menu` upward with the destinations that don't fit. |
 | `indicator` | `'pill' \| 'line'` | `'pill'` | How the current item is marked: a pill behind its icon, or a line along the bar's top edge. |

@@ -1,11 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { cn } from '@/helpers';
 
 import { useRovingTabIndex } from '../../hooks/use-roving-tab-index';
+import { Icon } from '../icon';
+import { Menu } from '../menu';
 
+import type { MenuEntry, MenuItem } from '../menu';
+import type { PopoverPlacement } from '../popover';
 import type { ElementType, HTMLAttributes, MouseEvent } from 'react';
 
 export interface FilterTabsOption {
@@ -22,6 +26,19 @@ export interface FilterTabsOption {
   href?: string;
 }
 
+/** A last pill opening a menu of the destinations that don't fit (navigation mode only). */
+export interface FilterTabsMore {
+  /** The pill's label, and the menu's accessible name. Default `'More'`. */
+  label?: string;
+  /**
+   * `Menu`'s own entries: separators, `current` and subtitles work as there.
+   * They are actions, not links: navigate in `onSelect`.
+   */
+  items: MenuEntry[];
+  /** Where the menu opens. Default `'bottom-end'`. */
+  placement?: PopoverPlacement;
+}
+
 export interface FilterTabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
   options: FilterTabsOption[];
   value?: string;
@@ -34,7 +51,17 @@ export interface FilterTabsProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
    * `Link`, `BackLink`, `Breadcrumb` and `AppSidebar`.
    */
   linkAs?: ElementType;
+  /**
+   * Navigation mode only: a last pill, inside the `nav`, opening a `Menu` of
+   * the destinations that don't fit. When the current value is one of its
+   * keys, the pill shows as current (`aria-current="true"`) and the entry is
+   * checked in the menu. Ignored, with a dev warning, in tab mode.
+   */
+  more?: FilterTabsMore;
 }
+
+const isMenuItem = (entry: MenuEntry): entry is MenuItem =>
+  !('separator' in entry) && !('control' in entry);
 
 export function FilterTabs({
   options,
@@ -42,6 +69,7 @@ export function FilterTabs({
   defaultValue,
   onChange,
   linkAs: LinkComponent = 'a',
+  more,
   className,
   ...rest
 }: FilterTabsProps) {
@@ -71,11 +99,55 @@ export function FilterTabs({
     onNavigate: (i) => select(options[i].value),
   });
 
+  const hasMore = !!more;
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'production' && hasMore && !isNav) {
+      console.warn(
+        'FilterTabs: `more` works in navigation mode only (options with an `href`); a menu button is not a tab, so it is not rendered. To fold filters, use TabsUnderline with overflow="menu".',
+      );
+    }
+  }, [hasMore, isNav]);
+
+  // `more` (navigation mode). One place is current at most:
+  // - an option matching the active value wins, so nothing under More is
+  //   current, even an entry the app marked `current`;
+  // - else an entry whose key matches the value is the one current entry,
+  //   whatever `current` the app left on the others;
+  // - else the entries the app marked `current` stand.
+  // The current entry is checked in the menu, and More then shows as current.
+  // A pick runs the entry's own `onSelect`, then reports it like a link does,
+  // through the latest `select` (a ref, so the memoized entries don't go stale).
+  const selectRef = useRef(select);
+  useEffect(() => {
+    selectRef.current = select;
+  });
+  const optionCurrent = options.some((opt) => opt.value === active);
+  const moreSource = more?.items;
+  const moreItems = useMemo(() => {
+    if (!moreSource) return undefined;
+    const keyed = !optionCurrent && moreSource.some((entry) => isMenuItem(entry) && entry.key === active);
+    return moreSource.map((entry) => {
+      if (!isMenuItem(entry)) return entry;
+      const current = optionCurrent ? false : keyed ? entry.key === active : !!entry.current;
+      return {
+        ...entry,
+        current,
+        onSelect: () => {
+          entry.onSelect?.();
+          selectRef.current(entry.key);
+        },
+      };
+    });
+  }, [moreSource, optionCurrent, active]);
+  const moreCurrent = !!moreItems?.some((entry) => isMenuItem(entry) && entry.current);
+
   // Navigation: links, not tabs. A `tablist` of links is an ARIA error (a tab
   // shows a panel; a link goes somewhere), so the bar is a `<nav>`, the active
   // option carries `aria-current="page"`, and every link is its own Tab stop
   // as in any nav. Name it with `aria-label`.
   if (isNav) {
+    const moreLabel = more?.label ?? 'More';
+
     return (
       <nav className={cn('uxm-filter-tabs', className)} {...rest}>
         {options.map((opt) => {
@@ -120,6 +192,38 @@ export function FilterTabs({
             </LinkComponent>
           );
         })}
+        {more && (
+          <Menu
+            items={moreItems ?? []}
+            placement={more.placement}
+            aria-label={moreLabel}
+            className="uxm-filter-tabs__more"
+            renderTrigger={({ open, triggerProps }) => (
+              <button
+                {...triggerProps}
+                type="button"
+                // The current page is behind it: said to assistive tech too, not
+                // only by the active look. `true`, not `page`: it opens a menu.
+                aria-current={moreCurrent ? 'true' : undefined}
+                className={cn(
+                  'uxm-filter-tabs__tab',
+                  'uxm-filter-tabs__more-trigger',
+                  moreCurrent && 'uxm-filter-tabs__tab--active',
+                )}
+              >
+                {moreLabel}
+                <Icon
+                  glyph="chevron-down"
+                  size={12}
+                  className={cn(
+                    'uxm-filter-tabs__more-chevron',
+                    open && 'uxm-filter-tabs__more-chevron--open',
+                  )}
+                />
+              </button>
+            )}
+          />
+        )}
       </nav>
     );
   }

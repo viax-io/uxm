@@ -60,6 +60,34 @@
       font-weight: var(--font-weight-strong, 600);
     }
   }
+
+  /* `more` (navigation mode). Its Menu wrapper (`.uxm-filter-tabs__more`, also
+     `.uxm-menu`) is a flex item of the track, so it stretches like the tabs and
+     the pill is as tall as they are; nothing here needs to set its display.
+     The pill is a `__tab`, so every tab knob reaches it, the active look
+     included; it only adds the chevron. Sized in `em`, it follows the
+     font-size knob. */
+  &__more-trigger {
+    gap: 0.25em;
+  }
+
+  &__more-chevron {
+    flex-shrink: 0;
+    height: 1em;
+    /* Turns to point at the open menu; `aria-expanded` announces it. */
+    transition: transform 0.15s ease;
+    width: 1em;
+
+    &--open {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uxm-filter-tabs__more-chevron {
+    transition: none;
+  }
 }
 
 /* The reset above is (0,1,0), so a host's own link rule, `a:hover { text-decoration:

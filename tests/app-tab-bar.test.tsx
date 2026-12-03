@@ -156,6 +156,14 @@ describe('AppTabBar', () => {
     expect(screen.getByRole('menuitem', { name: 'Rebates' })).not.toHaveAttribute('aria-current');
   });
 
+  it('checks one entry at most: a key matching value wins over a current the app left', async () => {
+    const user = userEvent.setup();
+    render(bar({ value: 'rebates', more: { items: [{ key: 'deliveries', label: 'Deliveries', current: true }, { key: 'rebates', label: 'Rebates' }] } }));
+    await user.click(screen.getByRole('button', { name: 'More' }));
+    expect(screen.getByRole('menuitem', { name: /Rebates/ })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('menuitem', { name: 'Deliveries' })).not.toHaveAttribute('aria-current');
+  });
+
   it('switches to the line indicator', () => {
     render(bar({ indicator: 'line' }));
     expect(screen.getByRole('navigation')).toHaveClass('uxm-app-tab-bar--indicator-line');
