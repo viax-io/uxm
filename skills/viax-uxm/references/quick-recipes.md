@@ -537,20 +537,30 @@ export function StylesPage() {
 ```
 
 Apply the saved config to the WHOLE host (all routes) via the same generator the backend uses —
-mount once at the app root and re-run whenever the saved config changes:
+mount once at the app root (unreleased: `uxm/themes` + `uxm/themes/react`):
 
 ```tsx
-import { generateOverridesCss } from 'uxm/studio/generate-css';
+import { brandAsset, resolveTheme } from 'uxm/themes';
+import { UxmThemeStyle, UxmFavicon, createUxmThemeStore, useUxmThemeStore } from 'uxm/themes/react';
 
-function applyTheme(config) {
-  const el =
-    document.getElementById('uxm-overrides') ??
-    document.head.appendChild(
-      Object.assign(document.createElement('style'), { id: 'uxm-overrides' }),
-    );
-  el.textContent = generateOverridesCss(config.overrides ?? {}, config.brand ?? {});
+// Next server component: the theme ships with the HTML (no flash of the shipped look).
+<UxmThemeStyle theme={resolveTheme(doc, PORTAL_ID)} />
+
+// Client-rendered app: keep the live theme in a store, remembered per realm for repeat visits.
+const store = createUxmThemeStore({ storageKey: `${realm}-uxm-theme` });
+function ThemeApplier() {
+  const theme = useUxmThemeStore(store);
+  return (
+    <>
+      <UxmThemeStyle theme={theme} />
+      <UxmFavicon light={brandAsset(theme, 'favicon')} dark={brandAsset(theme, 'favicon', 'dark')} />
+    </>
+  );
 }
 ```
+
+`themeCss` / `UxmThemeStyle` never throw on a bad theme (they render the shipped look) and escape
+`</style`. Don't write a `document.getElementById('uxm-overrides')` applier by hand any more.
 
 The generated CSS also carries the **brand typeface** when one is set (Brand Settings →
 Typography → `brand.fontFamily`): a Google-Fonts `@import`, `--brand-font` on `:root`, and
@@ -773,7 +783,8 @@ generators only: the `{{THEME_PICKER}}` build flag is documented in
 picker"* — not needed to build the picker itself.) This recipe covers just the header UI.
 
 The `rows` are **pure environment data**: they derive from the `uxmStudio` config the connected
-env published (fetched via `getUxmConfig`) — count, ids, names, and descriptions are arbitrary
+env published (fetched via `getUxmConfig`; `listThemes(doc)` from `uxm/themes` builds them, and
+`resolveTheme(doc, portalId)` applies the portal's assignment with the default fallback) — count, ids, names, and descriptions are arbitrary
 and can change between sessions. Don't hardcode or special-case any theme name; render strictly
 from the normalized rows, and let the data layer handle a remembered selection whose theme no
 longer exists (fall back to the default theme, never crash). The data layer also boots with the
@@ -885,7 +896,9 @@ Optional per-row accent tint on the `Avatar` (paint each row with *that* theme's
 the currently-active one) via inline custom-property overrides:
 
 ```jsx
-const accentColor = getThemeAccentColor(structure, row.id, uiMode); // 'light' | 'dark'
+// rows = listThemes(doc) from 'uxm/themes' (unreleased) — each row already carries
+// `accent: { light, dark }`, `isDefault` and `wornBy`; no hand-rolled normaliser needed.
+const accentColor = row.accent[uiMode]; // 'light' | 'dark'
 const avatarStyle = accentColor
   ? { '--uxm-avatar-background-color': accentColor, '--uxm-avatar-color': 'var(--color-text-inverse)' }
   : undefined;

@@ -324,6 +324,77 @@ exports[`@viax.io/uxm public surface > ./studio/i18n exports the pinned names 1`
 ]
 `;
 
+exports[`@viax.io/uxm public surface > ./themes exports the pinned names 1`] = `
+[
+  "BRAND_ASSET_TYPES",
+  "DEFAULT_THEME_ID",
+  "DEFAULT_THEME_NAME",
+  "GET_UXM_CONFIG_QUERY",
+  "PORTALS_FILE_KIND",
+  "SAVE_UXM_CONFIG_MUTATION",
+  "THEMES_FILE_KIND",
+  "THEMES_VERSION",
+  "THEME_FILE_SCHEMA_VERSION",
+  "UXM_PORTALS_KEY",
+  "UXM_STUDIO_KEY",
+  "UxmConfigParseError",
+  "assignedThemeId",
+  "brandAsset",
+  "createDataUrlUpload",
+  "createGraphqlUxmConfigSource",
+  "createThemedPersistence",
+  "createUxmConfigRepository",
+  "defaultTheme",
+  "exportPortals",
+  "exportTheme",
+  "exportThemes",
+  "fileSlug",
+  "fileTimestamp",
+  "hasTheme",
+  "isThemeNameTaken",
+  "isValidPortalId",
+  "listThemes",
+  "matchingTheme",
+  "namedTheme",
+  "normalizePortals",
+  "normalizeStudio",
+  "parseFullConfigFile",
+  "parsePortalsFile",
+  "parseThemeFile",
+  "parseThemesFile",
+  "parseUxmConfig",
+  "portalsWearingTheme",
+  "resolveTheme",
+  "resolvedThemeId",
+  "sanitizeTheme",
+  "scopeUxmCss",
+  "themeAccent",
+  "themeConfig",
+  "themeCss",
+  "themeMeta",
+  "uniqueThemeName",
+  "withPortal",
+  "withPortalListed",
+  "withPortalsImported",
+  "withThemeAdded",
+  "withThemeConfig",
+  "withThemeDeleted",
+  "withThemeImported",
+  "withThemeRenamed",
+  "withThemesImported",
+  "withoutPortal",
+]
+`;
+
+exports[`@viax.io/uxm public surface > ./themes/react exports the pinned names 1`] = `
+[
+  "UxmFavicon",
+  "UxmThemeStyle",
+  "createUxmThemeStore",
+  "useUxmThemeStore",
+]
+`;
+
 exports[`@viax.io/uxm public surface > ./tokens exports the pinned names 1`] = `
 [
   "findToken",

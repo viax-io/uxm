@@ -53,6 +53,8 @@ const SOURCE_ENTRIES: Record<string, () => Promise<Record<string, unknown>>> = {
   './studio': () => import('@/studio'),
   './studio/generate-css': () => import('@/studio/persistence/generate-css'),
   './studio/i18n': () => import('@/studio/i18n'),
+  './themes': () => import('@/themes'),
+  './themes/react': () => import('@/themes/react'),
 };
 
 const exportNames = (mod: Record<string, unknown>) => Object.keys(mod).filter((k) => k !== 'default').sort();

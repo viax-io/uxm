@@ -142,6 +142,17 @@ export default tseslint.config(
             from: ['./src/ui', './src/studio', './src/previews'],
             message: 'src/lib, src/hooks and src/helpers are shared leaves — they must not import components or the studio.',
           },
+          {
+            target: './src/themes',
+            from: ['./src/ui', './src/previews'],
+            message: 'src/themes is data + theme application only — it must not import atoms or previews.',
+          },
+          {
+            target: './src/themes',
+            from: './src/studio',
+            except: ['./persistence/generate-css.ts', './persistence/types.ts', './lib/types.ts', './lib/use-global-theme.ts'],
+            message: 'src/themes may read only the studio\'s pure modules (the CSS generator, the persistence/brand types, useGlobalTheme) — never the workbench.',
+          },
         ],
       }],
     },
@@ -157,6 +168,20 @@ export default tseslint.config(
         patterns: [{
           group: ['*-preview', '*-preview.tsx', '**/*-preview', '**/*-preview.tsx'],
           message: 'Preview modules are exported from src/previews/index.ts only — never from a ui barrel (tree-shake guarantee).',
+        }],
+      }],
+    },
+  },
+
+  // 6b. `@viax.io/uxm/themes` is isomorphic and React-free (server actions,
+  //     Node scripts); its React layer is the separate `/themes/react` entry.
+  {
+    files: ['src/themes/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', {
+        patterns: [{
+          group: ['react', 'react-dom', 'react/*', './react', './react/*'],
+          message: 'src/themes core must stay React-free — React pieces live in src/themes/react (the /themes/react entry).',
         }],
       }],
     },
