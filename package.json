@@ -57,7 +57,17 @@
       "import": "./dist/studio/persistence/generate-css.js",
       "require": "./dist/studio/persistence/generate-css.cjs"
     },
-    "./studio.css": "./dist/studio/studio.css"
+    "./studio.css": "./dist/studio/studio.css",
+    "./themes": {
+      "types": "./dist/themes/index.d.ts",
+      "import": "./dist/themes/index.js",
+      "require": "./dist/themes/index.cjs"
+    },
+    "./themes/react": {
+      "types": "./dist/themes/react/index.d.ts",
+      "import": "./dist/themes/react/index.js",
+      "require": "./dist/themes/react/index.cjs"
+    }
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

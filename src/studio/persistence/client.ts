@@ -1,3 +1,5 @@
+import { createDataUrlUpload } from '../../themes/persistence';
+
 import type { StudioPersistence, StudioState } from './types';
 
 /**
@@ -17,14 +19,7 @@ export function createClientPersistence(
     save: async () => {
       /* no-op — nothing is persisted in the static portal */
     },
-    uploadAsset: (file: File) =>
-      new Promise<{ url: string }>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve({ url: String(reader.result) });
-        reader.onerror = () =>
-          reject(reader.error ?? new Error('Failed to read file'));
-        reader.readAsDataURL(file);
-      }),
+    uploadAsset: createDataUrlUpload(),
     capabilities: { persist: false, upload: true },
   };
 }

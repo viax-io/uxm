@@ -72,6 +72,17 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **`uxm/themes` + `uxm/themes/react` (unreleased)** — the realm's UXM config document
+  (`uxmStudio` themes + `portals` assignments) as library code, instead of each app's own copy:
+  `resolveTheme(doc, portalId)`, `listThemes`, `withThemeAdded` / `withThemeRenamed` /
+  `withThemeDeleted` / `withPortal` (pure `doc → doc`, unknown keys kept), the theme / themes /
+  app-list / backup file formats, `themeCss` (never throws, `</style`-safe) + `scopeUxmCss`,
+  `createGraphqlUxmConfigSource({ execute })` + `createUxmConfigRepository`, and
+  `createThemedPersistence` / `createDataUrlUpload` for `UxmApp`. `uxm/themes/react` adds
+  `<UxmThemeStyle theme>` (hook-free: renders in a Next server component),
+  `<UxmFavicon light dark>` and `createUxmThemeStore`. Don't hand-roll a resolver or an applier
+  for the config any more — see quick-recipes §12 and §16.
+
 ## Workflow
 
 ### Where the documentation lives
@@ -225,9 +236,10 @@ import 'uxm/studio.css'; // Tailwind v4 bundle — see leakage note below
 - For a no-backend portal that still wants **Save-that-persists**, implement the tiny
   `StudioPersistence` interface (`load` / `save` / `uploadAsset` / `capabilities`) over `localStorage`.
 
-**Apply the editor's config to the host globally.** Import `generateOverridesCss` from
-`uxm/studio/generate-css`, run it over the saved `{ overrides, brand }`, and inject the result
-into a single global `<style>`. It emits the `:root` / `[data-theme="dark"]` brand-token blocks plus
+**Apply the editor's config to the host globally.** Render `<UxmThemeStyle theme={…} />` from
+`uxm/themes/react` (unreleased; it wraps `themeCss` from `uxm/themes`, which runs
+`generateOverridesCss` from `uxm/studio/generate-css`) over the saved `{ overrides, brand }` — one
+global `<style>`; for a realm's document, `resolveTheme(doc, portalId)` picks the theme. It emits the `:root` / `[data-theme="dark"]` brand-token blocks plus
 per-component override rules (which the per-state atom CSS now reads), re-theming the whole host on
 every route — and survives reload if you persist the state. When the brand carries a typeface
 (`brand.fontFamily`, set via Brand Settings → Typography), the same output also includes the
@@ -305,7 +317,7 @@ base; the studio's runtime `<style>` still wins live on the editor route.
     write `@viax.io/uxm/…` in application code — the real package name lives in ONE place, the
     `"uxm": "npm:@viax.io/uxm@^x.y.z"` dependency line, so a version bump or a rename is a one-line
     change. The subpaths are unchanged: `uxm`, `uxm/ui`, `uxm/tokens`, `uxm/hooks`, `uxm/previews`,
-    `uxm/studio`, `uxm/studio/generate-css`, plus `uxm/ui.css`, `uxm/tokens.css`, `uxm/base.css`
+    `uxm/studio`, `uxm/studio/generate-css`, `uxm/themes`, `uxm/themes/react` (unreleased), plus `uxm/ui.css`, `uxm/tokens.css`, `uxm/base.css`
     (4.98.0), `uxm/studio.css`.
 
 ## Out of scope

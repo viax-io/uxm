@@ -119,6 +119,8 @@ import { ButtonPrimary, themeTokens } from '@viax.io/uxm';
 | `@viax.io/uxm/studio` | `UxmApp` (+ its `StudioAccount` type) + `UxmProvider` / `useUxm`, the component `registry`, the `StudioPersistence` contract and its three adapters (`createHttpPersistence`, `createClientPersistence`, `createReadOnlyPersistence`). |
 | `@viax.io/uxm/studio/i18n` | The studio's own translations — `STUDIO_LOCALES` (what ships), `resolveStudioLocale` / `getStudioLocaleMeta`, and `StudioI18nProvider` + `useStudioT` / `useStudioTp` / `useStudioI18n`. Translates the workbench chrome only, never the atoms; see [Studio localisation](#studio-localisation). |
 | `@viax.io/uxm/studio/generate-css` | `generateOverridesCss` + the CSS sanitizers — turn saved studio overrides and a `BrandConfig` into a stylesheet on the server, without pulling in the workbench UI. |
+| `@viax.io/uxm/themes` | The realm's UXM config document — read, resolve and change themes and portal assignments (`resolveTheme`, `listThemes`, `withThemeAdded`, …), theme/app/backup file import-export, `themeCss` / `scopeUxmCss`, the `UxmConfigSource` contract + `createGraphqlUxmConfigSource({ execute })`, and the `createThemedPersistence` / `createDataUrlUpload` studio adapters. Isomorphic, no React. See [`src/themes/README.md`](src/themes/README.md). |
+| `@viax.io/uxm/themes/react` | Applying a theme to a page: `UxmThemeStyle` (hook-free — renders in a server component, so no flash of the shipped look), `UxmFavicon` (light/dark by `data-theme`), `createUxmThemeStore` / `useUxmThemeStore`. |
 | `@viax.io/uxm/studio.css` | Tailwind utilities for the studio shell + token declarations. Does **not** bundle the atom CSS — a studio host imports `ui.css` alongside it. |
 
 ## CDN usage
