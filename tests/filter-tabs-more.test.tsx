@@ -94,6 +94,64 @@ describe('FilterTabs more', () => {
     expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
   });
 
+  it('checks one entry at most: a key matching value wins over a current the app left', async () => {
+    const user = userEvent.setup();
+    render(bar({ value: 'reviews', more: { items: [{ key: 'quotes', label: 'Quotes', current: true }, ENTRIES[1]] } }));
+    await user.click(screen.getByRole('button', { name: 'More' }));
+    expect(screen.getByRole('menuitem', { name: /Reviews/ })).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('menuitem', { name: 'Quotes' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('after an uncontrolled pick, a link click moves current back off More', async () => {
+    const user = userEvent.setup();
+    render(bar({ defaultValue: 'home' }));
+    const more = screen.getByRole('button', { name: 'More' });
+    await user.click(more);
+    await user.click(screen.getByRole('menuitem', { name: 'Quotes' }));
+    expect(more).toHaveAttribute('aria-current', 'true');
+    // jsdom doesn't follow the href; the click still reports the pick.
+    screen.getByRole('link', { name: 'Subscriptions' }).addEventListener('click', (e) => e.preventDefault());
+    await user.click(screen.getByRole('link', { name: 'Subscriptions' }));
+    expect(more).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Subscriptions' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('controlled: a pick reports the key, and More waits for the new value', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    const { rerender } = render(bar({ value: 'home', onChange }));
+    const more = screen.getByRole('button', { name: 'More' });
+    await user.click(more);
+    await user.click(screen.getByRole('menuitem', { name: 'Reviews' }));
+    expect(onChange).toHaveBeenCalledWith('reviews');
+    expect(more).not.toHaveAttribute('aria-current');
+    rerender(bar({ value: 'reviews', onChange }));
+    expect(more).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('a disabled entry runs nothing and reports nothing', async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    const onChange = vi.fn();
+    render(bar({ value: 'home', onChange, more: { items: [{ key: 'quotes', label: 'Quotes', disabled: true, onSelect }] } }));
+    await user.click(screen.getByRole('button', { name: 'More' }));
+    await user.click(screen.getByRole('menuitem', { name: 'Quotes' }));
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('opens from the keyboard, and Escape hands focus back to the pill', async () => {
+    const user = userEvent.setup();
+    render(bar({ value: 'home' }));
+    const more = screen.getByRole('button', { name: 'More' });
+    more.focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('menu', { name: 'More' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('menu')).toBeNull();
+    expect(more).toHaveFocus();
+  });
+
   it('is not rendered in tab mode, and says so outside production', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     render(

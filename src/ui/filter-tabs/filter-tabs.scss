@@ -61,13 +61,10 @@
     }
   }
 
-  /* `more` (navigation mode): the Menu's in-page wrapper is `inline-flex`; as a
-     flex item of the track it stretches, so the pill is as tall as its siblings. */
-  &__more {
-    display: flex;
-  }
-
-  /* The pill is a `__tab`, so every tab knob reaches it, the active look
+  /* `more` (navigation mode). Its Menu wrapper (`.uxm-filter-tabs__more`, also
+     `.uxm-menu`) is a flex item of the track, so it stretches like the tabs and
+     the pill is as tall as they are; nothing here needs to set its display.
+     The pill is a `__tab`, so every tab knob reaches it, the active look
      included; it only adds the chevron. Sized in `em`, it follows the
      font-size knob. */
   &__more-trigger {

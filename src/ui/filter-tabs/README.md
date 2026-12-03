@@ -71,7 +71,8 @@ When a bar has more places than fit as pills, put the rest under `more`. It adds
 
 The rules are `AppTabBar`'s:
 - An option matching `value` wins. Then nothing under More is current, even an entry marked `current`, so two pills are never current at once.
-- Otherwise, an entry whose `key` matches `value`, or that the app marked `current`, makes More current.
+- Otherwise, an entry whose `key` matches `value` is the one current entry, whatever `current` the app left on the others, and More shows as current.
+- With no key matching `value`, the entries the app marked `current` stand, and they make More current.
 - A pick runs the entry's `onSelect`, then `onChange(key)`. Uncontrolled, More then shows as current.
 
 The entries are actions, not links: navigate in `onSelect`. A page under More therefore has no middle-click or open-in-new-tab, so keep the places people open side by side as options. `more` works in navigation mode only; in tab mode it isn't rendered and a warning is logged outside production, because a menu button is not a tab. To fold filters by width, use `TabsUnderline` with `overflow="menu"`.

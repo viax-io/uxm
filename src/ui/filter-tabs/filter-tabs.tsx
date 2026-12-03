@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { cn } from '@/helpers';
 
@@ -108,30 +108,44 @@ export function FilterTabs({
     }
   }, [hasMore, isNav]);
 
-  // Navigation: links, not tabs. A `tablist` of links is an ARIA error (a tab
-  // shows a panel; a link goes somewhere), so the bar is a `<nav>`, the active
-  // option carries `aria-current="page"`, and every link is its own Tab stop
-  // as in any nav. Name it with `aria-label`.
-  if (isNav) {
-    // An option matching the active value wins: then nothing under More is
-    // current, even an entry the app marked `current`, so two pills are never
-    // active. Otherwise an entry matching it is marked `current` in the menu
-    // (its row shows the check and `aria-current`), and More shows as current.
-    // A pick runs the entry's own `onSelect`, then reports it like a link does.
-    const optionCurrent = options.some((opt) => opt.value === active);
-    const moreItems = more?.items.map((entry) => {
+  // `more` (navigation mode). One place is current at most:
+  // - an option matching the active value wins, so nothing under More is
+  //   current, even an entry the app marked `current`;
+  // - else an entry whose key matches the value is the one current entry,
+  //   whatever `current` the app left on the others;
+  // - else the entries the app marked `current` stand.
+  // The current entry is checked in the menu, and More then shows as current.
+  // A pick runs the entry's own `onSelect`, then reports it like a link does,
+  // through the latest `select` (a ref, so the memoized entries don't go stale).
+  const selectRef = useRef(select);
+  useEffect(() => {
+    selectRef.current = select;
+  });
+  const optionCurrent = options.some((opt) => opt.value === active);
+  const moreSource = more?.items;
+  const moreItems = useMemo(() => {
+    if (!moreSource) return undefined;
+    const keyed = !optionCurrent && moreSource.some((entry) => isMenuItem(entry) && entry.key === active);
+    return moreSource.map((entry) => {
       if (!isMenuItem(entry)) return entry;
-      const current = !optionCurrent && (!!entry.current || entry.key === active);
+      const current = optionCurrent ? false : keyed ? entry.key === active : !!entry.current;
       return {
         ...entry,
         current,
         onSelect: () => {
           entry.onSelect?.();
-          select(entry.key);
+          selectRef.current(entry.key);
         },
       };
     });
-    const moreCurrent = !!moreItems?.some((entry) => isMenuItem(entry) && entry.current);
+  }, [moreSource, optionCurrent, active]);
+  const moreCurrent = !!moreItems?.some((entry) => isMenuItem(entry) && entry.current);
+
+  // Navigation: links, not tabs. A `tablist` of links is an ARIA error (a tab
+  // shows a panel; a link goes somewhere), so the bar is a `<nav>`, the active
+  // option carries `aria-current="page"`, and every link is its own Tab stop
+  // as in any nav. Name it with `aria-label`.
+  if (isNav) {
     const moreLabel = more?.label ?? 'More';
 
     return (
