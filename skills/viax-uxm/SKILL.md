@@ -88,6 +88,9 @@ catalog.
   `AppTabBar`'s More. A pick runs the entry's `onSelect`, then `onChange(key)`. Navigation
   mode only (not rendered in tab mode, with a dev warning). No new knobs: it's a tab. Replaces
   a `MenuButton` beside the bar, which can't show as current.
+- **`AppTabBar` checks one More entry at most** — an entry whose key matches `value` is now the
+  only current one, even when the app left `current: true` on another; before, both rows showed
+  the check. With no key matching, the app's `current` entries stand as before.
 
 ## Workflow
 

@@ -90,14 +90,20 @@ export function AppTabBar({
     }
   }, [total]);
 
-  // A main item matching `value` wins: then nothing under More is current,
-  // even an entry the app marked `current`, so two items are never active.
-  // Otherwise an entry matching `value` is marked `current` in the menu (its
-  // row shows the check and `aria-current`), and More itself shows as current.
+  // One place is current at most:
+  // - a main item matching `value` wins, so nothing under More is current,
+  //   even an entry the app marked `current`;
+  // - else an entry whose key matches `value` is the one current entry,
+  //   whatever `current` the app left on the others;
+  // - else the entries the app marked `current` stand.
+  // The current entry is checked in the menu (its row shows the check and
+  // `aria-current`), and More itself shows as current.
   const mainCurrent = value !== undefined && items.some((item) => item.key === value);
+  const keyed =
+    !mainCurrent && value !== undefined && !!more?.items.some((entry) => isMenuItem(entry) && entry.key === value);
   const moreItems = more?.items.map((entry) => {
     if (!isMenuItem(entry)) return entry;
-    const current = !mainCurrent && (entry.current || (value !== undefined && entry.key === value));
+    const current = mainCurrent ? false : keyed ? entry.key === value : !!entry.current;
     return current === !!entry.current ? entry : { ...entry, current };
   });
   const moreCurrent = !!moreItems?.some((entry) => isMenuItem(entry) && entry.current);
