@@ -2955,3 +2955,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.123.3
 
 - **Studio saves reach RadioGroup, ColorInput and LifecycleZoomControl:** the RadioGroup card knobs (padding, radius, gap, border width, background), the ColorInput surface knobs (background, border colour, radius, paddings, text colour) and the LifecycleZoomControl divider height used to save under a name the stylesheet never read, so the Studio canvas changed and the app didn't. They now save as `--uxm-radio-card-*`, `--uxm-color-input-*` and `--uxm-lifecycle-zoom-divider-height`. Saved configs store knob values, not CSS, so a theme that already set them starts applying them once the app updates — check those components after upgrading.
+
+### New in 4.123.6
+
+- **Tooltip:** the arrow now takes `--uxm-tooltip-background-color`, like the body. It was fixed at `--color-text`, so a tooltip given its own background kept a dark arrow.

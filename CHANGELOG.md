@@ -1,3 +1,15 @@
+# [4.128.0](https://github.com/viax-io/uxm/compare/v4.127.1...v4.128.0) (2026-12-03)
+
+
+### Bug Fixes
+
+* **app-tab-bar:** check one More entry at most ([75492c0](https://github.com/viax-io/uxm/commit/75492c0e3cfa7755f2b2b7b1c518ab37900b8cc2))
+
+
+### Features
+
+* **filter-tabs:** a More menu that marks itself current ([d9a1a88](https://github.com/viax-io/uxm/commit/d9a1a881dbb6d0f9f112a59be518c584e11b202e)), closes [#227](https://github.com/viax-io/uxm/issues/227)
+
 ## [4.127.1](https://github.com/viax-io/uxm/compare/v4.127.0...v4.127.1) (2026-12-03)
 
 
