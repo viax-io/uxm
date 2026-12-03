@@ -32,7 +32,8 @@ export interface UxmAppProps {
   /**
    * Sync the document `<link rel="icon">` to the brand favicon. Off by
    * default so a host that owns its own favicon (e.g. a Next app) isn't
-   * double-driven; the static portal opts in.
+   * double-driven; the static portal opts in. With `embed`, the light/dark
+   * pick follows the host's `<html data-theme>`, not the workbench theme.
    */
   syncFavicon?: boolean;
   /**
@@ -106,7 +107,7 @@ function UxmAppInner({ embed, persistence, syncFavicon, headerActions, account }
       <UxmProvider persistence={persistence}>
         <BrandTokenStyles />
         <BrandFontStyles />
-        {syncFavicon && <FaviconSync />}
+        {syncFavicon && <FaviconSync embed={embed} />}
         {!embed && <ThemeSync />}
         {/* Flex column so the read-only DemoNotice banner takes its own height
             and the h-full shell fills the rest instead of overflowing the
