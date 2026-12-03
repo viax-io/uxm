@@ -1,3 +1,10 @@
+## [4.127.1](https://github.com/viax-io/uxm/compare/v4.127.0...v4.127.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **studio:** follow the host's data-theme for the favicon in embed mode ([db5ce40](https://github.com/viax-io/uxm/commit/db5ce40ba2cd3edff5efc7dec0c1b0749883e88d))
+
 # [4.127.0](https://github.com/viax-io/uxm/compare/v4.126.0...v4.127.0) (2026-12-03)
 
 
