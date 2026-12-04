@@ -90,6 +90,14 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Theme + portal managers** — `UxmThemesManager` / `UxmPortalsManager` (and `…Modal`) in
+  `uxm/studio`: the theme list (use / add / rename / delete / download / import one / export and
+  import all), the portal table (add / rename / assign / remove / export and import the list),
+  optional full backup + Init Config. The host passes a `controller` (`read` + `apply`); every
+  change is a serialisable `UxmConfigOp` applied by `applyUxmConfigOp` from `uxm/themes` (client
+  or Server Action), refused ops throw `UxmConfigOpError` with a `code`. Translated with the
+  studio (`locale`), styled with atoms + tokens only. See quick-recipes §12.
+
 ## Workflow
 
 ### Where the documentation lives

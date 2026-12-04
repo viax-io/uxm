@@ -34,6 +34,23 @@ export type {
   StyleProperty,
 } from './lib/types';
 
+// Theme + portal managers over the realm's UXM config (`@viax.io/uxm/themes`).
+export {
+  UxmPortalsManager,
+  UxmPortalsManagerModal,
+  UxmThemesManager,
+  UxmThemesManagerModal,
+} from './themes-manager';
+export type {
+  UxmConfigManagerBaseProps,
+  UxmManagerModalProps,
+  UxmPortalsManagerModalProps,
+  UxmPortalsManagerProps,
+  UxmThemesController,
+  UxmThemesManagerModalProps,
+  UxmThemesManagerProps,
+} from './themes-manager';
+
 // Persistence contract + adapters + the single CSS generator (R5/R7).
 export {
   createReadOnlyPersistence,

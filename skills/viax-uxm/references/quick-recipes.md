@@ -573,6 +573,35 @@ Persistence: `createHttpPersistence('/api/uxm')` (backend), `createClientPersist
 `StudioPersistence` for save-that-persists. The host owns `data-theme` (light/dark) in `embed`
 mode. See SKILL.md → "Embedding the style editor".
 
+### Theme + portal managers (unreleased)
+
+Don't build a theme list, a portal table or the import/export dialogs by hand: `uxm/studio`
+ships them over the realm's config, and the host only says how to read and apply a change.
+
+```tsx
+import { UxmPortalsManagerModal, UxmThemesManagerModal, type UxmThemesController } from '@viax.io/uxm/studio';
+import { applyUxmConfigOp, type UxmConfigOpResult } from '@viax.io/uxm/themes';
+
+const controller: UxmThemesController = {
+  read: () => repository.read(),
+  apply: async (op) => {                 // or: one Server Action running applyUxmConfigOp on the server
+    let result!: UxmConfigOpResult;
+    await repository.update((doc) => (result = applyUxmConfigOp(doc, op, { newId: () => crypto.randomUUID() })).doc);
+    return result;
+  },
+};
+
+<UxmThemesManagerModal open={open} onClose={close} controller={controller} locale={locale}
+  activeId={themeId} onActivate={setThemeId} onChange={seed} />
+<UxmPortalsManagerModal open={portalsOpen} onClose={closePortals} controller={controller} />
+```
+
+`UxmThemesManager` / `UxmPortalsManager` are the same without the dialog, for a side pane. Ops
+are plain data (`{ type: 'theme.add', name }`, …), so they cross a Server Action; a refused op
+carries a `code` (`theme-name-taken`, …) that the manager translates. They need only `tokens.css`
++ `ui.css` (no `studio.css`). Optional `controller.replaceAll` / `init` add full backup/restore
+and "Init Config"; `lockedPortals` keeps a host's own portal on the list.
+
 ---
 
 ## 13. Row actions (⋮ menu) + bulk bar (2.6.0)

@@ -86,6 +86,15 @@ export type {
   ThemesImport,
 } from './files';
 
+export { UxmConfigOpError, applyUxmConfigOp, isUxmConfigOpError } from './ops';
+export type {
+  UxmConfigOp,
+  UxmConfigOpContext,
+  UxmConfigOpErrorCode,
+  UxmConfigOpResult,
+  UxmConfigOpType,
+} from './ops';
+
 export { brandAsset, scopeUxmCss, themeCss } from './css';
 export type { BrandAssetKind, ThemeCssOptions } from './css';
 
