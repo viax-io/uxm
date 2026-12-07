@@ -138,7 +138,68 @@ function ThemeApplier() {
 // after loading: store.set(resolveTheme(doc, PORTAL_ID) ?? { overrides: {}, brand: {} })
 ```
 
+## Changes as data: `applyUxmConfigOp`
+
+Every change a theme or portal manager makes is a serialisable `UxmConfigOp`
+(`theme.add`, `theme.rename`, `theme.delete`, `theme.import`, `themes.import`, `portal.save`,
+`portal.assign`, `portal.remove`, `portals.import`). One pure function validates and applies it,
+so the same rules hold wherever the host runs it — in the browser, or in a Server Action (which
+can't receive a `doc → doc` function):
+
+```ts
+import { applyUxmConfigOp } from '@viax.io/uxm/themes';
+
+let result!: UxmConfigOpResult;
+await repository.update((doc) => (result = applyUxmConfigOp(doc, op, ctx)).doc);
+// result.themeId — the theme an add/import created or replaced; result.summary — a bulk import's counts
+```
+
+- `ctx.newId` supplies theme ids; `ctx.lockedPortals` lists portals the host keeps on the list
+  (modo lists itself): they are added when an op touches them and can't be removed.
+- A refused op throws `UxmConfigOpError` with a `code` (`theme-name-taken`, `theme-missing`,
+  `portal-locked`, `themes-file-invalid`, …) and nothing is written. Across a Server Action only
+  plain data survives: return `{ code }`, rethrow it on the client, and `isUxmConfigOpError`
+  still recognises it.
+- The op is checked field by field, and so is every file it carries — it is safe to take
+  straight from a browser.
+- An op that changes nothing (deleting a theme already gone) returns the same `doc`, so `update`
+  writes nothing.
+
+## The managers
+
+`@viax.io/uxm/studio` ships the UI over these ops: `UxmThemesManager` and `UxmPortalsManager`,
+each also as a `…Modal`. The host passes a controller and keeps its backend:
+
+```tsx
+import { UxmThemesManagerModal, type UxmThemesController } from '@viax.io/uxm/studio';
+
+const controller: UxmThemesController = {
+  read: () => repository.read(),
+  apply: async (op) => {
+    let result!: UxmConfigOpResult;
+    await repository.update((doc) => (result = applyUxmConfigOp(doc, op, { newId: () => crypto.randomUUID() })).doc);
+    return result;
+  },
+  replaceAll: (doc) => source.write(doc),   // optional: full backup / restore
+  init: () => source.write(emptyDoc),       // optional: "Init Config" for a realm with none
+};
+
+<UxmThemesManagerModal
+  open={open} onClose={close} controller={controller} locale={locale}
+  activeId={activeThemeId} onActivate={switchTheme}
+  onChange={seedStore} onActiveThemeReplaced={(doc) => reapplyActive(doc)}
+/>
+<UxmPortalsManagerModal open={open} onClose={close} controller={controller} lockedPortals={[{ id: MY_ID, name: 'modo' }]} />
+```
+
+With Server Actions, `apply` calls one action that runs `applyUxmConfigOp` on the server and
+returns `{ ok: true, result }` or `{ ok: false, code }`; the client throws `{ code }` for the
+manager to translate. The managers style themselves with the atoms and design tokens only — no
+Tailwind — so a host loading just `tokens.css` + `ui.css` renders them as the studio does. Their
+copy is translated with the rest of the studio (`locale`).
+
 ## Not here
 
 Light/dark switching (each host has its own policy), which theme a browser is editing, caching,
-cross-tab refresh, the asset route that serves `data:` logos as URLs, and the theme-manager UI.
+cross-tab refresh, and the asset route that serves `data:` logos as URLs. The manager UI is in
+`@viax.io/uxm/studio` (above).
