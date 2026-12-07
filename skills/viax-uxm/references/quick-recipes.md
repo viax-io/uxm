@@ -573,7 +573,7 @@ Persistence: `createHttpPersistence('/api/uxm')` (backend), `createClientPersist
 `StudioPersistence` for save-that-persists. The host owns `data-theme` (light/dark) in `embed`
 mode. See SKILL.md → "Embedding the style editor".
 
-### Theme + portal managers (unreleased)
+### Theme + portal managers (4.129.0)
 
 Don't build a theme list, a portal table or the import/export dialogs by hand: `uxm/studio`
 ships them over the realm's config, and the host only says how to read and apply a change.

@@ -1,3 +1,10 @@
+# [4.129.0](https://github.com/viax-io/uxm/compare/v4.128.0...v4.129.0) (2026-12-07)
+
+
+### Features
+
+* **studio:** shared theme and portal managers over the UXM config ([493393c](https://github.com/viax-io/uxm/commit/493393cf7689b9a3b0edf7ca737f5b68f861e6f4))
+
 # [4.128.0](https://github.com/viax-io/uxm/compare/v4.127.1...v4.128.0) (2026-12-03)
 
 

@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (104 BEM-classed React components as of v4.128.0, design tokens, per-component/per-state themable
+  (104 BEM-classed React components as of v4.129.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.128.0** (104 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.129.0** (104 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.128.0 — current API surface (overrides training data)
+## v4.129.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -40,10 +40,6 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 `references/changelog.md`, in the same format; read it whenever a consumer is pinned below the
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
-
-### New in 4.124.0
-
-- **TabsUnderline:** new `overflow="menu"`. The strip fills its container and folds the tabs that don't fit into a "+n more" menu beside the tablist, instead of running past the edge or behind a horizontal scroll. The active tab always stays in the row (taking the last slot when it would fold), a tab picked from the menu comes into the row with focus, and arrow keys move between the tabs in the row. `moreLabel(count)` (default `+n more`) and `moreAriaLabel` (default `More tabs`) set the copy; `aria-label` names the tablist. Default `overflow="none"` is unchanged. In a flex row beside other content give it `flex: 1; min-width: 0`.
 
 ### New in 4.125.0
 
@@ -82,13 +78,7 @@ catalog.
   only current one, even when the app left `current: true` on another; before, both rows showed
   the check. With no key matching, the app's `current` entries stand as before.
 
-### Unreleased
-
-<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
-     PR as the change. At release the pipeline renames this heading to
-     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
-     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
-     the markers, and never append notes under an already-stamped heading. -->
+### New in 4.129.0
 
 - **Theme + portal managers** — `UxmThemesManager` / `UxmPortalsManager` (and `…Modal`) in
   `uxm/studio`: the theme list (use / add / rename / delete / download / import one / export and
@@ -97,6 +87,14 @@ catalog.
   change is a serialisable `UxmConfigOp` applied by `applyUxmConfigOp` from `uxm/themes` (client
   or Server Action), refused ops throw `UxmConfigOpError` with a `code`. Translated with the
   studio (`locale`), styled with atoms + tokens only. See quick-recipes §12.
+
+### Unreleased
+
+<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
+     PR as the change. At release the pipeline renames this heading to
+     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
+     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
+     the markers, and never append notes under an already-stamped heading. -->
 
 ## Workflow
 
