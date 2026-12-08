@@ -119,7 +119,7 @@ The box. Each atom has the same five, under its own prefix (`{id}` is `input-tex
 | `--uxm-{id}-focus-ring-width` | – | `2px` | Focus outline width. |
 | `--uxm-{id}-focus-ring-offset` | – | `2px` | Focus outline offset. `0` sits flush; a negative value draws it inside the border. |
 
-In Studio a bottom width left at 1px, or a bottom colour left at Border, follows the all-sides value: Studio never saves a knob's default. Set the variable in CSS for a 1px bottom under a thicker border. `EditableCell`'s textarea editor and `ColorInput`'s format picker pin these to their defaults, so a saved field theme doesn't reach them.
+In Studio, Bottom Border Width 0 means "same as Border Width" (its default), so Border Width 0 with Bottom 1 saves a 1px line; a field with no bottom edge under a visible border is set in CSS (`--uxm-{id}-border-bottom-width: 0`). A bottom colour left at Border follows Border Color. `EditableCell`'s textarea editor and `ColorInput`'s format picker pin these to their defaults, so a saved field theme doesn't reach them.
 
 ## Design tokens (MODO-configurable)
 

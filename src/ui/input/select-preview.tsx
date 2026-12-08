@@ -29,8 +29,9 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-select-dropdown-border-color': styles.borderColor as string,
     '--uxm-select-dropdown-border-width': styles.borderWidth != null ? `${styles.borderWidth}px` : undefined,
     // The bottom edge falls back to the all-sides width and colour, so it's
-    // projected only once moved off its default (as Card's edges are).
-    '--uxm-select-dropdown-border-bottom-width': styles.borderBottomWidth != null && styles.borderBottomWidth !== 1 ? `${styles.borderBottomWidth}px` : undefined,
+    // projected only once set: a width above 0 (0 is the registry's "same as
+    // Border Width"), a colour off its default.
+    '--uxm-select-dropdown-border-bottom-width': typeof styles.borderBottomWidth === 'number' && styles.borderBottomWidth > 0 ? `${styles.borderBottomWidth}px` : undefined,
     '--uxm-select-dropdown-border-bottom-color': styles.borderBottomColor && styles.borderBottomColor !== 'var(--color-border)' ? (styles.borderBottomColor as string) : undefined,
     '--uxm-select-dropdown-color': styles.color as string,
     '--uxm-select-dropdown-placeholder-color': styles.placeholderColor as string,

@@ -24,8 +24,9 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-input-text-border-color': styles.borderColor as string,
     '--uxm-input-text-border-width': styles.borderWidth != null ? `${styles.borderWidth}px` : undefined,
     // The bottom edge falls back to the all-sides width and colour, so it's
-    // projected only once moved off its default (as Card's edges are).
-    '--uxm-input-text-border-bottom-width': styles.borderBottomWidth != null && styles.borderBottomWidth !== 1 ? `${styles.borderBottomWidth}px` : undefined,
+    // projected only once set: a width above 0 (0 is the registry's "same as
+    // Border Width"), a colour off its default.
+    '--uxm-input-text-border-bottom-width': typeof styles.borderBottomWidth === 'number' && styles.borderBottomWidth > 0 ? `${styles.borderBottomWidth}px` : undefined,
     '--uxm-input-text-border-bottom-color': styles.borderBottomColor && styles.borderBottomColor !== 'var(--color-border)' ? (styles.borderBottomColor as string) : undefined,
     '--uxm-input-text-color': styles.color as string,
     '--uxm-input-text-placeholder-color': styles.placeholderColor as string,

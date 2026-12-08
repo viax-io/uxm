@@ -37,7 +37,10 @@ export const selectDropdownDef: ComponentDef = {
     // Every side; the bottom edge has its own width, which wins over it. A
     // Carbon / Material field is Border Width 0 with a 1px bottom.
     { key: 'borderWidth', label: 'Border Width', control: 'number', defaultValue: 1, min: 0, max: 4, step: 1, unit: 'px' },
-    { key: 'borderBottomWidth', label: 'Bottom Border Width', control: 'number', defaultValue: 1, min: 0, max: 4, step: 1, unit: 'px' },
+    // 0 = same as Border Width (Studio never saves a default, so a 1px default
+    // could not be saved under a 0 border, the headline case). Not projected
+    // or saved at 0; a bottom-less field is set in CSS.
+    { key: 'borderBottomWidth', label: 'Bottom Border Width', control: 'number', defaultValue: 0, min: 0, max: 4, step: 1, unit: 'px' },
     { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 12, min: 4, max: 24, step: 2, unit: 'px' },
     { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 4, max: 20, step: 2, unit: 'px' },
     { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 20, step: 1, unit: 'px' },
