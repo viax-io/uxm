@@ -804,9 +804,10 @@ function OrderDetailPage({ order }: { order: Order }) {
 ## 16. Read-only theme picker (select among UXM Studio's published themes)
 
 A header control letting end users pick which of several UXM Studio-published themes is applied —
-**select only**, no create/rename/clone/import/export/delete (those live in UXM Studio itself).
-For the accompanying `theme-catalog.js` / `theme-store.js` data layer, see the
-`viax-uxm-theming` skill → "The three modes" and its reference implementation §6. (Portal
+**select only**, no create/rename/clone/import/export/delete (those are the theme manager's,
+`UxmThemesManager` in §12, mounted by UXM Studio and modo). For the data layer (`listThemes`,
+`themeConfig`, `resolvedThemeId` from `uxm/themes` + a selection store), see the
+`viax-uxm-theming` skill → "The modes" and its reference implementation §6. (Portal
 generators only: the `{{THEME_PICKER}}` build flag is documented in
 `viax-portal/references/BEM-based-app-generator-MetaPrompt.md` → *"Optional: read-only theme
 picker"* — not needed to build the picker itself.) This recipe covers just the header UI.
