@@ -1,3 +1,15 @@
+# [4.132.0](https://github.com/viax-io/uxm/compare/v4.131.0...v4.132.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **tag:** pickable categorical tokens, matrix keeps type × size ([7e3394f](https://github.com/viax-io/uxm/commit/7e3394f94bb4a89b07e9174825d58ec0d8e25e59))
+
+
+### Features
+
+* **tag:** categorical colours beyond the six status types ([755ecba](https://github.com/viax-io/uxm/commit/755ecba6cac7523d1b2f4dbf9c6a3774337080f7)), closes [#234](https://github.com/viax-io/uxm/issues/234)
+
 # [4.131.0](https://github.com/viax-io/uxm/compare/v4.130.0...v4.131.0) (2026-12-08)
 
 

@@ -102,7 +102,7 @@ Fixed-purpose category colours (not part of the accent ramp).
 | `Composite` | `--color-category-composite` | `#F472B6` | `#F9A8D4` | Composite-type indicator. |
 | `Diagram` | `--color-category-diagram` | `#6366F1` | `#818CF8` | Diagram-type indicator. |
 
-### Categorical (15 tokens, unreleased)
+### Categorical (15 tokens, 4.132.0)
 
 Colours with no status meaning: bg / text / border trios read by `Tag color`. Text on its background is at least 6.8:1 in both modes.
 
