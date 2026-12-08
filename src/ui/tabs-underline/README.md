@@ -68,6 +68,8 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div 
 | `--uxm-tabs-underline-icon-size` | – | `14px` | Icon box dimensions. |
 | `--uxm-tabs-underline-inactive-text` | `--color-text-muted` | – | Inactive tab text colour. |
 | `--uxm-tabs-underline-hover-text` | `--color-text` | – | Hover text colour. |
+| `--uxm-tabs-underline-focus-text` | `--color-text` | – | Keyboard-focus text colour. |
+| `--uxm-tabs-underline-focus-ring` | `--color-accent` | – | Keyboard-focus outline colour. |
 | `--uxm-tabs-underline-active-text` | `--color-text` | – | Active tab text colour. |
 | `--uxm-tabs-underline-bar-color` | `--color-accent-bold` | – | Active underline bar colour. |
 | `--uxm-tabs-underline-bar-height` | – | `2px` | Active underline bar thickness. |
@@ -108,7 +110,8 @@ A long or open-ended set of tabs (a record with many sections, a tab per item) s
 | State / variant | Trigger | Visual |
 |-----------------|---------|--------|
 | Inactive | `value !== option.value` | Muted text. |
-| Hover | `:hover` | Text shifts to `--color-text` (0.15s transition). |
+| Hover | `:hover`, or the `uxm-tabs-underline__tab--state-hover` class | Text shifts to `--uxm-tabs-underline-hover-text` (0.15s transition). The class forces it on a still tab, as Studio's showcase does. |
+| Focus | `:focus-visible`, or the `uxm-tabs-underline__tab--state-focus` class | `--uxm-tabs-underline-focus-text` and a 2px `--uxm-tabs-underline-focus-ring` outline. |
 | Active | `value === option.value` | Accent text + bottom bar (`::after`) overlapping the baseline rule. |
 | Disabled | `option.disabled` | Native `disabled` styling; click no-ops, removed from tab order. |
 | Overflow | `overflow="menu"`, tabs wider than the container | Tabs that don't fit fold into a "+n more" trigger styled as a tab, with a chevron; the active tab stays in the row. |
