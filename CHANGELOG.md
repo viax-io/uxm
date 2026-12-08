@@ -1,3 +1,10 @@
+## [4.132.1](https://github.com/viax-io/uxm/compare/v4.132.0...v4.132.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **data-table:** a nested table takes only its own stackAt ([fd0335c](https://github.com/viax-io/uxm/commit/fd0335c5faa099d5bef27e1b1062c979d39143d6)), closes [#235](https://github.com/viax-io/uxm/issues/235)
+
 # [4.132.0](https://github.com/viax-io/uxm/compare/v4.131.0...v4.132.0) (2026-12-08)
 
 
