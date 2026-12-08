@@ -745,11 +745,12 @@ const groupLabels = (t: PreviewTranslate): Record<ThemeToken['group'], string> =
   accent: t('Accent'),
   highlights: t('Highlights'),
   categories: t('Categories'),
+  categorical: t('Categorical'),
   semantic: t('Semantic'),
 });
 
 const GROUP_ORDER: ThemeToken['group'][] = [
-  'surfaces', 'text', 'borders', 'accent', 'highlights', 'categories', 'semantic',
+  'surfaces', 'text', 'borders', 'accent', 'highlights', 'categories', 'categorical', 'semantic',
 ];
 
 function groupTokens(t: PreviewTranslate): { group: ThemeToken['group']; label: string; tokens: ThemeToken[] }[] {

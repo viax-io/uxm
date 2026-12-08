@@ -93,14 +93,21 @@ Warm / cool secondary accents (e.g. for category groupings) with paired "on-" fo
 | `Highlight Cool` | `--color-highlight-cool` | `#C3BEF7` | `#4D4A7F` | Cool category backdrop. |
 | `On Highlight Cool` | `--color-on-highlight-cool` | `#5B54A0` | `#C3BEF7` | Foreground on `Highlight Cool`. |
 
-### Categories (17 tokens)
+### Categories (2 tokens)
 
-Fixed-purpose category colours (not part of the accent ramp), and the categorical tag colours: bg / text / border trios with no status meaning, read by `Tag color` (unreleased).
+Fixed-purpose category colours (not part of the accent ramp).
 
 | Token | cssVar | Light | Dark | Use for |
 |-------|--------|-------|------|---------|
 | `Composite` | `--color-category-composite` | `#F472B6` | `#F9A8D4` | Composite-type indicator. |
 | `Diagram` | `--color-category-diagram` | `#6366F1` | `#818CF8` | Diagram-type indicator. |
+
+### Categorical (15 tokens, unreleased)
+
+Colours with no status meaning: bg / text / border trios read by `Tag color`. Text on its background is at least 6.8:1 in both modes.
+
+| Token | cssVar | Light | Dark | Use for |
+|-------|--------|-------|------|---------|
 | `Purple Bg` | `--color-purple-bg` | `#FAF5FF` | `#2E1F47` | `Tag color="purple"` background. |
 | `Purple Text` | `--color-purple-text` | `#6B21A8` | `#D8B4FE` | `Tag color="purple"` text. |
 | `Purple Border` | `--color-purple-border` | `#E9D5FF` | `#553A7F` | `Tag color="purple"` border. |

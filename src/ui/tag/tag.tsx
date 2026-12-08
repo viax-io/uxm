@@ -7,7 +7,7 @@ export type TagType = 'accent' | 'success' | 'warning' | 'danger' | 'info' | 'ne
 export type TagColor = 'purple' | 'magenta' | 'teal' | 'cyan' | 'orange';
 export type TagSize = 'small' | 'medium';
 
-export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
+export interface TagProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'color'> {
   children: ReactNode;
   type?: TagType;
   /**

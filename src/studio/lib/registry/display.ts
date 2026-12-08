@@ -217,7 +217,17 @@ export const displayDefs: ComponentDef[] = [
         defaultValue: 'accent',
       },
       {
-        // `color` is a prop of its own: None shows the type's colours.
+        key: 'size',
+        label: 'Size',
+        options: [
+          { value: 'small', label: 'Small' },
+          { value: 'medium', label: 'Medium' },
+        ],
+        defaultValue: 'medium',
+      },
+      {
+        // `color` is a prop of its own: None shows the type's colours. After
+        // `size` so the variant matrix keeps its type × size axes.
         key: 'color',
         label: 'Color',
         options: [
@@ -229,15 +239,6 @@ export const displayDefs: ComponentDef[] = [
           { value: 'orange', label: 'Orange' },
         ],
         defaultValue: 'none',
-      },
-      {
-        key: 'size',
-        label: 'Size',
-        options: [
-          { value: 'small', label: 'Small' },
-          { value: 'medium', label: 'Medium' },
-        ],
-        defaultValue: 'medium',
       },
     ],
   },

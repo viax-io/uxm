@@ -130,21 +130,21 @@ Set only while `color` is; they win over the type's variables.
 | `--color-surface-alt` | Surfaces / Surface Alt | `neutral` background. |
 | `--color-border` | Borders / Border | `neutral` border. |
 | `--color-text-muted` | Text / Text Muted | `neutral` text. |
-| `--color-purple-bg` | Categories / Purple Bg | `color="purple"` background. |
-| `--color-purple-border` | Categories / Purple Border | `color="purple"` border. |
-| `--color-purple-text` | Categories / Purple Text | `color="purple"` text. |
-| `--color-magenta-bg` | Categories / Magenta Bg | `color="magenta"` background. |
-| `--color-magenta-border` | Categories / Magenta Border | `color="magenta"` border. |
-| `--color-magenta-text` | Categories / Magenta Text | `color="magenta"` text. |
-| `--color-teal-bg` | Categories / Teal Bg | `color="teal"` background. |
-| `--color-teal-border` | Categories / Teal Border | `color="teal"` border. |
-| `--color-teal-text` | Categories / Teal Text | `color="teal"` text. |
-| `--color-cyan-bg` | Categories / Cyan Bg | `color="cyan"` background. |
-| `--color-cyan-border` | Categories / Cyan Border | `color="cyan"` border. |
-| `--color-cyan-text` | Categories / Cyan Text | `color="cyan"` text. |
-| `--color-orange-bg` | Categories / Orange Bg | `color="orange"` background. |
-| `--color-orange-border` | Categories / Orange Border | `color="orange"` border. |
-| `--color-orange-text` | Categories / Orange Text | `color="orange"` text. |
+| `--color-purple-bg` | Categorical / Purple Bg | `color="purple"` background. |
+| `--color-purple-border` | Categorical / Purple Border | `color="purple"` border. |
+| `--color-purple-text` | Categorical / Purple Text | `color="purple"` text. |
+| `--color-magenta-bg` | Categorical / Magenta Bg | `color="magenta"` background. |
+| `--color-magenta-border` | Categorical / Magenta Border | `color="magenta"` border. |
+| `--color-magenta-text` | Categorical / Magenta Text | `color="magenta"` text. |
+| `--color-teal-bg` | Categorical / Teal Bg | `color="teal"` background. |
+| `--color-teal-border` | Categorical / Teal Border | `color="teal"` border. |
+| `--color-teal-text` | Categorical / Teal Text | `color="teal"` text. |
+| `--color-cyan-bg` | Categorical / Cyan Bg | `color="cyan"` background. |
+| `--color-cyan-border` | Categorical / Cyan Border | `color="cyan"` border. |
+| `--color-cyan-text` | Categorical / Cyan Text | `color="cyan"` text. |
+| `--color-orange-bg` | Categorical / Orange Bg | `color="orange"` background. |
+| `--color-orange-border` | Categorical / Orange Border | `color="orange"` border. |
+| `--color-orange-text` | Categorical / Orange Text | `color="orange"` text. |
 
 ## States & variants
 
