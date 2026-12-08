@@ -89,19 +89,49 @@
   }
 }
 
+// ── A root's rules reach its OWN cells, never a nested table's ──────────────
+// Every rule keyed off the root's stack mode or a root modifier walks down to
+// its cells with child combinators: root > table (or root > scroller > table)
+// > tbody > row > cell. A descendant selector matched through ANY ancestor
+// root, so a `stackAt={false}` table nested in a cell of a default DataTable
+// took the outer table's 480 rules, measured against its own width, and
+// stacked anyway.
+//
+// Each structural step sits in its own `:where()`, so a rule counts exactly
+// what its descendant form did: the root's classes and the target's. The
+// stacked rules win their contests on specificity and source order (see the
+// card-mode note), and this keeps every one of them as it was.
+//
+// `own-table()` matches the table by both paths, since the scroller is
+// rendered only while the table scrolls. One `:is()` rather than a selector
+// list: `:is()` counts its most specific alternative, and both count exactly
+// the root's classes and the table's, so the specificity is unchanged while
+// every rule is written once instead of twice.
+@function own-table($root, $table: ':where(.uxm-data-table__table)') {
+  @return ':is(#{$root} > #{$table}, #{$root} > :where(.uxm-data-table__scroller) > #{$table})';
+}
+// From the table to a body row, a body cell, a header cell.
+$body-row: '> :where(tbody) >';
+$body-cell: '> :where(tbody) > :where(.uxm-data-table__row) >';
+$head-cell: '> :where(.uxm-data-table__head) > :where(tr) >';
+
 /* The same clip for the tables that stay tables BELOW 481px: `stackAt={false}`
    at every width, `stackAt={320}` down to 321px. The gate's intent is "while
    this is a table", and these are. */
-.uxm-data-table--stack-off .uxm-data-table__table--fixed .uxm-data-table__td:not(.uxm-data-table__td--actions),
-.uxm-data-table--stack-off .uxm-data-table__table--fixed .uxm-data-table__th:not(.uxm-data-table__th--actions) {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-@container (min-width: 321px) {
-  .uxm-data-table--stack-320 .uxm-data-table__table--fixed .uxm-data-table__td:not(.uxm-data-table__td--actions),
-  .uxm-data-table--stack-320 .uxm-data-table__table--fixed .uxm-data-table__th:not(.uxm-data-table__th--actions) {
+#{own-table('.uxm-data-table--stack-off', '.uxm-data-table__table--fixed')} {
+  #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions),
+  #{$head-cell} .uxm-data-table__th:not(.uxm-data-table__th--actions) {
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+@container (min-width: 321px) {
+  #{own-table('.uxm-data-table--stack-320', '.uxm-data-table__table--fixed')} {
+    #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions),
+    #{$head-cell} .uxm-data-table__th:not(.uxm-data-table__th--actions) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 }
 
@@ -247,16 +277,13 @@
 .uxm-data-table__row--active > :first-child {
   box-shadow: inset 3px 0 0 0 var(--uxm-data-table-row-active-rail, var(--color-accent-bold));
 }
-// The three stacked-mode mixins below take `$self`: the root selector a copy of
-// their rules belongs to. `$default-stack` for the 480 path; the stack class
+// The stacked-mode mixins below take `$self`: the root selector a copy of their
+// rules belongs to. `$default-stack` for the 480 path; the stack class
 // (`--stack-640` …) for an opt-in copy.
 //
-// Two prefixes, not one, and the difference is the whole reason they are
-// parameterised. A rule keyed off a ROOT modifier (`--compact`,
-// `--scrolled-start`) has to be COMPOUND with `$self` — those modifiers sit on
-// the same element as the stack class, so a descendant selector can never match
-// and the rule is dead. Everything else is a descendant of the root, written
-// with the prefix this returns.
+// A rule keyed off a ROOT modifier (`--compact`, `--scrolled-start`) is
+// COMPOUND with `$self` — those modifiers sit on the same element as the stack
+// class. Everything walks down from the root with `own-table()` (above).
 // Below the 480 default: `stackAt={false}` never stacks, `stackAt={320}` stacks
 // only from 320px down (its own copy at the end of the file). The 480 path
 // leaves both out by selector, wrapped in `:where()` so it adds NO specificity:
@@ -267,18 +294,7 @@
 // `uxm-data-table` container, and off / 320 dropped the name. That made the
 // default stacking depend on the name, so any host that named the root
 // container (to query it from app CSS) silently switched stacking off.
-//
-// One limit: a descendant selector matches through ANY ancestor root, so a
-// `stackAt={false}` table nested in a cell of a default DataTable still takes
-// the 480 rules, measured against its own width.
 $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm-data-table--stack-320))';
-
-@function stack-descendant($self) {
-  @if $self == '' {
-    @return '';
-  }
-  @return $self + ' ';
-}
 
 /* Stacked, the row IS the card, so the rail belongs on it. Left on the first
    cell it marks one field and sits over its text, which reads as a highlight on
@@ -287,15 +303,14 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
    This has to come AFTER the base rail rule: both selectors are (0,1,0), so
    source order decides, and declared earlier it simply lost — which is how the
    first attempt ended up drawing BOTH rails at once. */
-@mixin stacked-active-rail($self: '') {
-  // Descendants only — the rail keys off no root modifier. See stack-descendant().
-  $d: stack-descendant($self);
-
-  #{$d}.uxm-data-table__row--active > :first-child {
-    box-shadow: none;
-  }
-  #{$d}.uxm-data-table__row--active {
-    box-shadow: inset 3px 0 0 0 var(--uxm-data-table-row-active-rail, var(--color-accent-bold));
+@mixin stacked-active-rail($self) {
+  #{own-table($self)} {
+    #{$body-row} .uxm-data-table__row--active > :first-child {
+      box-shadow: none;
+    }
+    #{$body-row} .uxm-data-table__row--active {
+      box-shadow: inset 3px 0 0 0 var(--uxm-data-table-row-active-rail, var(--color-accent-bold));
+    }
   }
 }
 @container (max-width: 480px) { @include stacked-active-rail($default-stack); }
@@ -647,36 +662,41 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 
 /* Stacked mode has no horizontal axis, so nothing here applies: the scroller
    stops scrolling, pinned cells un-pin, and the arrows would point at nothing. */
-@mixin stacked-no-scroll($self: '') {
-  // `$self` compounds the `--scrolled-*` shadows; `$d` prefixes the rest.
-  // See stack-descendant().
-  $d: stack-descendant($self);
-
-  #{$d}.uxm-data-table__scroller { overflow-x: visible; }
+@mixin stacked-no-scroll($self) {
+  // The scroller and the arrows are the root's own children.
+  #{$self} > .uxm-data-table__scroller { overflow-x: visible; }
+  #{own-table($self)} {
+    #{$head-cell} .uxm-data-table__th--sticky-start,
+    #{$body-cell} .uxm-data-table__td--sticky-start,
+    #{$head-cell} .uxm-data-table__th--sticky-end,
+    #{$body-cell} .uxm-data-table__td--sticky-end {
+      position: static;
+    }
+    /* Nothing is pinned down here (`position: static` above), so the row's own
+       outline draws the whole ring and the continuation bars would be three
+       stray lines inside the card. Same (0,3,0) shape as the rule they reset,
+       for the reason given below. */
+    #{$body-row} .uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-start,
+    #{$body-row} .uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-end {
+      background-image: none;
+    }
+  }
   /* The `--scrolled-*` shadow selectors are (0,2,0); a bare class reset here is
      (0,1,0) and loses, so the shadows survived into the stacked cards. Match
      their shape rather than reaching for !important. */
-  #{$d}.uxm-data-table__th--sticky-start,
-  #{$d}.uxm-data-table__td--sticky-start,
-  #{$d}.uxm-data-table__th--sticky-end,
-  #{$d}.uxm-data-table__td--sticky-end {
-    position: static;
+  #{own-table('#{$self}.uxm-data-table--scrolled-start')} {
+    #{$head-cell} .uxm-data-table__th--sticky-start,
+    #{$body-cell} .uxm-data-table__td--sticky-start {
+      box-shadow: none;
+    }
   }
-  #{$self}.uxm-data-table--scrolled-start .uxm-data-table__th--sticky-start,
-  #{$self}.uxm-data-table--scrolled-start .uxm-data-table__td--sticky-start,
-  #{$self}.uxm-data-table--scrolled-end .uxm-data-table__th--sticky-end,
-  #{$self}.uxm-data-table--scrolled-end .uxm-data-table__td--sticky-end {
-    box-shadow: none;
+  #{own-table('#{$self}.uxm-data-table--scrolled-end')} {
+    #{$head-cell} .uxm-data-table__th--sticky-end,
+    #{$body-cell} .uxm-data-table__td--sticky-end {
+      box-shadow: none;
+    }
   }
-  /* Nothing is pinned down here (`position: static` above), so the row's own
-     outline draws the whole ring and the continuation bars would be three
-     stray lines inside the card. Same (0,3,0) shape as the rule they reset,
-     for the reason given at the top of this block. */
-  #{$d}.uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-start,
-  #{$d}.uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-end {
-    background-image: none;
-  }
-  #{$d}.uxm-data-table__scroll-arrow { display: none; }
+  #{$self} > .uxm-data-table__scroll-arrow { display: none; }
 }
 @container (max-width: 480px) { @include stacked-no-scroll($default-stack); }
 
@@ -702,15 +722,14 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
    This is a container query (not a media query) so the same table
    behaves correctly whether it's full-bleed in a 1440px page or
    stuffed into a 320px side-panel — its own width drives the layout. */
-@mixin stacked-cards($self: '') {
-  // `$self` compounds the density modifiers; `$d` prefixes the rest.
-  // See stack-descendant().
-  $d: stack-descendant($self);
-
-  #{$d}.uxm-data-table__head {
-    /* The header row carries no information once each cell labels itself
-       — hide it rather than reflow it as another card. */
-    display: none;
+@mixin stacked-cards($self) {
+  // `$self` compounds the density modifiers. See own-table().
+  #{own-table($self)} {
+    > .uxm-data-table__head {
+      /* The header row carries no information once each cell labels itself
+         — hide it rather than reflow it as another card. */
+      display: none;
+    }
   }
   /* `tbody` is in this list for a reason that is invisible until it is missing.
      It carries no class, so it kept its default `table-row-group` while the
@@ -726,60 +745,77 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
      forcing ITS tbody to block and collapsing their layout to a sliver, with
      nothing in their own CSS to explain it. A tbody is always a direct child
      of its table, so `>` covers this table exactly and stops there. */
-  #{$d}.uxm-data-table__table,
-  #{$d}.uxm-data-table__table > tbody,
-  #{$d}.uxm-data-table__row,
-  #{$d}.uxm-data-table__td {
-    display: block;
-    width: 100%;
+  #{own-table($self, '.uxm-data-table__table')} {
+    &,
+    > tbody {
+      display: block;
+      width: 100%;
+    }
   }
-  #{$d}.uxm-data-table__row {
-    border-bottom: 1px solid var(--uxm-data-table-border-color, var(--color-border));
-    padding: 8px var(--uxm-data-table-cell-padding-x, 12px);
+  #{own-table($self)} {
+    #{$body-row} .uxm-data-table__row,
+    #{$body-cell} .uxm-data-table__td {
+      display: block;
+      width: 100%;
+    }
+    #{$body-row} .uxm-data-table__row {
+      border-bottom: 1px solid var(--uxm-data-table-border-color, var(--color-border));
+      padding: 8px var(--uxm-data-table-cell-padding-x, 12px);
+    }
+    #{$body-row} .uxm-data-table__row:last-child {
+      border-bottom: none;
+    }
   }
-  #{$d}.uxm-data-table__row:last-child {
-    border-bottom: none;
+  #{own-table($self)} {
+    #{$body-cell} .uxm-data-table__td {
+      /* Reset table-cell defaults that don't apply once we're block. */
+      padding: 4px 0;
+      height: auto;
+      border-bottom: none;
+      text-align: left;
+    }
   }
-  #{$d}.uxm-data-table__td {
-    /* Reset table-cell defaults that don't apply once we're block. */
-    padding: 4px 0;
-    height: auto;
-    border-bottom: none;
-    text-align: left;
-  }
-  #{$d}.uxm-data-table__td::before {
-    /* The column header, surfaced from `data-label`. Cells whose header
-       wasn't a string don't get a label — `attr()` falls through to an
-       empty string and the pseudo-element collapses. */
-    content: attr(data-label);
-    display: block;
-    font-size: calc(11px * var(--type-scale, 1));
-    font-weight: var(--font-weight-strong, 600);
-    color: var(--uxm-data-table-header-text, var(--color-text-muted));
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 2px;
+  #{own-table($self)} {
+    #{$body-cell} .uxm-data-table__td::before {
+      /* The column header, surfaced from `data-label`. Cells whose header
+         wasn't a string don't get a label — `attr()` falls through to an
+         empty string and the pseudo-element collapses. */
+      content: attr(data-label);
+      display: block;
+      font-size: calc(11px * var(--type-scale, 1));
+      font-weight: var(--font-weight-strong, 600);
+      color: var(--uxm-data-table-header-text, var(--color-text-muted));
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
   }
   /* Right/center alignment loses meaning in single-column card-list mode. */
-  #{$d}.uxm-data-table__td--right,
-  #{$d}.uxm-data-table__td--center {
-    text-align: left;
+  #{own-table($self)} {
+    #{$body-cell} .uxm-data-table__td--right,
+    #{$body-cell} .uxm-data-table__td--center {
+      text-align: left;
+    }
   }
   /* Density presets are (0,2,0) — `.uxm-data-table--compact .uxm-data-table__td`
      — so they beat the (0,1,0) reset above NO MATTER where this block sits.
      Moving the block fixed default density and left these two exactly as
      broken as before: compact cards kept 6px 12px, relaxed 16px 12px, stacking
      cell padding on top of the row's own. Match their shape to beat them. */
-  #{$self}.uxm-data-table--compact .uxm-data-table__td,
-  #{$self}.uxm-data-table--relaxed .uxm-data-table__td {
-    padding: 4px 0;
+  #{own-table('#{$self}.uxm-data-table--compact')},
+  #{own-table('#{$self}.uxm-data-table--relaxed')} {
+    #{$body-cell} .uxm-data-table__td {
+      padding: 4px 0;
+    }
   }
   /* The actions cell takes the stacked reset like any other cell — its
      table-mode `width: 1%` made it a 28px sliver in a card — but keeps its
      trailing alignment, so the kebab stays at the card's trailing edge rather
      than jumping to the left margin under the first value. */
-  #{$d}.uxm-data-table__td--actions {
-    text-align: end;
+  #{own-table($self)} {
+    #{$body-cell} .uxm-data-table__td--actions {
+      text-align: end;
+    }
   }
 }
 
@@ -809,75 +845,73 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
    actions last whatever order the columns are declared in. Flex also gives the
    footer somewhere to sit: `margin-top: auto` is not it (the card is
    content-height), the divider is. */
-@mixin stacked-role-cards($self: '') {
-  $d: stack-descendant($self);
-  $root: '.uxm-data-table--stacked-roles';
-  @if $self != '' {
-    $root: $self + '.uxm-data-table--stacked-roles';
-  }
+@mixin stacked-role-cards($self) {
+  $root: own-table($self + '.uxm-data-table--stacked-roles');
 
-  #{$root} .uxm-data-table__row {
-    display: flex;
-    flex-direction: column;
-    gap: var(--uxm-data-table-stacked-gap, 2px);
-    padding: var(--uxm-data-table-stacked-card-padding, 12px)
-      var(--uxm-data-table-cell-padding-x, 12px);
-  }
-  /* Declared order is grid order; card order is title → fields → actions. */
-  #{$root} .uxm-data-table__td--stacked-title { order: -1; }
-  #{$root} .uxm-data-table__td--stacked-actions { order: 1; }
+  #{$root} {
+    #{$body-row} .uxm-data-table__row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--uxm-data-table-stacked-gap, 2px);
+      padding: var(--uxm-data-table-stacked-card-padding, 12px)
+        var(--uxm-data-table-cell-padding-x, 12px);
+    }
+    /* Declared order is grid order; card order is title → fields → actions. */
+    #{$body-cell} .uxm-data-table__td--stacked-title { order: -1; }
+    #{$body-cell} .uxm-data-table__td--stacked-actions { order: 1; }
 
-  #{$root} .uxm-data-table__td--stacked-title {
-    font-size: var(--uxm-data-table-stacked-title-font-size, calc(15px * var(--type-scale, 1)));
-    font-weight: var(--uxm-data-table-stacked-title-font-weight, var(--font-weight-strong, 600));
-    color: var(--uxm-data-table-stacked-title-color, var(--color-text));
-    /* The title IS the card's name; a label above it repeats the obvious. */
-  }
-  #{$root} .uxm-data-table__td--stacked-title::before { content: none; }
+    #{$body-cell} .uxm-data-table__td--stacked-title {
+      font-size: var(--uxm-data-table-stacked-title-font-size, calc(15px * var(--type-scale, 1)));
+      font-weight: var(--uxm-data-table-stacked-title-font-weight, var(--font-weight-strong, 600));
+      color: var(--uxm-data-table-stacked-title-color, var(--color-text));
+      /* The title IS the card's name; a label above it repeats the obvious. */
+    }
+    #{$body-cell} .uxm-data-table__td--stacked-title::before { content: none; }
 
-  /* `hidden` stays in the DOM for table mode and leaves the card. */
-  #{$root} .uxm-data-table__td--stacked-hidden { display: none; }
+    /* `hidden` stays in the DOM for table mode and leaves the card. */
+    #{$body-cell} .uxm-data-table__td--stacked-hidden { display: none; }
 
-  /* The label now lives in a `dt`, so the decorative pseudo would say it
-     twice. */
-  #{$root} .uxm-data-table__td--stacked-field::before { content: none; }
-  #{$root} .uxm-data-table__field-term {
-    display: block;
-    font-size: var(--uxm-data-table-stacked-label-font-size, calc(11px * var(--type-scale, 1)));
-    font-weight: var(--uxm-data-table-stacked-label-font-weight, var(--font-weight-strong, 600));
-    color: var(--uxm-data-table-stacked-label-color, var(--color-text-muted));
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 2px;
-  }
+    /* The label now lives in a `dt`, so the decorative pseudo would say it
+       twice. */
+    #{$body-cell} .uxm-data-table__td--stacked-field::before { content: none; }
+    #{$body-cell} :where(.uxm-data-table__td) > :where(.uxm-data-table__field) > .uxm-data-table__field-term {
+      display: block;
+      font-size: var(--uxm-data-table-stacked-label-font-size, calc(11px * var(--type-scale, 1)));
+      font-weight: var(--uxm-data-table-stacked-label-font-weight, var(--font-weight-strong, 600));
+      color: var(--uxm-data-table-stacked-label-color, var(--color-text-muted));
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
 
-  /* The footer: a divider, then the actions, trailing-aligned.
-     `:empty` first — `rowActions` renders its cell whether or not the row has
-     any actions (`{actions.length > 0 && …}` yields `false`, so the td really
-     is empty), and without this a row with no actions draws a divider above an
-     empty padded strip. Neither padding nor a flex item's margin collapses on
-     its own. */
-  #{$root} .uxm-data-table__td--stacked-actions:empty {
-    display: none;
-  }
-  /* One divider per footer, not one per cell. A column with
-     `stackedRole: 'actions'` AND `rowActions` puts two cells down there; both
-     carry `order: 1`, so within that order they lay out in DOM order and the
-     general-sibling combinator takes the divider off every one after the
-     first. */
-  #{$root} .uxm-data-table__td--stacked-actions ~ .uxm-data-table__td--stacked-actions {
-    margin-top: 0;
-    padding-top: 0;
-    border-top: none;
-  }
-  /* A footer of controls, not a labelled field — the `data-label` pseudo would
-     put "Actions" above the kebab, which names the obvious. */
-  #{$root} .uxm-data-table__td--stacked-actions::before { content: none; }
-  #{$root} .uxm-data-table__td--stacked-actions {
-    margin-top: var(--uxm-data-table-stacked-footer-gap, 8px);
-    padding-top: var(--uxm-data-table-stacked-footer-gap, 8px);
-    border-top: 1px solid var(--uxm-data-table-border-color, var(--color-border));
-    text-align: end;
+    /* The footer: a divider, then the actions, trailing-aligned.
+       `:empty` first — `rowActions` renders its cell whether or not the row has
+       any actions (`{actions.length > 0 && …}` yields `false`, so the td really
+       is empty), and without this a row with no actions draws a divider above an
+       empty padded strip. Neither padding nor a flex item's margin collapses on
+       its own. */
+    #{$body-cell} .uxm-data-table__td--stacked-actions:empty {
+      display: none;
+    }
+    /* One divider per footer, not one per cell. A column with
+       `stackedRole: 'actions'` AND `rowActions` puts two cells down there; both
+       carry `order: 1`, so within that order they lay out in DOM order and the
+       general-sibling combinator takes the divider off every one after the
+       first. */
+    #{$body-cell} .uxm-data-table__td--stacked-actions ~ .uxm-data-table__td--stacked-actions {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    /* A footer of controls, not a labelled field — the `data-label` pseudo would
+       put "Actions" above the kebab, which names the obvious. */
+    #{$body-cell} .uxm-data-table__td--stacked-actions::before { content: none; }
+    #{$body-cell} .uxm-data-table__td--stacked-actions {
+      margin-top: var(--uxm-data-table-stacked-footer-gap, 8px);
+      padding-top: var(--uxm-data-table-stacked-footer-gap, 8px);
+      border-top: 1px solid var(--uxm-data-table-border-color, var(--color-border));
+      text-align: end;
+    }
   }
 }
 
@@ -902,7 +936,7 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
    match. The first version of this did nest, and shipped four selectors that
    could not fire — the density rules only appeared to work because
    `.stack-N .__td` happens to tie `.--compact .__td` and win on source order.
-   `$self` is compounded onto those and used as a descendant prefix elsewhere.
+   `$self` is compounded onto those, and `own-table()` walks down from it elsewhere.
 
    Note what this does NOT claim: that every contest resolves as it does at 480.
    Two do not, and both are the opt-in path behaving BETTER. The arrow's
@@ -933,10 +967,12 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
        stacked at a wider threshold has to opt back out.
 
        (0,4,0) against the gate's (0,3,0), so it wins wherever both apply. */
-    #{$self} .uxm-data-table__table--fixed .uxm-data-table__td:not(.uxm-data-table__td--actions),
-    #{$self} .uxm-data-table__table--fixed .uxm-data-table__th:not(.uxm-data-table__th--actions) {
-      overflow: visible;
-      text-overflow: clip;
+    #{own-table($self, '.uxm-data-table__table--fixed')} {
+      #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions),
+      #{$head-cell} .uxm-data-table__th:not(.uxm-data-table__th--actions) {
+        overflow: visible;
+        text-overflow: clip;
+      }
     }
   }
 }
