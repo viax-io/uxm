@@ -2967,3 +2967,10 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.125.0
 
 - **Loader** — new `--uxm-loader-speed` (default `800ms`) sets the animation pace of all three variants: the spinner's turn, with the dots' (×1.6) and bar's (×2) cycles scaling from it.
+
+### New in 4.126.0
+
+- **AppTabBar** (new) — a phone app's bottom navigation: a `nav` of three to five destinations, icon over label, the current one (`value`) marked by a pill behind its icon or, with `indicator="line"`, a line along the top. Links through `linkAs` with `aria-current="page"`, or buttons with `onSelect`; a `count` badge on the icon is read with the label. `more={{ items: MenuEntry[] }}` adds a More item opening the shipped `Menu` upward. Pads its foot by the phone's safe-area inset.
+- **PageShell** — new `bottomBar` slot (the shell's last row, under the scrolling content, so nothing hides under it) and `bottomBarAt` (`640 | 768 | 960 | 1024`: show it only at or below that width, by CSS, so the first paint is right).
+- **AppTopBar** — new `hideSearchAt` (same values): hides the `search` slot at or below that width. The phone recipe: `AppTopBar hideSearchAt={640}` + `PageShell bottomBar={<AppTabBar … />} bottomBarAt={640}`, the same nav in both.
+- **Icons** — new `home` and `ellipsis-horizontal` glyphs.

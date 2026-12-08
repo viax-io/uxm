@@ -1,3 +1,10 @@
+# [4.130.0](https://github.com/viax-io/uxm/compare/v4.129.1...v4.130.0) (2026-12-08)
+
+
+### Features
+
+* **card:** a border width for every side, on Card and TableCard ([cd9140e](https://github.com/viax-io/uxm/commit/cd9140e8abb649eefab0ee0942aa0b100ee2a964)), closes [#236](https://github.com/viax-io/uxm/issues/236)
+
 ## [4.129.1](https://github.com/viax-io/uxm/compare/v4.129.0...v4.129.1) (2026-12-08)
 
 
