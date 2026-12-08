@@ -3023,3 +3023,13 @@ reached the published library; now shipped in 2.8.0.
   `borderWidth`, default `1px`) sets all four sides; `--uxm-card-border-top-width` /
   `-bottom-width` still win over it. `--uxm-table-card-border-width` does the same for
   `TableCard`. `0` gives a borderless tile without painting the border transparent.
+
+### New in 4.131.0
+
+- **Box knobs for fields, buttons and tables** — `TextInput`, `Textarea` and `Select` take
+  `--uxm-{id}-border-width` plus a bottom edge of their own (`-border-bottom-width`,
+  `-border-bottom-color`), so a fill-with-a-line field (Carbon, Material) is `border-width: 0`
+  with a 1px bottom. They and every button take `-focus-ring-width` / `-focus-ring-offset`
+  (2px / 2px; a negative offset draws the ring inside). `DataTable` takes
+  `--uxm-data-table-row-height` for fixed rows. All unset by default, so nothing changes until a
+  theme sets them.

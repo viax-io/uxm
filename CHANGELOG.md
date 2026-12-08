@@ -1,3 +1,15 @@
+# [4.135.0](https://github.com/viax-io/uxm/compare/v4.134.0...v4.135.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **studio:** leave pages without data-theme alone, keep focus in the dark-value picker ([4723da2](https://github.com/viax-io/uxm/commit/4723da2c69b7962b5a2e4233699ecd67724765b4)), closes [#232](https://github.com/viax-io/uxm/issues/232)
+
+
+### Features
+
+* **tokens:** let a colour knob hold its own dark value with light-dark() ([4801f5f](https://github.com/viax-io/uxm/commit/4801f5f980eb58cc589141a9756708c150f0df17)), closes [#232](https://github.com/viax-io/uxm/issues/232)
+
 # [4.134.0](https://github.com/viax-io/uxm/compare/v4.133.0...v4.134.0) (2026-12-08)
 
 

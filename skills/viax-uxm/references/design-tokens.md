@@ -408,7 +408,7 @@ yourself (`background: var(--color-surface); color: var(--color-text)`).
 - A knob saved as a literal colour (`#FFFFFF`) is the same in every panel; only token-valued
   knobs follow it. Studio flags such a value under the colour picker and offers the nearest
   token (4.115.0).
-- **A colour with its own dark value** (unreleased). Where no token fits, a colour knob can hold
+- **A colour with its own dark value** (4.135.0). Where no token fits, a colour knob can hold
   `light-dark(<light>, <dark>)`, e.g. `light-dark(#ffd7d9, #a2191f)`: the theme file keeps one
   value per knob and the browser picks the half. Studio's colour control has "Add a dark value",
   which shows a second (dark) row under the knob; either half may be None (`transparent`, e.g. a
