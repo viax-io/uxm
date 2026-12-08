@@ -95,6 +95,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- `Tag` takes `color` (`TagColor`: `purple` / `magenta` / `teal` / `cyan` / `orange`) for labels with no status meaning, e.g. a design system's tag palette beyond the six types. It paints over `type`, from 15 new `--color-<c>-bg/-text/-border` tokens (light and dark), with `--uxm-tag-<c>-bg/-border/-text` knobs; Studio shows them under a Color variant.
+
 ## Workflow
 
 ### Where the documentation lives

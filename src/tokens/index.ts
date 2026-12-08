@@ -4,7 +4,7 @@ export interface ThemeToken {
   cssVar: string;
   hex: string;
   darkHex: string;
-  group: 'surfaces' | 'text' | 'borders' | 'accent' | 'highlights' | 'categories' | 'semantic';
+  group: 'surfaces' | 'text' | 'borders' | 'accent' | 'highlights' | 'categories' | 'categorical' | 'semantic';
   /**
    * Promoted into Brand Settings' Identity section as a top-level brand knob
    * (the full token list stays the expert layer). Curated HERE, in the
@@ -47,6 +47,23 @@ export const themeTokens: ThemeToken[] = [
   // ── Category markers ──
   { name: 'Composite', variable: 'var(--color-category-composite)', cssVar: '--color-category-composite', hex: '#F472B6', darkHex: '#F9A8D4', group: 'categories' },
   { name: 'Diagram', variable: 'var(--color-category-diagram)', cssVar: '--color-category-diagram', hex: '#6366F1', darkHex: '#818CF8', group: 'categories' },
+
+  // ── Categorical ── (`<Tag color>`: colours with no status meaning)
+  { name: 'Purple Bg', variable: 'var(--color-purple-bg)', cssVar: '--color-purple-bg', hex: '#FAF5FF', darkHex: '#2E1F47', group: 'categorical' },
+  { name: 'Purple Text', variable: 'var(--color-purple-text)', cssVar: '--color-purple-text', hex: '#6B21A8', darkHex: '#D8B4FE', group: 'categorical' },
+  { name: 'Purple Border', variable: 'var(--color-purple-border)', cssVar: '--color-purple-border', hex: '#E9D5FF', darkHex: '#553A7F', group: 'categorical' },
+  { name: 'Magenta Bg', variable: 'var(--color-magenta-bg)', cssVar: '--color-magenta-bg', hex: '#FDF4FF', darkHex: '#3D1A42', group: 'categorical' },
+  { name: 'Magenta Text', variable: 'var(--color-magenta-text)', cssVar: '--color-magenta-text', hex: '#86198F', darkHex: '#F0ABFC', group: 'categorical' },
+  { name: 'Magenta Border', variable: 'var(--color-magenta-border)', cssVar: '--color-magenta-border', hex: '#F5D0FE', darkHex: '#6B3473', group: 'categorical' },
+  { name: 'Teal Bg', variable: 'var(--color-teal-bg)', cssVar: '--color-teal-bg', hex: '#F0FDFA', darkHex: '#133A37', group: 'categorical' },
+  { name: 'Teal Text', variable: 'var(--color-teal-text)', cssVar: '--color-teal-text', hex: '#115E59', darkHex: '#5EEAD4', group: 'categorical' },
+  { name: 'Teal Border', variable: 'var(--color-teal-border)', cssVar: '--color-teal-border', hex: '#99F6E4', darkHex: '#245F59', group: 'categorical' },
+  { name: 'Cyan Bg', variable: 'var(--color-cyan-bg)', cssVar: '--color-cyan-bg', hex: '#ECFEFF', darkHex: '#133744', group: 'categorical' },
+  { name: 'Cyan Text', variable: 'var(--color-cyan-text)', cssVar: '--color-cyan-text', hex: '#155E75', darkHex: '#67E8F9', group: 'categorical' },
+  { name: 'Cyan Border', variable: 'var(--color-cyan-border)', cssVar: '--color-cyan-border', hex: '#A5F3FC', darkHex: '#22596B', group: 'categorical' },
+  { name: 'Orange Bg', variable: 'var(--color-orange-bg)', cssVar: '--color-orange-bg', hex: '#FFF7ED', darkHex: '#3D2618', group: 'categorical' },
+  { name: 'Orange Text', variable: 'var(--color-orange-text)', cssVar: '--color-orange-text', hex: '#9A3412', darkHex: '#FDBA74', group: 'categorical' },
+  { name: 'Orange Border', variable: 'var(--color-orange-border)', cssVar: '--color-orange-border', hex: '#FED7AA', darkHex: '#6B4128', group: 'categorical' },
 
   // ── Semantic ──
   { name: 'Success Bg', variable: 'var(--color-success-bg)', cssVar: '--color-success-bg', hex: '#F0FDF4', darkHex: '#1A3924', group: 'semantic' },
