@@ -246,7 +246,7 @@ export const displayDefs: ComponentDef[] = [
     id: 'card',
     name: 'Card',
     category: 'Display',
-    description: 'Content surface with border and optional shadow. An optional vertical gap spaces its direct children; content layout is composed inside with Stack/Cluster.',
+    description: 'Content surface with border and optional shadow (a whole box-shadow, or a base shadow on every card). An optional vertical gap spaces its direct children; content layout is composed inside with Stack/Cluster.',
     styleProperties: [
       { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'colors' },
       { key: 'background', label: 'Background Image or Gradient', control: 'text', defaultValue: '', section: 'colors' },
@@ -268,9 +268,14 @@ export const displayDefs: ComponentDef[] = [
       // The token, not its light value: the stylesheet's default follows the
       // theme (.12 light, .30 dark) and the preview projects this inline, so
       // a literal here showed the light shadow on a dark canvas.
-      { key: 'shadowColor', label: 'Color', control: 'color', defaultValue: 'var(--shadow-card-color)', section: 'shadow' },
-      { key: 'shadowBlur', label: 'Blur', control: 'slider', defaultValue: 20, min: 0, max: 48, step: 1, unit: 'px', section: 'shadow' },
-      { key: 'shadowOffsetY', label: 'Offset Y', control: 'slider', defaultValue: 6, min: 0, max: 24, step: 1, unit: 'px', section: 'shadow' },
+      { key: 'shadowColor', label: 'Color', control: 'color', defaultValue: 'var(--shadow-card-color)', section: 'shadow', showWhen: { elevation: 'raised' } },
+      { key: 'shadowBlur', label: 'Blur', control: 'slider', defaultValue: 20, min: 0, max: 48, step: 1, unit: 'px', section: 'shadow', showWhen: { elevation: 'raised' } },
+      { key: 'shadowOffsetY', label: 'Offset Y', control: 'slider', defaultValue: 6, min: 0, max: 24, step: 1, unit: 'px', section: 'shadow', showWhen: { elevation: 'raised' } },
+      // A whole `box-shadow` (layers, X offset, spread, inset), winning over
+      // the three parts above when set. Empty = the parts paint.
+      { key: 'shadow', label: 'Box Shadow', control: 'text', defaultValue: '', section: 'shadow', showWhen: { elevation: 'raised' } },
+      // On every card, `shadow` prop or not; the raised shadow replaces it.
+      { key: 'baseShadow', label: 'Base Shadow', control: 'text', defaultValue: '', section: 'shadow', showWhen: { elevation: 'resting' } },
       // The card owns ONE gap: the distance between its direct children (a
       // header and the content group below it). The rows INSIDE the content
       // group are spaced by the nested Stack/Cluster, which already has its own
@@ -352,6 +357,17 @@ export const displayDefs: ComponentDef[] = [
         defaultValue: 'wrap',
         showWhen: { contentLayout: 'cluster' },
       },
+      {
+        // The `shadow` prop is per instance, so it is a variant: Raised shows
+        // the shadow it paints, Resting the base shadow every card has.
+        key: 'elevation',
+        label: 'Elevation',
+        options: [
+          { value: 'raised', label: 'Raised' },
+          { value: 'resting', label: 'Resting' },
+        ],
+        defaultValue: 'raised',
+      },
     ],
   },
   {
@@ -375,6 +391,8 @@ export const displayDefs: ComponentDef[] = [
       { key: 'paddingY', label: 'Header Padding Y', control: 'number', defaultValue: 16, min: 8, max: 32, step: 2, unit: 'px' },
       { key: 'stripeInset', label: 'Stripe Inset', control: 'number', defaultValue: 10, min: 0, max: 20, step: 2, unit: 'px', showWhen: { variant: 'striped' } },
       { key: 'dividerInset', label: 'Divider Inset', control: 'number', defaultValue: 0, min: 0, max: 24, step: 2, unit: 'px', showWhen: { variant: 'lines' } },
+      // A whole `box-shadow`, winning over the three parts when set.
+      { key: 'shadow', label: 'Box Shadow', control: 'text', defaultValue: '', section: 'shadow' },
       { key: 'shadowColor', label: 'Color', control: 'color', defaultValue: 'var(--shadow-card-color)', section: 'shadow' },
       { key: 'shadowBlur', label: 'Blur', control: 'slider', defaultValue: 20, min: 0, max: 48, step: 1, unit: 'px', section: 'shadow' },
       { key: 'shadowOffsetY', label: 'Offset Y', control: 'slider', defaultValue: 6, min: 0, max: 24, step: 1, unit: 'px', section: 'shadow' },

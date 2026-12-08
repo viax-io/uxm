@@ -77,6 +77,7 @@ type BulkAction = {
 | `--uxm-bulk-action-bar-shadow-offset-y` | – | `10px` | Shadow Y offset. |
 | `--uxm-bulk-action-bar-shadow-blur` | – | `28px` | Shadow blur. |
 | `--uxm-bulk-action-bar-shadow-color` | – | `rgba(0, 0, 0, 0.16)` | Shadow colour. |
+| `--uxm-bulk-action-bar-shadow` | – | – | A whole `box-shadow`, winning over the three parts above when set. |
 | `--uxm-bulk-action-bar-divider-color` | `--color-border` | – | The 1px vertical rules. |
 | `--uxm-bulk-action-bar-action-color` | `--color-text` | – | Action label colour **and** its focus-ring colour. |
 | `--uxm-bulk-action-bar-action-radius` | – | `6px` | Action button radius. |
@@ -84,7 +85,7 @@ type BulkAction = {
 | `--uxm-bulk-action-bar-danger-color` | `--color-danger-text` | – | Danger action label **and** its focus ring. |
 | `--uxm-bulk-action-bar-danger-hover-bg` | `--color-danger-bg` | – | Danger action hover wash. |
 
-The shadow is **decomposed into three knobs** (offset-Y, blur, colour) rather than one shorthand, so a theme can tune elevation without restating the whole value.
+The shadow is **decomposed into three knobs** (offset-Y, blur, colour) rather than one shorthand, so a theme can tune elevation without restating the whole value; `--uxm-bulk-action-bar-shadow` takes the whole value when three parts aren't enough.
 
 The trailing × composes [`IconButton`](../icon-button/README.md) — its size, muted colour, hover and focus ring come from `.uxm-icon-button`, so re-theme it through `--uxm-icon-button-*`. The action row's inner `2px` gap and the buttons' `6px 10px` padding are layout primitives, not knobs.
 

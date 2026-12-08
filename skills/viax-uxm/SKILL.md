@@ -80,6 +80,14 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **A whole `box-shadow` per surface, and editable elevation tokens.** Card, TableCard, Menu,
+  Listbox, Calendar and BulkActionBar take `--uxm-<component>-shadow`: a whole `box-shadow`
+  (layers, spread, X offset, `inset`) that wins over their three shadow parts when set; unset,
+  nothing changes. Card also takes `--uxm-card-base-shadow`, a resting shadow on every card that
+  `shadow` replaces. Studio shows them as **Box Shadow** / **Base Shadow** (Card gains an
+  **Elevation** variant: Raised / Resting), and Brand Settings gains a **Shadows** group editing
+  the `--shadow-*` tokens per theme. `shadowTokens` is exported from the tokens layer.
+
 ## Workflow
 
 ### Where the documentation lives

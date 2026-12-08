@@ -23,6 +23,8 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-listbox-shadow-color': styles.shadowColor as string,
     '--uxm-listbox-shadow-blur': `${styles.shadowBlur}px`,
     '--uxm-listbox-shadow-offset-y': `${styles.shadowOffsetY}px`,
+    // Empty = unset, so the three parts paint.
+    '--uxm-listbox-shadow': (styles.shadow as string) || undefined,
     '--uxm-listbox-panel-max-height': `${styles.panelMaxHeight}px`,
 
     '--uxm-listbox-search-border': styles.searchBorder as string,

@@ -65,6 +65,10 @@ function Example() {
 | `--uxm-card-shadow-color` | – | theme-aware | Shadow colour (when `shadow` is on). Default `rgba(0,0,0,0.12)` light / `rgba(0,0,0,0.3)` dark; an explicit value wins in both themes. |
 | `--uxm-card-shadow-blur` | – | `20px` | Shadow blur radius. |
 | `--uxm-card-shadow-offset-y` | – | `6px` | Shadow vertical offset. |
+| `--uxm-card-shadow` | – | – | A whole `box-shadow` for `shadow` (layers, X offset, spread, `inset`). Wins over the three parts above when set. |
+| `--uxm-card-base-shadow` | – | `none` | A `box-shadow` on **every** card, `shadow` or not: a resting elevation for a theme whose cards are never flat. `shadow`'s own shadow replaces it. |
+
+Where three parts aren't enough (two layers, a sideways offset, a spread), set `--uxm-card-shadow` to the whole value. Studio offers both as **Box Shadow** (Raised) and **Base Shadow** (Resting) under the card's **Elevation** variant. Like every custom property they inherit, so a value set on one card's `style` also reaches the cards nested inside it; set them on a theme selector, or on the inner cards too, when that isn't wanted.
 
 The `shadow` modifier composes its `box-shadow` from the three `--uxm-card-shadow-*` vars, so elevation is tunable (colour / blur / offset) instead of a fixed token. The default colour is theme-aware: the internal `--uxm-card-shadow-default` reads the `--shadow-card-color` token (`rgba(0,0,0,.12)` light, `.30` dark), so a card inside a `data-theme` panel takes that panel's shadow.
 

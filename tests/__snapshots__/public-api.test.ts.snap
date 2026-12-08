@@ -145,6 +145,7 @@ exports[`@viax.io/uxm public surface > . exports the pinned names 1`] = `
   "retintHue",
   "rgbToHex",
   "rgbToHsl",
+  "shadowTokens",
   "suggestAccessibleColor",
   "suggestAccessibleToken",
   "themeTokens",
@@ -407,6 +408,7 @@ exports[`@viax.io/uxm public surface > ./tokens exports the pinned names 1`] = `
   "findToken",
   "isTokenValue",
   "resolveHex",
+  "shadowTokens",
   "themeTokens",
 ]
 `;

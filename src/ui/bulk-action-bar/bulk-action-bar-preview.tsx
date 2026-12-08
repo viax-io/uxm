@@ -27,6 +27,8 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-bulk-action-bar-shadow-color': styles.shadowColor as string,
     '--uxm-bulk-action-bar-shadow-blur': `${styles.shadowBlur}px`,
     '--uxm-bulk-action-bar-shadow-offset-y': `${styles.shadowOffsetY}px`,
+    // Empty = unset, so the three parts paint.
+    '--uxm-bulk-action-bar-shadow': (styles.shadow as string) || undefined,
 
     '--uxm-bulk-action-bar-action-color': styles.actionColor as string,
     '--uxm-bulk-action-bar-action-hover-bg': styles.actionHoverBg as string,

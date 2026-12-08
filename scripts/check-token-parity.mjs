@@ -24,7 +24,10 @@
 //      block declares, each with its `:root` value;
 //   6. every `:root` alias of a colour or shadow token (a value that reads
 //      `var(--color-…)` / `var(--shadow-…)`) is re-declared, unchanged, in the
-//      `:where([data-theme])` alias block, so a theme panel re-resolves it.
+//      `:where([data-theme])` alias block, so a theme panel re-resolves it;
+//   7. the `shadowTokens` catalog matches the `--shadow-*` values on `:root`
+//      (`light`) and under `[data-theme="dark"]` (`dark`), and every
+//      `--shadow-*` that dark overrides is in it.
 //
 // Usage: node scripts/check-token-parity.mjs   (exits 1 on any mismatch)
 import { readFileSync } from 'node:fs';
@@ -154,9 +157,24 @@ for (const name of aliasBlock.keys()) {
   if (!rootAll.has(name)) problems.push(`${name}: declared in ${ALIASES} but never on :root`);
 }
 
+// 7. shadowTokens ↔ --shadow-*
+const shadowCatalog = [...ts.matchAll(/cssVar:\s*'(--shadow-[a-z0-9-]+)',\s*light:\s*'([^']+)',\s*dark:\s*'([^']+)'/g)]
+  .map((m) => ({ cssVar: m[1], light: m[2], dark: m[3] }));
+if (shadowCatalog.length === 0) throw new Error('no shadowTokens entries parsed from src/tokens/index.ts');
+const rootShadow = block(':root', '--shadow-');
+const darkShadow = block('[data-theme="dark"]', '--shadow-');
+for (const { cssVar, light, dark: darkValue } of shadowCatalog) {
+  if (rootShadow.get(cssVar) !== light) problems.push(`${cssVar}: shadowTokens light "${light}" ≠ :root "${rootShadow.get(cssVar)}"`);
+  if (darkShadow.get(cssVar) !== darkValue) problems.push(`${cssVar}: shadowTokens dark "${darkValue}" ≠ dark "${darkShadow.get(cssVar)}"`);
+}
+const inShadowCatalog = new Set(shadowCatalog.map((t) => t.cssVar));
+for (const name of darkShadow.keys()) {
+  if (!inShadowCatalog.has(name)) problems.push(`${name}: themed in [data-theme="dark"] but missing from shadowTokens, so Brand Settings can't edit it`);
+}
+
 if (problems.length) {
   console.error(`${problems.length} token parity problem(s):\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
 // eslint-disable-next-line no-console -- CLI summary line; this IS the program's output
-console.log(`OK — ${catalog.length} catalog tokens match tokens.css; ${Object.keys(INTERNAL).length} internal, ${DEPRECATED_ALIASES.length} deprecated aliases accounted for; light scope restores all ${darkAll.size} dark overrides; ${aliasBlock.size} aliases re-resolve per theme`);
+console.log(`OK — ${catalog.length} catalog tokens and ${shadowCatalog.length} shadow tokens match tokens.css; ${Object.keys(INTERNAL).length} internal, ${DEPRECATED_ALIASES.length} deprecated aliases accounted for; light scope restores all ${darkAll.size} dark overrides; ${aliasBlock.size} aliases re-resolve per theme`);

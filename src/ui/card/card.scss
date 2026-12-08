@@ -7,6 +7,15 @@
    Stack/Cluster atoms — the card itself only owns the optional column gap
    between its direct children (the `--gap` modifier below). */
 
+/* Painted on EVERY card, with or without the `shadow` prop, for a design
+   system whose cards are always raised (with a 0 border, the shadow is the
+   card's edge). Unset, no shadow, as before; `shadow` replaces it. At
+   specificity 0, so a consumer's own `box-shadow` on a card still wins
+   whichever sheet loads first, as it did before this declaration existed. */
+:where(.uxm-card) {
+  box-shadow: var(--uxm-card-base-shadow, none);
+}
+
 .uxm-card {
   /* `--uxm-card-background` takes any `background` value (a gradient, an
      image with its size and repeat) and wins over the colour knob when set. */
@@ -61,11 +70,18 @@
      selector matches ANY dark ancestor: a light panel inside a dark page
      would keep the dark shadow. The token comes from the nearest theme scope.
      An explicit `--uxm-card-shadow-color` wins in both themes, so a
-     workbench-saved colour tuned for light will also apply on dark. */
+     workbench-saved colour tuned for light will also apply on dark.
+
+     `--uxm-card-shadow` takes a whole `box-shadow` (any number of layers, an
+     X offset, spread, inset) and wins over the three parts when set: an
+     elevation from a design system rarely fits one 0-offset layer. */
   &--shadow {
     --uxm-card-shadow-default: var(--shadow-card-color, rgba(0, 0, 0, 0.12));
 
-    box-shadow: 0 var(--uxm-card-shadow-offset-y, 6px) var(--uxm-card-shadow-blur, 20px)
-      var(--uxm-card-shadow-color, var(--uxm-card-shadow-default));
+    box-shadow: var(
+      --uxm-card-shadow,
+      0 var(--uxm-card-shadow-offset-y, 6px) var(--uxm-card-shadow-blur, 20px)
+        var(--uxm-card-shadow-color, var(--uxm-card-shadow-default))
+    );
   }
 }

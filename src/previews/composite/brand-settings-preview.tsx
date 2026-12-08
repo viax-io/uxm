@@ -3,7 +3,7 @@ import { useId, useRef, useState, type CSSProperties } from 'react';
 import { hexToHsl, retintHue } from '@/lib/contrast';
 import type { BrandConfig } from '@/lib/types';
 import type { PreviewProps, PreviewShellContext, PreviewTranslate } from '@/previews/types';
-import { themeTokens, type ThemeToken } from '@/tokens';
+import { shadowTokens, themeTokens, type ShadowToken, type ThemeToken } from '@/tokens';
 import {
   Badge, ButtonGroup, ButtonPrimary, ButtonSecondary, ButtonTertiary, Card, Cluster,
   ColorInputPopover, Dialog, Disclosure, FormField, Icon, IconButton, InlineAction, Modal,
@@ -872,6 +872,24 @@ function ThemeTokensEditor({ shell }: { shell: PreviewShellContext }) {
             </Stack>
           </div>
         ))}
+        <div>
+          <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 0.6, textTransform: 'uppercase', color: 'var(--color-text-muted)', marginBottom: 6 }}>
+            {t('Shadows')}
+          </div>
+          <Stack gap={4}>
+            {shadowTokens.map((tok) => (
+              <ShadowRow
+                t={t}
+                tToken={tToken}
+                key={tok.cssVar}
+                token={tok}
+                theme={theme}
+                override={overrides[tok.cssVar]}
+                onChange={(value) => setOverride(tok.cssVar, value)}
+              />
+            ))}
+          </Stack>
+        </div>
       </Stack>
 
       <Dialog
@@ -905,6 +923,115 @@ function ThemeTokensEditor({ shell }: { shell: PreviewShellContext }) {
         </Modal>
       </Dialog>
     </section>
+  );
+}
+
+/**
+ * One elevation token: a sample showing the shadow, its name, and the value as
+ * text (a shadow has layers, offsets and spread no picker covers). A value the
+ * browser can't parse is dropped on commit rather than saved, and an empty
+ * field resets the token, so the saved theme only ever holds a real shadow.
+ */
+function ShadowRow({
+  token, theme, override, onChange, t, tToken,
+}: {
+  token: ShadowToken;
+  theme: 'light' | 'dark';
+  override: string | undefined;
+  t: PreviewTranslate;
+  tToken: (name: string) => string;
+  onChange: (value: string | undefined) => void;
+}) {
+  const fallback = theme === 'dark' ? token.dark : token.light;
+  const name = tToken(token.name);
+  const effective = override ?? fallback;
+  const isOverridden = override !== undefined;
+  const [draft, setDraft] = useState<string | null>(null);
+  const [invalid, setInvalid] = useState(false);
+  // Card Shadow Color is a colour the card composes its shadow from; the rest
+  // are whole box-shadows.
+  const isColor = token.cssVar === '--shadow-card-color';
+
+  const commit = (raw: string) => {
+    const v = raw.trim().replace(/\s+/g, ' ');
+    if (v !== '' && typeof CSS !== 'undefined' && !CSS.supports(isColor ? 'color' : 'box-shadow', v)) {
+      // Kept in the field, marked, so the typo can be fixed rather than lost.
+      setInvalid(true);
+      return;
+    }
+    setDraft(null);
+    setInvalid(false);
+    onChange(v === '' || v === fallback ? undefined : v);
+  };
+
+  return (
+    <div
+      style={{
+        display: 'grid',
+        gridTemplateColumns: '20px 1fr 18px',
+        alignItems: 'center',
+        columnGap: 8,
+        rowGap: 4,
+        padding: '4px 6px',
+        borderRadius: 4,
+        fontSize: 12,
+      }}
+    >
+      <span
+        aria-hidden
+        style={{
+          width: 16,
+          height: 16,
+          margin: 2,
+          borderRadius: 3,
+          background: 'var(--color-surface)',
+          border: '1px solid var(--color-border)',
+          boxShadow: isColor ? `0 3px 6px ${effective}` : effective,
+        }}
+      />
+      <span style={{ color: 'var(--color-text)', fontWeight: isOverridden ? 600 : 400, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        {name}
+        <span style={{ marginLeft: 6, color: 'var(--color-text-muted)', fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', fontSize: 11 }}>
+          {token.cssVar}
+        </span>
+      </span>
+      <IconButton
+        onClick={() => onChange(undefined)}
+        disabled={!isOverridden}
+        title={t('Reset to default')}
+        aria-label={t('Reset {token}', { token: name })}
+        style={{
+          '--uxm-icon-button-size': '18px',
+          '--uxm-icon-button-radius': '4px',
+          opacity: isOverridden ? 1 : 0.25,
+        } as CSSProperties}
+      >
+        <Icon glyph="refresh" size={12} />
+      </IconButton>
+      {/* Its own cell: TextInput renders the field and its error message as
+          siblings, which in this grid would each take a cell. */}
+      <div style={{ gridColumn: '2 / 3', minWidth: 0 }}>
+        <TextInput
+          value={draft ?? effective}
+          onChange={(e) => { setDraft(e.target.value); setInvalid(false); }}
+          onBlur={(e) => commit(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+          spellCheck={false}
+          clearable={false}
+          error={invalid ? (isColor ? t('Not a valid color') : t('Not a valid shadow')) : undefined}
+          aria-label={t('{token} value', { token: name })}
+          style={{
+            width: '100%',
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            '--uxm-input-text-font-size': '11px',
+            '--uxm-input-text-padding-x': '6px',
+            '--uxm-input-text-padding-y': '3px',
+            '--uxm-input-text-border-radius': '4px',
+            '--uxm-input-text-bg': 'var(--color-surface)',
+          } as CSSProperties}
+        />
+      </div>
+    </div>
   );
 }
 

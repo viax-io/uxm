@@ -67,6 +67,10 @@ The atom automatically swaps `start` / `end` if the user clicks the later date f
 | `--uxm-calendar-border-color` | `--color-border` | – | Root border. |
 | `--uxm-calendar-border-radius` | – | `12px` | Root border-radius. |
 | `--uxm-calendar-padding` | – | `16px` | Root inner padding. |
+| `--uxm-calendar-shadow-offset-y` | – | `6px` | Shadow Y offset (with `shadow`, the default). |
+| `--uxm-calendar-shadow-blur` | – | `20px` | Shadow blur. |
+| `--uxm-calendar-shadow-color` | – | `rgba(0, 0, 0, 0.12)` | Shadow colour. |
+| `--uxm-calendar-shadow` | – | – | A whole `box-shadow`, winning over the three parts above when set. |
 | `--uxm-calendar-title-color` | `--color-text` | – | Header title button text. |
 | `--uxm-calendar-title-size` | – | `14px` | Header title font size. |
 | `--uxm-calendar-nav-color` | `--color-text-muted` | – | Prev/next chevron colour. |

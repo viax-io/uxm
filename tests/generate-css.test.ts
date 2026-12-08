@@ -64,6 +64,24 @@ describe('generateOverridesCss', () => {
     expect(css).not.toMatch(/^\s*background:/m);
   });
 
+  it('saves the whole-shadow knobs as the vars the stylesheets read, never a bare `box-shadow`', () => {
+    // A bare `box-shadow` on the root would paint on every instance, `shadow`
+    // prop or not; the var is read only inside the shadow modifier.
+    const value = '0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px -4px rgba(0, 0, 0, 0.15)';
+    const ids = ['card', 'table-card', 'menu', 'listbox', 'calendar', 'bulk-action-bar'];
+    const css = generateOverridesCss(
+      { ...Object.fromEntries(ids.map((id) => [id, { shadow: value }])), card: { shadow: value, baseShadow: value } },
+      brand,
+    );
+    for (const id of ids) expect(css).toContain(`  --uxm-${id}-shadow: ${value};`);
+    expect(css).toContain(`  --uxm-card-base-shadow: ${value};`);
+    expect(css).not.toMatch(/^\s*box-shadow:/m);
+    for (const id of ids) {
+      const scss = readFileSync(resolve(__dirname, `../src/ui/${id}/${id}.scss`), 'utf8');
+      expect(scss, id).toMatch(new RegExp(`var\\(\\s*--uxm-${id}-shadow,`));
+    }
+  });
+
   it('saves the per-side border knobs as the vars the stylesheets read', () => {
     // None of these keys is a REAL_CSS_PROPS entry, so each falls through to
     // its own --uxm-<comp>-<kebab> name; pinned so a later mapping or a

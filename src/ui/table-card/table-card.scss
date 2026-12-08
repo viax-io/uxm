@@ -14,8 +14,12 @@
   overflow: hidden;
 
   &--shadow {
-    box-shadow: 0 var(--uxm-table-card-shadow-offset-y, 6px) var(--uxm-table-card-shadow-blur, 20px)
-      var(--uxm-table-card-shadow-color, var(--shadow-card-color));
+    /* `--uxm-table-card-shadow`: a whole `box-shadow`, winning over the parts. */
+    box-shadow: var(
+      --uxm-table-card-shadow,
+      0 var(--uxm-table-card-shadow-offset-y, 6px) var(--uxm-table-card-shadow-blur, 20px)
+        var(--uxm-table-card-shadow-color, var(--shadow-card-color))
+    );
   }
 
   &__header {

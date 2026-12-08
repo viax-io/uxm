@@ -6,7 +6,11 @@
    `--uxm-calendar-shadow-*` vars. The colour fallback is a literal because
    the knob is a COLOUR and the `--shadow-*` tokens are whole box-shadows. */
 .uxm-calendar--shadow {
-  box-shadow: 0 var(--uxm-calendar-shadow-offset-y, 6px) var(--uxm-calendar-shadow-blur, 20px) var(--uxm-calendar-shadow-color, rgba(0, 0, 0, 0.12));
+  /* `--uxm-calendar-shadow`: a whole `box-shadow`, winning over the parts. */
+  box-shadow: var(
+    --uxm-calendar-shadow,
+    0 var(--uxm-calendar-shadow-offset-y, 6px) var(--uxm-calendar-shadow-blur, 20px) var(--uxm-calendar-shadow-color, rgba(0, 0, 0, 0.12))
+  );
 }
 
 .uxm-calendar {

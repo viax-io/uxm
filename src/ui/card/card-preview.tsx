@@ -80,7 +80,9 @@ export function CardPreview({ styles, variants }: PreviewProps) {
       // Always on in the preview — with/without shadow is a value state
       // (zero the Offset/Blur knobs for a flat card); consumers opt in/out
       // in code via the `shadow` prop.
-      shadow
+      // Raised (the default) passes `shadow`; Resting shows the base shadow
+      // every card has without it.
+      shadow={variants.elevation !== 'resting'}
       padding={styles.padding as number}
       // Card's own `gap` lays out its direct children in a column and spaces
       // them — here the header and the content group — so it reads as the
@@ -100,6 +102,9 @@ export function CardPreview({ styles, variants }: PreviewProps) {
         ['--uxm-card-shadow-color' as string]: styles.shadowColor as string,
         ['--uxm-card-shadow-blur' as string]: `${styles.shadowBlur}px`,
         ['--uxm-card-shadow-offset-y' as string]: `${styles.shadowOffsetY}px`,
+        // Empty = unset, so the parts above (and no base shadow) paint.
+        ['--uxm-card-shadow' as string]: (styles.shadow as string) || undefined,
+        ['--uxm-card-base-shadow' as string]: (styles.baseShadow as string) || undefined,
       }}
     >
       {/* Optional header — NOT a Card prop, just composed content the page

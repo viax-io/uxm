@@ -18,9 +18,12 @@
   /* Composed from the Color / Blur / Offset Y knobs (same pattern as Card,
      Calendar, Menu, Listbox). The colour fallback is a literal because the
      knob is a COLOUR and the `--shadow-*` tokens are whole box-shadows. */
-  box-shadow: 0 var(--uxm-bulk-action-bar-shadow-offset-y, 10px)
-    var(--uxm-bulk-action-bar-shadow-blur, 28px)
-    var(--uxm-bulk-action-bar-shadow-color, rgba(0, 0, 0, 0.16));
+  /* `--uxm-bulk-action-bar-shadow`: a whole `box-shadow`, winning over the parts. */
+  box-shadow: var(
+    --uxm-bulk-action-bar-shadow,
+    0 var(--uxm-bulk-action-bar-shadow-offset-y, 10px) var(--uxm-bulk-action-bar-shadow-blur, 28px)
+      var(--uxm-bulk-action-bar-shadow-color, rgba(0, 0, 0, 0.16))
+  );
 }
 .uxm-bulk-action-bar__count {
   font-weight: var(--font-weight-strong, 600);
