@@ -1,238 +1,174 @@
 # Reference implementation — React + Vite
 
-The shape running in production. Adapt the file layout freely; the four-step contract in
-`SKILL.md` is what must hold. `<app-slug>` below is your app's slug — pick one and use it
-consistently for storage keys and BEM class prefixes.
+The shape running in production, built on `uxm/themes` + `uxm/themes/react` (`@viax.io/uxm`
+4.127.0 and later). Adapt the file layout freely; the four-step contract in `SKILL.md` is what
+must hold. `<app-slug>` below is your app's slug — pick one and use it consistently for storage
+keys and BEM class prefixes.
+
+**The library owns the rules; these files are glue.** Parsing the document, v1 → v2, resolving
+a portal's theme, sanitising a theme, generating the CSS, the read-modify-write and the theme
+store all come from `uxm/themes`. If a file here starts growing a resolver, a normaliser or a
+`<style>` writer of its own, it is re-implementing the library — stop and use the export.
 
 Which files you build depends on the mode:
 
 | File | Consume | Embed | Picker |
 |---|---|---|---|
-| 1. config store | ✅ | ✅ | ✅ |
-| 2. config API — read half | ✅ | ✅ | ✅ |
-| 2. config API — write half | — | ✅ | — |
+| 1. theme store | ✅ | ✅ | ✅ |
+| 2. config API (source, repository, applied theme) | ✅ | ✅ | ✅ |
 | 3. applier | ✅ | ✅ | ✅ |
 | 4. boot hook | ✅ | ✅ | replaced by 6c |
 | 5. persistence adapter | — | ✅ | — |
 | 6. theme catalog / store / picker | — | — | ✅ |
 
-Embed and picker **compose** — an app can build both. Files 5 and 6 then interact at exactly
-two points: the save must merge, not replace, the `uxmStudio` key (see `saveStudioConfig` in
-file 2), and the save should refresh the picker's catalog (see the note after file 5).
+Embed and picker **compose** — an app can build both. They interact at one point: a save
+should refresh the picker (see the note after file 5).
+
+Managing the realm's themes and portals (add / rename / delete / import / export, the portal
+table) is **not** a file you build: mount `UxmThemesManager` / `UxmPortalsManager` from
+`uxm/studio` (`SKILL.md` → "Managing themes and portals").
 
 ---
 
-## 1. Config store — `src/lib/uxm-studio-config.js`
+## 1. Theme store — `src/lib/uxm-studio-config.js`
 
-Single source of truth for the applied `{ overrides, brand }`, cached in `localStorage` with a
-pub/sub so the applier and any brand-reading chrome can subscribe.
+The theme the app wears right now, `{ overrides, brand }`, shared by the applier, the boot
+hook and any chrome that reads the brand (the sidebar logo). `createUxmThemeStore` remembers it
+in `localStorage`, so a returning user paints the right look before the backend answers.
 
-**The defaults are deliberately empty.** Do not seed brand colours here. The accent ramp, the
-logo, the favicon and the typeface are all published from UXM Studio and arrive together at
-runtime; a hardcoded copy is a second source that keeps painting after a studio "Reset all"
-while the studio's own inputs fall back to library defaults. Until the first fetch resolves the
-app simply paints `@viax.io/uxm`'s built-in tokens — which is the correct neutral state, not a
-bug. Returning users skip even that: `localStorage` holds the last applied config.
+**It starts empty on purpose.** Do not seed brand colours. The accent ramp, the logo, the
+favicon and the typeface are all published from UXM Studio and arrive together at runtime; a
+hardcoded copy is a second source that keeps painting after a studio "Reset all" while the
+studio's own inputs fall back to library defaults. Until the first fetch resolves the app paints
+`@viax.io/uxm`'s built-in tokens — the correct neutral state, not a bug.
 
 ```javascript
-const STORAGE_KEY = '<app-slug>-uxm-studio-config'
+import { createUxmThemeStore } from 'uxm/themes/react'
 
-// Empty on purpose — the published config owns brand and overrides. Asset paths
-// belong in the consuming component's fallback (`brand?.logoUrl || '/logo.svg'`),
-// not here, so there is exactly one place a brand value can come from.
-export const DEFAULT_UXM_CONFIG = { overrides: {}, brand: {} }
+// Lazy: creating it reads no storage. A corrupt or unavailable entry falls back to empty.
+export const uxmThemeStore = createUxmThemeStore({ storageKey: '<app-slug>-uxm-studio-config' })
 
-const listeners = new Set()
-function read() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (raw) return JSON.parse(raw)
-  } catch { /* corrupt/unavailable storage → defaults */ }
-  return DEFAULT_UXM_CONFIG
-}
-let current = read()
-
-export const getUxmConfig = () => current          // ← local store, NOT the GraphQL query
-export function setUxmConfig(next) {
-  current = next
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)) } catch { /* quota */ }
-  for (const l of listeners) l(current)
-}
-export function subscribeUxmConfig(listener) {
-  listeners.add(listener)
-  return () => listeners.delete(listener)
-}
+export const EMPTY_THEME = { overrides: {}, brand: {} }
 ```
 
-React chrome subscribes with one hook —
-`const config = useSyncExternalStore(subscribeUxmConfig, getUxmConfig)` — e.g. to read
-`config.brand?.logoUrl` for the sidebar logo.
+React chrome reads it with one hook:
+
+```jsx
+import { brandAsset } from 'uxm/themes'
+import { useUxmThemeStore } from 'uxm/themes/react'
+import { uxmThemeStore } from '@/lib/uxm-studio-config'
+
+const theme = useUxmThemeStore(uxmThemeStore)
+const logo = brandAsset(theme, 'logo', mode) || '/logo.svg'   // mode: 'light' | 'dark'; dark falls back to light
+```
+
+Keep asset fallbacks at the point of use like this, never in the store.
 
 ## 2. Config API — `src/lib/api/config.js`
 
-The write half (`SAVE_UXM_CONFIG`, `saveStudioConfig`) is **embed-only** — a consumer never
-writes.
+The library brings the GraphQL operations, the parsing and the read-modify-write; this file
+brings the transport (`execute`), the cache and the app's identity.
 
 ```javascript
+import { createGraphqlUxmConfigSource, createUxmConfigRepository, resolveTheme } from 'uxm/themes'
 import { execute, USE_MOCK_DATA } from '@/lib/graphql-client'
 import { MOCK_UXM_CONFIG } from '@/lib/mock-data/uxm-config'
 
-const GET_UXM_CONFIG = /* GraphQL */ `
-  query getUxmConfig { getUxmConfig { config } }
-`
-// EMBED-ONLY — persists the WHOLE config back as a JSON string.
-const SAVE_UXM_CONFIG = /* GraphQL */ `
-  mutation saveUxmConfig($config: String) { saveUxmConfig(config: $config) }
-`
-export const STUDIO_CONFIG_KEY = 'uxmStudio'
+/** This app's identity (package.json portal.id → __PORTAL_META__ via the Vite define). */
+export const PORTAL_ID = typeof __PORTAL_META__ === 'undefined' ? undefined : __PORTAL_META__?.id
 
-/** Accept an object OR a JSON string; {} on missing/invalid input. */
-export function hydrateConfig(config) {
-  if (!config) return {}
-  if (typeof config === 'object') return config
-  try {
-    const parsed = JSON.parse(config)
-    if (parsed && typeof parsed === 'object') return parsed
-  } catch (err) {
-    console.warn('[hydrateConfig] Failed to parse config JSON:', err)
-  }
-  return {}
+// getUxmConfig / saveUxmConfig. Reading text that isn't a JSON object throws
+// UxmConfigParseError, so nothing ever overwrites a document it couldn't read.
+// Mock mode never calls the API (viax-graphql-data-layer rule 6).
+const source = USE_MOCK_DATA
+  ? { read: async () => MOCK_UXM_CONFIG, write: async () => {} }
+  : createGraphqlUxmConfigSource({ execute })
+
+// Shared promise: the boot hydrate, the studio's load() and the picker issue ONE request.
+let cached = null
+export function invalidateUxmConfig() { cached = null }
+
+/** The realm's UXM config document, memoised. Failures are not cached. */
+export function fetchUxmConfig() {
+  cached ??= source.read().catch((err) => { cached = null; throw err })
+  return cached
 }
 
-// Shared promise: boot hydrate, studio load() and the save's RMW issue ONE request.
-let configCache = null
-export function invalidateUxmConfig() { configCache = null }
+// Writes always start from a FRESH read (createUxmConfigRepository re-reads before it
+// writes); a write re-primes the cache with what was written.
+const fresh = createUxmConfigRepository({
+  read: () => source.read(),
+  write: async (doc) => { await source.write(doc); cached = Promise.resolve(doc) },
+})
 
-export async function fetchUxmConfig() {
-  if (configCache) return configCache
-  if (USE_MOCK_DATA) return MOCK_UXM_CONFIG // mock mode never calls the API (viax-graphql-data-layer rule 6)
-  configCache = execute(GET_UXM_CONFIG)
-    .then((d) => hydrateConfig(d?.getUxmConfig?.config))
-    .catch((err) => { configCache = null; throw err })   // don't cache failures
-  return configCache
-}
+/** read = the memoised document; update = fresh read → change → write. EMBED-ONLY writes. */
+export const uxmConfigRepository = { read: fetchUxmConfig, update: fresh.update }
 
-/** The saved { overrides, brand }; null when nothing published yet. */
-export async function fetchStudioConfig() {
-  const config = await fetchUxmConfig()
-  return config?.[STUDIO_CONFIG_KEY] ?? null
-}
-
-export const PORTALS_KEY = 'portals'
-
-/** This app's entry in the config's `portals` map, matched by the build-time
-    identity (package.json portal.id → __PORTAL_META__ via the Vite define).
-    { name, themeId? } — null when the map or this app's entry is absent. */
-export async function fetchPortalAssignment() {
-  const portalId = typeof __PORTAL_META__ === 'undefined' ? null : __PORTAL_META__?.id
-  if (!portalId) return null
-  const config = await fetchUxmConfig()
-  return config?.[PORTALS_KEY]?.[portalId] ?? null
-}
-
-/** CONSUME MODE — the studio config to APPLY on boot: the portal-assigned theme
-    (portals[portal.id].themeId resolved in uxmStudio.themes[]) when it exists,
-    else the top-level default. Both reads share the memoised request — one
-    network call. Picker mode resolves in the theme store instead (file 6b). */
+/** CONSUME MODE — the theme to apply on boot: this portal's assigned theme
+    (portals[PORTAL_ID].themeId) when that theme exists, else the default theme,
+    else null (the shipped look). Picker mode resolves in the theme store (file 6b). */
 export async function fetchAppliedStudioConfig() {
-  const [studio, assignment] = await Promise.all([fetchStudioConfig(), fetchPortalAssignment()])
-  if (!studio) return null
-  const themeId = assignment?.themeId
-  const theme = themeId && Array.isArray(studio.themes)
-    ? studio.themes.find((t) => t?.id === themeId)
-    : null
-  return theme
-    ? { overrides: theme.config?.overrides ?? {}, brand: theme.config?.brand ?? {} }
-    : studio
-}
-
-/** EMBED-ONLY. Read-modify-write at BOTH levels: sibling keys of `uxmStudio`
-    (`portals`, future entities) survive via the outer spread, and keys INSIDE
-    `uxmStudio` that the studio does not own (`themes`, `defaultTheme`,
-    `themesVersion`, …) survive via the inner merge — UxmApp's save state is
-    only `{ overrides, brand }` (StudioState), so a wholesale replace of the
-    key would erase every published theme on the first save. Last-write-wins. */
-export async function saveStudioConfig(studioConfig) {
-  const config = await fetchUxmConfig()
-  const next = {
-    ...config,
-    [STUDIO_CONFIG_KEY]: { ...(config?.[STUDIO_CONFIG_KEY] ?? {}), ...studioConfig },
-  }
-  await execute(SAVE_UXM_CONFIG, { config: JSON.stringify(next) })
-  configCache = Promise.resolve(next)
+  return resolveTheme(await fetchUxmConfig(), PORTAL_ID)
 }
 ```
 
-`MOCK_UXM_CONFIG` (`lib/mock-data/uxm-config.js`) is the environment's published config, read with
-`getUxmConfig` at generation time — the default theme plus the named themes with their real brand
-assets (logos included), so the picker, the sidebar logo and the accent ramp behave in mock mode as
-they will live. An app without a mock mode drops the branch and the import.
+`MOCK_UXM_CONFIG` (`lib/mock-data/uxm-config.js`) is the environment's published document, read
+with `getUxmConfig` at generation time — the default theme plus the named themes with their real
+brand assets (logos included), so the picker, the sidebar logo and the accent ramp behave in mock
+mode as they will live. An app without a mock mode drops the branch and the import.
 
 ## 3. Applier — `src/components/uxm-config-applier.jsx`
 
-**This is the step that actually applies the design tokens.** One `<style>` element, replaced
-in place, regenerated on every store change. Mount once at the app root, above the router.
+**This is the step that actually applies the design tokens.** `UxmThemeStyle` renders one
+`<style id="uxm-overrides">` through `themeCss` (the same generator the backend uses; it never
+throws on a bad theme and escapes `</style`). `UxmFavicon` points the tab at the brand favicon
+and follows `<html data-theme>`. Mount once at the app root, above the router.
 
 ```jsx
-import { useEffect } from 'react'
-import { generateOverridesCss } from 'uxm/studio/generate-css'
-import { getUxmConfig, subscribeUxmConfig } from '@/lib/uxm-studio-config'
-
-const STYLE_ID = 'uxm-overrides'
-
-function apply(config) {
-  let el = document.getElementById(STYLE_ID)
-  if (!el) {
-    el = document.createElement('style')
-    el.id = STYLE_ID
-    document.head.appendChild(el)
-  }
-  // Emits the --color-* ramp, per-component/per-state --uxm-* overrides, and the
-  // brand font (@import + --brand-font). Same generator the backend uses.
-  el.textContent = generateOverridesCss(config.overrides ?? {}, config.brand ?? {})
-
-  const faviconUrl = config.brand?.faviconUrl
-  if (faviconUrl) {
-    let link = document.querySelector("link[rel='icon']")
-    if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link) }
-    link.href = faviconUrl
-  }
-}
+import { brandAsset } from 'uxm/themes'
+import { UxmFavicon, UxmThemeStyle, useUxmThemeStore } from 'uxm/themes/react'
+import { uxmThemeStore } from '@/lib/uxm-studio-config'
 
 export default function UxmConfigApplier() {
-  useEffect(() => {
-    apply(getUxmConfig())
-    return subscribeUxmConfig(apply)
-  }, [])
-  return null
+  const theme = useUxmThemeStore(uxmThemeStore)
+  return (
+    <>
+      <UxmThemeStyle theme={theme} />
+      <UxmFavicon light={brandAsset(theme, 'favicon')} dark={brandAsset(theme, 'favicon', 'dark')} />
+    </>
+  )
 }
 ```
 
-`generate-css` is plain JS — a consumer-only app does **not** need `uxm/studio.css`.
+`uxm/themes` is plain JS — a consume-only app does **not** need `uxm/studio.css`.
+
+In a Next.js app, render `<UxmThemeStyle theme={resolveTheme(doc, PORTAL_ID)} />` in the root
+server layout instead: the theme then ships with the HTML and the page never paints the shipped
+look first. It has no hooks, so a server component can render it.
 
 The generated CSS also declares `--brand-logo-url` (with a dark-theme override) alongside the
-token blocks. In React, prefer reading `brand.logoUrl` from the store (the hook in file 1) —
-the var exists for pure-CSS consumers. Don't declare a competing var of the same name.
+token blocks. In React, prefer `brandAsset(theme, 'logo')` (file 1) — the variable is for
+pure-CSS consumers. Don't declare a competing variable of the same name.
 
 ## 4. Boot hook — `src/hooks/use-hydrate-studio-config.js`
 
-The store seeds from `localStorage` synchronously (instant theme for returning users); this
+The store restores from `localStorage` synchronously (instant theme for returning users); this
 does the one-shot **server → store** reconcile so a fresh device still gets the published
-theme. `fetchAppliedStudioConfig` already folds in the portal-assigned theme
-(`portals[portal.id].themeId`), so consume-only apps honour the assignment with no extra
-wiring. Failures are swallowed — the cached/default theme stays.
+theme, and a portal still gets the theme assigned to it. Failures are swallowed — the
+remembered or empty theme stays.
 
 ```javascript
 import { useEffect } from 'react'
 import { fetchAppliedStudioConfig } from '@/lib/api/config'
-import { setUxmConfig } from '@/lib/uxm-studio-config'
+import { EMPTY_THEME, uxmThemeStore } from '@/lib/uxm-studio-config'
 
 export function useHydrateStudioConfig() {
   useEffect(() => {
     let cancelled = false
     fetchAppliedStudioConfig()
-      .then((remote) => { if (!cancelled && remote) setUxmConfig(remote) })
-      .catch(() => { /* keep cached/default */ })
+      // null = the realm publishes nothing for this app: the shipped look, not the remembered one
+      .then((theme) => { if (!cancelled) uxmThemeStore.set(theme ?? EMPTY_THEME) })
+      .catch(() => { /* keep the remembered theme */ })
     return () => { cancelled = true }
   }, [])
 }
@@ -252,47 +188,37 @@ export default function App() {
 }
 ```
 
+To pick up a publish without a reload, call `invalidateUxmConfig()` and re-run the reconcile on
+`visibilitychange` / window focus.
+
 ---
 
 ## 5. Persistence adapter — embed only
 
-`src/lib/uxm-persistence.js`. Backs `UxmApp`. **`load()` returns the LIVE store, not a fresh
-server read — but it must await the shared boot fetch first.** On a DIRECT `/studio` landing
-the child-mounted studio calls `load()` while the boot seed is still in flight (child effects
-fire before parent effects), so without the await the editor adopts the empty defaults
-("Inter (default)", no logo) while the rest of the app themes correctly. Awaiting the memoised
-request costs zero extra network on the warm path.
+`src/lib/uxm-persistence.js`. Backs `UxmApp`. `createThemedPersistence` does the work:
+
+- `load` reads one theme of the document (through the memoised read, so a direct `/uxm`
+  landing shares the boot request instead of racing it);
+- `save` (Quick Save and Publish) writes **only that theme's slot**, read-modify-write from a
+  fresh read, keeping every other key — `themes[]`, `portals`, keys you have never seen;
+- `save` refuses when `load` never succeeded (the studio would be showing library defaults,
+  and publishing them would overwrite the real theme) and when the theme was deleted elsewhere.
 
 ```javascript
-import { fetchStudioConfig, invalidateUxmConfig, saveStudioConfig } from '@/lib/api/config'
-import { getUxmConfig, setUxmConfig } from '@/lib/uxm-studio-config'
+import { BRAND_ASSET_TYPES, createDataUrlUpload, createThemedPersistence, resolveTheme } from 'uxm/themes'
+import { PORTAL_ID, uxmConfigRepository } from '@/lib/api/config'
+import { EMPTY_THEME, uxmThemeStore } from '@/lib/uxm-studio-config'
 
-function uploadAsset(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve({ url: String(reader.result) })
-    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'))
-    reader.readAsDataURL(file)      // no asset backend — embed as a data: URL
+export function createConfigRepoPersistence({ themeId } = {}) {   // omitted: the default theme
+  return createThemedPersistence({
+    repository: uxmConfigRepository,
+    themeId,
+    // No asset backend: the file becomes a data: URL inside the theme. Cap it — it is
+    // stored in the document every app reads.
+    uploadAsset: createDataUrlUpload({ maxBytes: 128 * 1024, allowedTypes: BRAND_ASSET_TYPES }),
+    // Re-theme this app from what was written.
+    onSaved: (doc) => uxmThemeStore.set(resolveTheme(doc, PORTAL_ID) ?? EMPTY_THEME),
   })
-}
-
-export function createConfigRepoPersistence() {
-  return {
-    load: async () => {
-      // The boot seed may still be in flight on a direct /studio landing —
-      // share its memoised request instead of racing it; failure falls back
-      // to whatever the live store holds.
-      await fetchStudioConfig().catch(() => null)
-      return getUxmConfig()
-    },
-    save: async (state) => {        // fired by both Quick Save and Publish
-      invalidateUxmConfig()          // fresh base for the read-modify-write
-      await saveStudioConfig(state)
-      setUxmConfig(state)            // mirror into the live store
-    },
-    uploadAsset,
-    capabilities: { persist: true, upload: true },
-  }
 }
 ```
 
@@ -313,15 +239,17 @@ export default function UxmStudioPage() {
 }
 ```
 
-Running the **picker** in the same app? Refresh its catalog after a save — the theme store's
-normalised `structure` is otherwise stale. Give the store a `reloadThemes()` (a `loadThemes`
-variant that skips the `structure` early-return) and call it from `save` after
-`setUxmConfig(state)`.
+Editing a theme other than the default: build the persistence with its `themeId` and remount
+the studio when it changes (`<UxmApp key={themeId} … />`).
 
-Import `uxm/studio.css` **once** in your entry file, before your global stylesheet, so
-load order is deterministic — not in the page. In `embed` mode the studio drops full-page
-chrome and defers `data-theme` to the host. If your shell adds content padding, zero it on the
-studio route: the workbench is a full-bleed surface.
+Running the **picker** in the same app? After a save, re-apply the user's selection rather
+than the portal's theme: call `useThemeStore.getState().reloadThemes()` (file 6b) from
+`onSaved` instead of setting the store directly.
+
+Import `uxm/studio.css` **once** in your entry file, before your global stylesheet, so load
+order is deterministic — not in the page. In `embed` mode the studio drops full-page chrome and
+defers `data-theme` to the host. If your shell adds content padding, zero it on the studio
+route: the workbench is a full-bleed surface.
 
 ---
 
@@ -332,45 +260,14 @@ Read-only selection among published themes. Never writes.
 The store below uses `zustand` (`npm i zustand`) — it is **not** a dependency of `@viax.io/uxm`;
 any subscribable store works if you'd rather not add one.
 
-**6a. Catalog** — `src/lib/theme-catalog.js`. Normalises v1 or v2 into one shape.
+**6a. Catalog** — `src/lib/theme-catalog.js`. The library already normalises v1 / v2 and builds
+the rows; this file only names what the picker uses.
 
 ```javascript
-import { DEFAULT_UXM_CONFIG } from '@/lib/uxm-studio-config'
-
-export const DEFAULT_THEME_ID = 'default'
-
-export function normalizeStudioConfig(raw) {
-  const base = raw && typeof raw === 'object' ? raw : DEFAULT_UXM_CONFIG
-  return {
-    ...base,
-    overrides: base.overrides ?? {},
-    brand: base.brand ?? DEFAULT_UXM_CONFIG.brand,
-    themesVersion: 2,
-    defaultTheme: {
-      name: String(base.defaultTheme?.name ?? '') || 'Default',
-      description: String(base.defaultTheme?.description ?? ''),
-    },
-    // drop malformed entries rather than trusting env data
-    themes: Array.isArray(base.themes)
-      ? base.themes.filter((t) => t && typeof t.id === 'string' && typeof t.name === 'string')
-      : [],
-  }
-}
-
-export function resolveThemeConfig(structure, id) {
-  if (!structure) return null
-  if (id === DEFAULT_THEME_ID) return { overrides: structure.overrides, brand: structure.brand }
-  const t = structure.themes.find((x) => x.id === id)
-  return t ? { overrides: t.config?.overrides ?? {}, brand: t.config?.brand ?? {} } : null
-}
-
-export function themeRows(structure) {
-  if (!structure) return []
-  return [
-    { id: DEFAULT_THEME_ID, ...structure.defaultTheme },
-    ...structure.themes.map((t) => ({ id: t.id, name: t.name, description: t.description ?? '' })),
-  ]
-}
+export { DEFAULT_THEME_ID, listThemes, resolvedThemeId, themeConfig } from 'uxm/themes'
+// listThemes(doc)        → [{ id, name, description, isDefault, accent: { light, dark }, wornBy }], default first
+// themeConfig(doc, id)   → { overrides, brand } of that theme, or null when it doesn't exist
+// resolvedThemeId(doc, portalId) → the portal's assigned theme id when it exists, else DEFAULT_THEME_ID
 ```
 
 **6b. Store** — the only persisted value is *which* theme is applied. Selecting a theme **is**
@@ -378,45 +275,48 @@ setting this browser's default; do not invent a separate "set as default" action
 
 ```javascript
 import { create } from 'zustand'
-import { fetchPortalAssignment, fetchStudioConfig } from '@/lib/api/config'
-import { setUxmConfig } from '@/lib/uxm-studio-config'
-import { DEFAULT_THEME_ID, normalizeStudioConfig, resolveThemeConfig } from '@/lib/theme-catalog'
+import { fetchUxmConfig, invalidateUxmConfig, PORTAL_ID } from '@/lib/api/config'
+import { uxmThemeStore } from '@/lib/uxm-studio-config'
+import { DEFAULT_THEME_ID, listThemes, resolvedThemeId, themeConfig } from '@/lib/theme-catalog'
 
 const STORAGE_KEY = '<app-slug>-selected-theme'
 // null = the user never picked — that is what lets the portal assignment apply
 const readStoredId = () => { try { return localStorage.getItem(STORAGE_KEY) || null } catch { return null } }
 
 const useThemeStore = create((set, get) => ({
-  structure: null, loading: false, error: null, selectedThemeId: readStoredId() ?? DEFAULT_THEME_ID,
+  doc: null, rows: [], loading: false, error: null, selectedThemeId: readStoredId() ?? DEFAULT_THEME_ID,
 
   async loadThemes() {
-    if (get().loading || get().structure) return
+    if (get().loading || get().doc) return
+    await get().reloadThemes()
+  },
+
+  // Also called after an embedded save (file 5).
+  async reloadThemes() {
     set({ loading: true, error: null })
-    let structure
-    let assignment = null
+    let doc
     try {
-      // both read the same memoised getUxmConfig request — one network call
-      ;[structure, assignment] = await Promise.all([
-        fetchStudioConfig().then(normalizeStudioConfig),
-        fetchPortalAssignment(),
-      ])
-    } catch (err) { structure = normalizeStudioConfig(null); set({ error: err }) }
-    // Candidate chain, each re-validated against the FRESH config (a theme deleted
+      invalidateUxmConfig()
+      doc = await fetchUxmConfig()
+    } catch (err) {
+      set({ loading: false, error: err })   // keep the remembered theme
+      return
+    }
+    // Each candidate is re-checked against the FRESH document (a theme deleted
     // server-side falls through, never crashes): the user's explicit pick →
-    // portals[portal.id].themeId → the default theme.
-    const candidates = [readStoredId(), assignment?.themeId]
-    const resolved = candidates.find((id) => id && resolveThemeConfig(structure, id)) ?? DEFAULT_THEME_ID
-    set({ structure, loading: false, selectedThemeId: resolved })
-    const config = resolveThemeConfig(structure, resolved)
-    if (config) setUxmConfig(config)
+    // the portal's assigned theme → the default theme.
+    const stored = readStoredId()
+    const id = stored && themeConfig(doc, stored) ? stored : resolvedThemeId(doc, PORTAL_ID)
+    set({ doc, rows: listThemes(doc), loading: false, selectedThemeId: id })
+    uxmThemeStore.set(themeConfig(doc, id))
   },
 
   selectTheme(id) {
-    const config = resolveThemeConfig(get().structure, id)
+    const config = get().doc && themeConfig(get().doc, id)
     if (!config) return
     try { localStorage.setItem(STORAGE_KEY, id) } catch { /* quota */ }
     set({ selectedThemeId: id })
-    setUxmConfig(config)
+    uxmThemeStore.set(config)
   },
 }))
 
@@ -434,14 +334,15 @@ export function useHydrateStudioConfig() {
 }
 ```
 
-**6d. UI.** A `Tag` pill opening a `Listbox` of `themeRows(structure)` — not a `Dialog`; the
-list is small. `searchable={false}`, `showCheckmark={false}`, and size the panel to its rows —
+**6d. UI.** A `Tag` pill opening a `Listbox` of `rows` — not a `Dialog`; the list is small.
+`searchable={false}`, `showCheckmark={false}`, and size the panel to its rows —
 `matchAnchorWidth={false}` + `minPanelWidth={220}` (+ `placement="bottom-end"` in a top bar): the
 panel otherwise takes the trigger's width, and a short theme name ("Lab") leaves no room for the
 "Active" pill (seen 2026-11-13). Mark the active row with a
 `Tag type="success"` "Active" pill and make the whole row the click target. No "Use" badge on
 inactive rows (redundant — the row is already clickable), no "Default" badge, no
-confirm-before-switch (there is no editor state a switch could discard).
+confirm-before-switch (there is no editor state a switch could discard). Each row carries its
+own `accent.light` / `accent.dark` for an avatar tint — see `viax-uxm` quick-recipes §16.
 
 Render it as a **sibling to** the light/dark toggle, after it — light/dark and brand theme are
 orthogonal axes, and every theme ships both token sets.

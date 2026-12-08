@@ -2,16 +2,20 @@
 name: viax-uxm-theming
 description: >
   Wire any viax app to UXM Studio — fetch the published design config, apply its tokens and
-  per-component overrides at runtime, and stamp the app's identity. Covers all three modes:
-  consume-only (the default), embedding the editor, and a read-only theme picker. TRIGGER
+  per-component overrides at runtime, and stamp the app's identity. Covers all four modes:
+  consume-only (the default), embedding the editor, a read-only theme picker, and managing the
+  realm's themes and portals — all on `uxm/themes` + `uxm/themes/react`. TRIGGER
   when: an app should pick up brand colours / fonts / logos / component overrides published
   from UXM Studio; the user mentions `getUxmConfig`, `saveUxmConfig`, `uxmStudio`,
-  `generateOverridesCss`, "design tokens from the studio", "why isn't my app re-theming",
+  `uxm/themes`, `resolveTheme`, `UxmThemeStyle`, `createThemedPersistence`,
+  `applyUxmConfigOp`, `UxmThemesManager`, `UxmPortalsManager`, `generateOverridesCss`,
+  "design tokens from the studio", "why isn't my app re-theming",
   runtime theming, or embedding `UxmApp`; a generated app needs the `portal.id` identity
   block; a portal must pick up the theme centrally assigned to it via the config's `portals`
-  map; or theming looks wrong (Times New Roman body text, accent colour ghosting after a
-  studio reset, a stale theme after publish).
-keywords: viax, uxm, uxm-studio, getUxmConfig, saveUxmConfig, design-tokens, runtime-theming, generateOverridesCss, brand, themes, portal-id, portals, theme-assignment, UxmApp
+  map; an admin screen must list, add, import or assign themes; or theming looks wrong
+  (Times New Roman body text, accent colour ghosting after a studio reset, a stale theme after
+  publish).
+keywords: viax, uxm, uxm-studio, getUxmConfig, saveUxmConfig, uxm/themes, resolveTheme, UxmThemeStyle, createUxmThemeStore, createThemedPersistence, applyUxmConfigOp, UxmThemesManager, UxmPortalsManager, design-tokens, runtime-theming, generateOverridesCss, brand, themes, portal-id, portals, theme-assignment, UxmApp
 ---
 
 # Wiring an app to UXM Studio
@@ -25,18 +29,26 @@ The app never invents a theme UI. It **reads** the published config and **applie
 
 ## The contract (framework-neutral)
 
-Four steps, in this order. Everything else in this skill is an implementation of them.
+Four steps, in this order. Everything else in this skill is an implementation of them, and
+**the library implements each one** — the app supplies only the transport, the cache and its
+identity:
 
-| # | Step | What it means |
-|---|---|---|
-| 1 | **Fetch** | `getUxmConfig { config }` → a JSON **string** → parse → read the `uxmStudio` key |
-| 2 | **Seed** | Put `{ overrides, brand }` into a store the UI can subscribe to (cache in `localStorage` so returning users skip the flash) |
-| 3 | **Apply** | `generateOverridesCss(overrides, brand)` from `uxm/studio/generate-css` → inject as ONE `<style id="uxm-overrides">` in `<head>` |
-| 4 | **React** | Re-run step 3 whenever the store changes, so a publish (or an embedded save) re-themes live |
+| # | Step | What it means | Library |
+|---|---|---|---|
+| 1 | **Fetch** | `getUxmConfig { config }` → a JSON **string** → parse into the document | `createGraphqlUxmConfigSource({ execute })` (`uxm/themes`) |
+| 2 | **Seed** | Resolve the theme this app wears and put `{ overrides, brand }` into a store the UI can subscribe to (cached in `localStorage` so returning users skip the flash) | `resolveTheme(doc, portalId)` + `createUxmThemeStore({ storageKey })` |
+| 3 | **Apply** | Generate the CSS and inject it as ONE `<style id="uxm-overrides">` | `<UxmThemeStyle theme>` (+ `<UxmFavicon>`) from `uxm/themes/react` |
+| 4 | **React** | Re-run step 3 whenever the store changes, so a publish (or an embedded save) re-themes live | `useUxmThemeStore(store)` |
 
-Requires `@viax.io/uxm@^4.15.0` — that is the floor for the dedicated config operations —
-installed under the `uxm` alias (`"uxm": "npm:@viax.io/uxm@^4.40.1"` in `package.json`, imports
-`from 'uxm/…'`). Always `npm i uxm@npm:@viax.io/uxm@latest`.
+**Don't hand-roll any of these.** Before 4.127.0 every app carried its own parser, resolver,
+normaliser and `<style>` writer, and they drifted (a v1 document, an empty `themeId`, a `null`
+override each broke a different one). `uxm/themes` is the one implementation of the document's
+rules; `src/themes/README.md` in [the library](https://github.com/viax-io/uxm) documents it.
+
+Requires `@viax.io/uxm` **4.127.0** or later for `uxm/themes` / `uxm/themes/react`, **4.129.0**
+for the managers and `applyUxmConfigOp` — installed under the `uxm` alias
+(`"uxm": "npm:@viax.io/uxm@^4.129.0"` in `package.json`, imports `from 'uxm/…'`). Always
+`npm i uxm@npm:@viax.io/uxm@latest`.
 
 **How the store learns of a publish (step 4's trigger):** there is no push channel today. An
 embedded studio's save updates the store directly (reference implementation, file 5). A
@@ -54,12 +66,24 @@ mutation saveUxmConfig($config: String) {               # only if you embed the 
 }
 ```
 
-`config` is a JSON string. Be defensive and accept an already-parsed object too — see
-`hydrateConfig` in the reference implementation. `saveUxmConfig`'s result is an implementation
-detail — do not depend on it; after a save, re-read through the memoised fetch (the reference
-implementation re-primes its cache itself).
+`uxm/themes` exports both (`GET_UXM_CONFIG_QUERY`, `SAVE_UXM_CONFIG_MUTATION`) and
+`createGraphqlUxmConfigSource({ execute })` runs them. `config` is a JSON string;
+`parseUxmConfig` (which the source uses) also accepts an already-parsed object, reads nothing
+as `{}`, and **throws `UxmConfigParseError` on text that isn't a JSON object** — so a
+read-modify-write never overwrites a document it couldn't read. `saveUxmConfig`'s result is an
+implementation detail — do not depend on it; after a save, re-read through the memoised fetch
+(the reference implementation re-primes its cache itself).
 
-**The transport is yours to supply.** This skill assumes one function and nothing else:
+```javascript
+import { createGraphqlUxmConfigSource, createUxmConfigRepository, resolveTheme } from 'uxm/themes'
+
+const source = createGraphqlUxmConfigSource({ execute })      // { read, write }
+const repository = createUxmConfigRepository(source)          // { read, update }: fresh read → change → write
+const theme = resolveTheme(await source.read(), PORTAL_ID)    // what this app wears, or null
+```
+
+**The transport is yours to supply.** The library has no URL, token or client; it assumes one
+function and nothing else:
 
 ```ts
 execute(query: string, variables?: Record<string, unknown>): Promise<TData>
@@ -93,21 +117,24 @@ the app with library defaults.
 > `routes`/`rootStyles`/`dbsSettings`/`importMap` verbatim on every write. The UXM config is
 > its own small document. **Do not generate the MFA pair for theming.**
 
-**Memoise the fetch.** Not for size — the config is small — but so the boot hydrate, an
-embedded studio's `load()`, and a save's read-modify-write share **one** request instead of
-three. It also collapses React StrictMode's double-invoked effects.
+**Memoise the read.** Not for size — the config is small — but so the boot hydrate, an
+embedded studio's `load()` and a picker share **one** request instead of three. It also
+collapses React StrictMode's double-invoked effects. The library doesn't cache (a Next server
+wants a per-request `cache()`, an SPA an in-flight promise): wrap `source.read` yourself.
 
-**Still read-modify-write on save.** The `uxmStudio` key namespaces the style state so future
-theme entities can land as sibling keys; a blind overwrite would drop them.
+**Writes go through `repository.update`.** It reads fresh, applies your `doc → doc`, and
+writes the whole document back, so `portals`, `themes[]` and keys you have never seen survive.
+A blind overwrite would drop them. Every `with…` function in `uxm/themes` keeps unknown keys.
+Writes are last-write-wins — the API has no version check.
 
-⚠️ **Name collision.** The GraphQL query is `getUxmConfig` — and so is the local store getter
-in most implementations. Keep the query inside the API module only; every other file imports
-the store getter. Importing the wrong one fails silently.
+⚠️ **Name collision.** The GraphQL query is `getUxmConfig` — and older apps also had a local
+store getter of that name. Keep the query inside the API module only (the library's source
+already does); every other file reads the theme store.
 
 ### The wire shape
 
 ```jsonc
-// hydrateConfig(data.getUxmConfig.config)
+// parseUxmConfig(data.getUxmConfig.config) — what createGraphqlUxmConfigSource().read() returns
 {
   // future sibling keys may appear — preserve them on write
   "portals": {                   // OPTIONAL per-app theme assignment, keyed by portal.id —
@@ -152,21 +179,72 @@ the store getter. Importing the wrong one fails silently.
 number of arbitrarily named themes, or hold keys you have never seen. Never hardcode a theme
 name, never assume `themes[]` exists, always normalise defensively and ignore unknown keys.
 
-## The three modes
+## The modes
 
 | Mode | What the app does | Build |
 |---|---|---|
-| **Consume** (default) | Reads + applies the published config. No editor, no save path. | Store, API read half, applier, boot hook |
-| **Embed** | Also mounts `UxmApp` from `uxm/studio` with server-backed save | + API write half, persistence adapter, studio page, `uxm/studio.css` |
-| **Picker** | Also lets end users *select* among themes the designer published | + theme catalog, theme store, picker UI |
+| **Consume** (default) | Reads + applies the published config. No editor, no save path. | Theme store, config API, applier, boot hook |
+| **Embed** | Also mounts `UxmApp` from `uxm/studio` with server-backed save | + `createThemedPersistence`, studio page, `uxm/studio.css` |
+| **Picker** | Also lets end users *select* among themes the designer published | + `listThemes` rows, a selection store, picker UI |
+| **Manage** (admin hosts only) | Also lets designers add, rename, delete, import and export themes, and assign them to portals | + `UxmThemesManager` / `UxmPortalsManager` over a controller — see below |
 
-Consume is always built. The other two are independent of each other — an app can have a
-picker without embedding, or embedding without a picker.
+Consume is always built. The others are independent of each other — an app can have a
+picker without embedding, or embedding without a picker. **Manage** belongs to the apps that
+own the realm's look (UXM Studio, modo), not to a generated portal.
 
 **Never hand-build a theme editor** — colour pickers, brand-token forms, a second save path.
-That duplicates UXM Studio's own UI and creates a second place saves diverge. A **read-only
+That duplicates UXM Studio's own UI and creates a second place saves diverge. The same goes for
+a theme list, a portal table or import/export dialogs: the managers ship them. A **read-only
 picker** is different and allowed: it only selects among already-published themes and never
 writes.
+
+### Managing themes and portals (4.129.0)
+
+`uxm/studio` ships the UI: `UxmThemesManager` (the theme list: use / add / rename / delete /
+download / import one / export and import all) and `UxmPortalsManager` (the portal table:
+add / rename / assign / remove / export and import the list), each inline or as `…Modal`. The
+host passes a controller and keeps its backend:
+
+```tsx
+import { UxmThemesManagerModal, UxmPortalsManagerModal } from 'uxm/studio'
+import { applyUxmConfigOp, normalizeStudio } from 'uxm/themes'
+
+const controller = {
+  read: () => repository.read(),
+  apply: async (op) => {
+    let result
+    const doc = await repository.update((d) => (result = applyUxmConfigOp(d, op, { newId: () => crypto.randomUUID() })).doc)
+    return { ...result, doc }
+  },
+  replaceAll: (doc) => source.write(doc),   // optional: full backup and restore
+  init: () => source.write({ uxmStudio: normalizeStudio({ overrides: {}, brand: {} }), portals: {} }),
+                                            // optional: "Init Config" for a realm without a config
+}
+
+<UxmThemesManagerModal open={open} onClose={close} controller={controller} locale={locale}
+  exportName={realm} activeId={themeId} onActivate={setThemeId}
+  onActiveThemeReplaced={(doc) => reapplyActiveTheme(doc)} />
+<UxmPortalsManagerModal open={portalsOpen} onClose={closePortals} controller={controller}
+  lockedPortals={[{ id: MY_PORTAL_ID, name: 'My app' }]} />
+```
+
+- Every change is a serialisable `UxmConfigOp` (`theme.add`, `theme.rename`, `theme.delete`,
+  `theme.import`, `themes.import`, `portal.save`, `portal.assign`, `portal.remove`,
+  `portals.import`) and `applyUxmConfigOp` is the one function that validates and applies it —
+  in the browser or on a server. The op and every file it carries are checked field by field,
+  so it is safe to take straight from a browser.
+- A refused op throws `UxmConfigOpError` with a `code` (`theme-name-taken`, `theme-missing`,
+  `portal-locked`, `themes-file-invalid`, …) and nothing is written; the manager shows the
+  translated message.
+- **Server Actions** can't receive a function or return a thrown error: run
+  `applyUxmConfigOp` inside one action, return `{ ok: false, code, error }` when refused, and
+  rethrow `{ code, message }` on the client — `isUxmConfigOpError` recognises that plain shape.
+- `lockedPortals` keeps the host's own portal listed and unremovable (modo lists itself).
+- Backup, restore and Init Config show only when the controller has `replaceAll` / `init`.
+- The managers are styled with atoms and tokens only: `tokens.css` + `ui.css` is enough, no
+  `studio.css`. Their copy is translated with the studio (`locale`, ten languages).
+
+Both UXM Studio and modo mount these. Don't write a host-side theme list next to them.
 
 ## App identity — the `portal` block
 
@@ -220,7 +298,9 @@ app's `portal.id` from the identity block above:
 On boot the app matches its **own** `portal.id` (`__PORTAL_META__.id`, compiled in from
 `package.json`) against this map, takes the entry's `themeId`, finds that theme in
 `uxmStudio.themes[]` by `id`, and applies the theme's `{ overrides, brand }` instead of the
-top-level default.
+top-level default. **`resolveTheme(doc, portalId)` from `uxm/themes` does exactly this**
+(steps 2 and 3 below, with every defensive rule), and `resolvedThemeId(doc, portalId)` gives the
+id it picked. Don't write the lookup by hand.
 
 **Resolution order** — first candidate that resolves against the FRESH config wins:
 
@@ -237,12 +317,15 @@ top-level default.
   that matches nothing in `uxmStudio.themes[]` → fall through to the next candidate. Never
   crash, never apply nothing. (Map ids are not format-checked either — legacy, hand-rolled ids
   appear alongside `vx-*` ones.)
-- Works in **all three modes**. Consume-only resolves it inside the boot hydrate
+- Works in **every mode**. Consume-only resolves it inside the boot hydrate
   (`fetchAppliedStudioConfig` in the reference implementation, file 2 + file 4); picker mode
   folds it into the theme store's candidate chain (file 6b) — one resolution path per mode,
   never two competing ones.
-- The save path already preserves it: `portals` is exactly the kind of sibling key the
-  read-modify-write on `saveUxmConfig` exists for. An embedded studio save must never drop it.
+- The save path already preserves it: `createThemedPersistence` and `repository.update` write
+  the whole document back from a fresh read. An embedded studio save must never drop it.
+- Assignments are written by the Portals manager (`UxmPortalsManager`, in UXM Studio and modo),
+  never by the portal itself. Deleting a theme moves its portals back to the default in the
+  same write.
 
 ## Gotchas that actually bite
 
@@ -283,12 +366,17 @@ top-level default.
   `font-family` beyond the baseline chain, or it will fight the injected rule.
 - **Don't expose border-radius knobs.** Shape belongs to `@viax.io/uxm` tokens, not per-app brand.
 - **One `<style>` element, replaced in place.** Appending a new one per apply leaks nodes and
-  makes the last-wins order unpredictable.
+  makes the last-wins order unpredictable. `<UxmThemeStyle>` renders exactly one
+  (`id="uxm-overrides"`); mount it once, at the root.
+- **A `null` override breaks the CSS generator.** Themes from the network go through
+  `sanitizeTheme` first — `resolveTheme`, `themeConfig`, `createUxmThemeStore` and `themeCss`
+  already do it. A hand-built path that feeds `generateOverridesCss` raw environment data
+  doesn't, and one bad component entry then throws on every page wearing that theme.
 - **In `embed` mode the host owns `data-theme`.** The studio defers light/dark to you.
 
 ## Reference implementation
 
-React + Vite, the shape used in production today:
+React + Vite on `uxm/themes` + `uxm/themes/react`, the shape used in production today:
 [`references/reference-implementation.md`](references/reference-implementation.md).
 
 Adapt freely — the contract above is what matters, not the file layout. For component APIs,

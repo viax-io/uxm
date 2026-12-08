@@ -124,9 +124,9 @@ specs.
 
 ### Installing `@viax.io/uxm` — as the `uxm` alias
 
-`@viax.io/uxm` is published on public npm — no registry configuration required. It is installed under the **`uxm` alias** (`"uxm": "npm:@viax.io/uxm@^4.40.1"` in `package.json`), and every import in the generated portal reads `uxm/…` — the real package name appears in that one dependency line only, so a version bump or a rename never touches app code.
+`@viax.io/uxm` is published on public npm — no registry configuration required. It is installed under the **`uxm` alias** (`"uxm": "npm:@viax.io/uxm@^4.129.0"` in `package.json`), and every import in the generated portal reads `uxm/…` — the real package name appears in that one dependency line only, so a version bump or a rename never touches app code.
 
-Install via `npm i uxm@npm:@viax.io/uxm@latest`. **Always install `@latest`** so the portal picks up the newest Studio/SCSS build; npm pins the resolved version (a caret range like `^4.15.0`) into `package.json` for you — the version shown in the dependency list below is only an illustrative floor, not a number to hardcode.
+Install via `npm i uxm@npm:@viax.io/uxm@latest`. **Always install `@latest`** so the portal picks up the newest Studio/SCSS build; npm pins the resolved version (a caret range like `^4.129.0`) into `package.json` for you — the version shown in the dependency list below is only an illustrative floor, not a number to hardcode.
 
 ---
 
@@ -365,14 +365,18 @@ Add the Google-Fonts link to `index.html` `<head>` (weights match the studio's b
 
 Only Inter is preloaded here — it's the default. A brand font chosen in Brand Settings →
 Typography is loaded at runtime by the applier's generated CSS (`@import` emitted by
-`generateOverridesCss`); do NOT preload other families.
+`<UxmThemeStyle>` from `uxm/themes/react`); do NOT preload other families.
 
 ### Runtime Theming — consume the UXM Studio config (optionally embed the editor at `/uxm`)
 
 **This whole topic lives in its own skill: [`viax-uxm-theming`](../../viax-uxm-theming/SKILL.md).**
-Read it and follow it — the fetch/apply contract, the wire shape, the three modes, the
+Read it and follow it — the fetch/apply contract, the wire shape, the modes, the
 reference React implementation and the theming gotchas are all there, and they are not
-portal-specific. Do not re-derive any of it here.
+portal-specific. Do not re-derive any of it here. The implementation is built on
+`uxm/themes` + `uxm/themes/react` (`@viax.io/uxm` 4.127.0 and later): the portal supplies the
+transport, the cache and `{{PORTAL_ID}}`; parsing, resolving, sanitising, the CSS and the
+theme store come from the library. **Never generate a hand-rolled resolver, normaliser or
+`<style>` writer.**
 
 The portal-specific decisions this MetaPrompt adds on top:
 
@@ -392,10 +396,12 @@ The portal-specific decisions this MetaPrompt adds on top:
 - **Per-portal theme assignment (all modes).** The published config's `portals` map is keyed by
   `{{PORTAL_ID}}`; its `themeId` picks this portal's boot theme out of `uxmStudio.themes[]` —
   see *"Per-portal theme assignment"* in the theming skill. Consume-only portals get it via
-  `fetchAppliedStudioConfig` in the boot hydrate; `{{THEME_PICKER}} = yes` portals fold it into
+  `fetchAppliedStudioConfig` (`resolveTheme(doc, {{PORTAL_ID}})`) in the boot hydrate; `{{THEME_PICKER}} = yes` portals fold it into
   the theme store's candidate chain (an explicit user pick still wins).
 - **Do NOT build a custom admin theme EDITOR** in either mode — there is no Theme row in the Admin
-  index. The read-only picker is the only selection UI allowed.
+  index. The read-only picker is the only selection UI allowed. Managing themes and assigning
+  them to portals happens in UXM Studio / modo (`UxmThemesManager` / `UxmPortalsManager`),
+  never in a generated portal.
 
 The identity block (`portal.id` in `package.json`, the Vite `define`, the boot stamp) is also
 specified in the theming skill — see *"App identity"* there; `{{PORTAL_ID}}` and
@@ -662,7 +668,7 @@ export function useNavItems() {
 │   │       └── UxmStudioPage.jsx            # <UxmApp embed persistence={localStorage}/> — the MODO style editor
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── uxm-config-applier.jsx       # generateOverridesCss(config) → global <style id="uxm-overrides"> + favicon
+│   │   │   ├── uxm-config-applier.jsx       # <UxmThemeStyle> + <UxmFavicon> (uxm/themes/react) over the theme store
 │   │   │   ├── theme-picker.jsx             # OPTIONAL ({{THEME_PICKER}}=yes): header trigger + Listbox dropdown, select-only
 │   │   │   └── shell.jsx                    # PageShell + AppSidebar (linkAs = forwardRef href→to adapter, NOT bare RouterLink) + AppTopBar + light/dark toggle
 │   │   ├── dashboard/
@@ -691,9 +697,9 @@ export function useNavItems() {
 │   ├── lib/
 │   │   ├── keycloak.js                      # Keycloak singleton instance
 │   │   ├── graphql-client.js                # + X-Viax-User-Locale / -Currency headers when {{LOCALIZATION}} = yes (headers only — no `_locale` arg)
-│   │   ├── uxm-studio-config.js             # live { overrides, brand } store: localStorage cache + pub/sub + brand seed
-│   │   ├── theme-catalog.js                 # OPTIONAL ({{THEME_PICKER}}=yes): pure read-only helpers over uxmStudio's themes[]
-│   │   ├── uxm-persistence.js               # StudioPersistence adapter: load→live store, save→server (saveUxmConfig)+mirror
+│   │   ├── uxm-studio-config.js             # live { overrides, brand } store: createUxmThemeStore (localStorage-backed)
+│   │   ├── theme-catalog.js                 # OPTIONAL ({{THEME_PICKER}}=yes): re-exports listThemes/themeConfig/resolvedThemeId from uxm/themes
+│   │   ├── uxm-persistence.js               # StudioPersistence adapter: createThemedPersistence (uxm/themes) + store refresh on save
 │   │   ├── bi-types.config.js               # AUTO-GENERATED: BI type registry from BEM
 │   │   ├── api/
 │   │   │   ├── schema-api.js                # viax-graphql-data-layer: SCHEMA_API + setTo() (v1/v2 writes)
@@ -715,7 +721,7 @@ export function useNavItems() {
 │   │   ├── use-products.js
 │   │   ├── use-parties.js
 │   │   ├── use-user.js
-│   │   └── use-hydrate-studio-config.js     # boot: server uxmStudio config → live store (one-shot)
+│   │   └── use-hydrate-studio-config.js     # boot: resolveTheme(doc, PORTAL_ID) → live store (one-shot)
 │   ├── stores/
 │   │   ├── auth-store.js                    # accessToken + user { id, name, email } from Keycloak (in-memory; no roles)
 │   │   └── theme-store.js                   # OPTIONAL ({{THEME_PICKER}}=yes): selectedThemeId (1 localStorage key) + loadThemes/selectTheme
@@ -853,7 +859,7 @@ Every value is read-only (`<PropertyField>`) by default; an inline editor or wor
 The embedded MODO style editor — **not a hand-built theme panel**. Renders `<UxmApp embed persistence={createConfigRepoPersistence()} />` (see [Runtime Theming](#runtime-theming--consume-the-uxm-studio-config-optionally-embed-the-editor-at-uxm) for the full integration).
 
 - Mounted in `embed` mode so it lives inside the portal shell (no full-page chrome of its own).
-- Save / Quick Save / Publish (surfaced by `capabilities.persist: true`) **persist `{ overrides, brand }` to the server** under the UXM config's `uxmStudio` key (via `saveUxmConfig`) and mirror it into the live `lib/uxm-studio-config.js` store; the app-level `UxmConfigApplier` regenerates the global `#uxm-overrides` stylesheet so edits re-theme **every** route. On next app boot `useHydrateStudioConfig()` reloads the saved config from the server.
+- Save / Quick Save / Publish (surfaced by `capabilities.persist: true`) **persist `{ overrides, brand }` to the server** under the UXM config's `uxmStudio` key (`createThemedPersistence`: a read-modify-write through `saveUxmConfig` that keeps every other key) and refresh the live `lib/uxm-studio-config.js` store; the app-level `UxmConfigApplier` (`<UxmThemeStyle>`) regenerates the global `#uxm-overrides` stylesheet so edits re-theme **every** route. On next app boot `useHydrateStudioConfig()` reloads the saved config from the server.
 - Studio handles colors, per-component & per-state overrides, brand logo/icon/favicon uploads (client-side `data:` URLs), and light/dark accents — nothing to build by hand.
 - The portal shell owns the light/dark toggle (`data-theme`) and the brand-driven sidebar logo, both reacting to studio saves.
 
@@ -899,7 +905,7 @@ accordingly. The portal adds only this glue:
 | Auth tokens + user info | Zustand `auth-store` — in-memory only, synced from keycloak-js on init |
 | What the user may see (BI types in nav / routes) | TanStack Query — access probes keyed `['access', 'bi-type', typeName, user.id]`, `staleTime: Infinity`, dropped on sign-out (viax-access). **No role state anywhere** |
 | Writes the API refused this session | Zustand `access/write-denials.js` |
-| Theme / brand configuration | UXM Studio config — `{ overrides, brand }` in the live `lib/uxm-studio-config.js` store (localStorage cache + pub/sub), **persisted to the server** under the UXM config's `uxmStudio` key via `saveUxmConfig` (read back on boot by `useHydrateStudioConfig`); the app-level `UxmConfigApplier` turns the live store into a global stylesheet. **No Zustand `theme-store` for the admin/editor path.** |
+| Theme / brand configuration | UXM Studio config — `{ overrides, brand }` in the live `lib/uxm-studio-config.js` store (`createUxmThemeStore`, localStorage-backed), **persisted to the server** under the UXM config's `uxmStudio` key via `saveUxmConfig` (read back on boot by `useHydrateStudioConfig`); the app-level `UxmConfigApplier` turns the live store into a global stylesheet. **No Zustand `theme-store` for the admin/editor path.** |
 | Which published theme is selected (only when `{{THEME_PICKER}} = yes`) | Zustand `theme-store.js` — `selectedThemeId` in ONE `localStorage` key, no server write; boot default is the theme assigned via the config's `portals[{{PORTAL_ID}}].themeId` when the user never picked; see *"Optional: read-only theme picker"* under Runtime Theming |
 | Light/dark mode | Host-owned `data-theme` on `:root` — session-only `useState` in `shell.jsx` (the embedded studio defers it to the host) |
 | Ephemeral UI (modals, form inputs) | React `useState` |
@@ -941,7 +947,7 @@ accordingly. The portal adds only this glue:
 Build in this exact sequence:
 
 1. **Project scaffold** — Vite + React 19; install `uxm` (the `@viax.io/uxm` alias) + deps; import `uxm/tokens.css` and `uxm/ui.css` once in `main.jsx`; add the Inter Google-Fonts `<link>` to `index.html` (*Portal stylesheet and fonts* §2); jsconfig paths. **Portal identity stamp (General Note #4, mandatory):** generate `{{PORTAL_ID}}` via `openssl rand -hex 4`, write the `"portal"` block into `package.json`, add the `__PORTAL_META__` `define` to `vite.config.js`, and the `stampPortalId()` boot call in `main.jsx`.
-2. **Theme system** — `globals.css` **verbatim from *Portal stylesheet and fonts* §1** (the box-sizing reset, panel-radius and shell knobs, the **mandatory `:root { --font-sans: var(--font-inter, …) }` bridge**, the `html, body, #root` font chain `var(--brand-font, var(--font-sans))` that depends on it, and the **mandatory `button, input, select, textarea { font: inherit }` rule** — ship the bridge or the entire portal renders in Times New Roman; ship the form-control rule or every raw native control renders in Arial). **Do NOT redeclare `--color-accent*` in `globals.css`** — the UXM Studio config is the single source of truth for the accent ramp (see the SSOT note under Runtime Theming). **No hand-built admin theme editor / `ThemeProvider`** — runtime theming is the published UXM Studio config (consumed always; editor optional, step 11). Create the **consume-side** studio-plumbing files now (`lib/uxm-studio-config.js`, the **read** `lib/api/config.js` helpers `fetchUxmConfig`/`fetchStudioConfig`/`fetchPortalAssignment`/`fetchAppliedStudioConfig`, `components/layout/uxm-config-applier.jsx`, `hooks/use-hydrate-studio-config.js`), mount `<UxmConfigApplier/>` at the App root, and call `useHydrateStudioConfig()` in `App`. **Only when `{{EMBED_UXM_STUDIO}} = yes`** also create `lib/uxm-persistence.js` and add the `saveUxmConfig`/`saveStudioConfig` write helpers (deferred to step 11). **Only when `{{THEME_PICKER}} = yes`** also create `lib/theme-catalog.js` + `stores/theme-store.js` and repoint `use-hydrate-studio-config.js` to call `useThemeStore.getState().loadThemes()` (see *"Optional: read-only theme picker"* under Runtime Theming) — the header trigger itself is wired in step 5.
+2. **Theme system** — `globals.css` **verbatim from *Portal stylesheet and fonts* §1** (the box-sizing reset, panel-radius and shell knobs, the **mandatory `:root { --font-sans: var(--font-inter, …) }` bridge**, the `html, body, #root` font chain `var(--brand-font, var(--font-sans))` that depends on it, and the **mandatory `button, input, select, textarea { font: inherit }` rule** — ship the bridge or the entire portal renders in Times New Roman; ship the form-control rule or every raw native control renders in Arial). **Do NOT redeclare `--color-accent*` in `globals.css`** — the UXM Studio config is the single source of truth for the accent ramp (see the SSOT note under Runtime Theming). **No hand-built admin theme editor / `ThemeProvider`** — runtime theming is the published UXM Studio config (consumed always; editor optional, step 11). Create the **consume-side** studio-plumbing files now (`lib/uxm-studio-config.js`, the `lib/api/config.js` source + memoised `fetchUxmConfig` + `fetchAppliedStudioConfig` (on `createGraphqlUxmConfigSource` / `resolveTheme` from `uxm/themes`), `components/layout/uxm-config-applier.jsx`, `hooks/use-hydrate-studio-config.js`), mount `<UxmConfigApplier/>` at the App root, and call `useHydrateStudioConfig()` in `App`. **Only when `{{EMBED_UXM_STUDIO}} = yes`** also create `lib/uxm-persistence.js` (`createThemedPersistence` over `uxmConfigRepository`; deferred to step 11). **Only when `{{THEME_PICKER}} = yes`** also create `lib/theme-catalog.js` + `stores/theme-store.js` and repoint `use-hydrate-studio-config.js` to call `useThemeStore.getState().loadThemes()` (see *"Optional: read-only theme picker"* under Runtime Theming) — the header trigger itself is wired in step 5.
 3. **i18n foundation (before ANY page) — ONLY when `{{LOCALIZATION}} = yes`; when `no`, skip this step entirely and go to step 4.** Follow the [`viax-localization`](../../../ui-layers/viax-localization/SKILL.md) skill end to end: probe `getSupportedLocales` + `currentLocale` **at scaffold time** (as the generator, with your own credentials); generate `src/i18n/locales/{locale}.json` for every supported locale; **copy** `src/i18n/{index.jsx,bundled.js,resolve.js,locale-state.js}` and `lib/api/i18n.js` from the skill's [`reference-implementation.md`](../../../ui-layers/viax-localization/references/reference-implementation.md) and the three npm scripts from its [`scripts.md`](../../../ui-layers/viax-localization/references/scripts.md) — do NOT write this layer from scratch, it is identical in every viax React app and only `POPULATED_DEFAULT`, the bundled locale imports and the locale JSON contents are per-portal; mount `<I18nProvider>` in `App.jsx` **above the router and above the auth guard**; add the locale **header** to `lib/graphql-client.js`. Verify `LanguageSwitcher` is exported by the installed `@viax.io/uxm` — **if it is not, STOP and report; never hand-roll one.** Building any page before this step guarantees hardcoded strings that step 14 will reject.
 4. **Auth system** — copy the [`viax-keycloak-auth`](../../../ui-layers/viax-keycloak-auth/SKILL.md) layer (run its redirect-URI check for port 9000 first): `lib/keycloak.js` singleton, `main.jsx` init flow with `onLoad: 'login-required'`, `auth-store`, `ProtectedRoute` (token-less → `keycloak.login()`). **Generate NO login page and no `/login` route** — Keycloak's own form is the login screen; a portal page whose only job is a button that redirects there is pure friction. Mock auth mints its session at boot, so it needs no form either, and renders no sign-out control. The portal passes Keycloak **no locale**: that screen is the realm's.
 5. **Shell layout** — `<PageShell>` + `<AppSidebar>` + `<AppTopBar>`; use `useAuthStore()` for user/avatar; BI navigation items are gated by access probes (BI Types Step 3 — Sidebar Navigation), never by roles. **Only when `{{THEME_PICKER}} = yes`:** add `<ThemePicker />` inside `<AppTopBar actions>`, **after** the light/dark toggle. **Only when `{{LOCALIZATION}} = yes`:** add `<LanguageSwitcher />` after that and before Sign out (full order under *"Localization & i18n → Header order"*).
@@ -973,7 +979,7 @@ Build in this exact sequence:
 8. **BI types from the BEM** — run [`viax-bem-discovery`](../../viax-bem-discovery/SKILL.md) (asks the user for the BEM, writes `bi-types.config.js` and the BEM section of `design.md`); build `<BiListPage>` and `<BiDetailPage>` shared templates using `<DataTable>`, `<PageHeader>`, `<InlineFilter>`, `<TimelineEntry>`, `<PropertyGrid>`; scaffold one thin page pair per `BI_TYPES` entry; populate sidebar `navItems` from `BI_TYPES`. **Then access (viax-access steps 1–5)** — see *"Access & permissions"*: discover the realm's policies, write the access model + audit into `design.md`, add `src/access/*`, the error classification in `lib/graphql-client.js`, the probes, the route gates and the no-access surfaces, and emit edit controls only where the model says `write`
 9. **Products** — `<DataTable>` with 5 columns (image `<Thumbnail>`, name, ID, description, categories `<Tag>`s); **no `<Card>` wrapper** (viax-uxm-conventions). Detail page via `<DetailSection>` + `<PropertyGrid>` rendered directly.
 10. **Account** — top `<Card>` for the Avatar identity row; each section (Addresses, Notifications, Security) as a bare `<DetailSection>` — **no `<Card>` around DetailSection** (viax-uxm-conventions). Wire to `useAuthStore(s => s.user)`; the role `<Tag>`s come from `useUser()` (display only).
-11. **Admin index (+ UXM Studio editor only if `{{EMBED_UXM_STUDIO}} = yes`)** — Admin index uses `<DataTable>` for the section list (columns mean `DataTable` — viax-uxm-conventions; Users / Integrations "coming soon", **no Theme row**). **Always** wire the host light/dark toggle in `<AppTopBar>` and the brand-driven sidebar logo (subscribe to `uxm-studio-config`). **Only when `{{EMBED_UXM_STUDIO}} = yes`:** create `lib/uxm-persistence.js` + the `saveUxmConfig`/`saveStudioConfig` write helpers, import `uxm/studio.css` in `main.jsx`, build the UXM Studio page (`src/pages/uxm/UxmStudioPage.jsx`) mounting `<UxmApp embed persistence={createConfigRepoPersistence()} />`, register `/uxm` in the router, and add the "UXM Studio" item under the **Settings** sidebar group. See [Runtime Theming](#runtime-theming--consume-the-uxm-studio-config-optionally-embed-the-editor-at-uxm).
+11. **Admin index (+ UXM Studio editor only if `{{EMBED_UXM_STUDIO}} = yes`)** — Admin index uses `<DataTable>` for the section list (columns mean `DataTable` — viax-uxm-conventions; Users / Integrations "coming soon", **no Theme row**). **Always** wire the host light/dark toggle in `<AppTopBar>` and the brand-driven sidebar logo (`useUxmThemeStore(uxmThemeStore)` + `brandAsset(theme, 'logo', mode)`). **Only when `{{EMBED_UXM_STUDIO}} = yes`:** create `lib/uxm-persistence.js` (`createThemedPersistence` over `uxmConfigRepository`), import `uxm/studio.css` in `main.jsx`, build the UXM Studio page (`src/pages/uxm/UxmStudioPage.jsx`) mounting `<UxmApp embed persistence={createConfigRepoPersistence()} />`, register `/uxm` in the router, and add the "UXM Studio" item under the **Settings** sidebar group. See [Runtime Theming](#runtime-theming--consume-the-uxm-studio-config-optionally-embed-the-editor-at-uxm).
 12. **Polish** — `<Loader>` / `<EmptyState>` for all data-fetching pages, error boundaries (access denials excluded — see Error Handling), `<Toaster/>` + `toast.*()` from `uxm/ui` (no sonner), responsive (`<ResponsiveGrid>` does most of the work)
 13. **Font smoke-check (MANDATORY — do not skip).** Before declaring the build done, verify the typography wiring survived generation. In the running app (DevTools → Computed → `font-family`), or by inspecting the built files, confirm ALL of:
     - `globals.css` contains the `:root { --font-sans: var(--font-inter, …) }` bridge, the `html, body, #root { font-family: var(--brand-font, var(--font-sans)) }` chain, and `button, input, select, textarea { font: inherit }`.
@@ -1028,7 +1034,7 @@ Ensure these are installed (no shadcn/Tailwind):
     "react-router-dom": "^6.x",
     "keycloak-js": "^24.x",
     "@tanstack/react-query": "^5.x",
-    "uxm": "npm:@viax.io/uxm@^4.40.1",
+    "uxm": "npm:@viax.io/uxm@^4.129.0",
     "axios": "^1.x",
     "zustand": "^4.x",
     "recharts": "^2.x"
@@ -1053,4 +1059,4 @@ instead of public npm — see `uxm-studio/.npmrc` for a working example with bot
 mirrors `registry.npmjs.org` with a delay, so installing or bumping `@viax.io/uxm` right after a
 fresh release can 404 or silently resolve a stale version through Nexus without this override.
 
-Then `npm install`, followed by `npm i uxm@npm:@viax.io/uxm@latest` to pull the newest build (the `^4.15.0` above is an illustrative floor — `@latest` overwrites it with whatever is current). Do **not** run `npx shadcn@latest init` — `@viax.io/uxm` replaces shadcn entirely.
+Then `npm install`, followed by `npm i uxm@npm:@viax.io/uxm@latest` to pull the newest build (the `^4.129.0` above is the floor, because runtime theming needs `uxm/themes`; `@latest` overwrites it with whatever is current). Do **not** run `npx shadcn@latest init` — `@viax.io/uxm` replaces shadcn entirely.
