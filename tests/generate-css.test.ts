@@ -109,6 +109,22 @@ describe('generateOverridesCss', () => {
     }
   });
 
+  it('saves the field border and focus ring knobs as each field\'s vars, never a bare border-width', () => {
+    // `borderWidth` is a REAL_CSS_PROPS key: unmapped, a save would write a bare
+    // `border-width` on the field, beating its bottom-edge width.
+    const ids = ['input-text', 'textarea', 'select-dropdown'];
+    const knobs = { borderWidth: 0, borderBottomWidth: 1, borderBottomColor: '#123456', focusRingWidth: 3, focusRingOffset: -2 };
+    const css = generateOverridesCss(Object.fromEntries(ids.map((id) => [id, knobs])), brand);
+    for (const id of ids) {
+      expect(css).toContain(`  --uxm-${id}-border-width: 0px;`);
+      expect(css).toContain(`  --uxm-${id}-border-bottom-width: 1px;`);
+      expect(css).toContain(`  --uxm-${id}-border-bottom-color: #123456;`);
+      expect(css).toContain(`  --uxm-${id}-focus-ring-width: 3px;`);
+      expect(css).toContain(`  --uxm-${id}-focus-ring-offset: -2px;`);
+    }
+    expect(css).not.toMatch(/^\s*border-(bottom-)?(width|color):/m);
+  });
+
   it('saves the media object gap as its var, not a bare `gap` on the non-grid root', () => {
     const css = generateOverridesCss({ 'media-object': { gap: 32 } }, brand);
     expect(css).toContain('  --uxm-media-object-gap: 32px;');

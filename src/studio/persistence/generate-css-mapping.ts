@@ -77,6 +77,8 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   'input-text': {
     backgroundColor: '--uxm-input-text-bg',
     borderColor: '--uxm-input-text-border-color',
+    // REAL_CSS_PROPS: a bare `border-width` would beat the bottom-edge knob.
+    borderWidth: '--uxm-input-text-border-width',
     color: '--uxm-input-text-color',
     borderRadius: '--uxm-input-text-border-radius',
     paddingX: '--uxm-input-text-padding-x',
@@ -156,6 +158,8 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   textarea: {
     backgroundColor: '--uxm-textarea-bg',
     borderColor: '--uxm-textarea-border-color',
+    // REAL_CSS_PROPS: a bare `border-width` would beat the bottom-edge knob.
+    borderWidth: '--uxm-textarea-border-width',
     color: '--uxm-textarea-color',
     minHeight: '--uxm-textarea-min-height',
     borderRadius: '--uxm-textarea-border-radius',
@@ -179,6 +183,8 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   'select-dropdown': {
     backgroundColor: '--uxm-select-dropdown-bg',
     borderColor: '--uxm-select-dropdown-border-color',
+    // REAL_CSS_PROPS: a bare `border-width` would beat the bottom-edge knob.
+    borderWidth: '--uxm-select-dropdown-border-width',
     color: '--uxm-select-dropdown-color',
     borderRadius: '--uxm-select-dropdown-border-radius',
     paddingX: '--uxm-select-dropdown-padding-x',

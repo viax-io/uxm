@@ -98,6 +98,14 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Box knobs for fields, buttons and tables** — `TextInput`, `Textarea` and `Select` take
+  `--uxm-{id}-border-width` plus a bottom edge of their own (`-border-bottom-width`,
+  `-border-bottom-color`), so a fill-with-a-line field (Carbon, Material) is `border-width: 0`
+  with a 1px bottom. They and every button take `-focus-ring-width` / `-focus-ring-offset`
+  (2px / 2px; a negative offset draws the ring inside). `DataTable` takes
+  `--uxm-data-table-row-height` for fixed rows. All unset by default, so nothing changes until a
+  theme sets them.
+
 ## Workflow
 
 ### Where the documentation lives
