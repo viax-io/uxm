@@ -96,6 +96,10 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **`TabsUnderline` forced states paint** — `uxm-tabs-underline__tab--state-hover` and
+  `--state-focus` now share the `:hover` / `:focus-visible` rules, so Studio's Hover and Focus
+  showcases (and any still sample) show the hover text, focus text and focus ring.
+
 ## Workflow
 
 ### Where the documentation lives
