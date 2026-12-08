@@ -14,6 +14,7 @@ BEM-classed components, a single design-token layer, and themable previews. Fram
 - **Behaviour hooks** (`@viax.io/uxm/hooks`) — `useDismiss`, `useFocusTrap`, `useFocusOnMount`, `useRovingTabIndex`, `useScrollLock`, `usePortal`, `useToastStore` for hosts composing their own floating layers or keyboard widgets.
 - **Themable previews** (`@viax.io/uxm/previews`) — preview components (one per atom, plus composite previews) used by host shells like MODO's brand-settings editor to render live, knob-driven theme exploration.
 - **Studio** (`@viax.io/uxm/studio`) — `UxmApp`, the full design workbench MODO serves at `/uxm`, backend-decoupled through the `StudioPersistence` contract; see [Studio](#studio).
+- **Realm themes** (`@viax.io/uxm/themes`, `@viax.io/uxm/themes/react`) — the realm's UXM config document (themes and which portal wears which), every change to it as data (`applyUxmConfigOp`), and `UxmThemeStyle` to apply a theme to a page; the theme and portal managers over it ship in `@viax.io/uxm/studio`. See [Realm themes and portals](#realm-themes-and-portals).
 - **WCAG / contrast helpers** (`@viax.io/uxm`) — `contrastRatio`, `parseColor`, `rgbToHex`, `suggestAccessibleColor`, `suggestAccessibleToken`, `wcagLevel`, plus `RGB` and `TokenCandidate` types.
 - **Default stylesheets** — `@viax.io/uxm/ui.css` (component primitive defaults) and `@viax.io/uxm/tokens.css` (token declarations), plus the opt-in page baseline `@viax.io/uxm/base.css`.
 - **CDN bundles** (`https://uxm.viax.io/<version>/…`) — self-contained `<script>`/`<link>` builds of the UI primitives + styles for pages that can't use npm; see [CDN usage](#cdn-usage).
@@ -430,6 +431,55 @@ The workbench's own furniture — sidebar, canvas chrome, properties panel, comp
 An unshipped tag resolves exact → base language (`de-AT` → `de`) → region sibling (`pt-PT` → `pt-BR`) → English, and never throws. The same tag reaches the atoms rendered in the canvas through `UxmLocaleProvider`, so a calendar formats in the language the panel around it is labelled in. `import { STUDIO_LOCALES } from '@viax.io/uxm/studio/i18n'` lists what ships, e.g. to build a language picker.
 
 This does **not** translate the atoms in a consuming app — their copy stays the app's job, via label props (see [Localisation](#localisation)). Preview demo text (a Button reading `Save`) stays English on purpose. The dictionaries have not yet been reviewed by native speakers. Architecture, the key scheme and how to add a locale: [`src/studio/i18n/README.md`](src/studio/i18n/README.md).
+
+## Realm themes and portals
+
+One JSON document per realm, the **UXM config**, holds every look the realm has: the default theme, the named themes, and which portal wears which. UXM Studio writes it; modo, generated portals and other apps read it. `@viax.io/uxm/themes` is the one implementation of its rules, so every app reads and changes it the same way. It is isomorphic (server components, Server Actions, browsers, Node) and has no React.
+
+### Changes as data: `applyUxmConfigOp`
+
+Every change is a serialisable `UxmConfigOp` (`theme.add`, `theme.rename`, `theme.delete`, `theme.import`, `themes.import`, `portal.save`, `portal.assign`, `portal.remove`, `portals.import`). One pure function validates it and applies it, in the browser or on the server:
+
+```ts
+import { applyUxmConfigOp, type UxmConfigOpResult } from '@viax.io/uxm/themes';
+
+let result!: UxmConfigOpResult;
+await repository.update((doc) => (result = applyUxmConfigOp(doc, op, { newId: () => crypto.randomUUID() })).doc);
+```
+
+- A refused op throws `UxmConfigOpError` with a `code` (`theme-name-taken`, `theme-missing`, `portal-locked`, `themes-file-invalid`, …) and nothing is written.
+- A Server Action can't pass a thrown error to the client, so return `{ code }` from it and rethrow that on the client. `isUxmConfigOpError` recognises the plain `{ code, message }` too.
+- `lockedPortals` in the context lists portals that are always listed and can't be removed (modo lists itself).
+- The op and every file it carries are checked field by field, so it is safe to take straight from a browser.
+
+### Theme and portal managers
+
+`@viax.io/uxm/studio` ships the UI over these ops: `UxmThemesManager` and `UxmPortalsManager`, inline or as `UxmThemesManagerModal` / `UxmPortalsManagerModal`. The host keeps its backend and passes a controller:
+
+```tsx
+import { UxmThemesManagerModal, UxmPortalsManagerModal, type UxmThemesController } from '@viax.io/uxm/studio';
+
+const controller: UxmThemesController = {
+  read: () => repository.read(),
+  apply: (op) => applyOnServer(op),   // runs applyUxmConfigOp; rejects with { code } when refused
+  replaceAll: (doc) => source.write(doc), // optional: full backup and restore
+  init: () => source.write(emptyDoc),     // optional: "Init Config" for a realm without a config
+};
+
+<UxmThemesManagerModal
+  open={open} onClose={close} controller={controller} locale={locale} exportName={realm}
+  activeId={activeThemeId} onActivate={switchTheme}
+  onActiveThemeReplaced={(doc) => reapplyActive(doc)}
+/>
+<UxmPortalsManagerModal open={open} onClose={close} controller={controller} lockedPortals={[{ id: MY_ID, name: 'modo' }]} />
+```
+
+- Backup, restore and Init Config show only when the controller has `replaceAll` / `init`.
+- The managers are styled with the atoms and design tokens only, no Tailwind: `tokens.css` + `ui.css` is enough.
+- Their copy is translated with the rest of the studio (`locale`, the same ten languages).
+- UXM Studio and modo both use these managers.
+
+To apply a theme to a page, use `UxmThemeStyle` from `@viax.io/uxm/themes/react`. It renders in a server component, so the page never flashes the shipped look first. The full API, the transport contract (`createGraphqlUxmConfigSource`) and what stays in the host: [`src/themes/README.md`](src/themes/README.md).
 
 ## Architecture
 
