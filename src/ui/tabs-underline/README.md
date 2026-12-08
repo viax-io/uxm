@@ -50,6 +50,7 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div 
 | `label` | `ReactNode` | yes | Tab label content. |
 | `icon` | `ReactNode` | no | Optional leading icon. |
 | `disabled` | `boolean` | no | Renders the tab inert; clicks are no-ops. |
+| `className` | `string` | no | Extra class on this tab's `<button>`, merged with the library's. Use it for a still sample: `uxm-tabs-underline__tab--state-hover` or `--state-focus` paints that state with no pointer or keyboard. |
 
 ## CSS variables
 

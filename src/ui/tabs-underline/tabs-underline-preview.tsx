@@ -1,6 +1,5 @@
 import { useState, type CSSProperties } from 'react';
 
-import { cn } from '@/helpers';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
 import { TabsUnderline } from '@/ui';
@@ -55,15 +54,12 @@ function buildVars(styles: Styles): CSSProperties {
 }
 
 /**
- * Static showcase — ONE tab item under the track's bottom rule, with the
- * forced state mirroring the State dropdown. Inert: `pointer-events:
- * none` blocks the production `:hover` from firing on mouse-over and
- * `tabIndex={-1}` keeps the button out of the focus order so
- * `:focus-visible` can't fire from a real Tab press. The interactive
- * instance below is where real pointer/keyboard interaction exercises.
- *
- * Hand-rendered (not the real `<TabsUnderline>` atom) because the atom
- * doesn't expose per-option `className` for the forced-state class.
+ * Static showcase — ONE tab of the real `<TabsUnderline>`, with the forced
+ * state mirroring the State dropdown through the option's `className` (the
+ * `--state-hover` / `--state-focus` classes share the real pseudos' rules).
+ * Inert, so a real hover or Tab press can't add a second state on top; that
+ * also takes it out of the accessibility tree, deliberately: it is a picture
+ * of a state, and the interactive instance below is the one to operate.
  */
 function StaticShowcase({ state }: { state: string }) {
   // Suppress the track's bottom rule in the showcase. The track is
@@ -73,29 +69,18 @@ function StaticShowcase({ state }: { state: string }) {
   // state underline bar). The interactive instance below shows the
   // full track context across three tabs.
   return (
-    <div
-      className="uxm-tabs-underline"
-      role="tablist"
-      style={{ pointerEvents: 'none', borderBottom: 'none' }}
-    >
-      <button
-        type="button"
-        role="tab"
-        aria-selected={state === 'active'}
-        tabIndex={-1}
-        className={cn(
-          'uxm-tabs-underline__tab',
-          state === 'active' && 'uxm-tabs-underline__tab--active',
-          state === 'hover' && 'uxm-tabs-underline__tab--state-hover',
-          state === 'focus' && 'uxm-tabs-underline__tab--state-focus',
-        )}
-        disabled={state === 'disabled'}
-      >
-        <span className="uxm-tabs-underline__icon">
-          <Icon glyph="list" />
-        </span>
-        <span className="uxm-tabs-underline__label">Overview</span>
-      </button>
+    <div inert>
+      <TabsUnderline
+        style={{ borderBottom: 'none' }}
+        value={state === 'active' ? 'overview' : ''}
+        options={[{
+          value: 'overview',
+          label: 'Overview',
+          icon: <Icon glyph="list" />,
+          disabled: state === 'disabled',
+          className: state === 'hover' || state === 'focus' ? `uxm-tabs-underline__tab--state-${state}` : undefined,
+        }]}
+      />
     </div>
   );
 }
