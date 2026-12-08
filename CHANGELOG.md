@@ -1,3 +1,10 @@
+## [4.129.1](https://github.com/viax-io/uxm/compare/v4.129.0...v4.129.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **tabs-underline:** paint the forced Hover and Focus states ([8e2b012](https://github.com/viax-io/uxm/commit/8e2b0124882396e8a9f41d5555fea0c832e33d45)), closes [#239](https://github.com/viax-io/uxm/issues/239)
+
 # [4.129.0](https://github.com/viax-io/uxm/compare/v4.128.0...v4.129.0) (2026-12-07)
 
 

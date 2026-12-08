@@ -2963,3 +2963,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.124.0
 
 - **TabsUnderline:** new `overflow="menu"`. The strip fills its container and folds the tabs that don't fit into a "+n more" menu beside the tablist, instead of running past the edge or behind a horizontal scroll. The active tab always stays in the row (taking the last slot when it would fold), a tab picked from the menu comes into the row with focus, and arrow keys move between the tabs in the row. `moreLabel(count)` (default `+n more`) and `moreAriaLabel` (default `More tabs`) set the copy; `aria-label` names the tablist. Default `overflow="none"` is unchanged. In a flex row beside other content give it `flex: 1; min-width: 0`.
+
+### New in 4.125.0
+
+- **Loader** — new `--uxm-loader-speed` (default `800ms`) sets the animation pace of all three variants: the spinner's turn, with the dots' (×1.6) and bar's (×2) cycles scaling from it.
