@@ -382,6 +382,15 @@ yourself (`background: var(--color-surface); color: var(--color-text)`).
 - A knob saved as a literal colour (`#FFFFFF`) is the same in every panel; only token-valued
   knobs follow it. Studio flags such a value under the colour picker and offers the nearest
   token (4.115.0).
+- **A colour with its own dark value** (unreleased). Where no token fits, a colour knob can hold
+  `light-dark(<light>, <dark>)`, e.g. `light-dark(#ffd7d9, #a2191f)`: the theme file keeps one
+  value per knob and the browser picks the half. Studio's colour control has "Add a dark value",
+  which shows a second (dark) row under the knob. It works because `tokens.css` sets
+  `color-scheme` from the theme: `light` on the root, `dark` on `[data-theme="dark"]`, `light`
+  on `[data-theme="light"]`, all at specificity 0 so a host's own `color-scheme` wins. With it,
+  native controls, scrollbars and system colours follow the theme too (a dark page gets dark
+  scrollbars and date pickers). `parseColor` / `resolveCssColor` resolve a `light-dark()` value
+  to the half the scope's `color-scheme` picks.
 
 The host owns the attribute (the embedded studio defers to it); a typical toggle is a session-only
 `useState` that writes `document.documentElement.dataset.theme`. The `themeTokens` array (and the

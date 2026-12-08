@@ -18,6 +18,14 @@ describe('generateOverridesCss', () => {
     expect(css).toContain('  background-color: var(--color-card);');
   });
 
+  it('writes a colour knob with a dark value as the light-dark() it holds', () => {
+    // viax-io/uxm#232: one flat value per knob; the browser picks the half by
+    // color-scheme, which tokens.css sets from data-theme.
+    const value = 'light-dark(#ffd7d9, rgba(162, 25, 31, 0.9))';
+    const css = generateOverridesCss({ badge: { backgroundColor: value } }, brand);
+    expect(css).toContain(value);
+  });
+
   it('routes a mapped knob to the component var the stylesheet reads', () => {
     // Card's background is a two-layer var, not a real property — the mapping
     // table in generate-css-mapping.ts is what keeps a save from painting

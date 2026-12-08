@@ -1,7 +1,20 @@
+import { splitLightDark } from './light-dark';
+
 export interface RGB { r: number; g: number; b: number }
 
+/**
+ * A literal colour for `value`: a `var(--x)` is read off `scope` (or the
+ * root), and a `light-dark(a, b)` takes the half the scope's `color-scheme`
+ * picks, as the browser would. Anything else comes back trimmed.
+ */
 export function resolveCssColor(value: string, scope?: Element | null): string {
   const trimmed = value.trim();
+  const pair = splitLightDark(trimmed);
+  if (pair) {
+    const source = scope ?? (typeof document !== 'undefined' ? document.documentElement : null);
+    const scheme = source ? getComputedStyle(source).colorScheme : '';
+    return resolveCssColor(/\bdark\b/.test(scheme) && !/\blight\b/.test(scheme) ? pair.dark : pair.light, scope);
+  }
   const varMatch = trimmed.match(/^var\((--[\w-]+)(?:\s*,\s*([^)]+))?\)$/);
   if (varMatch) {
     const source = scope ?? (typeof document !== 'undefined' ? document.documentElement : null);

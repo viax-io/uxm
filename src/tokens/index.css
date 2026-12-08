@@ -335,6 +335,26 @@
   --shadow-modal: var(--shadow-2xl);
 }
 
+/* The page's colour scheme follows the theme, so a value written as
+   `light-dark(<light>, <dark>)` (a Studio colour knob with a dark value)
+   picks its dark half on a dark page and in a dark panel, and its light half
+   in a light panel inside a dark page. Native controls, scrollbars and
+   system colours follow too. :where() keeps it at specificity 0, so a host
+   that sets its own `color-scheme` on html or any element still wins. At
+   equal specificity source order decides, so the dark rule comes after the
+   root default (`<html data-theme="dark">` is dark). */
+:where(:root) {
+  color-scheme: light;
+}
+
+:where([data-theme="dark"]) {
+  color-scheme: dark;
+}
+
+:where([data-theme="light"]) {
+  color-scheme: light;
+}
+
 @theme inline {
   --color-surface: var(--color-surface);
   --color-surface-alt: var(--color-surface-alt);

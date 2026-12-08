@@ -345,6 +345,12 @@ id it picked. Don't write the lookup by hand.
   an older `@viax.io/uxm` persists the JSON but emits no heading vars (bump the package, not the config),
   and an old published sheet predates the vars entirely — the studio's live mirror re-declares them as
   `initial` when unset precisely so reverting repaints immediately instead of waiting for the next Publish.
+- **A knob's `light-dark()` needs the page's `color-scheme` to follow the theme.** A colour knob
+  can hold `light-dark(<light>, <dark>)` (Studio's "Add a dark value"; an import writes it for a
+  colour that differs by theme and matches no token). The browser picks the half by
+  `color-scheme`, which `@viax.io/uxm/tokens.css` sets from `data-theme` (unreleased). On an older
+  `tokens.css`, or in a host that pins `color-scheme: light` on `html`, every dark page paints the
+  light half. Native controls and scrollbars follow the same switch.
 - **Never hardcode brand values — anywhere.** Not in global CSS (`--color-accent*` and friends),
   not as a build-time answer to a "what's your accent colour?" prompt, not as defaults in the
   config store. The published config owns the accent ramp, the logo, the favicon and the

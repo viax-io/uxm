@@ -1,6 +1,7 @@
-import { useRef, useState, useEffect, useCallback, type CSSProperties } from 'react';
+import { useRef, useState, useEffect, useCallback, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
+import { lightDark, splitLightDark } from '@/lib/light-dark';
 import { themeTokens, findToken, isTokenValue, resolveHex, type ThemeToken } from '@/tokens';
 import { Icon } from '@/ui';
 import { SectionHeader } from '@/ui';
@@ -12,6 +13,17 @@ interface ColorPickerProps {
   label: string;
   value: string;
   onChange: (value: string | number | boolean) => void;
+}
+
+interface SingleColorPickerProps extends ColorPickerProps {
+  /** Offer the "None" sentinel. Off for one half of a `light-dark()` pair. */
+  allowNone?: boolean;
+  /** When set, the list's footer offers "Add a dark value". */
+  onAddDark?: () => void;
+  /** Rendered after the label (the dark row's remove button). */
+  labelAddon?: ReactNode;
+  /** The dark row: a muted label with a moon before it, under the knob's own. */
+  subordinate?: boolean;
 }
 
 const groupLabels = COLOR_GROUP_LABELS;
@@ -80,7 +92,59 @@ function opaqueHex(hex: string): string {
   return /^#[0-9A-Fa-f]{8}$/.test(hex) ? hex.slice(0, 7) : hex;
 }
 
+/**
+ * A colour knob. A value of `light-dark(<light>, <dark>)` is edited as two
+ * pickers, the knob's own for the light half and a "Dark value" row under it,
+ * so a colour that matches no token can still differ by theme. The footer's
+ * "Add a dark value" makes such a pair from the current value; the dark row's
+ * remove button goes back to one value (the light half).
+ */
 export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
+  const t = useStudioT();
+  const pair = splitLightDark(value);
+  if (!pair) {
+    return (
+      <SingleColorPicker
+        label={label}
+        value={value}
+        onChange={onChange}
+        onAddDark={value === 'none' ? undefined : () => onChange(lightDark(value, value))}
+      />
+    );
+  }
+  return (
+    <div className="space-y-1.5">
+      <SingleColorPicker
+        label={label}
+        value={pair.light}
+        allowNone={false}
+        onChange={(v) => onChange(lightDark(String(v), pair.dark))}
+      />
+      <SingleColorPicker
+        label={t('chrome', 'Dark value')}
+        subordinate
+        value={pair.dark}
+        allowNone={false}
+        onChange={(v) => onChange(lightDark(pair.light, String(v)))}
+        labelAddon={(
+          <button
+            type="button"
+            onClick={() => onChange(pair.light)}
+            aria-label={t('chrome', 'Remove the dark value')}
+            title={t('chrome', 'Remove the dark value')}
+            className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded text-text-subtle hover:bg-surface-alt hover:text-text-strong transition-colors"
+          >
+            <Icon glyph="close" size={11} strokeWidth={2} />
+          </button>
+        )}
+      />
+    </div>
+  );
+}
+
+function SingleColorPicker({
+  label, value, onChange, allowNone = true, onAddDark, labelAddon, subordinate,
+}: SingleColorPickerProps) {
   const t = useStudioT();
   const [open, setOpen] = useState(false);
   const [customMode, setCustomMode] = useState(false);
@@ -179,6 +243,7 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
           {!customMode && (
             <div className="max-h-[280px] overflow-y-auto py-1">
               {/* "None" — explicit no-color sentinel; renderers treat as transparent. */}
+              {allowNone && (
               <button
                 onClick={() => { onChange('none'); setOpen(false); }}
                 className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[12px] transition-colors ${
@@ -204,6 +269,7 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
                   <Icon glyph="check" size={14} strokeWidth={2.5} className="flex-shrink-0 text-accent" />
                 )}
               </button>
+              )}
               {grouped.map((group) => (
                 <div key={group.key}>
                   <div className="px-3 pt-2 pb-1">
@@ -298,6 +364,17 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
                 </span>
                 Custom color…
               </button>
+              {onAddDark && (
+                <button
+                  onClick={() => { onAddDark(); setOpen(false); }}
+                  className="mt-1.5 flex w-full items-center gap-2 text-[12px] text-text-muted hover:text-text-strong transition-colors"
+                >
+                  <span className="flex h-4 w-4 items-center justify-center rounded border border-dashed border-text/20">
+                    <Icon glyph="moon" size={10} strokeWidth={2} />
+                  </span>
+                  {t('chrome', 'Add a dark value')}
+                </button>
+              )}
             </div>
           )}
         </div>,
@@ -307,7 +384,12 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
 
   return (
     <div className="flex items-center gap-3">
-      <span className="text-[13px] text-text-strong flex-1 min-w-0 truncate">{label}</span>
+      <span className={`flex-1 min-w-0 flex items-center gap-1 ${subordinate ? 'pl-2 text-[12px] text-text-muted' : 'text-[13px] text-text-strong'}`}>
+        {/* The moon says which half this is even when a narrow panel cuts the label. */}
+        {subordinate && <Icon glyph="moon" size={12} strokeWidth={2} className="flex-shrink-0" aria-hidden />}
+        <span className="truncate" title={subordinate ? label : undefined}>{label}</span>
+        {labelAddon}
+      </span>
 
       {/* Trigger button */}
       <button

@@ -96,6 +96,13 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Colour knobs can differ by theme without a token.** `tokens.css` now sets `color-scheme`
+  from `data-theme` (`light` on the root and `[data-theme="light"]`, `dark` on
+  `[data-theme="dark"]`, specificity 0), so a knob holding `light-dark(<light>, <dark>)` picks
+  its dark half on a dark page or panel. Native controls and scrollbars follow the theme too.
+  Studio's colour control offers "Add a dark value" and edits the pair as two rows; the
+  Accessibility panel and `parseColor` measure the half that paints.
+
 ## Workflow
 
 ### Where the documentation lives
