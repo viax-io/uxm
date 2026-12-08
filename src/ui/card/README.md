@@ -57,7 +57,7 @@ function Example() {
 | `--uxm-card-border-width` | – | `1px` | Border width on every side. `0` draws a borderless tile (its edge a fill change or the shadow), `2px` a heavier frame. The top and bottom widths below win over it. |
 | `--uxm-card-border-top-width` | `--uxm-card-border-width` | `1px` | Top edge width — e.g. a 4px accent along the top. With a top edge thicker than the sides, keep the radius small: a large radius tapers the corner where the widths meet. |
 | `--uxm-card-border-top-color` | `--uxm-card-border-color` | – | Top edge colour; unset, it follows the border colour. |
-| `--uxm-card-border-bottom-width` | `--uxm-card-border-width` | `1px` | Bottom edge width. |
+| `--uxm-card-border-bottom-width` | `--uxm-card-border-width` | `1px` | Bottom edge width. In Studio an edge left at 1px follows Border Width, since Studio never saves a knob's default; for a 1px edge beside thicker sides, set the variable in CSS. |
 | `--uxm-card-border-bottom-color` | `--uxm-card-border-color` | – | Bottom edge colour; unset, it follows the border colour. |
 | `--uxm-card-radius` | – | `4px` | Card border-radius. |
 | `--uxm-card-padding` | – | `24px` | Card inner padding. |
