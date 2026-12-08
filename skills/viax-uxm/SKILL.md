@@ -96,6 +96,14 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Forced state classes on buttons and table rows** — `uxm-button-{variant}--state-hover`,
+  `--state-active` and `--state-focus` on the five plain buttons, and
+  `uxm-data-table__row--state-hover` / `--state-focus` on a DataTable row (through `rowProps`),
+  share the real pseudos' rules at the same specificity, so a still sample (a theme review, a
+  design-system import) paints exactly what a pointer or keyboard would. `TabsUnderlineOption`
+  takes a `className` for the same on one tab. Studio's button tiles now use the classes instead
+  of inline colours.
+
 ## Workflow
 
 ### Where the documentation lives

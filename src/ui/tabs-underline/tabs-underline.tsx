@@ -18,6 +18,9 @@ export interface TabsUnderlineOption {
   /** Disabled tabs are inert and paint the disabled styling (opacity +
    *  disabled text color). Selecting one is a no-op. */
   disabled?: boolean;
+  /** Extra class on this tab's button, e.g. `uxm-tabs-underline__tab--state-hover`
+   *  to show a still Hover (or `--state-focus`) with no pointer involved. */
+  className?: string;
 }
 
 /** What happens to tabs that don't fit: nothing (`'none'`), or they fold into a "+n more" menu. */
@@ -213,7 +216,7 @@ export function TabsUnderline({
         aria-selected={isActive}
         tabIndex={k === activeIndex ? 0 : -1}
         disabled={opt.disabled}
-        className={cn('uxm-tabs-underline__tab', isActive && 'uxm-tabs-underline__tab--active')}
+        className={cn('uxm-tabs-underline__tab', isActive && 'uxm-tabs-underline__tab--active', opt.className)}
         onClick={() => select(opt.value)}
         onKeyDown={(e) => onItemKeyDown(e, k)}
       >

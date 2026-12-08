@@ -78,9 +78,26 @@ The token group / token name pairs map 1-to-1 to entries in `themeTokens` (`src/
 | State | Trigger | Visual |
 |-------|---------|--------|
 | Default | – | Variant base palette. |
-| Hover | `:hover` | Distinct fill per variant (no opacity dim): Primary darkens its accent, Secondary → `--color-accent-subtle`, Tertiary / Ghost → `--color-surface-alt`. Each behind its `--uxm-button-{variant}-hover-background-color` var so studio overrides win. |
+| Hover | `:hover`, or the `uxm-button-{variant}--state-hover` class | Distinct fill per variant (no opacity dim): Primary darkens its accent, Secondary → `--color-accent-subtle`, Tertiary / Ghost → `--color-surface-alt`. Each behind its `--uxm-button-{variant}-hover-background-color` var so studio overrides win. |
+| Pressed | `:active`, or the `uxm-button-{variant}--state-active` class | The variant's `--uxm-button-{variant}-active-*` fill, border and text. |
 | Disabled | `disabled` attribute | Native disabled cursor; rely on consumer-managed opacity if a dimmer state is desired. |
-| Focus | `:focus-visible` | Inherits the browser's default focus ring; consumers can extend via global focus-ring tokens. |
+| Focus | `:focus-visible`, or the `uxm-button-{variant}--state-focus` class | A 2px `--uxm-button-{variant}-focus-ring-color` outline, offset 2px. |
+
+### Forcing a state
+
+Each `--state-<state>` class (`hover`, `active`, `focus`) sits in the same rule as its
+pseudo-class, so it paints exactly what a pointer or keyboard would, with no interaction: a
+still sample in a theme review, a design-system import comparing frames, Studio's own tiles.
+
+```tsx
+<ButtonPrimary className="uxm-button-primary--state-hover">Save</ButtonPrimary>
+<ButtonDanger className="uxm-button-danger--state-active">Delete</ButtonDanger>
+```
+
+The class is written twice in the stylesheet (`.uxm-button-primary.uxm-button-primary--state-hover`),
+so it has the pseudo's specificity and wins or loses exactly where `:hover` would. On
+`ButtonDanger`, a forced hover or press still yields to `disabled`, as the real ones do. These
+are for samples, not for live state: a forced hover never goes away on its own.
 
 ## Refs
 

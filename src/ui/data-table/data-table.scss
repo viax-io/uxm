@@ -212,6 +212,13 @@
   transition: background-color 0.1s;
 }
 .uxm-data-table__row--interactive { cursor: pointer; }
+/* Every row state below also takes a `--state-<state>` class (hover, focus),
+   which paints it with no pointer or keyboard involved: a Studio tile, a
+   theme review, `rowProps={() => ({ className: 'uxm-data-table__row--state-hover' })}`.
+   The class sits in the pseudo's own rule, written twice over
+   (`.uxm-data-table__row.uxm-data-table__row--state-hover`) so its specificity
+   is the pseudo's and the active and pinned-cell rules resolve the same way. */
+.uxm-data-table__row.uxm-data-table__row--state-hover,
 .uxm-data-table__row:hover {
   background-color: var(--uxm-data-table-row-hover-bg, var(--color-surface-alt));
 }
@@ -223,6 +230,7 @@
    Re-asserted on the sticky cells below for the same reason the hover fill is:
    pinned cells carry `z-index: 1` and paint over a row-level outline, which is
    what forced the SCROLLER's ring onto the root (see the comment there). */
+.uxm-data-table__row.uxm-data-table__row--state-focus,
 .uxm-data-table__row:focus-visible {
   outline: 2px solid var(--uxm-data-table-row-focus-color, var(--color-accent-bold));
   outline-offset: -2px;
@@ -304,6 +312,7 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
    the active row would make it look like any other hovered row. It defaults to
    the same colour as the active fill, i.e. hover is a no-op on the active row;
    set the knob if you want the two to differ. */
+.uxm-data-table__row--active.uxm-data-table__row--state-hover,
 .uxm-data-table__row--active:hover {
   background-color: var(--uxm-data-table-row-active-hover-bg, var(--color-accent-subtle));
 }
@@ -424,7 +433,9 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 .uxm-data-table__th--sticky-end {
   background-color: var(--uxm-data-table-header-bg, var(--color-surface-alt));
 }
+.uxm-data-table__row.uxm-data-table__row--state-hover > .uxm-data-table__td--sticky-start,
 .uxm-data-table__row:hover > .uxm-data-table__td--sticky-start,
+.uxm-data-table__row.uxm-data-table__row--state-hover > .uxm-data-table__td--sticky-end,
 .uxm-data-table__row:hover > .uxm-data-table__td--sticky-end {
   background-color: var(--uxm-data-table-row-hover-bg, var(--color-surface-alt));
 }
@@ -449,7 +460,9 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
    paints over, plus the one outer vertical edge the row's outline can never
    reach. Physical positions, matching the rail and seam above, which are
    physical too. */
+.uxm-data-table__row.uxm-data-table__row--state-focus > .uxm-data-table__td--sticky-start,
 .uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-start,
+.uxm-data-table__row.uxm-data-table__row--state-focus > .uxm-data-table__td--sticky-end,
 .uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-end {
   background-image:
     linear-gradient(var(--uxm-data-table-row-focus-color, var(--color-accent-bold)) 0 0),
@@ -460,6 +473,7 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   background-position: left top, left bottom, left top;
 }
 /* Same specificity, later in the file: only the vertical bar moves. */
+.uxm-data-table__row.uxm-data-table__row--state-focus > .uxm-data-table__td--sticky-end,
 .uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-end {
   background-position: left top, left bottom, right top;
 }
@@ -470,7 +484,9 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 /* Declared after the active rule, which is itself after :hover — otherwise a
    hovered active row keeps the plain active fill in its pinned cells only, and
    the knob reads as broken across the pinned/unpinned seam. */
+.uxm-data-table__row--active.uxm-data-table__row--state-hover > .uxm-data-table__td--sticky-start,
 .uxm-data-table__row--active:hover > .uxm-data-table__td--sticky-start,
+.uxm-data-table__row--active.uxm-data-table__row--state-hover > .uxm-data-table__td--sticky-end,
 .uxm-data-table__row--active:hover > .uxm-data-table__td--sticky-end {
   background-color: var(--uxm-data-table-row-active-hover-bg, var(--color-accent-subtle));
 }
@@ -667,7 +683,9 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
      outline draws the whole ring and the continuation bars would be three
      stray lines inside the card. Same (0,3,0) shape as the rule they reset,
      for the reason given at the top of this block. */
+  #{$d}.uxm-data-table__row.uxm-data-table__row--state-focus > .uxm-data-table__td--sticky-start,
   #{$d}.uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-start,
+  #{$d}.uxm-data-table__row.uxm-data-table__row--state-focus > .uxm-data-table__td--sticky-end,
   #{$d}.uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-end {
     background-image: none;
   }

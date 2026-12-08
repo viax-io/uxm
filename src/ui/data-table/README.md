@@ -564,9 +564,23 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 | Density: `compact` | `density="compact"` | Cell padding clamped to `6px 12px`. |
 | Density: `default` | `density="default"` (or omitted) | Cell padding from `--uxm-data-table-cell-padding-*` vars (`10–12px`). |
 | Density: `relaxed` | `density="relaxed"` | Cell padding clamped to `16px 12px`. |
-| Row hover | `:hover` on `<tr>` | Background shifts to `--uxm-data-table-row-hover-bg` with a 0.1s transition. |
+| Row hover | `:hover` on `<tr>`, or the `uxm-data-table__row--state-hover` class | Background shifts to `--uxm-data-table-row-hover-bg` with a 0.1s transition (`--uxm-data-table-row-active-hover-bg` on the active row). |
 | Row interactive | `onRowClick` provided | Adds `uxm-data-table__row--interactive` → pointer cursor; `tabIndex={0}`; click, `Enter` and `Space` all fire the handler. |
-| Row focused | `:focus-visible` on an interactive `<tr>` | 2px ring from `--uxm-data-table-row-focus-color`, continued across any pinned cells so it is not broken by their `z-index`. |
+| Row focused | `:focus-visible` on an interactive `<tr>`, or the `uxm-data-table__row--state-focus` class | 2px ring from `--uxm-data-table-row-focus-color`, continued across any pinned cells so it is not broken by their `z-index`. |
+
+The two `--state-*` classes force a row's hover or focus look with no pointer or keyboard
+involved, for a still sample (a theme review, a design-system import). They share every rule
+with the real pseudo-classes, pinned cells and stacked cards included, at the same specificity.
+Add one through `rowProps`, whose `className` merges with the library's:
+
+```tsx
+<DataTable
+  columns={columns}
+  rows={rows}
+  rowKey={(r) => r.id}
+  rowProps={(r) => (r.id === sampleId ? { className: 'uxm-data-table__row--state-hover' } : {})}
+/>
+```
 | Cell alignment | `column.align` | `--right` / `--center` modifier on `<th>` and `<td>`. Left is the implicit default. |
 | Last row | Structural | Trailing `<td>`s drop their bottom border so the root border isn't doubled. |
 
