@@ -63,8 +63,9 @@ for (const f of registryFiles) {
   ids.forEach(({ cid, at }, i) => {
     const block = src.slice(at, ids[i + 1] ? ids[i + 1].at - 20 : src.length);
     for (const km of block.matchAll(/key:\s*'(\w+)'[^}]*?defaultValue:\s*(?:'([^']*)'|([\d.]+))[^}]*?state:\s*'(hover|active|pressed|disabled)'/g)) {
-      const [, key, strDefault, numDefault] = km;
-      knobs.push({ cid, key, def: strDefault ?? numDefault });
+      const [whole, key, strDefault, numDefault] = km;
+      const control = /control:\s*'(\w+)'/.exec(whole)?.[1];
+      knobs.push({ cid, key, def: strDefault ?? numDefault, control });
     }
   });
 }
@@ -73,17 +74,18 @@ for (const f of registryFiles) {
 const scss = globSync('src/ui/**/*.scss').map((f) => ({ f, text: squash(read(f)) }));
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 let drift = 0;
-for (const { cid, key, def } of knobs) {
+for (const { cid, key, def, control } of knobs) {
   const cssVar = mapping[cid]?.[key] ?? `--uxm-${cid}-${kebab(key)}`;
   // Delimited, not a prefix match: `var(--uxm-x-bg` must not count a read of
   // `--uxm-x-bg-hover` as a read of `--uxm-x-bg`.
   const readsVar = new RegExp(`var\\(${escape(cssVar)}[,)]`);
   const reads = scss.filter(({ text }) => readsVar.test(text));
   if (reads.length === 0) continue; // knob has no CSS read — a different defect class (dead emitted var)
-  // An empty default is "unset" (a text knob such as a whole `box-shadow`):
+  // A text knob whose empty default means "unset" (a whole `box-shadow`):
   // Studio never saves it and the preview leaves the variable off, so the
-  // canvas and every app paint the same fallback, whatever it is.
-  if (def === '') continue;
+  // canvas and every app paint the same fallback, whatever it is. Only text
+  // knobs: an empty colour or number default would still be drift.
+  if (def === '' && control === 'text') continue;
   // Numeric knobs are emitted with a px suffix by generate-css, so a CSS
   // fallback of `2px` against a registry default of `2` is agreement, not drift.
   // Legacy-alias chains — var(--uxm-x-new, var(--uxm-x-old, <token>)) — are

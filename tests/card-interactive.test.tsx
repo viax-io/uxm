@@ -7,7 +7,8 @@ import { compiledCss } from './compiled-css';
 
 /**
  * An interactive Card (viax-io/uxm#233): a hover look, a focus ring, and with
- * `onClick` the button semantics apps used to wire by hand. Its hover and
+ * `onClick` too the button semantics apps used to wire by hand. Opt-in: a
+ * card with only `onClick` renders as it always did. Its hover and
  * focus rules also take `--state-*` classes, so a still sample can show them.
  */
 describe('Card: interactive', () => {
@@ -31,56 +32,107 @@ describe('Card: interactive', () => {
     expect(card.getAttribute('tabindex')).toBeNull();
   });
 
-  it('`onClick` makes it a button: the look, a Tab stop, Enter and Space', () => {
+  it('`onClick` without `interactive` renders exactly as before', () => {
+    // Existing clickable cards wire their own role and keys; they must not
+    // change (no role, Tab stop, key handling or hover look appear).
     const onClick = vi.fn();
-    render(<Card onClick={onClick}>Open order</Card>);
+    const { container } = render(<Card onClick={onClick}>Open order</Card>);
+    const card = container.firstElementChild!;
+    expect(card.className).toBe('uxm-card');
+    expect(card.getAttribute('role')).toBeNull();
+    expect(card.getAttribute('tabindex')).toBeNull();
+    fireEvent.keyDown(card, { key: 'Enter' });
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('`interactive` with `onClick` is a button: Enter on key down, Space on key up', () => {
+    const onClick = vi.fn();
+    render(
+      <Card interactive onClick={onClick}>
+        Open order
+      </Card>,
+    );
     const card = screen.getByRole('button', { name: 'Open order' });
     expect(card).toHaveClass('uxm-card--interactive');
     expect(card).toHaveAttribute('tabindex', '0');
 
     fireEvent.keyDown(card, { key: 'Enter' });
-    fireEvent.keyDown(card, { key: ' ' });
-    fireEvent.keyDown(card, { key: 'a' });
-    expect(onClick).toHaveBeenCalledTimes(2);
+    expect(onClick).toHaveBeenCalledTimes(1);
     // The key clicks the element, so the handler gets a click event as usual.
     expect(onClick.mock.calls[0][0].type).toBe('click');
+
+    // Space only stops the scroll on key down; the click comes on key up.
+    expect(fireEvent.keyDown(card, { key: ' ' })).toBe(false);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    fireEvent.keyUp(card, { key: ' ' });
+    expect(onClick).toHaveBeenCalledTimes(2);
+
+    fireEvent.keyDown(card, { key: 'a' });
+    expect(onClick).toHaveBeenCalledTimes(2);
+  });
+
+  it('a held Enter does not click again', () => {
+    const onClick = vi.fn();
+    render(
+      <Card interactive onClick={onClick}>
+        Open
+      </Card>,
+    );
+    const card = screen.getByRole('button');
+    fireEvent.keyDown(card, { key: 'Enter' });
+    fireEvent.keyDown(card, { key: 'Enter', repeat: true });
+    fireEvent.keyDown(card, { key: 'Enter', repeat: true });
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 
   it('a key on a control inside stays that control\'s', () => {
     const onClick = vi.fn();
     render(
-      <Card onClick={onClick}>
+      <Card interactive onClick={onClick}>
         <button type="button">More actions</button>
       </Card>,
     );
     // The card is named by its content too, so find the inner control by its text.
-    fireEvent.keyDown(screen.getByText('More actions'), { key: 'Enter' });
+    const inner = screen.getByText('More actions');
+    fireEvent.keyDown(inner, { key: 'Enter' });
+    fireEvent.keyUp(inner, { key: ' ' });
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('a consumer onKeyDown runs first, and preventDefault there skips the card\'s', () => {
+  it('a consumer key handler runs first; preventDefault there skips the card\'s, else both run', () => {
     const onClick = vi.fn();
     const onKeyDown = vi.fn((event: React.KeyboardEvent) => event.preventDefault());
-    render(
-      <Card onClick={onClick} onKeyDown={onKeyDown}>
+    const { rerender } = render(
+      <Card interactive onClick={onClick} onKeyDown={onKeyDown}>
         Open
       </Card>,
     );
     fireEvent.keyDown(screen.getByRole('button'), { key: 'Enter' });
     expect(onKeyDown).toHaveBeenCalledTimes(1);
     expect(onClick).not.toHaveBeenCalled();
+
+    // A handler that doesn't prevent the default leaves the card's in place:
+    // one that also opens on Enter would open twice. Documented in the README.
+    const onKeyUp = vi.fn();
+    rerender(
+      <Card interactive onClick={onClick} onKeyUp={onKeyUp}>
+        Open
+      </Card>,
+    );
+    fireEvent.keyUp(screen.getByRole('button'), { key: ' ' });
+    expect(onKeyUp).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it('an explicit role or tabIndex wins, and interactive={false} keeps the resting look', () => {
+  it('an explicit role or tabIndex wins', () => {
     const { container } = render(
-      <Card onClick={() => {}} role="link" tabIndex={-1} interactive={false}>
+      <Card interactive onClick={() => {}} role="link" tabIndex={-1}>
         Open
       </Card>,
     );
     const card = container.firstElementChild!;
     expect(card).toHaveAttribute('role', 'link');
     expect(card).toHaveAttribute('tabindex', '-1');
-    expect(card).not.toHaveClass('uxm-card--interactive');
   });
 });
 

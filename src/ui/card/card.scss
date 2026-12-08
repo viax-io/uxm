@@ -89,7 +89,7 @@ $raised-shadow: var(
     box-shadow: $raised-shadow;
   }
 
-  /* A card the user clicks (`interactive`, or any card with `onClick`). Hover
+  /* A card the user clicks (the `interactive` prop). Hover
      darkens the border by default and can also change the fill and the
      shadow; focus draws a ring like a button's.
 
@@ -100,7 +100,9 @@ $raised-shadow: var(
      where the pseudo would, and a static card stays static.
 
      The hover border paints all four sides, top and bottom edges included:
-     a hovered card reads as one outline. */
+     a hovered card reads as one outline. At (0,2,0), the hover fill and border
+     win over a consumer's own single-class rule on an interactive card (a
+     selected state's border, say); theme those through the knobs instead. */
   &--interactive {
     cursor: pointer;
     transition:

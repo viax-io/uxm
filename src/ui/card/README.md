@@ -43,8 +43,7 @@ function Example() {
 | `shadow` | `boolean` | `false` | Adds `uxm-card--shadow`. The shadow itself is built from the `--uxm-card-shadow-*` vars (colour / blur / vertical offset) — tune it rather than accepting a fixed elevation. |
 | `padding` | `number \| string` | – (CSS `24px`) | Inner padding. Number → px, string passthrough. Any value — no fixed scale. Sets `--uxm-card-padding` as an inline style, which beats any stylesheet rule — including a saved theme override for this instance. Omit the prop (it stays unset) to inherit the theme. |
 | `gap` | `number \| string \| boolean` | – | Vertical gap between the card's direct children. When set, adds the `uxm-card--gap` modifier (flex column). A number/string sets `--uxm-card-gap` per instance as an inline style, which likewise overrides a saved theme for this instance; `true` opts into the column while leaving the var unset, so the themed default (workbench-editable) applies instead. Number → px. |
-| `interactive` | `boolean` | `true` with `onClick`, else `false` | Adds `uxm-card--interactive`: the hover look, a focus ring and a pointer cursor. See [Interactive cards](#interactive-cards). |
-| `onClick` | `MouseEventHandler` | – | Makes the card one button: `role="button"`, `tabIndex={0}`, Enter and Space click it. Implies `interactive`. |
+| `interactive` | `boolean` | `false` | Adds `uxm-card--interactive`: the hover look, a focus ring and a pointer cursor. With `onClick` too, the card becomes one button. See [Interactive cards](#interactive-cards). |
 | `className` | `string` | – | Merged with `uxm-card` via `cn`. |
 | `children` | `ReactNode` | – | Card content — arbitrary. |
 | _(any native div attribute)_ | – | – | Spread onto the root `<div className="uxm-card">`. |
@@ -104,14 +103,21 @@ A static card (no `interactive`, no `onClick`) has no hover or focus look.
 
 ## Interactive cards
 
-Pass `onClick` for a card the user opens as a whole — a tile in a Cards ⇄ Table listing. The card
-becomes one button: `role="button"`, a Tab stop, and Enter or Space click it (so `onClick` gets a
-click event either way). A key pressed on a control inside the card, such as a ⋮ menu, stays that
-control's. Anything you pass yourself wins: a `role`, a `tabIndex`, and an `onKeyDown` that runs
-first (`preventDefault()` there skips the card's own handling).
+`interactive` is opt-in: a card with `onClick` and no `interactive` renders exactly as it always
+did, so a clickable card wired by hand keeps working.
+
+Pass `interactive` and `onClick` for a card the user opens as a whole — a tile in a Cards ⇄ Table
+listing. The card becomes one button: `role="button"`, a Tab stop, Enter clicks it on key down and
+Space on key up (Space's key down only stops the page scrolling), and a held key doesn't repeat.
+The key clicks the element, so `onClick` gets a click event either way. A key pressed on a control
+inside the card, such as a ⋮ menu, stays that control's. Anything you pass yourself wins: a
+`role`, a `tabIndex`, and an `onKeyDown` / `onKeyUp` that runs first, where `preventDefault()`
+skips the card's own handling. Moving a hand-wired card over, drop its own Enter / Space handler
+(or keep it and call `preventDefault()`): one that handles the key without it opens the card
+twice.
 
 ```tsx
-<Card onClick={() => open(order.id)}>…</Card>
+<Card interactive onClick={() => open(order.id)}>…</Card>
 ```
 
 Pass `interactive` alone for a card whose click target is a link or button inside it: the card
@@ -123,7 +129,10 @@ takes the hover look, the link keeps its own semantics and focus ring.
 </Card>
 ```
 
-`interactive={false}` keeps an `onClick` card's resting look (the button semantics stay).
+The hover fill and border are written at the specificity of `.uxm-card--interactive:hover`, so on
+an interactive card they win over a single-class rule of your own (a selected card's border, say),
+and the border covers all four sides, top and bottom edge colours included. Change the hover look
+through the `--uxm-card-hover-*` variables.
 
 ### Forcing a state
 
@@ -138,6 +147,6 @@ only apply to an interactive card.
 
 ## Accessibility
 
-- Renders a plain `<div>` with no implicit role. With `onClick` it is a `role="button"` Tab stop activated by Enter or Space; a button's content is its accessible name, so keep a clickable card's text short or pass `aria-label`. A card holding several controls of its own is better as `interactive` with a link inside than as one button around them.
+- Renders a plain `<div>` with no implicit role. With `interactive` and `onClick` it is a `role="button"` Tab stop activated by Enter or Space; a button's content is its accessible name, so keep a clickable card's text short or pass `aria-label`. A card holding several controls of its own is better as `interactive` with a link inside than as one button around them.
 - Card text colour is inherited from the parent; ensure sufficient contrast against `--color-card` (`#FFFFFF` light / `#1B1A18` dark) for content that overrides text colour locally.
 - The `shadow` modifier is decorative only — do not rely on it to convey hierarchy without an accompanying semantic structure.

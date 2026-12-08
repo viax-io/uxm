@@ -284,9 +284,10 @@ export const displayDefs: ComponentDef[] = [
       // own knob (a directly-set custom property beats an inherited one) and
       // would leak to every Stack/Cluster at any depth inside any card.
       { key: 'gap', label: 'Header Gap', control: 'number', defaultValue: 16, min: 0, max: 48, step: 2, unit: 'px', section: 'spacing' },
-      // An interactive card's hover and focus (the `interactive` prop, or any
-      // card with `onClick`). Hover Background unset keeps the resting fill,
-      // so the preview projects it only once moved off its default.
+      // An interactive card's hover and focus (the `interactive` prop). Hover
+      // Background unset keeps the resting fill, so the preview projects it
+      // only once moved off its default (a hover fill picked as exactly
+      // --color-card therefore previews as following the resting one).
       { key: 'hoverBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'states', showWhen: { interaction: 'interactive', state: 'hover' } },
       { key: 'hoverBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { interaction: 'interactive', state: 'hover' } },
       // A whole `box-shadow`; empty keeps the resting shadow.
@@ -377,7 +378,7 @@ export const displayDefs: ComponentDef[] = [
         defaultValue: 'raised',
       },
       {
-        // `interactive` (or `onClick`) is per instance too. State forces the
+        // `interactive` is per instance too. State forces the
         // hover or focus look through the card's `--state-*` classes.
         key: 'interaction',
         label: 'Interaction',

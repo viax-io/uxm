@@ -90,11 +90,13 @@ catalog.
 - **Clickable cards.** `Card` takes `interactive` (`uxm-card--interactive`): a hover look
   (`--uxm-card-hover-background-color`, `-hover-border-color`, default `--color-text-muted`,
   `-hover-shadow`), a focus ring (`--uxm-card-focus-ring-color`) and a pointer cursor. A card with
-  `onClick` is interactive by default and becomes a button: `role="button"`, `tabIndex={0}`, Enter
-  and Space click it, keys pressed on a control inside stay that control's, and an explicit `role`
-  / `tabIndex` / `onKeyDown` (`preventDefault()` skips the card's) wins. Drop a hand-rolled
-  clickable card for it. `uxm-card--state-hover` / `--state-focus` force the look on a still
-  sample. A static card is unchanged and stays a server component.
+  `onClick` as well becomes a button: `role="button"`, `tabIndex={0}`, Enter (key down) and Space
+  (key up) click it, keys pressed on a control inside stay that control's, and an explicit `role`
+  / `tabIndex` / `onKeyDown` / `onKeyUp` wins (`preventDefault()` there skips the card's). Opt-in:
+  `onClick` alone changes nothing. Replace a hand-rolled clickable card with
+  `<Card interactive onClick>`, dropping its own Enter / Space handler, or it opens twice.
+  `uxm-card--state-hover` / `--state-focus` force the look on a still sample. A static card is
+  unchanged and stays a server component.
 
 ## Workflow
 
