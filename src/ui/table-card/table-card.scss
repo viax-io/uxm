@@ -7,7 +7,7 @@
 
 .uxm-table-card {
   background: var(--uxm-table-card-background, var(--uxm-table-card-bg, var(--color-card)));
-  border: 1px solid var(--uxm-table-card-border-color, var(--color-border));
+  border: var(--uxm-table-card-border-width, 1px) solid var(--uxm-table-card-border-color, var(--color-border));
   /* 4px: the same literal Card uses, so the two surfaces match by default. */
   border-radius: var(--uxm-table-card-radius, 4px);
   /* Rows and the header strip run to the card's edge: clip them to its corners. */

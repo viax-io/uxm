@@ -98,6 +98,11 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **`Card` and `TableCard` border width on every side** — `--uxm-card-border-width` (Studio
+  `borderWidth`, default `1px`) sets all four sides; `--uxm-card-border-top-width` /
+  `-bottom-width` still win over it. `--uxm-table-card-border-width` does the same for
+  `TableCard`. `0` gives a borderless tile without painting the border transparent.
+
 ## Workflow
 
 ### Where the documentation lives

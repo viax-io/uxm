@@ -278,6 +278,9 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
     // it would save a bare `background` on the root, beating every modifier.
     background: '--uxm-card-background',
     borderColor: '--uxm-card-border-color',
+    // A bare `border-width` on the root would set all four sides and beat the
+    // Top / Bottom width knobs; the var is what those fall back to.
+    borderWidth: '--uxm-card-border-width',
     borderRadius: '--uxm-card-radius',
     padding: '--uxm-card-padding',
     // `gap` ("Header Gap") collides with REAL_CSS_PROPS — the generic fallback
@@ -301,6 +304,7 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   'table-card': {
     backgroundColor: '--uxm-table-card-bg',
     borderColor: '--uxm-table-card-border-color',
+    borderWidth: '--uxm-table-card-border-width',
     borderRadius: '--uxm-table-card-radius',
     paddingX: '--uxm-table-card-padding-x',
     paddingY: '--uxm-table-card-padding-y',

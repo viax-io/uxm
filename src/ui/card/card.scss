@@ -13,12 +13,17 @@
   background: var(--uxm-card-background, var(--uxm-card-bg, var(--color-card)));
   /* Top and bottom edges are knobs of their own (a rule above a section, an
      accent along the top) and fall back to the all-sides colour, so an
-     unset edge keeps following Border Color. The sides stay 1px. */
+     unset edge keeps following Border Color. The width works the same way:
+     `--uxm-card-border-width` sets every side, and the top and bottom
+     knobs win over it (0 draws a borderless tile, 2px a heavier frame). */
   border-color: var(--uxm-card-border-top-color, var(--uxm-card-border-color, var(--color-border)))
     var(--uxm-card-border-color, var(--color-border))
     var(--uxm-card-border-bottom-color, var(--uxm-card-border-color, var(--color-border)));
   border-style: solid;
-  border-width: var(--uxm-card-border-top-width, 1px) 1px var(--uxm-card-border-bottom-width, 1px);
+  border-width:
+    var(--uxm-card-border-top-width, var(--uxm-card-border-width, 1px))
+    var(--uxm-card-border-width, 1px)
+    var(--uxm-card-border-bottom-width, var(--uxm-card-border-width, 1px));
   border-radius: var(--uxm-card-radius, 4px);
   padding: var(--uxm-card-padding, 24px);
 

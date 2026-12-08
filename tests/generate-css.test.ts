@@ -85,6 +85,17 @@ describe('generateOverridesCss', () => {
     expect(css).not.toMatch(/^\s*border-(top|bottom)-(width|color):/m);
   });
 
+  it('saves the all-sides border width as each card\'s var, so the edge knobs still win', () => {
+    // `borderWidth` is a REAL_CSS_PROPS key: unmapped, a save would write a bare
+    // `border-width` on the root, setting all four sides and beating Card's
+    // Top / Bottom width knobs, which fall back to this var.
+    const css = generateOverridesCss({ card: { borderWidth: 0, borderTopWidth: 4 }, 'table-card': { borderWidth: 2 } }, brand);
+    expect(css).toContain('  --uxm-card-border-width: 0px;');
+    expect(css).toContain('  --uxm-card-border-top-width: 4px;');
+    expect(css).toContain('  --uxm-table-card-border-width: 2px;');
+    expect(css).not.toMatch(/^\s*border-width:/m);
+  });
+
   it('registers each per-side border knob on the atom whose stylesheet reads it', () => {
     // The generator test above feeds keys straight in, so it passed while the
     // AppTopBar's Border Width sat on the App Sidebar entry: the sidebar saved a
