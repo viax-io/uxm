@@ -220,6 +220,9 @@ export const displayDefs: ComponentDef[] = [
       { key: 'background', label: 'Background Image or Gradient', control: 'text', defaultValue: '', section: 'colors' },
       { key: 'borderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-border)', section: 'colors' },
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 4, min: 0, max: 24, step: 1, unit: 'px' },
+      // Every side; the Top / Bottom widths below win over it. 0 draws a
+      // borderless tile (its edge a fill change or the shadow).
+      { key: 'borderWidth', label: 'Border Width', control: 'slider', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px', section: 'edges' },
       { key: 'borderTopWidth', label: 'Top Border Width', control: 'slider', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px', section: 'edges' },
       { key: 'borderTopColor', label: 'Top Border Color', control: 'color', defaultValue: 'var(--color-border)', section: 'edges' },
       { key: 'borderBottomWidth', label: 'Bottom Border Width', control: 'slider', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px', section: 'edges' },
@@ -328,6 +331,7 @@ export const displayDefs: ComponentDef[] = [
     styleProperties: [
       { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'colors' },
       { key: 'borderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-border)', section: 'colors' },
+      { key: 'borderWidth', label: 'Border Width', control: 'slider', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px' },
       { key: 'dividerColor', label: 'Divider Color', control: 'color', defaultValue: 'var(--color-border)', section: 'colors', showWhen: { variant: 'lines' } },
       { key: 'stripeBg', label: 'Stripe Background', control: 'color', defaultValue: 'var(--color-surface)', section: 'colors', showWhen: { variant: 'striped' } },
       { key: 'titleColor', label: 'Title Color', control: 'color', defaultValue: 'var(--color-text)', section: 'text' },
