@@ -50,6 +50,8 @@ renders exactly as it always has.
 | `--uxm-button-with-icon-active-border-color` | `--color-accent` | – | `:active` border. |
 | `--uxm-button-with-icon-active-color` | `--color-text` | – | `:active` label colour. |
 | `--uxm-button-with-icon-focus-ring-color` | `--color-accent` | – | `:focus-visible` outline. |
+| `--uxm-button-with-icon-focus-ring-width` | – | `2px` | Focus outline width. |
+| `--uxm-button-with-icon-focus-ring-offset` | – | `2px` | Focus outline offset; negative draws it inside the button. |
 | `--uxm-button-with-icon-focus-color` | `--color-text` | – | `:focus-visible` label colour. |
 | `--uxm-button-with-icon-disabled-color` | `--color-text-muted` | – | Disabled label colour. |
 | `--uxm-button-with-icon-disabled-opacity` | – | `0.4` | Disabled opacity. |
@@ -93,7 +95,7 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 | Default | – | `--color-card` bg, `--color-border` outline, `--color-text-muted` text. |
 | Hover | `:hover` | Background fills to `--color-accent-subtle`, border shifts to `--color-accent`, text/icon to `--color-text`; 0.15s transition. |
 | Disabled | `disabled` attribute | Native disabled cursor, label to `--uxm-button-with-icon-disabled-color` and `opacity: var(--uxm-button-with-icon-disabled-opacity, 0.4)`. |
-| Focus | `:focus-visible` | 2px outline in `--uxm-button-with-icon-focus-ring-color` (`--color-accent`) at 2px offset, label to `-focus-color`. |
+| Focus | `:focus-visible` | Outline of `-focus-ring-width` (2px) in `--uxm-button-with-icon-focus-ring-color` (`--color-accent`) at `-focus-ring-offset` (2px), label to `-focus-color`. |
 
 ## Accessibility
 

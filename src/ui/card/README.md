@@ -54,9 +54,10 @@ function Example() {
 | `--uxm-card-bg` | `--color-card` | – | Card background colour. |
 | `--uxm-card-background` | `--uxm-card-bg` | – | Any `background` value — a gradient, or an image with its position, size and repeat — painted instead of the colour knob. Unset by default. A gradient or an opaque image covers the colour; for a transparent pattern put the colour in the value's last layer (`url(/grid.svg) 0 0 / 30px 30px, var(--color-card)`). A Studio save keeps only `https://` and root-relative (`/…`) `url()`s; any other url (`data:`, `./…`) drops the whole value, and the colour knob paints. So does `image-set()` / `image()`, a backslash, a `/*` comment, or an unclosed bracket or quote (`linear-gradient(135deg, red`), which would otherwise swallow the rest of the stylesheet. |
 | `--uxm-card-border-color` | `--color-border` | – | Card border colour (all four sides). |
-| `--uxm-card-border-top-width` | – | `1px` | Top edge width — e.g. a 4px accent along the top. The sides stay 1px, so with a thick edge keep the radius small: a large radius tapers the corner where the widths meet. |
+| `--uxm-card-border-width` | – | `1px` | Border width on every side. `0` draws a borderless tile (its edge a fill change or the shadow), `2px` a heavier frame. The top and bottom widths below win over it. |
+| `--uxm-card-border-top-width` | `--uxm-card-border-width` | `1px` | Top edge width — e.g. a 4px accent along the top. With a top edge thicker than the sides, keep the radius small: a large radius tapers the corner where the widths meet. |
 | `--uxm-card-border-top-color` | `--uxm-card-border-color` | – | Top edge colour; unset, it follows the border colour. |
-| `--uxm-card-border-bottom-width` | – | `1px` | Bottom edge width. |
+| `--uxm-card-border-bottom-width` | `--uxm-card-border-width` | `1px` | Bottom edge width. In Studio an edge left at 1px follows Border Width, since Studio never saves a knob's default; for a 1px edge beside thicker sides, set the variable in CSS. |
 | `--uxm-card-border-bottom-color` | `--uxm-card-border-color` | – | Bottom edge colour; unset, it follows the border colour. |
 | `--uxm-card-radius` | – | `4px` | Card border-radius. |
 | `--uxm-card-padding` | – | `24px` | Card inner padding. |

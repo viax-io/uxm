@@ -155,6 +155,11 @@ function tableVars(styles: Styles): CSSProperties {
     ...(styles.cellPaddingY !== CELL_PADDING_DEFAULT && {
       '--uxm-data-table-cell-padding-y': `${styles.cellPaddingY as number}px`,
     }),
+    // 0 is the registry's "unset": the stylesheet falls back to `auto`, so
+    // the row is sized by its padding, as in an app with no saved height.
+    ...(typeof styles.rowHeight === 'number' && styles.rowHeight > 0 && {
+      '--uxm-data-table-row-height': `${styles.rowHeight}px`,
+    }),
     '--uxm-data-table-sort-color': styles.sortColor as string,
     '--uxm-data-table-sort-hover-color': styles.sortHoverColor as string,
     '--uxm-data-table-sort-active-color': styles.sortActiveColor as string,

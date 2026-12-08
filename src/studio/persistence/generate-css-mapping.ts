@@ -77,6 +77,8 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   'input-text': {
     backgroundColor: '--uxm-input-text-bg',
     borderColor: '--uxm-input-text-border-color',
+    // REAL_CSS_PROPS: a bare `border-width` would beat the bottom-edge knob.
+    borderWidth: '--uxm-input-text-border-width',
     color: '--uxm-input-text-color',
     borderRadius: '--uxm-input-text-border-radius',
     paddingX: '--uxm-input-text-padding-x',
@@ -156,6 +158,8 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   textarea: {
     backgroundColor: '--uxm-textarea-bg',
     borderColor: '--uxm-textarea-border-color',
+    // REAL_CSS_PROPS: a bare `border-width` would beat the bottom-edge knob.
+    borderWidth: '--uxm-textarea-border-width',
     color: '--uxm-textarea-color',
     minHeight: '--uxm-textarea-min-height',
     borderRadius: '--uxm-textarea-border-radius',
@@ -179,6 +183,8 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   'select-dropdown': {
     backgroundColor: '--uxm-select-dropdown-bg',
     borderColor: '--uxm-select-dropdown-border-color',
+    // REAL_CSS_PROPS: a bare `border-width` would beat the bottom-edge knob.
+    borderWidth: '--uxm-select-dropdown-border-width',
     color: '--uxm-select-dropdown-color',
     borderRadius: '--uxm-select-dropdown-border-radius',
     paddingX: '--uxm-select-dropdown-padding-x',
@@ -278,6 +284,9 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
     // it would save a bare `background` on the root, beating every modifier.
     background: '--uxm-card-background',
     borderColor: '--uxm-card-border-color',
+    // A bare `border-width` on the root would set all four sides and beat the
+    // Top / Bottom width knobs; the var is what those fall back to.
+    borderWidth: '--uxm-card-border-width',
     borderRadius: '--uxm-card-radius',
     padding: '--uxm-card-padding',
     // `gap` ("Header Gap") collides with REAL_CSS_PROPS — the generic fallback
@@ -301,6 +310,7 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   'table-card': {
     backgroundColor: '--uxm-table-card-bg',
     borderColor: '--uxm-table-card-border-color',
+    borderWidth: '--uxm-table-card-border-width',
     borderRadius: '--uxm-table-card-radius',
     paddingX: '--uxm-table-card-padding-x',
     paddingY: '--uxm-table-card-padding-y',
