@@ -3016,3 +3016,10 @@ reached the published library; now shipped in 2.8.0.
 - **`TabsUnderline` forced states paint** — `uxm-tabs-underline__tab--state-hover` and
   `--state-focus` now share the `:hover` / `:focus-visible` rules, so Studio's Hover and Focus
   showcases (and any still sample) show the hover text, focus text and focus ring.
+
+### New in 4.130.0
+
+- **`Card` and `TableCard` border width on every side** — `--uxm-card-border-width` (Studio
+  `borderWidth`, default `1px`) sets all four sides; `--uxm-card-border-top-width` /
+  `-bottom-width` still win over it. `--uxm-table-card-border-width` does the same for
+  `TableCard`. `0` gives a borderless tile without painting the border transparent.

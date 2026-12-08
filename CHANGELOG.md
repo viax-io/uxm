@@ -1,3 +1,10 @@
+# [4.134.0](https://github.com/viax-io/uxm/compare/v4.133.0...v4.134.0) (2026-12-08)
+
+
+### Features
+
+* **button,data-table:** forced state classes that share the real pseudos' rules ([1b0fe49](https://github.com/viax-io/uxm/commit/1b0fe49ce6628d47161676511694b965acc74cf4)), closes [#233](https://github.com/viax-io/uxm/issues/233)
+
 # [4.133.0](https://github.com/viax-io/uxm/compare/v4.132.1...v4.133.0) (2026-12-08)
 
 
