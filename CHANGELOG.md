@@ -1,3 +1,15 @@
+# [4.133.0](https://github.com/viax-io/uxm/compare/v4.132.1...v4.133.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **shadow:** keep a consumer's card shadow winning and flag an invalid shadow token ([c612042](https://github.com/viax-io/uxm/commit/c61204282a471cb9f68161b45ab0e1154a58da9b))
+
+
+### Features
+
+* **shadow:** take a whole box-shadow per surface and edit elevation tokens in Studio ([3324316](https://github.com/viax-io/uxm/commit/332431638c0b75de197d67fbd80977975f34705f)), closes [#238](https://github.com/viax-io/uxm/issues/238)
+
 ## [4.132.1](https://github.com/viax-io/uxm/compare/v4.132.0...v4.132.1) (2026-12-08)
 
 

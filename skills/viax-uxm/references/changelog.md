@@ -3010,3 +3010,9 @@ reached the published library; now shipped in 2.8.0.
   change is a serialisable `UxmConfigOp` applied by `applyUxmConfigOp` from `uxm/themes` (client
   or Server Action), refused ops throw `UxmConfigOpError` with a `code`. Translated with the
   studio (`locale`), styled with atoms + tokens only. See quick-recipes §12.
+
+### New in 4.129.1
+
+- **`TabsUnderline` forced states paint** — `uxm-tabs-underline__tab--state-hover` and
+  `--state-focus` now share the `:hover` / `:focus-visible` rules, so Studio's Hover and Focus
+  showcases (and any still sample) show the hover text, focus text and focus ring.

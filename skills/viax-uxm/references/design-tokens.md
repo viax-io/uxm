@@ -322,7 +322,7 @@ Like the colours they are the global fallback layer: components read them throug
 knob (e.g. `--uxm-app-sidebar-drawer-shadow` → `--shadow-lg`), so override the component
 variable for one atom and the `--shadow-*` one to change every atom at that elevation.
 
-The tokens are listed in code as `shadowTokens` (unreleased; `{ name, cssVar, light, dark }`,
+The tokens are listed in code as `shadowTokens` (4.133.0; `{ name, cssVar, light, dark }`,
 from `@viax.io/uxm/tokens`), all but the `--shadow-modal` alias. Studio's Brand Settings edits
 them under **Shadows**, as text per theme, saved into `brand.tokens` like the colours.
 
