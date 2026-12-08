@@ -1,3 +1,15 @@
+# [4.136.0](https://github.com/viax-io/uxm/compare/v4.135.0...v4.136.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **card:** make the button semantics opt-in, with native key timing ([6270d94](https://github.com/viax-io/uxm/commit/6270d941f2a1f95ec4ca6bd4d4251dd8cdf68b49))
+
+
+### Features
+
+* **card:** an interactive card with hover and focus looks ([1e664d5](https://github.com/viax-io/uxm/commit/1e664d589e72db840c49d1a57dba5e0b1694ed61)), closes [#233](https://github.com/viax-io/uxm/issues/233)
+
 # [4.135.0](https://github.com/viax-io/uxm/compare/v4.134.0...v4.135.0) (2026-12-08)
 
 
