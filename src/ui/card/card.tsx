@@ -2,6 +2,8 @@ import { cn } from '@/helpers';
 
 import type { CSSProperties, HTMLAttributes } from 'react';
 
+import { CardClickable } from './card-clickable';
+
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   shadow?: boolean;
   /**
@@ -23,6 +25,15 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
    * leaves the header untouched.
    */
   gap?: number | string | boolean;
+  /**
+   * A card the user clicks: a hover look (`--uxm-card-hover-*`), a focus ring
+   * and a pointer cursor, through the `uxm-card--interactive` modifier. On by
+   * default once the card has `onClick`, which also makes it a button (role,
+   * Tab stop, Enter / Space). Pass `interactive` alone for a card whose click
+   * target is a link or button inside it; `interactive={false}` keeps an
+   * `onClick` card's resting look.
+   */
+  interactive?: boolean;
 }
 
 const toLen = (v: number | string): string => (typeof v === 'number' ? `${v}px` : v);
@@ -39,6 +50,7 @@ export function Card({
   shadow,
   padding,
   gap,
+  interactive,
   style,
   ...rest
 }: CardProps) {
@@ -53,11 +65,16 @@ export function Card({
     ...style,
   };
 
+  // A clickable card needs its own key handler, which only a client module can
+  // build; `onClick` can only come from client code anyway.
+  const Root = rest.onClick ? CardClickable : 'div';
+
   return (
-    <div
+    <Root
       className={cn(
         'uxm-card',
         shadow && 'uxm-card--shadow',
+        (interactive ?? rest.onClick != null) && 'uxm-card--interactive',
         // A vertical column only when a gap is requested — otherwise a plain
         // block, so existing cards are unaffected.
         gap != null && gap !== false && 'uxm-card--gap',

@@ -824,6 +824,7 @@ export const messages: StudioMessages = {
     'Insert Border': 'Ekleme kenarlığı',
     'Insert Icon': 'Ekleme simgesi',
     'Inside': 'İçeride',
+    'Interaction': 'Etkileşim',
     'Interactive': 'Etkileşimli',
     'Internal': 'Dahili',
     'Item Color': 'Öğe rengi',

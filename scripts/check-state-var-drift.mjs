@@ -80,6 +80,10 @@ for (const { cid, key, def } of knobs) {
   const readsVar = new RegExp(`var\\(${escape(cssVar)}[,)]`);
   const reads = scss.filter(({ text }) => readsVar.test(text));
   if (reads.length === 0) continue; // knob has no CSS read — a different defect class (dead emitted var)
+  // An empty default is "unset" (a text knob such as a whole `box-shadow`):
+  // Studio never saves it and the preview leaves the variable off, so the
+  // canvas and every app paint the same fallback, whatever it is.
+  if (def === '') continue;
   // Numeric knobs are emitted with a px suffix by generate-css, so a CSS
   // fallback of `2px` against a registry default of `2` is agreement, not drift.
   // Legacy-alias chains — var(--uxm-x-new, var(--uxm-x-old, <token>)) — are

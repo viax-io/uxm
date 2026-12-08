@@ -12,6 +12,14 @@
    card's edge). Unset, no shadow, as before; `shadow` replaces it. At
    specificity 0, so a consumer's own `box-shadow` on a card still wins
    whichever sheet loads first, as it did before this declaration existed. */
+// The `shadow` prop's shadow, also what a raised card's hover keeps when no
+// hover shadow is set.
+$raised-shadow: var(
+  --uxm-card-shadow,
+  0 var(--uxm-card-shadow-offset-y, 6px) var(--uxm-card-shadow-blur, 20px)
+    var(--uxm-card-shadow-color, var(--uxm-card-shadow-default))
+);
+
 :where(.uxm-card) {
   box-shadow: var(--uxm-card-base-shadow, none);
 }
@@ -78,10 +86,56 @@
   &--shadow {
     --uxm-card-shadow-default: var(--shadow-card-color, rgba(0, 0, 0, 0.12));
 
-    box-shadow: var(
-      --uxm-card-shadow,
-      0 var(--uxm-card-shadow-offset-y, 6px) var(--uxm-card-shadow-blur, 20px)
-        var(--uxm-card-shadow-color, var(--uxm-card-shadow-default))
-    );
+    box-shadow: $raised-shadow;
   }
+
+  /* A card the user clicks (`interactive`, or any card with `onClick`). Hover
+     darkens the border by default and can also change the fill and the
+     shadow; focus draws a ring like a button's.
+
+     Each state's rule also takes a `--state-<state>` class (hover, focus),
+     which paints the state with no pointer or keyboard: a Studio tile, a theme
+     review comparing still frames. `.uxm-card--interactive.uxm-card--state-hover`
+     has the specificity of `.uxm-card--interactive:hover`, so it wins and loses
+     where the pseudo would, and a static card stays static.
+
+     The hover border paints all four sides, top and bottom edges included:
+     a hovered card reads as one outline. */
+  &--interactive {
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &.uxm-card--state-hover,
+    &:hover {
+      /* Unset, the resting fill (a gradient included) stays. */
+      background: var(
+        --uxm-card-hover-background-color,
+        var(--uxm-card-background, var(--uxm-card-bg, var(--color-card)))
+      );
+      border-color: var(--uxm-card-hover-border-color, var(--color-text-muted));
+    }
+
+    &.uxm-card--state-focus,
+    &:focus-visible {
+      outline: 2px solid var(--uxm-card-focus-ring-color, var(--color-accent));
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* The hover shadow, unset, keeps the resting one. Like the base shadow above it
+   sits low: at specificity 0 on a flat card, so a consumer's own `box-shadow`
+   still wins, and at the `--shadow` modifier's (0,1,0) on a raised card, after
+   it, so it replaces that modifier's shadow and nothing else. */
+:where(.uxm-card--interactive.uxm-card--state-hover),
+:where(.uxm-card--interactive:hover) {
+  box-shadow: var(--uxm-card-hover-shadow, var(--uxm-card-base-shadow, none));
+}
+
+.uxm-card--shadow:where(.uxm-card--interactive.uxm-card--state-hover),
+.uxm-card--shadow:where(.uxm-card--interactive:hover) {
+  box-shadow: var(--uxm-card-hover-shadow, $raised-shadow);
 }

@@ -852,6 +852,7 @@ export const messages: StudioMessages = {
     'Insert Border': 'Межа вставки',
     'Insert Icon': 'Іконка вставки',
     'Inside': 'Всередині',
+    'Interaction': 'Взаємодія',
     'Interactive': 'Інтерактивний',
     'Internal': 'Внутрішнє',
     'Item Color': 'Колір елемента',

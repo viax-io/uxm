@@ -43,6 +43,8 @@ function Example() {
 | `shadow` | `boolean` | `false` | Adds `uxm-card--shadow`. The shadow itself is built from the `--uxm-card-shadow-*` vars (colour / blur / vertical offset) — tune it rather than accepting a fixed elevation. |
 | `padding` | `number \| string` | – (CSS `24px`) | Inner padding. Number → px, string passthrough. Any value — no fixed scale. Sets `--uxm-card-padding` as an inline style, which beats any stylesheet rule — including a saved theme override for this instance. Omit the prop (it stays unset) to inherit the theme. |
 | `gap` | `number \| string \| boolean` | – | Vertical gap between the card's direct children. When set, adds the `uxm-card--gap` modifier (flex column). A number/string sets `--uxm-card-gap` per instance as an inline style, which likewise overrides a saved theme for this instance; `true` opts into the column while leaving the var unset, so the themed default (workbench-editable) applies instead. Number → px. |
+| `interactive` | `boolean` | `true` with `onClick`, else `false` | Adds `uxm-card--interactive`: the hover look, a focus ring and a pointer cursor. See [Interactive cards](#interactive-cards). |
+| `onClick` | `MouseEventHandler` | – | Makes the card one button: `role="button"`, `tabIndex={0}`, Enter and Space click it. Implies `interactive`. |
 | `className` | `string` | – | Merged with `uxm-card` via `cn`. |
 | `children` | `ReactNode` | – | Card content — arbitrary. |
 | _(any native div attribute)_ | – | – | Spread onto the root `<div className="uxm-card">`. |
@@ -67,6 +69,10 @@ function Example() {
 | `--uxm-card-shadow-offset-y` | – | `6px` | Shadow vertical offset. |
 | `--uxm-card-shadow` | – | – | A whole `box-shadow` for `shadow` (layers, X offset, spread, `inset`). Wins over the three parts above when set. |
 | `--uxm-card-base-shadow` | – | `none` | A `box-shadow` on **every** card, `shadow` or not: a resting elevation for a theme whose cards are never flat. `shadow`'s own shadow replaces it. |
+| `--uxm-card-hover-background-color` | `--uxm-card-background` → `--uxm-card-bg` | – | An interactive card's fill on hover. Unset, the resting fill (a gradient included) stays. |
+| `--uxm-card-hover-border-color` | `--color-text-muted` | – | An interactive card's border on hover, on all four sides (top and bottom edge colours included). |
+| `--uxm-card-hover-shadow` | the resting shadow | – | A whole `box-shadow` on hover. Unset, the card keeps its resting shadow (`shadow`'s, or the base shadow). Set at low specificity, like the base shadow, so a consumer's own `box-shadow` still wins. |
+| `--uxm-card-focus-ring-color` | `--color-accent` | – | An interactive card's 2px focus ring, offset 2px. |
 
 Where three parts aren't enough (two layers, a sideways offset, a spread), set `--uxm-card-shadow` to the whole value. Studio offers both as **Box Shadow** (Raised) and **Base Shadow** (Resting) under the card's **Elevation** variant. Like every custom property they inherit, so a value set on one card's `style` also reaches the cards nested inside it; set them on a theme selector, or on the inner cards too, when that isn't wanted.
 
@@ -91,11 +97,47 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 |-----------------|---------|--------|
 | Default | – | `--color-card` bg, `--color-border` outline, no shadow. |
 | Shadow | `shadow` prop | Adds a drop shadow composed from `--uxm-card-shadow-*` (colour / blur / offset). |
+| Hover | `:hover` on an interactive card, or the `uxm-card--state-hover` class | `--uxm-card-hover-*` fill, border and shadow. |
+| Focus | `:focus-visible` on an interactive card, or the `uxm-card--state-focus` class | A 2px `--uxm-card-focus-ring-color` ring, offset 2px. |
 
-`Card` has no interactive states — it's a static container.
+A static card (no `interactive`, no `onClick`) has no hover or focus look.
+
+## Interactive cards
+
+Pass `onClick` for a card the user opens as a whole — a tile in a Cards ⇄ Table listing. The card
+becomes one button: `role="button"`, a Tab stop, and Enter or Space click it (so `onClick` gets a
+click event either way). A key pressed on a control inside the card, such as a ⋮ menu, stays that
+control's. Anything you pass yourself wins: a `role`, a `tabIndex`, and an `onKeyDown` that runs
+first (`preventDefault()` there skips the card's own handling).
+
+```tsx
+<Card onClick={() => open(order.id)}>…</Card>
+```
+
+Pass `interactive` alone for a card whose click target is a link or button inside it: the card
+takes the hover look, the link keeps its own semantics and focus ring.
+
+```tsx
+<Card interactive>
+  <a href={`/orders/${order.id}`}>{order.name}</a>
+</Card>
+```
+
+`interactive={false}` keeps an `onClick` card's resting look (the button semantics stay).
+
+### Forcing a state
+
+`uxm-card--state-hover` and `uxm-card--state-focus` sit in the same rules as `:hover` and
+`:focus-visible`, at the same specificity, so they paint exactly what a pointer or keyboard would
+on a still sample — a theme review, a design-system import comparing frames, Studio's tile. They
+only apply to an interactive card.
+
+```tsx
+<Card interactive className="uxm-card--state-hover">…</Card>
+```
 
 ## Accessibility
 
-- Renders a plain `<div>` with no implicit role; if the card represents an interactive entity (link, button), wrap children in the appropriate semantic element or use a dedicated interactive component instead.
+- Renders a plain `<div>` with no implicit role. With `onClick` it is a `role="button"` Tab stop activated by Enter or Space; a button's content is its accessible name, so keep a clickable card's text short or pass `aria-label`. A card holding several controls of its own is better as `interactive` with a link inside than as one button around them.
 - Card text colour is inherited from the parent; ensure sufficient contrast against `--color-card` (`#FFFFFF` light / `#1B1A18` dark) for content that overrides text colour locally.
 - The `shadow` modifier is decorative only — do not rely on it to convey hierarchy without an accompanying semantic structure.
