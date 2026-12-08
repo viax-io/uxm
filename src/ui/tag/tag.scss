@@ -64,6 +64,34 @@
     border-color: var(--uxm-tag-neutral-border, var(--color-border));
     color: var(--uxm-tag-neutral-text, var(--color-text-muted));
   }
+
+  /* Categorical colours (`color`), after the types so they win at the same
+     specificity: `<Tag type="info" color="purple">` paints purple. */
+  &--color-purple {
+    background-color: var(--uxm-tag-purple-bg, var(--color-purple-bg));
+    border-color: var(--uxm-tag-purple-border, var(--color-purple-border));
+    color: var(--uxm-tag-purple-text, var(--color-purple-text));
+  }
+  &--color-magenta {
+    background-color: var(--uxm-tag-magenta-bg, var(--color-magenta-bg));
+    border-color: var(--uxm-tag-magenta-border, var(--color-magenta-border));
+    color: var(--uxm-tag-magenta-text, var(--color-magenta-text));
+  }
+  &--color-teal {
+    background-color: var(--uxm-tag-teal-bg, var(--color-teal-bg));
+    border-color: var(--uxm-tag-teal-border, var(--color-teal-border));
+    color: var(--uxm-tag-teal-text, var(--color-teal-text));
+  }
+  &--color-cyan {
+    background-color: var(--uxm-tag-cyan-bg, var(--color-cyan-bg));
+    border-color: var(--uxm-tag-cyan-border, var(--color-cyan-border));
+    color: var(--uxm-tag-cyan-text, var(--color-cyan-text));
+  }
+  &--color-orange {
+    background-color: var(--uxm-tag-orange-bg, var(--color-orange-bg));
+    border-color: var(--uxm-tag-orange-border, var(--color-orange-border));
+    color: var(--uxm-tag-orange-text, var(--color-orange-text));
+  }
 }
 
 /* Size presets — each owns its own padding/font/gap/icon-size scale via

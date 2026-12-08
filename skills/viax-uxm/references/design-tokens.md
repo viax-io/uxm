@@ -93,14 +93,29 @@ Warm / cool secondary accents (e.g. for category groupings) with paired "on-" fo
 | `Highlight Cool` | `--color-highlight-cool` | `#C3BEF7` | `#4D4A7F` | Cool category backdrop. |
 | `On Highlight Cool` | `--color-on-highlight-cool` | `#5B54A0` | `#C3BEF7` | Foreground on `Highlight Cool`. |
 
-### Categories (2 tokens)
+### Categories (17 tokens)
 
-Fixed-purpose category colours (not part of the accent ramp).
+Fixed-purpose category colours (not part of the accent ramp), and the categorical tag colours: bg / text / border trios with no status meaning, read by `Tag color` (unreleased).
 
 | Token | cssVar | Light | Dark | Use for |
 |-------|--------|-------|------|---------|
 | `Composite` | `--color-category-composite` | `#F472B6` | `#F9A8D4` | Composite-type indicator. |
 | `Diagram` | `--color-category-diagram` | `#6366F1` | `#818CF8` | Diagram-type indicator. |
+| `Purple Bg` | `--color-purple-bg` | `#FAF5FF` | `#2E1F47` | `Tag color="purple"` background. |
+| `Purple Text` | `--color-purple-text` | `#6B21A8` | `#D8B4FE` | `Tag color="purple"` text. |
+| `Purple Border` | `--color-purple-border` | `#E9D5FF` | `#553A7F` | `Tag color="purple"` border. |
+| `Magenta Bg` | `--color-magenta-bg` | `#FDF4FF` | `#3D1A42` | `Tag color="magenta"` background. |
+| `Magenta Text` | `--color-magenta-text` | `#86198F` | `#F0ABFC` | `Tag color="magenta"` text. |
+| `Magenta Border` | `--color-magenta-border` | `#F5D0FE` | `#6B3473` | `Tag color="magenta"` border. |
+| `Teal Bg` | `--color-teal-bg` | `#F0FDFA` | `#133A37` | `Tag color="teal"` background. |
+| `Teal Text` | `--color-teal-text` | `#115E59` | `#5EEAD4` | `Tag color="teal"` text. |
+| `Teal Border` | `--color-teal-border` | `#99F6E4` | `#245F59` | `Tag color="teal"` border. |
+| `Cyan Bg` | `--color-cyan-bg` | `#ECFEFF` | `#133744` | `Tag color="cyan"` background. |
+| `Cyan Text` | `--color-cyan-text` | `#155E75` | `#67E8F9` | `Tag color="cyan"` text. |
+| `Cyan Border` | `--color-cyan-border` | `#A5F3FC` | `#22596B` | `Tag color="cyan"` border. |
+| `Orange Bg` | `--color-orange-bg` | `#FFF7ED` | `#3D2618` | `Tag color="orange"` background. |
+| `Orange Text` | `--color-orange-text` | `#9A3412` | `#FDBA74` | `Tag color="orange"` text. |
+| `Orange Border` | `--color-orange-border` | `#FED7AA` | `#6B4128` | `Tag color="orange"` border. |
 
 ### Semantic (12 tokens)
 

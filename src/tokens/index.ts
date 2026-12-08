@@ -47,6 +47,22 @@ export const themeTokens: ThemeToken[] = [
   // ── Category markers ──
   { name: 'Composite', variable: 'var(--color-category-composite)', cssVar: '--color-category-composite', hex: '#F472B6', darkHex: '#F9A8D4', group: 'categories' },
   { name: 'Diagram', variable: 'var(--color-category-diagram)', cssVar: '--color-category-diagram', hex: '#6366F1', darkHex: '#818CF8', group: 'categories' },
+  // Categorical tag colours (`<Tag color>`): no status meaning.
+  { name: 'Purple Bg', variable: 'var(--color-purple-bg)', cssVar: '--color-purple-bg', hex: '#FAF5FF', darkHex: '#2E1F47', group: 'categories' },
+  { name: 'Purple Text', variable: 'var(--color-purple-text)', cssVar: '--color-purple-text', hex: '#6B21A8', darkHex: '#D8B4FE', group: 'categories' },
+  { name: 'Purple Border', variable: 'var(--color-purple-border)', cssVar: '--color-purple-border', hex: '#E9D5FF', darkHex: '#553A7F', group: 'categories' },
+  { name: 'Magenta Bg', variable: 'var(--color-magenta-bg)', cssVar: '--color-magenta-bg', hex: '#FDF4FF', darkHex: '#3D1A42', group: 'categories' },
+  { name: 'Magenta Text', variable: 'var(--color-magenta-text)', cssVar: '--color-magenta-text', hex: '#86198F', darkHex: '#F0ABFC', group: 'categories' },
+  { name: 'Magenta Border', variable: 'var(--color-magenta-border)', cssVar: '--color-magenta-border', hex: '#F5D0FE', darkHex: '#6B3473', group: 'categories' },
+  { name: 'Teal Bg', variable: 'var(--color-teal-bg)', cssVar: '--color-teal-bg', hex: '#F0FDFA', darkHex: '#133A37', group: 'categories' },
+  { name: 'Teal Text', variable: 'var(--color-teal-text)', cssVar: '--color-teal-text', hex: '#115E59', darkHex: '#5EEAD4', group: 'categories' },
+  { name: 'Teal Border', variable: 'var(--color-teal-border)', cssVar: '--color-teal-border', hex: '#99F6E4', darkHex: '#245F59', group: 'categories' },
+  { name: 'Cyan Bg', variable: 'var(--color-cyan-bg)', cssVar: '--color-cyan-bg', hex: '#ECFEFF', darkHex: '#133744', group: 'categories' },
+  { name: 'Cyan Text', variable: 'var(--color-cyan-text)', cssVar: '--color-cyan-text', hex: '#155E75', darkHex: '#67E8F9', group: 'categories' },
+  { name: 'Cyan Border', variable: 'var(--color-cyan-border)', cssVar: '--color-cyan-border', hex: '#A5F3FC', darkHex: '#22596B', group: 'categories' },
+  { name: 'Orange Bg', variable: 'var(--color-orange-bg)', cssVar: '--color-orange-bg', hex: '#FFF7ED', darkHex: '#3D2618', group: 'categories' },
+  { name: 'Orange Text', variable: 'var(--color-orange-text)', cssVar: '--color-orange-text', hex: '#9A3412', darkHex: '#FDBA74', group: 'categories' },
+  { name: 'Orange Border', variable: 'var(--color-orange-border)', cssVar: '--color-orange-border', hex: '#FED7AA', darkHex: '#6B4128', group: 'categories' },
 
   // ── Semantic ──
   { name: 'Success Bg', variable: 'var(--color-success-bg)', cssVar: '--color-success-bg', hex: '#F0FDF4', darkHex: '#1A3924', group: 'semantic' },

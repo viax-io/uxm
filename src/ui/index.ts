@@ -254,7 +254,7 @@ export type { TabsOption, TabsProps } from './tabs';
 export { TabsUnderline } from './tabs-underline';
 export type { TabsUnderlineOption, TabsUnderlineOverflow, TabsUnderlineProps } from './tabs-underline';
 export { Tag } from './tag';
-export type { TagProps, TagSize, TagType } from './tag';
+export type { TagColor, TagProps, TagSize, TagType } from './tag';
 export { Thumbnail } from './thumbnail';
 export type { ThumbnailFit, ThumbnailProps, ThumbnailStatus } from './thumbnail';
 export { TimelineEntry } from './timeline-entry';

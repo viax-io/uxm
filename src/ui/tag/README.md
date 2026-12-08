@@ -1,8 +1,8 @@
 # Tag
 
-A read-only status pill — six semantic palettes (`accent` / `success` / `warning` / `danger` / `info` / `neutral`) crossed with two size presets (`small` / `medium`), optionally prefixed by a leading icon.
+A read-only status pill — six semantic palettes (`accent` / `success` / `warning` / `danger` / `info` / `neutral`) crossed with two size presets (`small` / `medium`), optionally prefixed by a leading icon. For labels with no status meaning (a plan, a region, a channel), `color` paints one of five categorical colours over the type.
 
-`Tag` renders an `<span className="uxm-tag uxm-tag--{type} uxm-tag--{size}">` containing an optional icon span and a label span. Colour scheme is type-driven (background + border + text triplet per semantic group). Sizing is preset-driven: each size has its own padding / font / gap / icon-size knobs, and the modifier selector uses a double-class (`.uxm-tag.uxm-tag--small`) to keep specificity above any single-class `.uxm-tag` override. There is no interactive surface — `Tag` is purely presentational.
+`Tag` renders an `<span className="uxm-tag uxm-tag--{type} [uxm-tag--color-{color}] uxm-tag--{size}">` containing an optional icon span and a label span. Colour scheme is type-driven (background + border + text triplet per semantic group). Sizing is preset-driven: each size has its own padding / font / gap / icon-size knobs, and the modifier selector uses a double-class (`.uxm-tag.uxm-tag--small`) to keep specificity above any single-class `.uxm-tag` override. There is no interactive surface — `Tag` is purely presentational.
 
 ## Usage
 
@@ -18,6 +18,7 @@ function Example() {
         Pending review
       </Tag>
       <Tag type="info">12 updates</Tag>
+      <Tag color="purple">Enterprise</Tag>
     </>
   );
 }
@@ -29,12 +30,13 @@ function Example() {
 |------|------|---------|-------------|
 | `children` | `ReactNode` | – | **Required.** Label content. |
 | `type` | `'accent' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral'` | `'neutral'` | Semantic palette. Each value flips the background/border/text trio. |
+| `color` | `'purple' \| 'magenta' \| 'teal' \| 'cyan' \| 'orange'` | – | Categorical colour with no status meaning. Paints over `type`'s background, border and text; unset, `type` paints. |
 | `size` | `'small' \| 'medium'` | `'medium'` | Preset density. `medium` is the standalone tag; `small` is the tighter preset for dense contexts (e.g. status pills inside a data-table row). |
 | `iconLeft` | `ReactNode` | – | Optional leading icon. Rendered inside an `aria-hidden` span. |
 | `className` | `string` | – | Merged with the root class via `cn`. |
 | `style` | `CSSProperties` | – | Inline style on the rendered tag. Used by editor previews to project draft `--uxm-tag-*` overrides. |
 
-The `TagType` and `TagSize` unions are exported for consumer-side helpers.
+The `TagType`, `TagColor` and `TagSize` unions are exported for consumer-side helpers.
 
 ## CSS variables
 
@@ -69,6 +71,28 @@ The `TagType` and `TagSize` unions are exported for consumer-side helpers.
 | `--uxm-tag-neutral-bg` | `--color-surface-alt` | – | `neutral` background. |
 | `--uxm-tag-neutral-border` | `--color-border` | – | `neutral` border. |
 | `--uxm-tag-neutral-text` | `--color-text-muted` | – | `neutral` text. |
+
+### Per colour
+
+Set only while `color` is; they win over the type's variables.
+
+| Variable | Fallback token | Default | Affects |
+|----------|----------------|---------|---------|
+| `--uxm-tag-purple-bg` | `--color-purple-bg` | – | `color="purple"` background. |
+| `--uxm-tag-purple-border` | `--color-purple-border` | – | `color="purple"` border. |
+| `--uxm-tag-purple-text` | `--color-purple-text` | – | `color="purple"` text. |
+| `--uxm-tag-magenta-bg` | `--color-magenta-bg` | – | `color="magenta"` background. |
+| `--uxm-tag-magenta-border` | `--color-magenta-border` | – | `color="magenta"` border. |
+| `--uxm-tag-magenta-text` | `--color-magenta-text` | – | `color="magenta"` text. |
+| `--uxm-tag-teal-bg` | `--color-teal-bg` | – | `color="teal"` background. |
+| `--uxm-tag-teal-border` | `--color-teal-border` | – | `color="teal"` border. |
+| `--uxm-tag-teal-text` | `--color-teal-text` | – | `color="teal"` text. |
+| `--uxm-tag-cyan-bg` | `--color-cyan-bg` | – | `color="cyan"` background. |
+| `--uxm-tag-cyan-border` | `--color-cyan-border` | – | `color="cyan"` border. |
+| `--uxm-tag-cyan-text` | `--color-cyan-text` | – | `color="cyan"` text. |
+| `--uxm-tag-orange-bg` | `--color-orange-bg` | – | `color="orange"` background. |
+| `--uxm-tag-orange-border` | `--color-orange-border` | – | `color="orange"` border. |
+| `--uxm-tag-orange-text` | `--color-orange-text` | – | `color="orange"` text. |
 
 ### Per size
 
@@ -106,6 +130,21 @@ The `TagType` and `TagSize` unions are exported for consumer-side helpers.
 | `--color-surface-alt` | Surfaces / Surface Alt | `neutral` background. |
 | `--color-border` | Borders / Border | `neutral` border. |
 | `--color-text-muted` | Text / Text Muted | `neutral` text. |
+| `--color-purple-bg` | Categories / Purple Bg | `color="purple"` background. |
+| `--color-purple-border` | Categories / Purple Border | `color="purple"` border. |
+| `--color-purple-text` | Categories / Purple Text | `color="purple"` text. |
+| `--color-magenta-bg` | Categories / Magenta Bg | `color="magenta"` background. |
+| `--color-magenta-border` | Categories / Magenta Border | `color="magenta"` border. |
+| `--color-magenta-text` | Categories / Magenta Text | `color="magenta"` text. |
+| `--color-teal-bg` | Categories / Teal Bg | `color="teal"` background. |
+| `--color-teal-border` | Categories / Teal Border | `color="teal"` border. |
+| `--color-teal-text` | Categories / Teal Text | `color="teal"` text. |
+| `--color-cyan-bg` | Categories / Cyan Bg | `color="cyan"` background. |
+| `--color-cyan-border` | Categories / Cyan Border | `color="cyan"` border. |
+| `--color-cyan-text` | Categories / Cyan Text | `color="cyan"` text. |
+| `--color-orange-bg` | Categories / Orange Bg | `color="orange"` background. |
+| `--color-orange-border` | Categories / Orange Border | `color="orange"` border. |
+| `--color-orange-text` | Categories / Orange Text | `color="orange"` text. |
 
 ## States & variants
 
@@ -117,6 +156,7 @@ The `TagType` and `TagSize` unions are exported for consumer-side helpers.
 | Type: `danger` | `type="danger"` | Red semantic trio. |
 | Type: `info` | `type="info"` | Blue semantic trio. |
 | Type: `neutral` | `type="neutral"` (default) | Muted surface + border. |
+| Colour: `purple` … `orange` | `color="purple"` etc. | That colour's trio over any `type`. |
 | Size: `small` | `size="small"` | Compact padding, 11px font, 12px icon. |
 | Size: `medium` | `size="medium"` (default) | Standard padding, 13px font, 16px icon. |
 
@@ -124,5 +164,5 @@ The `TagType` and `TagSize` unions are exported for consumer-side helpers.
 
 - Renders an `<span>` — `Tag` is non-interactive. Consumers needing a removable/clickable chip should compose `Tag` inside a `<button>` and supply their own affordance.
 - `iconLeft` is wrapped in `aria-hidden="true"`; pair the icon with text so meaning isn't lost to assistive tech.
-- Semantic types rely on colour — pair the `type` palette with text that names the state (e.g. `"Danger"`, `"Pending"`) so colour-blind users still get the signal.
+- Semantic types rely on colour — pair the `type` palette with text that names the state (e.g. `"Danger"`, `"Pending"`) so colour-blind users still get the signal. The categorical `color`s carry no meaning of their own: the label is the information.
 - `user-select: none` is applied to the tag body so accidental selection doesn't disrupt copy/paste in dense rows. Consumers needing selectable label text should override this.
