@@ -18,6 +18,9 @@ const edgeColor = (value: unknown) => (value && value !== 'var(--color-border)' 
 const edgeWidth = (value: unknown) => (value !== undefined && value !== 1 ? `${value as number}px` : undefined);
 
 export function CardPreview({ styles, variants }: PreviewProps) {
+  const interactive = variants.interaction === 'interactive';
+  const state = interactive ? ((variants.state as string) ?? 'default') : 'default';
+
   const [name, setName] = useState('Dental Customer Onboarding');
   const [status, setStatus] = useState('Active');
   const [owner, setOwner] = useState('Dr. Smith');
@@ -88,6 +91,10 @@ export function CardPreview({ styles, variants }: PreviewProps) {
       // them — here the header and the content group — so it reads as the
       // header ↔ content gap.
       gap={styles.gap as number}
+      // The hover and focus looks come from the stylesheet's own rules: a
+      // forced state adds the card's `--state-*` class, which shares them.
+      interactive={interactive}
+      className={state === 'hover' || state === 'focus' ? `uxm-card--state-${state}` : undefined}
       style={{
         ['--uxm-card-bg' as string]: styles.backgroundColor as string,
         ['--uxm-card-background' as string]: (styles.background as string) || undefined,
@@ -105,6 +112,15 @@ export function CardPreview({ styles, variants }: PreviewProps) {
         // Empty = unset, so the parts above (and no base shadow) paint.
         ['--uxm-card-shadow' as string]: (styles.shadow as string) || undefined,
         ['--uxm-card-base-shadow' as string]: (styles.baseShadow as string) || undefined,
+        // Unset, hover keeps the resting fill; projected only once changed,
+        // like the edge colours above.
+        ['--uxm-card-hover-background-color' as string]:
+          styles.hoverBackgroundColor && styles.hoverBackgroundColor !== 'var(--color-card)'
+            ? (styles.hoverBackgroundColor as string)
+            : undefined,
+        ['--uxm-card-hover-border-color' as string]: styles.hoverBorderColor as string,
+        ['--uxm-card-hover-shadow' as string]: (styles.hoverShadow as string) || undefined,
+        ['--uxm-card-focus-ring-color' as string]: styles.focusRingColor as string,
       }}
     >
       {/* Optional header — NOT a Card prop, just composed content the page

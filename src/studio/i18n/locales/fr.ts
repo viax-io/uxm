@@ -838,6 +838,7 @@ export const messages: StudioMessages = {
     'Insert Border': 'Bordure d’insertion',
     'Insert Icon': 'Icône d’insertion',
     'Inside': 'À l’intérieur',
+    'Interaction': 'Interaction',
     'Interactive': 'Interactif',
     'Internal': 'Interne',
     'Item Color': 'Couleur des éléments',

@@ -810,6 +810,7 @@ export const messages: StudioMessages = {
     'Insert Border': '挿入の境界線',
     'Insert Icon': '挿入アイコン',
     'Inside': '内側',
+    'Interaction': 'インタラクション',
     'Interactive': 'インタラクティブ',
     'Internal': '内部',
     'Item Color': '項目のカラー',
