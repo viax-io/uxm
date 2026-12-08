@@ -2963,3 +2963,40 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.124.0
 
 - **TabsUnderline:** new `overflow="menu"`. The strip fills its container and folds the tabs that don't fit into a "+n more" menu beside the tablist, instead of running past the edge or behind a horizontal scroll. The active tab always stays in the row (taking the last slot when it would fold), a tab picked from the menu comes into the row with focus, and arrow keys move between the tabs in the row. `moreLabel(count)` (default `+n more`) and `moreAriaLabel` (default `More tabs`) set the copy; `aria-label` names the tablist. Default `overflow="none"` is unchanged. In a flex row beside other content give it `flex: 1; min-width: 0`.
+
+### New in 4.125.0
+
+- **Loader** — new `--uxm-loader-speed` (default `800ms`) sets the animation pace of all three variants: the spinner's turn, with the dots' (×1.6) and bar's (×2) cycles scaling from it.
+
+### New in 4.126.0
+
+- **AppTabBar** (new) — a phone app's bottom navigation: a `nav` of three to five destinations, icon over label, the current one (`value`) marked by a pill behind its icon or, with `indicator="line"`, a line along the top. Links through `linkAs` with `aria-current="page"`, or buttons with `onSelect`; a `count` badge on the icon is read with the label. `more={{ items: MenuEntry[] }}` adds a More item opening the shipped `Menu` upward. Pads its foot by the phone's safe-area inset.
+- **PageShell** — new `bottomBar` slot (the shell's last row, under the scrolling content, so nothing hides under it) and `bottomBarAt` (`640 | 768 | 960 | 1024`: show it only at or below that width, by CSS, so the first paint is right).
+- **AppTopBar** — new `hideSearchAt` (same values): hides the `search` slot at or below that width. The phone recipe: `AppTopBar hideSearchAt={640}` + `PageShell bottomBar={<AppTabBar … />} bottomBarAt={640}`, the same nav in both.
+- **Icons** — new `home` and `ellipsis-horizontal` glyphs.
+
+### New in 4.127.0
+
+- **`uxm/themes` + `uxm/themes/react`** — the realm's UXM config document
+  (`uxmStudio` themes + `portals` assignments) as library code, instead of each app's own copy:
+  `resolveTheme(doc, portalId)`, `listThemes`, `withThemeAdded` / `withThemeRenamed` /
+  `withThemeDeleted` / `withPortal` (pure `doc → doc`, unknown keys kept), the theme / themes /
+  app-list / backup file formats, `themeCss` (never throws, `</style`-safe) + `scopeUxmCss`,
+  `createGraphqlUxmConfigSource({ execute })` + `createUxmConfigRepository`, and
+  `createThemedPersistence` / `createDataUrlUpload` for `UxmApp`. `uxm/themes/react` adds
+  `<UxmThemeStyle theme>` (hook-free: renders in a Next server component),
+  `<UxmFavicon light dark>` and `createUxmThemeStore`. Don't hand-roll a resolver or an applier
+  for the config any more — see quick-recipes §12 and §16.
+
+### New in 4.128.0
+
+- **`FilterTabs` `more`** — a navigation bar's last pill, inside the `nav`, opening a `Menu`
+  of the places that don't fit: `more={{ label?, items: MenuEntry[], placement? }}`. It shows
+  as current (the active tab look and `aria-current="true"`, the entry checked in the menu)
+  while `value` is one of its keys, unless an option matches `value`; the same rules as
+  `AppTabBar`'s More. A pick runs the entry's `onSelect`, then `onChange(key)`. Navigation
+  mode only (not rendered in tab mode, with a dev warning). No new knobs: it's a tab. Replaces
+  a `MenuButton` beside the bar, which can't show as current.
+- **`AppTabBar` checks one More entry at most** — an entry whose key matches `value` is now the
+  only current one, even when the app left `current: true` on another; before, both rows showed
+  the check. With no key matching, the app's `current` entries stand as before.

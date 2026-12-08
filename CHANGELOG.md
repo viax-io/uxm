@@ -1,3 +1,41 @@
+# [4.132.0](https://github.com/viax-io/uxm/compare/v4.131.0...v4.132.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **tag:** pickable categorical tokens, matrix keeps type × size ([7e3394f](https://github.com/viax-io/uxm/commit/7e3394f94bb4a89b07e9174825d58ec0d8e25e59))
+
+
+### Features
+
+* **tag:** categorical colours beyond the six status types ([755ecba](https://github.com/viax-io/uxm/commit/755ecba6cac7523d1b2f4dbf9c6a3774337080f7)), closes [#234](https://github.com/viax-io/uxm/issues/234)
+
+# [4.131.0](https://github.com/viax-io/uxm/compare/v4.130.0...v4.131.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **input:** Bottom Border Width 0 follows Border Width, so a 1px bottom saves ([6bfb7e8](https://github.com/viax-io/uxm/commit/6bfb7e8e1d16f78522f7766b85c3964925455740))
+
+
+### Features
+
+* **ui:** box knobs for fields, button focus rings and table row height ([e2c3eba](https://github.com/viax-io/uxm/commit/e2c3eba893ad6ef1e15d1bb9cd3e0f128c602b2e)), closes [#237](https://github.com/viax-io/uxm/issues/237)
+
+# [4.130.0](https://github.com/viax-io/uxm/compare/v4.129.1...v4.130.0) (2026-12-08)
+
+
+### Features
+
+* **card:** a border width for every side, on Card and TableCard ([cd9140e](https://github.com/viax-io/uxm/commit/cd9140e8abb649eefab0ee0942aa0b100ee2a964)), closes [#236](https://github.com/viax-io/uxm/issues/236)
+
+## [4.129.1](https://github.com/viax-io/uxm/compare/v4.129.0...v4.129.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **tabs-underline:** paint the forced Hover and Focus states ([8e2b012](https://github.com/viax-io/uxm/commit/8e2b0124882396e8a9f41d5555fea0c832e33d45)), closes [#239](https://github.com/viax-io/uxm/issues/239)
+
 # [4.129.0](https://github.com/viax-io/uxm/compare/v4.128.0...v4.129.0) (2026-12-07)
 
 

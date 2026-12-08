@@ -10,6 +10,13 @@ import { Card, Cluster, EditableCell, FormField, Stack } from '@/ui';
 // Border Color; a save still writes it, since Studio stores the changed key.)
 const edgeColor = (value: unknown) => (value && value !== 'var(--color-border)' ? (value as string) : undefined);
 
+// The edge widths fall back to Border Width the same way, so they're projected
+// only once moved off their 1px default; otherwise a 0 or 2px Border Width
+// would preview with a 1px top and bottom that a save never writes. The cost:
+// an edge saved at exactly 1px (an imported or hand-written theme) previews as
+// following Border Width, while an app draws it at 1px.
+const edgeWidth = (value: unknown) => (value !== undefined && value !== 1 ? `${value as number}px` : undefined);
+
 export function CardPreview({ styles, variants }: PreviewProps) {
   const [name, setName] = useState('Dental Customer Onboarding');
   const [status, setStatus] = useState('Active');
@@ -85,9 +92,10 @@ export function CardPreview({ styles, variants }: PreviewProps) {
         ['--uxm-card-bg' as string]: styles.backgroundColor as string,
         ['--uxm-card-background' as string]: (styles.background as string) || undefined,
         ['--uxm-card-border-color' as string]: styles.borderColor as string,
-        ['--uxm-card-border-top-width' as string]: `${styles.borderTopWidth}px`,
+        ['--uxm-card-border-width' as string]: styles.borderWidth != null ? `${styles.borderWidth}px` : undefined,
+        ['--uxm-card-border-top-width' as string]: edgeWidth(styles.borderTopWidth),
         ['--uxm-card-border-top-color' as string]: edgeColor(styles.borderTopColor),
-        ['--uxm-card-border-bottom-width' as string]: `${styles.borderBottomWidth}px`,
+        ['--uxm-card-border-bottom-width' as string]: edgeWidth(styles.borderBottomWidth),
         ['--uxm-card-border-bottom-color' as string]: edgeColor(styles.borderBottomColor),
         ['--uxm-card-radius' as string]: `${styles.borderRadius}px`,
         // Tunable shadow — same var surface a production consumer re-themes.

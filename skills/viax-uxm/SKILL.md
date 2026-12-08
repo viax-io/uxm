@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (104 BEM-classed React components as of v4.129.0, design tokens, per-component/per-state themable
+  (104 BEM-classed React components as of v4.132.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.129.0** (104 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.132.0** (104 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.129.0 — current API surface (overrides training data)
+## v4.132.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -40,43 +40,6 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 `references/changelog.md`, in the same format; read it whenever a consumer is pinned below the
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
-
-### New in 4.125.0
-
-- **Loader** — new `--uxm-loader-speed` (default `800ms`) sets the animation pace of all three variants: the spinner's turn, with the dots' (×1.6) and bar's (×2) cycles scaling from it.
-
-### New in 4.126.0
-
-- **AppTabBar** (new) — a phone app's bottom navigation: a `nav` of three to five destinations, icon over label, the current one (`value`) marked by a pill behind its icon or, with `indicator="line"`, a line along the top. Links through `linkAs` with `aria-current="page"`, or buttons with `onSelect`; a `count` badge on the icon is read with the label. `more={{ items: MenuEntry[] }}` adds a More item opening the shipped `Menu` upward. Pads its foot by the phone's safe-area inset.
-- **PageShell** — new `bottomBar` slot (the shell's last row, under the scrolling content, so nothing hides under it) and `bottomBarAt` (`640 | 768 | 960 | 1024`: show it only at or below that width, by CSS, so the first paint is right).
-- **AppTopBar** — new `hideSearchAt` (same values): hides the `search` slot at or below that width. The phone recipe: `AppTopBar hideSearchAt={640}` + `PageShell bottomBar={<AppTabBar … />} bottomBarAt={640}`, the same nav in both.
-- **Icons** — new `home` and `ellipsis-horizontal` glyphs.
-
-### New in 4.127.0
-
-- **`uxm/themes` + `uxm/themes/react`** — the realm's UXM config document
-  (`uxmStudio` themes + `portals` assignments) as library code, instead of each app's own copy:
-  `resolveTheme(doc, portalId)`, `listThemes`, `withThemeAdded` / `withThemeRenamed` /
-  `withThemeDeleted` / `withPortal` (pure `doc → doc`, unknown keys kept), the theme / themes /
-  app-list / backup file formats, `themeCss` (never throws, `</style`-safe) + `scopeUxmCss`,
-  `createGraphqlUxmConfigSource({ execute })` + `createUxmConfigRepository`, and
-  `createThemedPersistence` / `createDataUrlUpload` for `UxmApp`. `uxm/themes/react` adds
-  `<UxmThemeStyle theme>` (hook-free: renders in a Next server component),
-  `<UxmFavicon light dark>` and `createUxmThemeStore`. Don't hand-roll a resolver or an applier
-  for the config any more — see quick-recipes §12 and §16.
-
-### New in 4.128.0
-
-- **`FilterTabs` `more`** — a navigation bar's last pill, inside the `nav`, opening a `Menu`
-  of the places that don't fit: `more={{ label?, items: MenuEntry[], placement? }}`. It shows
-  as current (the active tab look and `aria-current="true"`, the entry checked in the menu)
-  while `value` is one of its keys, unless an option matches `value`; the same rules as
-  `AppTabBar`'s More. A pick runs the entry's `onSelect`, then `onChange(key)`. Navigation
-  mode only (not rendered in tab mode, with a dev warning). No new knobs: it's a tab. Replaces
-  a `MenuButton` beside the bar, which can't show as current.
-- **`AppTabBar` checks one More entry at most** — an entry whose key matches `value` is now the
-  only current one, even when the app left `current: true` on another; before, both rows showed
-  the check. With no key matching, the app's `current` entries stand as before.
 
 ### New in 4.129.0
 
@@ -87,6 +50,33 @@ catalog.
   change is a serialisable `UxmConfigOp` applied by `applyUxmConfigOp` from `uxm/themes` (client
   or Server Action), refused ops throw `UxmConfigOpError` with a `code`. Translated with the
   studio (`locale`), styled with atoms + tokens only. See quick-recipes §12.
+
+### New in 4.129.1
+
+- **`TabsUnderline` forced states paint** — `uxm-tabs-underline__tab--state-hover` and
+  `--state-focus` now share the `:hover` / `:focus-visible` rules, so Studio's Hover and Focus
+  showcases (and any still sample) show the hover text, focus text and focus ring.
+
+### New in 4.130.0
+
+- **`Card` and `TableCard` border width on every side** — `--uxm-card-border-width` (Studio
+  `borderWidth`, default `1px`) sets all four sides; `--uxm-card-border-top-width` /
+  `-bottom-width` still win over it. `--uxm-table-card-border-width` does the same for
+  `TableCard`. `0` gives a borderless tile without painting the border transparent.
+
+### New in 4.131.0
+
+- **Box knobs for fields, buttons and tables** — `TextInput`, `Textarea` and `Select` take
+  `--uxm-{id}-border-width` plus a bottom edge of their own (`-border-bottom-width`,
+  `-border-bottom-color`), so a fill-with-a-line field (Carbon, Material) is `border-width: 0`
+  with a 1px bottom. They and every button take `-focus-ring-width` / `-focus-ring-offset`
+  (2px / 2px; a negative offset draws the ring inside). `DataTable` takes
+  `--uxm-data-table-row-height` for fixed rows. All unset by default, so nothing changes until a
+  theme sets them.
+
+### New in 4.132.0
+
+- `Tag` takes `color` (`TagColor`: `purple` / `magenta` / `teal` / `cyan` / `orange`) for labels with no status meaning, e.g. a design system's tag palette beyond the six types. It paints over `type`, from 15 new `--color-<c>-bg/-text/-border` tokens (light and dark), with `--uxm-tag-<c>-bg/-border/-text` knobs; Studio shows them under a Color variant.
 
 ### Unreleased
 

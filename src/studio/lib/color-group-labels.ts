@@ -8,6 +8,7 @@
  *
  * Keys match `ThemeToken['group']`; `categories` is deliberately absent — those
  * tokens are studio-internal category tints and the picker never groups by them.
+ * `categorical` (the `Tag color` palette) is a theme's own, so it is listed.
  */
 export const COLOR_GROUP_LABELS: Record<string, string> = {
   surfaces: 'Surfaces',
@@ -15,8 +16,9 @@ export const COLOR_GROUP_LABELS: Record<string, string> = {
   borders: 'Borders',
   accent: 'Accent',
   highlights: 'Highlights',
+  categorical: 'Categorical',
   semantic: 'Semantic',
 };
 
 /** Render order for the groups above. */
-export const COLOR_GROUP_ORDER = ['surfaces', 'text', 'borders', 'accent', 'highlights', 'semantic'];
+export const COLOR_GROUP_ORDER = ['surfaces', 'text', 'borders', 'accent', 'highlights', 'categorical', 'semantic'];

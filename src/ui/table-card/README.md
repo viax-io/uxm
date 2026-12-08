@@ -53,6 +53,7 @@ Each reads a global token as its fallback. The table inside still reads its own 
 |----------|----------------|---------|---------|
 | `--uxm-table-card-bg` | `--color-card` | – | Card background. `--uxm-table-card-background` takes any `background` value and wins. |
 | `--uxm-table-card-border-color` | `--color-border` | – | The card's one border. |
+| `--uxm-table-card-border-width` | – | `1px` | Its width on every side; `0` for a borderless card. |
 | `--uxm-table-card-radius` | – | `4px` | Card corners; rows are clipped to them. Matches `Card`. |
 | `--uxm-table-card-divider-color` | `--color-border` | – | `lines`: the line under the header and between rows. |
 | `--uxm-table-card-divider-inset` | – | `0px` | `lines`: how far the dividers (and row hover) stop short of the card's edges; the cells take the rest of `--uxm-table-card-padding-x`, so the text doesn't move. |

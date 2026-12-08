@@ -103,6 +103,17 @@ describe('generateOverridesCss', () => {
     expect(css).not.toMatch(/^\s*border-(top|bottom)-(width|color):/m);
   });
 
+  it('saves the all-sides border width as each card\'s var, so the edge knobs still win', () => {
+    // `borderWidth` is a REAL_CSS_PROPS key: unmapped, a save would write a bare
+    // `border-width` on the root, setting all four sides and beating Card's
+    // Top / Bottom width knobs, which fall back to this var.
+    const css = generateOverridesCss({ card: { borderWidth: 0, borderTopWidth: 4 }, 'table-card': { borderWidth: 2 } }, brand);
+    expect(css).toContain('  --uxm-card-border-width: 0px;');
+    expect(css).toContain('  --uxm-card-border-top-width: 4px;');
+    expect(css).toContain('  --uxm-table-card-border-width: 2px;');
+    expect(css).not.toMatch(/^\s*border-width:/m);
+  });
+
   it('registers each per-side border knob on the atom whose stylesheet reads it', () => {
     // The generator test above feeds keys straight in, so it passed while the
     // AppTopBar's Border Width sat on the App Sidebar entry: the sidebar saved a
@@ -114,6 +125,22 @@ describe('generateOverridesCss', () => {
     for (const id of ['card', 'detail-section']) {
       expect(keysOf(id)).toEqual(expect.arrayContaining(['borderTopWidth', 'borderBottomWidth']));
     }
+  });
+
+  it('saves the field border and focus ring knobs as each field\'s vars, never a bare border-width', () => {
+    // `borderWidth` is a REAL_CSS_PROPS key: unmapped, a save would write a bare
+    // `border-width` on the field, beating its bottom-edge width.
+    const ids = ['input-text', 'textarea', 'select-dropdown'];
+    const knobs = { borderWidth: 0, borderBottomWidth: 1, borderBottomColor: '#123456', focusRingWidth: 3, focusRingOffset: -2 };
+    const css = generateOverridesCss(Object.fromEntries(ids.map((id) => [id, knobs])), brand);
+    for (const id of ids) {
+      expect(css).toContain(`  --uxm-${id}-border-width: 0px;`);
+      expect(css).toContain(`  --uxm-${id}-border-bottom-width: 1px;`);
+      expect(css).toContain(`  --uxm-${id}-border-bottom-color: #123456;`);
+      expect(css).toContain(`  --uxm-${id}-focus-ring-width: 3px;`);
+      expect(css).toContain(`  --uxm-${id}-focus-ring-offset: -2px;`);
+    }
+    expect(css).not.toMatch(/^\s*border-(bottom-)?(width|color):/m);
   });
 
   it('saves the media object gap as its var, not a bare `gap` on the non-grid root', () => {

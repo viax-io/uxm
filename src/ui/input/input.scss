@@ -23,6 +23,14 @@
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
+/* Each field's border is one width on every side (`--uxm-{id}-border-width`)
+   with the bottom edge its own knob (`-border-bottom-width`, `-border-bottom-
+   color`, both falling back to the all-sides value): a Carbon or Material
+   field is a fill with a line under it, `border-width: 0` and a 1px bottom.
+   The state rules set `border-color` on every side, so hover, focus and error
+   recolour the bottom line too. The focus ring's width and offset are knobs
+   (`-focus-ring-width`, `-focus-ring-offset`; a negative offset draws inside). */
+
 /* Each atom reads its own `placeholderColor` knob, so a dark themed field
    can carry a light placeholder without moving the global token. */
 .uxm-input-text::placeholder {
@@ -43,7 +51,11 @@
 .uxm-input-text {
   background-color: var(--uxm-input-text-bg, var(--color-card));
   color: var(--uxm-input-text-color, var(--color-text));
-  border: 1px solid var(--uxm-input-text-border-color, var(--color-border));
+  border-style: solid;
+  border-width: var(--uxm-input-text-border-width, 1px) var(--uxm-input-text-border-width, 1px)
+    var(--uxm-input-text-border-bottom-width, var(--uxm-input-text-border-width, 1px));
+  border-color: var(--uxm-input-text-border-color, var(--color-border)) var(--uxm-input-text-border-color, var(--color-border))
+    var(--uxm-input-text-border-bottom-color, var(--uxm-input-text-border-color, var(--color-border)));
   border-radius: var(--uxm-input-text-border-radius, 8px);
   padding: var(--uxm-input-text-padding-y, 10px) var(--uxm-input-text-padding-x, 12px);
   font-size: calc(var(--uxm-input-text-font-size, 14px) * var(--type-scale, 1));
@@ -56,8 +68,8 @@
 .uxm-input-text--state-focus,
 .uxm-input-text:focus {
   border-color: var(--uxm-input-text-focus-border, var(--color-accent));
-  outline: 2px solid var(--uxm-input-text-focus-ring, var(--color-accent));
-  outline-offset: 2px;
+  outline: var(--uxm-input-text-focus-ring-width, 2px) solid var(--uxm-input-text-focus-ring, var(--color-accent));
+  outline-offset: var(--uxm-input-text-focus-ring-offset, 2px);
 }
 .uxm-input-text:disabled {
   background-color: var(--uxm-input-text-disabled-bg, var(--color-surface-alt));
@@ -87,7 +99,11 @@
 .uxm-textarea {
   background-color: var(--uxm-textarea-bg, var(--color-card));
   color: var(--uxm-textarea-color, var(--color-text));
-  border: 1px solid var(--uxm-textarea-border-color, var(--color-border));
+  border-style: solid;
+  border-width: var(--uxm-textarea-border-width, 1px) var(--uxm-textarea-border-width, 1px)
+    var(--uxm-textarea-border-bottom-width, var(--uxm-textarea-border-width, 1px));
+  border-color: var(--uxm-textarea-border-color, var(--color-border)) var(--uxm-textarea-border-color, var(--color-border))
+    var(--uxm-textarea-border-bottom-color, var(--uxm-textarea-border-color, var(--color-border)));
   border-radius: var(--uxm-textarea-border-radius, 8px);
   padding: var(--uxm-textarea-padding-y, 10px) var(--uxm-textarea-padding-x, 12px);
   font-size: calc(var(--uxm-textarea-font-size, 14px) * var(--type-scale, 1));
@@ -102,8 +118,8 @@
 .uxm-textarea--state-focus,
 .uxm-textarea:focus {
   border-color: var(--uxm-textarea-focus-border, var(--color-accent));
-  outline: 2px solid var(--uxm-textarea-focus-ring, var(--color-accent));
-  outline-offset: 2px;
+  outline: var(--uxm-textarea-focus-ring-width, 2px) solid var(--uxm-textarea-focus-ring, var(--color-accent));
+  outline-offset: var(--uxm-textarea-focus-ring-offset, 2px);
 }
 .uxm-textarea:disabled {
   background-color: var(--uxm-textarea-disabled-bg, var(--color-surface-alt));
@@ -137,7 +153,11 @@
   gap: 8px;
   background-color: var(--uxm-select-dropdown-bg, var(--color-card));
   color: var(--uxm-select-dropdown-color, var(--color-text));
-  border: 1px solid var(--uxm-select-dropdown-border-color, var(--color-border));
+  border-style: solid;
+  border-width: var(--uxm-select-dropdown-border-width, 1px) var(--uxm-select-dropdown-border-width, 1px)
+    var(--uxm-select-dropdown-border-bottom-width, var(--uxm-select-dropdown-border-width, 1px));
+  border-color: var(--uxm-select-dropdown-border-color, var(--color-border)) var(--uxm-select-dropdown-border-color, var(--color-border))
+    var(--uxm-select-dropdown-border-bottom-color, var(--uxm-select-dropdown-border-color, var(--color-border)));
   border-radius: var(--uxm-select-dropdown-border-radius, 8px);
   padding: var(--uxm-select-dropdown-padding-y, 10px) var(--uxm-select-dropdown-padding-x, 12px);
   font-size: calc(var(--uxm-select-dropdown-font-size, 14px) * var(--type-scale, 1));
@@ -182,8 +202,8 @@
 .uxm-select-dropdown:focus-visible,
 .uxm-select-dropdown--open {
   border-color: var(--uxm-select-dropdown-focus-border, var(--color-accent));
-  outline: 2px solid var(--uxm-select-dropdown-focus-ring, var(--color-accent));
-  outline-offset: 2px;
+  outline: var(--uxm-select-dropdown-focus-ring-width, 2px) solid var(--uxm-select-dropdown-focus-ring, var(--color-accent));
+  outline-offset: var(--uxm-select-dropdown-focus-ring-offset, 2px);
 }
 .uxm-select-dropdown[aria-disabled="true"] {
   background-color: var(--uxm-select-dropdown-disabled-bg, var(--color-surface-alt));

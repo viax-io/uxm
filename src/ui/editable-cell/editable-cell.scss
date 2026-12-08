@@ -840,6 +840,15 @@
      that paints `--color-text-muted` (5.37:1) today. Giving the editor its
      own knob is a separate design call. */
   --uxm-textarea-placeholder-color: var(--color-text-muted);
+  /* The box knobs, pinned the same way and at the atom's defaults: a saved
+     Textarea with a bottom-line-only border or an inset ring must not reach
+     the cell's editor. The bottom colour follows the colour set above, so a
+     severity still recolours every side. */
+  --uxm-textarea-border-width: 1px;
+  --uxm-textarea-border-bottom-width: 1px;
+  --uxm-textarea-border-bottom-color: var(--uxm-textarea-border-color);
+  --uxm-textarea-focus-ring-width: 2px;
+  --uxm-textarea-focus-ring-offset: 2px;
   /* The atom's 100px floor — the ghost owns the height bounds here. */
   --uxm-textarea-min-height: 0;
   /* `font: inherit`, not the atom's own 14px: the cell reads at the scale of

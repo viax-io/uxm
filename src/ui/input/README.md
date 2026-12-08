@@ -109,6 +109,18 @@ Each atom reads its own `--uxm-input-text-*`, `--uxm-textarea-*` and `--uxm-sele
 
 Set one on a dark or brand-coloured field so its placeholder stays readable without moving `--color-text-muted` for the whole app.
 
+The box. Each atom has the same five, under its own prefix (`{id}` is `input-text`, `textarea` or `select-dropdown`):
+
+| Variable | Fallback | Default | Affects |
+|----------|----------|---------|---------|
+| `--uxm-{id}-border-width` | – | `1px` | Border width on every side. |
+| `--uxm-{id}-border-bottom-width` | `--uxm-{id}-border-width` | `1px` | The bottom edge. A Carbon or Material field (a fill with a line under it) is `border-width: 0` with a 1px bottom and `border-radius: 0`. |
+| `--uxm-{id}-border-bottom-color` | `--uxm-{id}-border-color` | – | The bottom edge's colour at rest. Hover, focus, disabled and error recolour every side, the bottom included. |
+| `--uxm-{id}-focus-ring-width` | – | `2px` | Focus outline width. |
+| `--uxm-{id}-focus-ring-offset` | – | `2px` | Focus outline offset. `0` sits flush; a negative value draws it inside the border. |
+
+In Studio, Bottom Border Width 0 means "same as Border Width" (its default), so Border Width 0 with Bottom 1 saves a 1px line; a field with no bottom edge under a visible border is set in CSS (`--uxm-{id}-border-bottom-width: 0`). A bottom colour left at Border follows Border Color. `EditableCell`'s textarea editor and `ColorInput`'s format picker pin these to their defaults, so a saved field theme doesn't reach them.
+
 ## Design tokens (MODO-configurable)
 
 | Token | Group / name | Used for |
