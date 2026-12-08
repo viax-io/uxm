@@ -274,9 +274,10 @@ describe('DataTable fixed layout — the cases CSS alone decides', () => {
     // mode's (0,1,0) wherever the block sits. Moving the block fixed default
     // density and left compact/relaxed exactly as broken — 6px and 16px cell
     // padding stacked on the row's own. The reset has to match their shape.
-    const block = scss.slice(scss.lastIndexOf('@container (max-width: 480px)', scss.indexOf('attr(data-label)')));
+    // Compiled: each density walks its own table's child chain down to the cell.
+    const block = css.slice(css.lastIndexOf('@container (max-width: 480px)', css.indexOf('attr(data-label)')));
     expect(block).toMatch(
-      /--compact \.uxm-data-table__td,[\s\S]{0,120}?--relaxed \.uxm-data-table__td\s*\{\s*padding:\s*4px 0/,
+      /--compact > [^{,]*?> \.uxm-data-table__td,[\s\S]{0,800}?--relaxed > [^{,]*?> \.uxm-data-table__td\s*\{\s*padding:\s*4px 0/,
     );
   });
 

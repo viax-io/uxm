@@ -182,7 +182,7 @@ describe('DataTable stackedRole — the footer', () => {
     expect(container.querySelectorAll('.uxm-data-table__td--stacked-actions')).toHaveLength(2);
     const css = compiledCss('src/ui/data-table/data-table.scss');
     expect(css, 'a second footer cell must not draw its own divider').toMatch(
-      /--stacked-roles \.uxm-data-table__td--stacked-actions ~ \.uxm-data-table__td--stacked-actions\s*\{[^}]*border-top:\s*none/,
+      /--stacked-roles > [^{,]*?> \.uxm-data-table__td--stacked-actions ~ \.uxm-data-table__td--stacked-actions\s*\{[^}]*border-top:\s*none/,
     );
   });
 
@@ -198,7 +198,7 @@ describe('DataTable stackedRole — the footer', () => {
     expect(cell?.childElementCount).toBe(0);
     const css = compiledCss('src/ui/data-table/data-table.scss');
     expect(css, 'an empty footer cell must be dropped').toMatch(
-      /--stacked-roles \.uxm-data-table__td--stacked-actions:empty\s*\{[^}]*display:\s*none/,
+      /--stacked-roles > [^{,]*?> \.uxm-data-table__td--stacked-actions:empty\s*\{[^}]*display:\s*none/,
     );
   });
 });
@@ -301,8 +301,9 @@ describe('DataTable stackedRole — the stylesheet', () => {
     // the first one in this file is the unrelated `min-width: 481px` clip.
     const topLevel = css.match(/^\.uxm-data-table--stacked-roles \.uxm-data-table__field-term \{[^}]*\}/m);
     expect(topLevel?.[0], 'term must be hidden in table mode').toMatch(/display:\s*none/);
-    // The 480 copy carries the zero-specificity `:where(...)` gate in front.
-    const nested = css.match(/^ +\S*\.uxm-data-table--stacked-roles \.uxm-data-table__field-term \{[^}]*\}/m);
+    // The 480 copy carries the zero-specificity `:where(...)` gate in front,
+    // and walks the child chain down to its own cells.
+    const nested = css.match(/^ +\S*\.uxm-data-table--stacked-roles > [^{]*?> \.uxm-data-table__field-term \{[^}]*\}/m);
     expect(nested?.[0], 'term must come back in card mode').toMatch(/display:\s*block/);
   });
 
@@ -314,7 +315,7 @@ describe('DataTable stackedRole — the stylesheet', () => {
   it('suppresses the data-label pseudo wherever a role replaces it', () => {
     for (const role of ['title', 'field', 'actions']) {
       expect(css, `${role} must not also render its data-label`).toMatch(
-        new RegExp(`--stacked-roles \\.uxm-data-table__td--stacked-${role}::before\\s*\\{[^}]*content:\\s*none`),
+        new RegExp(`--stacked-roles > [^{,]*?> \\.uxm-data-table__td--stacked-${role}::before\\s*\\{[^}]*content:\\s*none`),
       );
     }
   });

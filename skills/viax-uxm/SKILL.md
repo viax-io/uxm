@@ -96,6 +96,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- `DataTable`: a table nested in another DataTable's cell takes only its own `stackAt`. The stacked rules used to be descendant selectors from the root, so a `stackAt={false}` table under a default one still stacked below 480px of its own width; they now walk to the root's own cells with child combinators, at the same specificity. No API change.
+
 ## Workflow
 
 ### Where the documentation lives

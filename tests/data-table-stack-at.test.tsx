@@ -271,3 +271,81 @@ describe('DataTable stackAt — the registry, the preview and the prop agree', (
     expect(m[1], 'the off option must reach the atom as false').toMatch(/\boff:\s*false\b/);
   });
 });
+
+describe('DataTable stackAt — a nested table takes only its own', () => {
+  // viax-io/uxm#235. A table nested in a cell of another table (a detail row, a
+  // review list with a table sample in a cell) used to take the OUTER table's
+  // stacked rules: they were descendant selectors from the root, so a
+  // `stackAt={false}` table under a default one still stacked below 480px of
+  // its own width. jsdom runs no container queries, so the contract is pinned on
+  // the compiled CSS: every rule keyed off a root's stack mode walks down with
+  // child combinators only, so it can never pass through a nested root.
+  const css = compiledCss('src/ui/data-table/data-table.scss').replace(/\/\*[\s\S]*?\*\//g, '');
+
+  /** Top-level selectors of every rule inside the given at-rule blocks. */
+  const selectorsIn = (query: RegExp) => {
+    const out: string[] = [];
+    for (const m of css.matchAll(query)) {
+      const body = css.slice(m.index!, css.indexOf('\n}', m.index!));
+      for (const rule of body.matchAll(/\n {2}([^{}]+?)\s*\{/g)) {
+        out.push(...splitTop(rule[1]));
+      }
+    }
+    return out;
+  };
+
+  /** Split a selector list on its top-level commas (not inside `:where(…)`). */
+  function splitTop(list: string) {
+    const parts: string[] = [];
+    let depth = 0;
+    let cur = '';
+    for (const ch of list) {
+      if (ch === '(') depth++;
+      if (ch === ')') depth--;
+      if (ch === ',' && depth === 0) {
+        parts.push(cur.trim());
+        cur = '';
+      } else cur += ch;
+    }
+    parts.push(cur.trim());
+    return parts;
+  }
+
+  /** True when the selector has a descendant (whitespace) combinator. */
+  const hasDescendant = (sel: string) => {
+    // Blank out functional-pseudo arguments: a space inside `:where(…)` is not
+    // a combinator of this selector.
+    let flat = '';
+    let depth = 0;
+    for (const ch of sel) {
+      if (ch === '(') depth++;
+      if (depth === 0) flat += ch;
+      if (ch === ')') depth--;
+    }
+    return /[^\s>~+]\s+[^\s>~+]/.test(flat.trim());
+  };
+
+  it.each([
+    ['the 480 blocks', /@container \(max-width: 480px\)/g],
+    ['the stackAt presets', /@container \(max-width: (320|640|768|960)px\)/g],
+    ['the 320 clip', /@container \(min-width: 321px\)/g],
+  ])('%s reach their cells with child combinators only', (_, query) => {
+    const sel = selectorsIn(query);
+    expect(sel.length).toBeGreaterThan(1);
+    expect(sel.filter(hasDescendant)).toEqual([]);
+  });
+
+  it('the stack-off clip walks to its own cells too', () => {
+    const off = splitTop(css.match(/^(\.uxm-data-table--stack-off[^{]+)\{/m)?.[1] ?? '');
+    expect(off.length).toBeGreaterThan(1);
+    expect(off.filter(hasDescendant)).toEqual([]);
+  });
+
+  it('reaches its own table both straight down and through the scroller', () => {
+    // The scroller is rendered only while the table scrolls, so a rule with one
+    // path and not the other silently drops out half the time.
+    const sel = selectorsIn(/@container \(max-width: 480px\)/g).filter((s) => s.includes('__td'));
+    expect(sel.some((s) => s.includes('> :where(.uxm-data-table__table)'))).toBe(true);
+    expect(sel.some((s) => s.includes('> :where(.uxm-data-table__scroller) >'))).toBe(true);
+  });
+});
