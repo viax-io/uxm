@@ -96,8 +96,11 @@ still sample in a theme review, a design-system import comparing frames, Studio'
 
 The class is written twice in the stylesheet (`.uxm-button-primary.uxm-button-primary--state-hover`),
 so it has the pseudo's specificity and wins or loses exactly where `:hover` would. On
-`ButtonDanger`, a forced hover or press still yields to `disabled`, as the real ones do. These
-are for samples, not for live state: a forced hover never goes away on its own.
+`ButtonDanger`, a forced hover or press still yields to `disabled`, as the real ones do; on the
+other four, as with the real `:hover`, a disabled button still takes the hover and pressed fill
+under its own dimming. Don't combine `--state-focus` with `disabled`: a disabled button never
+takes real focus. These are for samples, not for live state: a forced hover never goes away on
+its own.
 
 ## Refs
 

@@ -38,6 +38,20 @@ describe('forced state classes: buttons', () => {
     });
   }
 
+  it('every --state-* selector sits beside its pseudo twin', () => {
+    const flat = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    const pseudo = { hover: ':hover', active: ':active', focus: ':focus-visible' } as const;
+    const orphans: string[] = [];
+    for (const match of flat.matchAll(/([^{}]+)\{[^{}]*\}/g)) {
+      const list = match[1].split(',').map((sel) => sel.trim());
+      for (const sel of list) {
+        const m = /(\.uxm-button-[a-z]+)\1--state-(hover|active|focus)/.exec(sel);
+        if (m && !list.includes(sel.replace(m[0], m[1] + pseudo[m[2] as keyof typeof pseudo]))) orphans.push(sel);
+      }
+    }
+    expect(orphans).toEqual([]);
+  });
+
   it('danger: a forced hover or press still yields to :disabled', () => {
     const b = '.uxm-button-danger';
     expect(

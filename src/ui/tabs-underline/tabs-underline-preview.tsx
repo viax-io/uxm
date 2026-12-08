@@ -57,8 +57,9 @@ function buildVars(styles: Styles): CSSProperties {
  * Static showcase — ONE tab of the real `<TabsUnderline>`, with the forced
  * state mirroring the State dropdown through the option's `className` (the
  * `--state-hover` / `--state-focus` classes share the real pseudos' rules).
- * Inert, so a real hover or Tab press can't add a second state on top; the
- * interactive instance below is where pointer and keyboard are exercised.
+ * Inert, so a real hover or Tab press can't add a second state on top; that
+ * also takes it out of the accessibility tree, deliberately: it is a picture
+ * of a state, and the interactive instance below is the one to operate.
  */
 function StaticShowcase({ state }: { state: string }) {
   // Suppress the track's bottom rule in the showcase. The track is
