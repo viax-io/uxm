@@ -56,6 +56,7 @@ export function TableCardPreview({ styles, variants }: PreviewProps) {
     '--uxm-table-card-description-color': styles.descriptionColor as string,
     '--uxm-table-card-title-font-size': px('titleFontSize'),
     '--uxm-table-card-description-font-size': px('descriptionFontSize'),
+    '--uxm-table-card-border-width': px('borderWidth'),
     '--uxm-table-card-radius': px('borderRadius'),
     '--uxm-table-card-padding-x': px('paddingX'),
     '--uxm-table-card-padding-y': px('paddingY'),

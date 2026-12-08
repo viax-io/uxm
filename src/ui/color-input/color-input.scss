@@ -171,6 +171,14 @@
   --uxm-select-dropdown-border-radius: var(--uxm-color-input-border-radius, 8px);
   --uxm-select-dropdown-bg: var(--uxm-color-input-bg, var(--color-card));
   --uxm-select-dropdown-border-color: var(--uxm-color-input-border-color, var(--color-border));
+  /* The hex field beside it has a 1px border all round and a 2px ring at
+     2px, so a saved Select with a bottom-line-only border or an inset ring
+     must not split the row. */
+  --uxm-select-dropdown-border-width: 1px;
+  --uxm-select-dropdown-border-bottom-width: 1px;
+  --uxm-select-dropdown-border-bottom-color: var(--uxm-select-dropdown-border-color);
+  --uxm-select-dropdown-focus-ring-width: 2px;
+  --uxm-select-dropdown-focus-ring-offset: 2px;
 }
 
 /* Hex field — a single text input; fills the row after the format select. */

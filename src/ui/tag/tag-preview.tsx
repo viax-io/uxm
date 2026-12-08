@@ -1,6 +1,6 @@
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
-import { Tag, type TagSize, type TagType } from '@/ui';
+import { Tag, type TagColor, type TagSize, type TagType } from '@/ui';
 
 import type { CSSProperties } from 'react';
 
@@ -11,6 +11,14 @@ const SAMPLE_LABEL: Record<TagType, string> = {
   danger: 'Rejected',
   info: 'In Review',
   neutral: 'Draft',
+};
+
+const COLOR_LABEL: Record<TagColor, string> = {
+  purple: 'Beta',
+  magenta: 'New',
+  teal: 'Partner',
+  cyan: 'Trial',
+  orange: 'Hot',
 };
 
 function CheckIcon() {
@@ -50,11 +58,14 @@ function stylesToCssVars(styles: PreviewProps['styles']): CSSProperties {
 export function TagPreview({ styles, variants }: PreviewProps) {
   const type = ((variants.type as string) ?? 'success') as TagType;
   const size = ((variants.size as string) ?? 'medium') as TagSize;
+  // 'none' (the Studio option) means no `color` prop: the type paints.
+  const color = variants.color && variants.color !== 'none' ? (variants.color as TagColor) : undefined;
+  const label = color ? COLOR_LABEL[color] : SAMPLE_LABEL[type];
   const tagStyle = stylesToCssVars(styles);
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-      <Tag type={type} size={size} iconLeft={<CheckIcon />} style={tagStyle}>{SAMPLE_LABEL[type]}</Tag>
-      <Tag type={type} size={size} style={tagStyle}>{SAMPLE_LABEL[type]}</Tag>
+      <Tag type={type} color={color} size={size} iconLeft={<CheckIcon />} style={tagStyle}>{label}</Tag>
+      <Tag type={type} color={color} size={size} style={tagStyle}>{label}</Tag>
     </div>
   );
 }

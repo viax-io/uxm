@@ -55,8 +55,8 @@
   &#{&}--state-focus,
   &:focus-visible {
     color: var(--uxm-button-primary-focus-color, var(--color-text-inverse));
-    outline: 2px solid var(--uxm-button-primary-focus-ring-color, var(--color-accent));
-    outline-offset: 2px;
+    outline: var(--uxm-button-primary-focus-ring-width, 2px) solid var(--uxm-button-primary-focus-ring-color, var(--color-accent));
+    outline-offset: var(--uxm-button-primary-focus-ring-offset, 2px);
   }
 
   &:disabled {
@@ -102,8 +102,8 @@
   &#{&}--state-focus,
   &:focus-visible {
     color: var(--uxm-button-secondary-focus-color, var(--color-accent-bold));
-    outline: 2px solid var(--uxm-button-secondary-focus-ring-color, var(--color-accent));
-    outline-offset: 2px;
+    outline: var(--uxm-button-secondary-focus-ring-width, 2px) solid var(--uxm-button-secondary-focus-ring-color, var(--color-accent));
+    outline-offset: var(--uxm-button-secondary-focus-ring-offset, 2px);
   }
 
   &:disabled {
@@ -149,8 +149,8 @@
   &#{&}--state-focus,
   &:focus-visible {
     color: var(--uxm-button-tertiary-focus-color, var(--color-text));
-    outline: 2px solid var(--uxm-button-tertiary-focus-ring-color, var(--color-accent));
-    outline-offset: 2px;
+    outline: var(--uxm-button-tertiary-focus-ring-width, 2px) solid var(--uxm-button-tertiary-focus-ring-color, var(--color-accent));
+    outline-offset: var(--uxm-button-tertiary-focus-ring-offset, 2px);
   }
 
   &:disabled {
@@ -192,8 +192,8 @@
   &#{&}--state-focus,
   &:focus-visible {
     color: var(--uxm-button-ghost-focus-color, var(--color-accent-bold));
-    outline: 2px solid var(--uxm-button-ghost-focus-ring-color, var(--color-accent));
-    outline-offset: 2px;
+    outline: var(--uxm-button-ghost-focus-ring-width, 2px) solid var(--uxm-button-ghost-focus-ring-color, var(--color-accent));
+    outline-offset: var(--uxm-button-ghost-focus-ring-offset, 2px);
   }
 
   &:disabled {
@@ -240,8 +240,8 @@
 
   &#{&}--state-focus,
   &:focus-visible {
-    outline: 2px solid var(--uxm-button-danger-focus-ring-color, var(--color-danger-text));
-    outline-offset: 2px;
+    outline: var(--uxm-button-danger-focus-ring-width, 2px) solid var(--uxm-button-danger-focus-ring-color, var(--color-danger-text));
+    outline-offset: var(--uxm-button-danger-focus-ring-offset, 2px);
     color: var(--uxm-button-danger-focus-color, var(--color-danger-text));
   }
 

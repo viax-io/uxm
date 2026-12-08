@@ -58,6 +58,8 @@ Each variant exposes a `--uxm-button-{variant}-gap` custom property for fine-tun
 
 Every variant also takes `--uxm-button-{variant}-text-transform` (default `none`; `none` \| `uppercase` \| `capitalize` \| `lowercase`) and `--uxm-button-{variant}-letter-spacing` (default `normal`; Studio saves it in `em`), for a brand whose buttons are set in capitals. The defaults are what a `<button>` already gets from the browser, so nothing changes until a theme sets them. Prefer this to writing labels in capitals: the case is presentation, and screen readers still get the words as written.
 
+The focus ring: `--uxm-button-{variant}-focus-ring-width` (default `2px`) and `--uxm-button-{variant}-focus-ring-offset` (default `2px`; `0` sits flush, a negative value draws the ring inside the button), beside `-focus-ring-color`. `ButtonDanger` and `ButtonWithIcon` take the same two.
+
 And `--uxm-button-{variant}-white-space` (`normal` \| `nowrap`; unset, it inherits): the label inherits its wrapping as before; `nowrap` keeps a squeezed label ("Sign out" beside a wide picker) on one line, so the button grows instead of growing a second line.
 
 ## Design tokens (MODO-configurable)
@@ -81,7 +83,7 @@ The token group / token name pairs map 1-to-1 to entries in `themeTokens` (`src/
 | Hover | `:hover`, or the `uxm-button-{variant}--state-hover` class | Distinct fill per variant (no opacity dim): Primary darkens its accent, Secondary → `--color-accent-subtle`, Tertiary / Ghost → `--color-surface-alt`. Each behind its `--uxm-button-{variant}-hover-background-color` var so studio overrides win. |
 | Pressed | `:active`, or the `uxm-button-{variant}--state-active` class | The variant's `--uxm-button-{variant}-active-*` fill, border and text. |
 | Disabled | `disabled` attribute | Native disabled cursor; rely on consumer-managed opacity if a dimmer state is desired. |
-| Focus | `:focus-visible`, or the `uxm-button-{variant}--state-focus` class | A 2px `--uxm-button-{variant}-focus-ring-color` outline, offset 2px. |
+| Focus | `:focus-visible`, or the `uxm-button-{variant}--state-focus` class | An outline of `--uxm-button-{variant}-focus-ring-width` (2px) in `-focus-ring-color` at `-focus-ring-offset` (2px). |
 
 ### Forcing a state
 

@@ -14,6 +14,12 @@ function buildVars(styles: Styles): CSSProperties {
   return {
     '--uxm-textarea-bg': styles.backgroundColor as string,
     '--uxm-textarea-border-color': styles.borderColor as string,
+    '--uxm-textarea-border-width': styles.borderWidth != null ? `${styles.borderWidth}px` : undefined,
+    // The bottom edge falls back to the all-sides width and colour, so it's
+    // projected only once set: a width above 0 (0 is the registry's "same as
+    // Border Width"), a colour off its default.
+    '--uxm-textarea-border-bottom-width': typeof styles.borderBottomWidth === 'number' && styles.borderBottomWidth > 0 ? `${styles.borderBottomWidth}px` : undefined,
+    '--uxm-textarea-border-bottom-color': styles.borderBottomColor && styles.borderBottomColor !== 'var(--color-border)' ? (styles.borderBottomColor as string) : undefined,
     '--uxm-textarea-color': styles.color as string,
     '--uxm-textarea-placeholder-color': styles.placeholderColor as string,
     '--uxm-textarea-border-radius': `${styles.borderRadius}px`,
@@ -25,6 +31,8 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-textarea-hover-border': styles.hoverBorder as string,
     '--uxm-textarea-focus-border': styles.focusBorder as string,
     '--uxm-textarea-focus-ring': styles.focusRing as string,
+    '--uxm-textarea-focus-ring-width': styles.focusRingWidth != null ? `${styles.focusRingWidth}px` : undefined,
+    '--uxm-textarea-focus-ring-offset': styles.focusRingOffset != null ? `${styles.focusRingOffset}px` : undefined,
     '--uxm-textarea-disabled-bg': styles.disabledBg as string,
     '--uxm-textarea-disabled-border': styles.disabledBorder as string,
     '--uxm-textarea-disabled-color': styles.disabledColor as string,

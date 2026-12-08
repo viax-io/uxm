@@ -63,6 +63,26 @@
   --color-category-composite: #F472B6;
   --color-category-diagram: #6366F1;
 
+  /* ── Categorical colours ──
+     Tag colours with no status meaning (`<Tag color="purple">`): the hues
+     design systems carry beyond the status ones. Same bg / text / border
+     shape as the semantic triples below; text on bg is AA in both modes. */
+  --color-purple-bg: #FAF5FF;
+  --color-purple-text: #6B21A8;
+  --color-purple-border: #E9D5FF;
+  --color-magenta-bg: #FDF4FF;
+  --color-magenta-text: #86198F;
+  --color-magenta-border: #F5D0FE;
+  --color-teal-bg: #F0FDFA;
+  --color-teal-text: #115E59;
+  --color-teal-border: #99F6E4;
+  --color-cyan-bg: #ECFEFF;
+  --color-cyan-text: #155E75;
+  --color-cyan-border: #A5F3FC;
+  --color-orange-bg: #FFF7ED;
+  --color-orange-text: #9A3412;
+  --color-orange-border: #FED7AA;
+
   /* ── Semantic ── */
   --color-success-bg: #F0FDF4;
   --color-success-text: #166534;
@@ -230,6 +250,23 @@
   --color-category-composite: #F9A8D4;
   --color-category-diagram: #818CF8;
 
+  /* ── Categorical colours ── */
+  --color-purple-bg: #2E1F47;
+  --color-purple-text: #D8B4FE;
+  --color-purple-border: #553A7F;
+  --color-magenta-bg: #3D1A42;
+  --color-magenta-text: #F0ABFC;
+  --color-magenta-border: #6B3473;
+  --color-teal-bg: #133A37;
+  --color-teal-text: #5EEAD4;
+  --color-teal-border: #245F59;
+  --color-cyan-bg: #133744;
+  --color-cyan-text: #67E8F9;
+  --color-cyan-border: #22596B;
+  --color-orange-bg: #3D2618;
+  --color-orange-text: #FDBA74;
+  --color-orange-border: #6B4128;
+
   /* ── Semantic ── */
   --color-success-bg: #1A3924;
   --color-success-text: #86EFAC;
@@ -298,6 +335,21 @@
   --color-on-highlight-cool: #5B54A0;
   --color-category-composite: #F472B6;
   --color-category-diagram: #6366F1;
+  --color-purple-bg: #FAF5FF;
+  --color-purple-text: #6B21A8;
+  --color-purple-border: #E9D5FF;
+  --color-magenta-bg: #FDF4FF;
+  --color-magenta-text: #86198F;
+  --color-magenta-border: #F5D0FE;
+  --color-teal-bg: #F0FDFA;
+  --color-teal-text: #115E59;
+  --color-teal-border: #99F6E4;
+  --color-cyan-bg: #ECFEFF;
+  --color-cyan-text: #155E75;
+  --color-cyan-border: #A5F3FC;
+  --color-orange-bg: #FFF7ED;
+  --color-orange-text: #9A3412;
+  --color-orange-border: #FED7AA;
   --color-success-bg: #F0FDF4;
   --color-success-text: #166534;
   --color-success-border: #BBF7D0;
@@ -355,6 +407,21 @@
   --color-on-highlight-cool: var(--color-on-highlight-cool);
   --color-category-composite: var(--color-category-composite);
   --color-category-diagram: var(--color-category-diagram);
+  --color-purple-bg: var(--color-purple-bg);
+  --color-purple-text: var(--color-purple-text);
+  --color-purple-border: var(--color-purple-border);
+  --color-magenta-bg: var(--color-magenta-bg);
+  --color-magenta-text: var(--color-magenta-text);
+  --color-magenta-border: var(--color-magenta-border);
+  --color-teal-bg: var(--color-teal-bg);
+  --color-teal-text: var(--color-teal-text);
+  --color-teal-border: var(--color-teal-border);
+  --color-cyan-bg: var(--color-cyan-bg);
+  --color-cyan-text: var(--color-cyan-text);
+  --color-cyan-border: var(--color-cyan-border);
+  --color-orange-bg: var(--color-orange-bg);
+  --color-orange-text: var(--color-orange-text);
+  --color-orange-border: var(--color-orange-border);
   --color-danger-text: var(--color-danger-text);
   --color-success-bg: var(--color-success-bg);
   --color-success-text: var(--color-success-text);

@@ -41,6 +41,8 @@ function plainButtonStateProps(
     [`--uxm-button-${variant}-active-color`]: styles.activeColor as string | undefined,
     [`--uxm-button-${variant}-active-border-color`]: styles.activeBorderColor as string | undefined,
     [`--uxm-button-${variant}-focus-ring-color`]: styles.focusRingColor as string | undefined,
+    [`--uxm-button-${variant}-focus-ring-width`]: styles.focusRingWidth != null ? `${styles.focusRingWidth}px` : undefined,
+    [`--uxm-button-${variant}-focus-ring-offset`]: styles.focusRingOffset != null ? `${styles.focusRingOffset}px` : undefined,
     [`--uxm-button-${variant}-focus-color`]: styles.focusColor as string | undefined,
     [`--uxm-button-${variant}-disabled-opacity`]:
       styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,

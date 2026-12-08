@@ -318,6 +318,11 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 }
 .uxm-data-table__td {
   padding: var(--uxm-data-table-cell-padding-y, 12px) var(--uxm-data-table-cell-padding-x, 12px);
+  /* A fixed row height (Carbon's 48 / 40 / 32px rows with no vertical
+     padding). A table cell treats `height` as a minimum and centres its
+     content, so a taller cell still grows; unset, the row is sized by the
+     padding and the density, as before. The stacked card resets it. */
+  height: var(--uxm-data-table-row-height, auto);
   color: var(--color-text);
   border-bottom: 1px solid var(--uxm-data-table-border-color, var(--color-border));
 }
@@ -756,6 +761,7 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   #{$d}.uxm-data-table__td {
     /* Reset table-cell defaults that don't apply once we're block. */
     padding: 4px 0;
+    height: auto;
     border-bottom: none;
     text-align: left;
   }

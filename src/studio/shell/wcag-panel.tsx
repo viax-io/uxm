@@ -50,7 +50,7 @@ interface Result {
 }
 
 // Tokens that are valid foreground candidates (exclude pure backgrounds/borders).
-const FOREGROUND_TOKEN_GROUPS = new Set(['text', 'accent', 'semantic', 'highlights']);
+const FOREGROUND_TOKEN_GROUPS = new Set(['text', 'accent', 'semantic', 'categorical', 'highlights']);
 const FOREGROUND_TOKEN_VARIABLES = themeTokens
   .filter((t) => FOREGROUND_TOKEN_GROUPS.has(t.group))
   .map((t) => ({ variable: t.variable, name: t.name }));
