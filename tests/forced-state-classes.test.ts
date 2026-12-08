@@ -9,16 +9,21 @@ import { compiledCss } from './compiled-css';
  * SAME rule as the real pseudo, so the two can't drift: a selector list holding
  * both. jsdom applies no CSS, so this reads the compiled stylesheet.
  */
-function ruleSelectors(css: string, declaration: string): string[] {
-  const out: string[] = [];
-  for (const match of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    if (match[2].includes(declaration)) out.push(match[1].trim());
+function ruleSelectors(css: string, declaration: string): string[][] {
+  const out: string[][] = [];
+  // Loud comments survive sass; drop them so none joins a selector. Each match
+  // is an innermost rule, so a rule nested in `@media` or `@container` is read
+  // without its at-rule's prelude.
+  const flat = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const match of flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (match[2].includes(declaration)) out.push(match[1].split(',').map((sel) => sel.trim()));
   }
   return out;
 }
 
+/** True when one rule painting `declaration` lists both selectors, exactly. */
 const sharesRule = (css: string, declaration: string, pseudo: string, stateClass: string) =>
-  ruleSelectors(css, declaration).some((sel) => sel.includes(pseudo) && sel.includes(stateClass));
+  ruleSelectors(css, declaration).some((list) => list.includes(pseudo) && list.includes(stateClass));
 
 describe('forced state classes', () => {
   it('TabsUnderline: --state-hover and --state-focus share the real pseudos\' rules', () => {
