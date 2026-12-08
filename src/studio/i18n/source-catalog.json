@@ -182,6 +182,8 @@
     "No image set",
     "No portals yet. Copy the portal id from the generated portal’s package.json ({field}) and add it below.",
     "Normal",
+    "Not a valid color",
+    "Not a valid shadow",
     "Nothing changed.",
     "Overwrite it with the file’s",
     "Page title",

@@ -185,6 +185,8 @@ export const messages: StudioMessages = {
     'No image set': 'Görsel ayarlanmadı',
     'No portals yet. Copy the portal id from the generated portal’s package.json ({field}) and add it below.': 'Henüz portal yok. Oluşturulan portalın package.json dosyasındaki portal kimliğini ({field}) kopyalayıp aşağıya ekleyin.',
     'Normal': 'Normal',
+    'Not a valid color': 'Geçerli bir renk değil',
+    'Not a valid shadow': 'Geçerli bir gölge değil',
     'Nothing changed.': 'Hiçbir şey değişmedi.',
     'Overwrite it with the file’s': 'Dosyadakiyle üzerine yaz',
     'Page title': 'Sayfa başlığı',

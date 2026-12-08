@@ -7,6 +7,15 @@
    Stack/Cluster atoms — the card itself only owns the optional column gap
    between its direct children (the `--gap` modifier below). */
 
+/* Painted on EVERY card, with or without the `shadow` prop, for a design
+   system whose cards are always raised (with a 0 border, the shadow is the
+   card's edge). Unset, no shadow, as before; `shadow` replaces it. At
+   specificity 0, so a consumer's own `box-shadow` on a card still wins
+   whichever sheet loads first, as it did before this declaration existed. */
+:where(.uxm-card) {
+  box-shadow: var(--uxm-card-base-shadow, none);
+}
+
 .uxm-card {
   /* `--uxm-card-background` takes any `background` value (a gradient, an
      image with its size and repeat) and wins over the colour knob when set. */
@@ -21,10 +30,6 @@
   border-width: var(--uxm-card-border-top-width, 1px) 1px var(--uxm-card-border-bottom-width, 1px);
   border-radius: var(--uxm-card-radius, 4px);
   padding: var(--uxm-card-padding, 24px);
-  /* Painted on EVERY card, with or without the `shadow` prop, for a design
-     system whose cards are always raised (with a 0 border, the shadow is the
-     card's edge). Unset, no shadow, as before. `shadow` replaces it. */
-  box-shadow: var(--uxm-card-base-shadow, none);
 
   /* Opt-in column layout — applied by the `gap` prop. The gap itself lives
      in `--uxm-card-gap` so a per-instance prop value and a workbench-saved

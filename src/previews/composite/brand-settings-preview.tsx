@@ -946,16 +946,21 @@ function ShadowRow({
   const effective = override ?? fallback;
   const isOverridden = override !== undefined;
   const [draft, setDraft] = useState<string | null>(null);
+  const [invalid, setInvalid] = useState(false);
   // Card Shadow Color is a colour the card composes its shadow from; the rest
   // are whole box-shadows.
   const isColor = token.cssVar === '--shadow-card-color';
 
   const commit = (raw: string) => {
     const v = raw.trim().replace(/\s+/g, ' ');
+    if (v !== '' && typeof CSS !== 'undefined' && !CSS.supports(isColor ? 'color' : 'box-shadow', v)) {
+      // Kept in the field, marked, so the typo can be fixed rather than lost.
+      setInvalid(true);
+      return;
+    }
     setDraft(null);
-    if (v === '' || v === fallback) return onChange(undefined);
-    if (typeof CSS !== 'undefined' && !CSS.supports(isColor ? 'color' : 'box-shadow', v)) return;
-    onChange(v);
+    setInvalid(false);
+    onChange(v === '' || v === fallback ? undefined : v);
   };
 
   return (
@@ -1002,24 +1007,29 @@ function ShadowRow({
       >
         <Icon glyph="refresh" size={12} />
       </IconButton>
-      <TextInput
-        value={draft ?? effective}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={(e) => commit(e.target.value)}
-        onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
-        spellCheck={false}
-        clearable={false}
-        aria-label={t('{token} value', { token: name })}
-        style={{
-          gridColumn: '2 / 3',
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-          '--uxm-input-text-font-size': '11px',
-          '--uxm-input-text-padding-x': '6px',
-          '--uxm-input-text-padding-y': '3px',
-          '--uxm-input-text-border-radius': '4px',
-          '--uxm-input-text-bg': 'var(--color-surface)',
-        } as CSSProperties}
-      />
+      {/* Its own cell: TextInput renders the field and its error message as
+          siblings, which in this grid would each take a cell. */}
+      <div style={{ gridColumn: '2 / 3', minWidth: 0 }}>
+        <TextInput
+          value={draft ?? effective}
+          onChange={(e) => { setDraft(e.target.value); setInvalid(false); }}
+          onBlur={(e) => commit(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+          spellCheck={false}
+          clearable={false}
+          error={invalid ? (isColor ? t('Not a valid color') : t('Not a valid shadow')) : undefined}
+          aria-label={t('{token} value', { token: name })}
+          style={{
+            width: '100%',
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            '--uxm-input-text-font-size': '11px',
+            '--uxm-input-text-padding-x': '6px',
+            '--uxm-input-text-padding-y': '3px',
+            '--uxm-input-text-border-radius': '4px',
+            '--uxm-input-text-bg': 'var(--color-surface)',
+          } as CSSProperties}
+        />
+      </div>
     </div>
   );
 }

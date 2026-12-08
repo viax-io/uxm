@@ -195,6 +195,8 @@ export const messages: StudioMessages = {
     'No image set': 'Aucune image définie',
     'No portals yet. Copy the portal id from the generated portal’s package.json ({field}) and add it below.': 'Aucun portail pour l’instant. Copiez l’id du portail depuis le package.json du portail généré ({field}) et ajoutez-le ci-dessous.',
     'Normal': 'Normale',
+    'Not a valid color': 'Couleur non valide',
+    'Not a valid shadow': 'Ombre non valide',
     'Nothing changed.': 'Rien n’a changé.',
     'Overwrite it with the file’s': 'L’écraser avec celui du fichier',
     'Page title': 'Titre de page',
