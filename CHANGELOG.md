@@ -1,3 +1,15 @@
+# [4.131.0](https://github.com/viax-io/uxm/compare/v4.130.0...v4.131.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* **input:** Bottom Border Width 0 follows Border Width, so a 1px bottom saves ([6bfb7e8](https://github.com/viax-io/uxm/commit/6bfb7e8e1d16f78522f7766b85c3964925455740))
+
+
+### Features
+
+* **ui:** box knobs for fields, button focus rings and table row height ([e2c3eba](https://github.com/viax-io/uxm/commit/e2c3eba893ad6ef1e15d1bb9cd3e0f128c602b2e)), closes [#237](https://github.com/viax-io/uxm/issues/237)
+
 # [4.130.0](https://github.com/viax-io/uxm/compare/v4.129.1...v4.130.0) (2026-12-08)
 
 

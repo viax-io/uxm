@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (104 BEM-classed React components as of v4.130.0, design tokens, per-component/per-state themable
+  (104 BEM-classed React components as of v4.131.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.130.0** (104 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.131.0** (104 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.130.0 — current API surface (overrides training data)
+## v4.131.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -40,19 +40,6 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 `references/changelog.md`, in the same format; read it whenever a consumer is pinned below the
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
-
-### New in 4.127.0
-
-- **`uxm/themes` + `uxm/themes/react`** — the realm's UXM config document
-  (`uxmStudio` themes + `portals` assignments) as library code, instead of each app's own copy:
-  `resolveTheme(doc, portalId)`, `listThemes`, `withThemeAdded` / `withThemeRenamed` /
-  `withThemeDeleted` / `withPortal` (pure `doc → doc`, unknown keys kept), the theme / themes /
-  app-list / backup file formats, `themeCss` (never throws, `</style`-safe) + `scopeUxmCss`,
-  `createGraphqlUxmConfigSource({ execute })` + `createUxmConfigRepository`, and
-  `createThemedPersistence` / `createDataUrlUpload` for `UxmApp`. `uxm/themes/react` adds
-  `<UxmThemeStyle theme>` (hook-free: renders in a Next server component),
-  `<UxmFavicon light dark>` and `createUxmThemeStore`. Don't hand-roll a resolver or an applier
-  for the config any more — see quick-recipes §12 and §16.
 
 ### New in 4.128.0
 
@@ -90,13 +77,7 @@ catalog.
   `-bottom-width` still win over it. `--uxm-table-card-border-width` does the same for
   `TableCard`. `0` gives a borderless tile without painting the border transparent.
 
-### Unreleased
-
-<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
-     PR as the change. At release the pipeline renames this heading to
-     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
-     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
-     the markers, and never append notes under an already-stamped heading. -->
+### New in 4.131.0
 
 - **Box knobs for fields, buttons and tables** — `TextInput`, `Textarea` and `Select` take
   `--uxm-{id}-border-width` plus a bottom edge of their own (`-border-bottom-width`,
@@ -105,6 +86,14 @@ catalog.
   (2px / 2px; a negative offset draws the ring inside). `DataTable` takes
   `--uxm-data-table-row-height` for fixed rows. All unset by default, so nothing changes until a
   theme sets them.
+
+### Unreleased
+
+<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
+     PR as the change. At release the pipeline renames this heading to
+     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
+     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
+     the markers, and never append notes under an already-stamped heading. -->
 
 ## Workflow
 

@@ -2974,3 +2974,16 @@ reached the published library; now shipped in 2.8.0.
 - **PageShell** — new `bottomBar` slot (the shell's last row, under the scrolling content, so nothing hides under it) and `bottomBarAt` (`640 | 768 | 960 | 1024`: show it only at or below that width, by CSS, so the first paint is right).
 - **AppTopBar** — new `hideSearchAt` (same values): hides the `search` slot at or below that width. The phone recipe: `AppTopBar hideSearchAt={640}` + `PageShell bottomBar={<AppTabBar … />} bottomBarAt={640}`, the same nav in both.
 - **Icons** — new `home` and `ellipsis-horizontal` glyphs.
+
+### New in 4.127.0
+
+- **`uxm/themes` + `uxm/themes/react`** — the realm's UXM config document
+  (`uxmStudio` themes + `portals` assignments) as library code, instead of each app's own copy:
+  `resolveTheme(doc, portalId)`, `listThemes`, `withThemeAdded` / `withThemeRenamed` /
+  `withThemeDeleted` / `withPortal` (pure `doc → doc`, unknown keys kept), the theme / themes /
+  app-list / backup file formats, `themeCss` (never throws, `</style`-safe) + `scopeUxmCss`,
+  `createGraphqlUxmConfigSource({ execute })` + `createUxmConfigRepository`, and
+  `createThemedPersistence` / `createDataUrlUpload` for `UxmApp`. `uxm/themes/react` adds
+  `<UxmThemeStyle theme>` (hook-free: renders in a Next server component),
+  `<UxmFavicon light dark>` and `createUxmThemeStore`. Don't hand-roll a resolver or an applier
+  for the config any more — see quick-recipes §12 and §16.
