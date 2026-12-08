@@ -97,11 +97,12 @@ catalog.
      the markers, and never append notes under an already-stamped heading. -->
 
 - **Colour knobs can differ by theme without a token.** `tokens.css` now sets `color-scheme`
-  from `data-theme` (`light` on the root and `[data-theme="light"]`, `dark` on
-  `[data-theme="dark"]`, specificity 0), so a knob holding `light-dark(<light>, <dark>)` picks
-  its dark half on a dark page or panel. Native controls and scrollbars follow the theme too.
-  Studio's colour control offers "Add a dark value" and edits the pair as two rows; the
-  Accessibility panel and `parseColor` measure the half that paints.
+  from `data-theme` (`dark` on `[data-theme="dark"]`, `light` on `[data-theme="light"]`,
+  specificity 0; a page without `data-theme` keeps the browser's own), so a knob holding
+  `light-dark(<light>, <dark>)` picks its dark half on a dark page or panel. Native controls and
+  scrollbars in a themed element follow the theme too. Studio's colour control offers "Add a dark
+  value" and edits the pair as two rows (either half may be None); the Accessibility panel and
+  `parseColor` measure the half that paints. Needs Chrome 123, Safari 17.5 or Firefox 120.
 
 ## Workflow
 

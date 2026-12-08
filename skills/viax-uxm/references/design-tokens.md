@@ -385,12 +385,17 @@ yourself (`background: var(--color-surface); color: var(--color-text)`).
 - **A colour with its own dark value** (unreleased). Where no token fits, a colour knob can hold
   `light-dark(<light>, <dark>)`, e.g. `light-dark(#ffd7d9, #a2191f)`: the theme file keeps one
   value per knob and the browser picks the half. Studio's colour control has "Add a dark value",
-  which shows a second (dark) row under the knob. It works because `tokens.css` sets
-  `color-scheme` from the theme: `light` on the root, `dark` on `[data-theme="dark"]`, `light`
-  on `[data-theme="light"]`, all at specificity 0 so a host's own `color-scheme` wins. With it,
-  native controls, scrollbars and system colours follow the theme too (a dark page gets dark
-  scrollbars and date pickers). `parseColor` / `resolveCssColor` resolve a `light-dark()` value
-  to the half the scope's `color-scheme` picks.
+  which shows a second (dark) row under the knob; either half may be None (`transparent`, e.g. a
+  border only in dark). It works because `tokens.css` sets `color-scheme` from the theme: `dark`
+  on `[data-theme="dark"]` and `light` on `[data-theme="light"]`, at specificity 0 so a host's
+  own `color-scheme` wins. A page with no `data-theme` keeps the browser's scheme (`normal`, or
+  its `<meta name="color-scheme">`). Inside a themed element, native controls, scrollbars and
+  system colours follow the theme too (a dark page gets dark scrollbars and date pickers); a
+  host that wants the system's instead sets `color-scheme` on `html` itself. `parseColor` /
+  `resolveCssColor` resolve a `light-dark()` value to the half the scope's `color-scheme` picks
+  (under `light dark`, by the system's preference). `light-dark()` needs Chrome 123, Safari 17.5
+  or Firefox 120: an older browser treats the knob as unset, so it does not fall back to its
+  token.
 
 The host owns the attribute (the embedded studio defers to it); a typical toggle is a session-only
 `useState` that writes `document.documentElement.dataset.theme`. The `themeTokens` array (and the

@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, useCallback, type CSSProperties, type ReactNode } from 'react';
+import { useRef, useState, useEffect, useCallback, useId, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 
 import { lightDark, splitLightDark } from '@/lib/light-dark';
@@ -16,14 +16,20 @@ interface ColorPickerProps {
 }
 
 interface SingleColorPickerProps extends ColorPickerProps {
-  /** Offer the "None" sentinel. Off for one half of a `light-dark()` pair. */
-  allowNone?: boolean;
   /** When set, the list's footer offers "Add a dark value". */
   onAddDark?: () => void;
   /** Rendered after the label (the dark row's remove button). */
   labelAddon?: ReactNode;
   /** The dark row: a muted label with a moon before it, under the knob's own. */
   subordinate?: boolean;
+  /**
+   * The theme this value paints in, for one half of a `light-dark()` pair: a
+   * token half shows (and starts the custom field from) its colour in that
+   * theme, not in the page's. Unset, the page's theme.
+   */
+  scheme?: 'light' | 'dark';
+  /** The trigger, for the wrapper to move focus to when the dark row goes. */
+  triggerRef?: RefObject<HTMLButtonElement | null>;
 }
 
 const groupLabels = COLOR_GROUP_LABELS;
@@ -52,12 +58,26 @@ function groupTokens(tokens: ThemeToken[]) {
  * then the raw value (SSR / unresolved). Swatch markers paint the `var(...)`
  * directly so CSS resolves them live; this is only for the hex-typed surfaces.
  */
-function liveHex(value: string): string {
+function liveHex(value: string, scheme?: 'light' | 'dark'): string {
   if (typeof document !== 'undefined') {
-    const cssVar = findToken(value)?.cssVar ?? varName(value);
+    const token = findToken(value);
+    const cssVar = token?.cssVar ?? varName(value);
     if (cssVar) {
-      const computed = toHex(getComputedStyle(document.documentElement).getPropertyValue(cssVar));
-      if (computed) return computed;
+      // A half of a pair reads the token as an element in its theme would: a
+      // probe with `data-theme` picks up that scope's tokens and brand.
+      const probe = scheme ? document.createElement('div') : null;
+      if (probe) {
+        probe.dataset.theme = scheme;
+        probe.hidden = true;
+        document.body.appendChild(probe);
+      }
+      try {
+        const computed = toHex(getComputedStyle(probe ?? document.documentElement).getPropertyValue(cssVar));
+        if (computed) return computed;
+      } finally {
+        probe?.remove();
+      }
+      if (token && scheme) return scheme === 'dark' ? token.darkHex : token.hex;
     }
   }
   return resolveHex(value);
@@ -97,55 +117,62 @@ function opaqueHex(hex: string): string {
  * pickers, the knob's own for the light half and a "Dark value" row under it,
  * so a colour that matches no token can still differ by theme. The footer's
  * "Add a dark value" makes such a pair from the current value; the dark row's
- * remove button goes back to one value (the light half).
+ * remove button goes back to one value (the light half). Either half may be
+ * None, written `transparent` inside the function (a border only in dark).
+ *
+ * The light row keeps its place in the tree whether or not the dark row is
+ * there, so its trigger keeps focus across Add, and Remove hands focus to it.
  */
 export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
   const t = useStudioT();
+  const lightTriggerRef = useRef<HTMLButtonElement>(null);
   const pair = splitLightDark(value);
-  if (!pair) {
-    return (
-      <SingleColorPicker
-        label={label}
-        value={value}
-        onChange={onChange}
-        onAddDark={value === 'none' ? undefined : () => onChange(lightDark(value, value))}
-      />
-    );
-  }
+  // `transparent` inside the pair is how a None half is written; show it as None.
+  const half = (v: string) => (v.toLowerCase() === 'transparent' ? 'none' : v);
+  const light = pair ? half(pair.light) : value;
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-1.5" role={pair ? 'group' : undefined} aria-label={pair ? label : undefined}>
       <SingleColorPicker
         label={label}
-        value={pair.light}
-        allowNone={false}
-        onChange={(v) => onChange(lightDark(String(v), pair.dark))}
+        value={light}
+        scheme={pair ? 'light' : undefined}
+        triggerRef={lightTriggerRef}
+        onChange={(v) => onChange(pair ? lightDark(String(v), pair.dark) : v)}
+        onAddDark={pair ? undefined : () => onChange(lightDark(value, value))}
       />
-      <SingleColorPicker
-        label={t('chrome', 'Dark value')}
-        subordinate
-        value={pair.dark}
-        allowNone={false}
-        onChange={(v) => onChange(lightDark(pair.light, String(v)))}
-        labelAddon={(
-          <button
-            type="button"
-            onClick={() => onChange(pair.light)}
-            aria-label={t('chrome', 'Remove the dark value')}
-            title={t('chrome', 'Remove the dark value')}
-            className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded text-text-subtle hover:bg-surface-alt hover:text-text-strong transition-colors"
-          >
-            <Icon glyph="close" size={11} strokeWidth={2} />
-          </button>
-        )}
-      />
+      {pair && (
+        <SingleColorPicker
+          label={t('chrome', 'Dark value')}
+          subordinate
+          scheme="dark"
+          value={half(pair.dark)}
+          onChange={(v) => onChange(lightDark(pair.light, String(v)))}
+          labelAddon={(
+            <button
+              type="button"
+              onClick={() => {
+                lightTriggerRef.current?.focus();
+                onChange(light);
+              }}
+              aria-label={t('chrome', 'Remove the dark value')}
+              title={t('chrome', 'Remove the dark value')}
+              className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded text-text-subtle hover:bg-surface-alt hover:text-text-strong transition-colors"
+            >
+              <Icon glyph="close" size={11} strokeWidth={2} />
+            </button>
+          )}
+        />
+      )}
     </div>
   );
 }
 
 function SingleColorPicker({
-  label, value, onChange, allowNone = true, onAddDark, labelAddon, subordinate,
+  label, value, onChange, onAddDark, labelAddon, subordinate, scheme, triggerRef: outerTriggerRef,
 }: SingleColorPickerProps) {
   const t = useStudioT();
+  const labelId = useId();
+  const valueId = useId();
   const [open, setOpen] = useState(false);
   const [customMode, setCustomMode] = useState(false);
   const [customHex, setCustomHex] = useState('');
@@ -158,7 +185,7 @@ function SingleColorPicker({
   const token = !isNone && isTokenValue(value) ? findToken(value) : undefined;
   // Hex for the custom picker / native input (must be a literal hex), resolved
   // live so it reflects the applied brand.
-  const displayHex = isNone ? 'transparent' : liveHex(value);
+  const displayHex = isNone ? 'transparent' : liveHex(value, scheme);
   // Colour for the visible swatch marker: paint the token's `var(...)` directly
   // so CSS resolves the applied brand value (and current theme); a raw hex
   // value passes through unchanged.
@@ -243,7 +270,6 @@ function SingleColorPicker({
           {!customMode && (
             <div className="max-h-[280px] overflow-y-auto py-1">
               {/* "None" — explicit no-color sentinel; renderers treat as transparent. */}
-              {allowNone && (
               <button
                 onClick={() => { onChange('none'); setOpen(false); }}
                 className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[12px] transition-colors ${
@@ -269,7 +295,6 @@ function SingleColorPicker({
                   <Icon glyph="check" size={14} strokeWidth={2.5} className="flex-shrink-0 text-accent" />
                 )}
               </button>
-              )}
               {grouped.map((group) => (
                 <div key={group.key}>
                   <div className="px-3 pt-2 pb-1">
@@ -366,7 +391,12 @@ function SingleColorPicker({
               </button>
               {onAddDark && (
                 <button
-                  onClick={() => { onAddDark(); setOpen(false); }}
+                  onClick={() => {
+                    onAddDark();
+                    setOpen(false);
+                    // The list (and this button) unmounts; keep focus on the knob.
+                    triggerRef.current?.focus();
+                  }}
                   className="mt-1.5 flex w-full items-center gap-2 text-[12px] text-text-muted hover:text-text-strong transition-colors"
                 >
                   <span className="flex h-4 w-4 items-center justify-center rounded border border-dashed border-text/20">
@@ -387,21 +417,28 @@ function SingleColorPicker({
       <span className={`flex-1 min-w-0 flex items-center gap-1 ${subordinate ? 'pl-2 text-[12px] text-text-muted' : 'text-[13px] text-text-strong'}`}>
         {/* The moon says which half this is even when a narrow panel cuts the label. */}
         {subordinate && <Icon glyph="moon" size={12} strokeWidth={2} className="flex-shrink-0" aria-hidden />}
-        <span className="truncate" title={subordinate ? label : undefined}>{label}</span>
+        <span id={labelId} className="truncate" title={subordinate ? label : undefined}>{label}</span>
         {labelAddon}
       </span>
 
       {/* Trigger button */}
       <button
-        ref={triggerRef}
+        ref={(el) => {
+          triggerRef.current = el;
+          if (outerTriggerRef) outerTriggerRef.current = el;
+        }}
         aria-expanded={open}
         aria-haspopup="listbox"
+        aria-labelledby={`${labelId} ${valueId}`}
         onClick={() => { setOpen(!open); setCustomMode(false); }}
         className="w-44 shrink-0 flex items-center gap-2 rounded-lg border border-border bg-surface px-2 py-1.5 text-[12px] text-text-strong hover:border-accent/40 transition-colors cursor-pointer"
       >
         <span
           className="h-4 w-4 flex-shrink-0 rounded border border-border/60 relative overflow-hidden"
           style={{ backgroundColor: swatchColor }}
+          // A token half paints as an element in its theme would (the token
+          // blocks are keyed on `data-theme`), not in the page's theme.
+          data-theme={scheme}
         >
           {isNone && (
             <span
@@ -413,7 +450,7 @@ function SingleColorPicker({
             />
           )}
         </span>
-        <span className="truncate flex-1 text-left min-w-0">{displayLabel}</span>
+        <span id={valueId} className="truncate flex-1 text-left min-w-0">{displayLabel}</span>
         <Icon glyph="chevron-down" size={12} strokeWidth={2} className="flex-shrink-0 text-text-subtle" />
       </button>
 

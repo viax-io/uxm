@@ -3,6 +3,20 @@ import { splitLightDark } from './light-dark';
 export interface RGB { r: number; g: number; b: number }
 
 /**
+ * True when `light-dark()` on `source` would take its dark half: a scheme of
+ * `dark` alone, or `light dark` (either order) on a system set to dark, as the
+ * browser decides. `normal`, `light` or no DOM take the light half.
+ */
+function prefersDarkHalf(source: Element | null): boolean {
+  if (!source) return false;
+  const scheme = getComputedStyle(source).colorScheme ?? '';
+  const dark = /\bdark\b/.test(scheme);
+  if (!dark) return false;
+  if (!/\blight\b/.test(scheme)) return true;
+  return typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+/**
  * A literal colour for `value`: a `var(--x)` is read off `scope` (or the
  * root), and a `light-dark(a, b)` takes the half the scope's `color-scheme`
  * picks, as the browser would. Anything else comes back trimmed.
@@ -12,8 +26,7 @@ export function resolveCssColor(value: string, scope?: Element | null): string {
   const pair = splitLightDark(trimmed);
   if (pair) {
     const source = scope ?? (typeof document !== 'undefined' ? document.documentElement : null);
-    const scheme = source ? getComputedStyle(source).colorScheme : '';
-    return resolveCssColor(/\bdark\b/.test(scheme) && !/\blight\b/.test(scheme) ? pair.dark : pair.light, scope);
+    return resolveCssColor(prefersDarkHalf(source) ? pair.dark : pair.light, scope);
   }
   const varMatch = trimmed.match(/^var\((--[\w-]+)(?:\s*,\s*([^)]+))?\)$/);
   if (varMatch) {

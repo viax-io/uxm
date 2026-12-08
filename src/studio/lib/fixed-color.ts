@@ -1,4 +1,5 @@
 import { parseColor, type RGB } from '@/lib/contrast';
+import { splitLightDark } from '@/lib/light-dark';
 
 /**
  * Keywords a colour knob may hold that aren't a fixed colour: they follow
@@ -23,10 +24,13 @@ const SYSTEM_COLORS = new Set([
  *
  * Deliberately quiet on anything it can't judge: `color-mix()` (a mix of
  * literals may be a translucent overlay), `light-dark()` and the system
- * colours (both follow `color-scheme`).
+ * colours (both follow `color-scheme`). A `light-dark()` whose halves are the
+ * same colour (what "Add a dark value" starts from) is judged by that colour.
  */
 export function isFixedColor(value: string | number | boolean | undefined): boolean {
   if (typeof value !== 'string') return false;
+  const pair = splitLightDark(value);
+  if (pair) return sameColorValue(pair.light, pair.dark) && isFixedColor(pair.light);
   const v = value.trim().toLowerCase();
   if (NOT_A_COLOR.has(v) || SYSTEM_COLORS.has(v)) return false;
   if (/^(color-mix|light-dark)\(/.test(v)) return false;
