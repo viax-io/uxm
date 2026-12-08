@@ -102,11 +102,13 @@
 // stacked rules win their contests on specificity and source order (see the
 // card-mode note), and this keeps every one of them as it was.
 //
-// `own-table()` returns both paths to the table, since the scroller is
-// rendered only while the table scrolls. Nest the rest under it: Sass expands
-// the list.
+// `own-table()` matches the table by both paths, since the scroller is
+// rendered only while the table scrolls. One `:is()` rather than a selector
+// list: `:is()` counts its most specific alternative, and both count exactly
+// the root's classes and the table's, so the specificity is unchanged while
+// every rule is written once instead of twice.
 @function own-table($root, $table: ':where(.uxm-data-table__table)') {
-  @return '#{$root} > #{$table}, #{$root} > :where(.uxm-data-table__scroller) > #{$table}';
+  @return ':is(#{$root} > #{$table}, #{$root} > :where(.uxm-data-table__scroller) > #{$table})';
 }
 // From the table to a body row, a body cell, a header cell.
 $body-row: '> :where(tbody) >';
@@ -751,8 +753,6 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
       display: block;
       width: 100%;
     }
-  }
-  #{own-table($self)} {
     #{$body-row} .uxm-data-table__row {
       border-bottom: 1px solid var(--uxm-data-table-border-color, var(--color-border));
       padding: 8px var(--uxm-data-table-cell-padding-x, 12px);
