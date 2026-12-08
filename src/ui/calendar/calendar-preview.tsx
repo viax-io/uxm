@@ -9,6 +9,8 @@ import type { CSSProperties } from 'react';
 function stylesToCssVars(styles: PreviewProps['styles']): CSSProperties {
   const out: Record<string, string> = {};
   for (const [key, value] of Object.entries(styles)) {
+    // An empty text knob (Box Shadow) is unset: the parts paint.
+    if (value === '') continue;
     const cssVar = '--uxm-calendar-' + key.replace(/([A-Z])/g, '-$1').toLowerCase();
     if (typeof value === 'boolean') {
       out[cssVar] = value ? '1' : '0';

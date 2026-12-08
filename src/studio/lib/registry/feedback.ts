@@ -290,6 +290,8 @@ export const feedbackDefs: ComponentDef[] = [
       //    pattern as the Menu / Calendar floating panels). Composed into
       //    a single box-shadow in styles.css. Default lifts the bar off
       //    the page (0 10px 28px rgba(0,0,0,0.16)). ──
+      // A whole `box-shadow`, winning over the three parts when set.
+      { key: 'shadow', label: 'Box Shadow', control: 'text', defaultValue: '', section: 'shadow' },
       { key: 'shadowColor', label: 'Color', control: 'color', defaultValue: 'rgba(0, 0, 0, 0.16)', section: 'shadow' },
       { key: 'shadowBlur', label: 'Blur', control: 'slider', defaultValue: 28, min: 0, max: 60, step: 1, unit: 'px', section: 'shadow' },
       { key: 'shadowOffsetY', label: 'Offset Y', control: 'slider', defaultValue: 10, min: 0, max: 32, step: 1, unit: 'px', section: 'shadow' },

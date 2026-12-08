@@ -18,6 +18,8 @@ export const menuDef: ComponentDef = {
     // picker + sliders. Same pattern as the Calendar atom; the box-shadow
     // is composed from these three vars in styles.css. Defaults match the
     // floating-panel elevation (0 6px 20px rgba(0,0,0,0.10)).
+    // A whole `box-shadow`, winning over the three parts when set.
+    { key: 'shadow', label: 'Box Shadow', control: 'text', defaultValue: '', section: 'shadow' },
     { key: 'shadowColor', label: 'Color', control: 'color', defaultValue: 'rgba(0, 0, 0, 0.10)', section: 'shadow' },
     { key: 'shadowBlur', label: 'Blur', control: 'slider', defaultValue: 20, min: 0, max: 48, step: 1, unit: 'px', section: 'shadow' },
     { key: 'shadowOffsetY', label: 'Offset Y', control: 'slider', defaultValue: 6, min: 0, max: 24, step: 1, unit: 'px', section: 'shadow' },

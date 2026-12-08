@@ -64,6 +64,7 @@ export function TableCardPreview({ styles, variants }: PreviewProps) {
     '--uxm-table-card-shadow-color': styles.shadowColor as string,
     '--uxm-table-card-shadow-blur': px('shadowBlur'),
     '--uxm-table-card-shadow-offset-y': px('shadowOffsetY'),
+    '--uxm-table-card-shadow': (styles.shadow as string) || undefined,
   } as CSSProperties;
 
   return (

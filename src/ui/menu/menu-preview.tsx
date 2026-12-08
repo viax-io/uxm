@@ -32,6 +32,8 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-menu-shadow-color': styles.shadowColor as string,
     '--uxm-menu-shadow-blur': `${styles.shadowBlur}px`,
     '--uxm-menu-shadow-offset-y': `${styles.shadowOffsetY}px`,
+    // Empty = unset, so the three parts paint.
+    '--uxm-menu-shadow': (styles.shadow as string) || undefined,
 
     '--uxm-menu-item-padding-x': `${styles.itemPaddingX}px`,
     '--uxm-menu-item-padding-y': `${styles.itemPaddingY}px`,

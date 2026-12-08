@@ -103,7 +103,7 @@ const { COLOR_GROUP_LABELS } = await readDataModule('src/studio/lib/color-group-
 const brandOptions = await readDataModule(
   'src/previews/composite/brand-settings-options.ts', 'brandOptions',
 );
-const { themeTokens } = await readDataModule('src/tokens/index.ts', 'tokens');
+const { themeTokens, shadowTokens } = await readDataModule('src/tokens/index.ts', 'tokens');
 const { found: scanned, plurals } = scanTranslateCalls();
 
 const buckets = Object.fromEntries(NAMESPACES.map((n) => [n, new Set(scanned[n])]));
@@ -132,6 +132,7 @@ for (const asset of brandOptions.ASSETS) {
   buckets.chrome.add(asset.hint);
 }
 for (const tok of themeTokens) buckets.token.add(tok.name);
+for (const tok of shadowTokens) buckets.token.add(tok.name);
 for (const def of registry) {
   buckets.component.add(def.name);
   if (def.description) buckets.description.add(def.description);

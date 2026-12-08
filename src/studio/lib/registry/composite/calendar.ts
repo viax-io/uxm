@@ -14,6 +14,8 @@ export const calendarDef: ComponentDef = {
     // Elevation — on by default (the floating-surface look), tunable rather
     // than a bare on/off: the box-shadow is built from these three vars.
     // (Code can still drop it entirely with the `shadow={false}` prop.)
+    // A whole `box-shadow`, winning over the three parts when set.
+    { key: 'shadow', label: 'Box Shadow', control: 'text', defaultValue: '', section: 'shadow' },
     { key: 'shadowColor', label: 'Color', control: 'color', defaultValue: 'rgba(0, 0, 0, 0.12)', section: 'shadow' },
     { key: 'shadowBlur', label: 'Blur', control: 'slider', defaultValue: 20, min: 0, max: 48, step: 1, unit: 'px', section: 'shadow' },
     { key: 'shadowOffsetY', label: 'Offset Y', control: 'slider', defaultValue: 6, min: 0, max: 24, step: 1, unit: 'px', section: 'shadow' },

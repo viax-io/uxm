@@ -63,6 +63,35 @@ export const themeTokens: ThemeToken[] = [
   { name: 'Info Border', variable: 'var(--color-info-border)', cssVar: '--color-info-border', hex: '#BFDBFE', darkHex: '#31507F', group: 'semantic' },
 ];
 
+/**
+ * An elevation token: a whole `box-shadow` value (or, for Card Shadow Color,
+ * the colour Card's `shadow` composes its own shadow from). Kept apart from
+ * `themeTokens` because a shadow is not a colour: it has no hex, no swatch and
+ * no contrast to check. Brand Settings edits these as text, per theme, into
+ * the same `brand.tokens` map the colours use.
+ *
+ * Mirrors `index.css` (`:root` for `light`, `[data-theme="dark"]` for `dark`);
+ * `scripts/check-token-parity.mjs` fails when the two drift. `--shadow-modal`
+ * is left out: it is an alias of `--shadow-2xl`, so it follows that one.
+ */
+export interface ShadowToken {
+  name: string;
+  cssVar: string;
+  light: string;
+  dark: string;
+}
+
+export const shadowTokens: ShadowToken[] = [
+  { name: 'Shadow XS', cssVar: '--shadow-xs', light: '0 1px 2px rgba(0, 0, 0, 0.06)', dark: '0 1px 2px rgba(0, 0, 0, 0.30)' },
+  { name: 'Shadow SM', cssVar: '--shadow-sm', light: '0 1px 3px rgba(0, 0, 0, 0.10)', dark: '0 1px 3px rgba(0, 0, 0, 0.40)' },
+  { name: 'Shadow MD', cssVar: '--shadow-md', light: '0 4px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04)', dark: '0 4px 12px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25)' },
+  { name: 'Shadow LG', cssVar: '--shadow-lg', light: '0 6px 20px rgba(0, 0, 0, 0.10)', dark: '0 6px 20px rgba(0, 0, 0, 0.45)' },
+  { name: 'Shadow XL', cssVar: '--shadow-xl', light: '0 8px 24px rgba(0, 0, 0, 0.12)', dark: '0 8px 24px rgba(0, 0, 0, 0.50)' },
+  { name: 'Shadow 2XL', cssVar: '--shadow-2xl', light: '0 24px 48px rgba(0, 0, 0, 0.18)', dark: '0 24px 48px rgba(0, 0, 0, 0.55)' },
+  { name: 'Card Shadow', cssVar: '--shadow-card', light: '0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04)', dark: '0 1px 2px rgba(0, 0, 0, 0.30), 0 4px 12px rgba(0, 0, 0, 0.25)' },
+  { name: 'Card Shadow Color', cssVar: '--shadow-card-color', light: 'rgba(0, 0, 0, 0.12)', dark: 'rgba(0, 0, 0, 0.30)' },
+];
+
 /** Look up a token by its CSS variable string */
 export function findToken(value: string): ThemeToken | undefined {
   return themeTokens.find((t) => t.variable === value);

@@ -74,6 +74,7 @@ Each reads a global token as its fallback. The table inside still reads its own 
 | `--uxm-table-card-shadow-color` | `--shadow-card-color` | – | With `shadow`. |
 | `--uxm-table-card-shadow-blur` | – | `20px` | With `shadow`. |
 | `--uxm-table-card-shadow-offset-y` | – | `6px` | With `shadow`. |
+| `--uxm-table-card-shadow` | – | – | With `shadow`: a whole `box-shadow`, winning over the three parts. |
 
 ## States & variants
 
