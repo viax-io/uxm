@@ -3000,3 +3000,13 @@ reached the published library; now shipped in 2.8.0.
 - **`AppTabBar` checks one More entry at most** — an entry whose key matches `value` is now the
   only current one, even when the app left `current: true` on another; before, both rows showed
   the check. With no key matching, the app's `current` entries stand as before.
+
+### New in 4.129.0
+
+- **Theme + portal managers** — `UxmThemesManager` / `UxmPortalsManager` (and `…Modal`) in
+  `uxm/studio`: the theme list (use / add / rename / delete / download / import one / export and
+  import all), the portal table (add / rename / assign / remove / export and import the list),
+  optional full backup + Init Config. The host passes a `controller` (`read` + `apply`); every
+  change is a serialisable `UxmConfigOp` applied by `applyUxmConfigOp` from `uxm/themes` (client
+  or Server Action), refused ops throw `UxmConfigOpError` with a `code`. Translated with the
+  studio (`locale`), styled with atoms + tokens only. See quick-recipes §12.

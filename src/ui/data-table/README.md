@@ -249,8 +249,14 @@ How they leave the default: every 480 rule sits behind a `:where(.uxm-data-table
 gate. `:where()` adds no specificity, so every contest the 480 rules depend on resolves as before.
 The root is an **unnamed** size container and every query in the stylesheet is unnamed, so a host
 may name it (Tailwind `@container/foo`, `container: foo / inline-size`) without switching the
-stacking off. One limit: a `stackAt={false}` or `stackAt={320}` table **nested inside another
-DataTable's cell** still takes the outer table's 480 rules, measured against its own width.
+stacking off.
+
+**A nested table takes only its own `stackAt`.** Every stacked rule walks down from its root with
+child combinators (root › table, or root › scroller › table, › tbody › row › cell), so a table
+nested in another DataTable's cell (a detail row, a review list with a table in a cell) is never
+reached by the outer table's rules. A `stackAt={false}` table under a default one stays a table
+however narrow it is, and a default table under a `stackAt={false}` one still stacks at its own
+480px. The structural steps sit in `:where()`, so each rule keeps the specificity it had.
 
 **Why a prop and not a `--uxm-data-table-*` knob.** A **size** container condition cannot
 contain `var()`: `@container (max-width: var(--bp))` parses, is kept in `cssRules` with its
