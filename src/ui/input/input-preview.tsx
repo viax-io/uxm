@@ -22,6 +22,11 @@ function buildVars(styles: Styles): CSSProperties {
   return {
     '--uxm-input-text-bg': styles.backgroundColor as string,
     '--uxm-input-text-border-color': styles.borderColor as string,
+    '--uxm-input-text-border-width': styles.borderWidth != null ? `${styles.borderWidth}px` : undefined,
+    // The bottom edge falls back to the all-sides width and colour, so it's
+    // projected only once moved off its default (as Card's edges are).
+    '--uxm-input-text-border-bottom-width': styles.borderBottomWidth != null && styles.borderBottomWidth !== 1 ? `${styles.borderBottomWidth}px` : undefined,
+    '--uxm-input-text-border-bottom-color': styles.borderBottomColor && styles.borderBottomColor !== 'var(--color-border)' ? (styles.borderBottomColor as string) : undefined,
     '--uxm-input-text-color': styles.color as string,
     '--uxm-input-text-placeholder-color': styles.placeholderColor as string,
     '--uxm-input-text-border-radius': `${styles.borderRadius}px`,
@@ -32,6 +37,8 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-input-text-hover-border': styles.hoverBorder as string,
     '--uxm-input-text-focus-border': styles.focusBorder as string,
     '--uxm-input-text-focus-ring': styles.focusRing as string,
+    '--uxm-input-text-focus-ring-width': styles.focusRingWidth != null ? `${styles.focusRingWidth}px` : undefined,
+    '--uxm-input-text-focus-ring-offset': styles.focusRingOffset != null ? `${styles.focusRingOffset}px` : undefined,
     '--uxm-input-text-disabled-bg': styles.disabledBg as string,
     '--uxm-input-text-disabled-border': styles.disabledBorder as string,
     '--uxm-input-text-disabled-color': styles.disabledColor as string,

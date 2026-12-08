@@ -515,6 +515,7 @@ DataTable reads a small set of `--uxm-data-table-*` custom properties on the roo
 | `--uxm-data-table-row-hover-bg` | `--color-surface-alt` | – | Row hover fill. Defaults to the same token as the header band — see [Hover and the header band](#hover-and-the-header-band). |
 | `--uxm-data-table-cell-padding-x` | – | `12px` | Horizontal cell padding (default density). |
 | `--uxm-data-table-cell-padding-y` | – | `10px` (th) / `12px` (td) | Vertical cell padding (default density). |
+| `--uxm-data-table-row-height` | – | unset (`auto`) | Body cells' height, for fixed rows (Carbon's 48 / 40 / 32px with `--uxm-data-table-cell-padding-y: 0`). A cell treats it as a minimum and centres its content, so a taller cell still grows. Unset, the rows are sized by padding and density. Not applied to stacked cards. In Studio, Row Height 0 means unset. |
 
 > **Density override:** the `--compact` and `--relaxed` density modifiers override `padding` directly with fixed values (`6px 12px` and `16px 12px` respectively); the `--uxm-data-table-cell-padding-*` vars only take effect in the `default` density.
 

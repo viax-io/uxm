@@ -74,6 +74,8 @@ export function ButtonWithIconPreview({ styles, variants }: PreviewProps) {
     '--uxm-button-with-icon-active-color': styles.activeColor as string | undefined,
     '--uxm-button-with-icon-active-border-color': styles.activeBorderColor as string | undefined,
     '--uxm-button-with-icon-focus-ring-color': styles.focusRingColor as string | undefined,
+    '--uxm-button-with-icon-focus-ring-width': styles.focusRingWidth != null ? `${styles.focusRingWidth}px` : undefined,
+    '--uxm-button-with-icon-focus-ring-offset': styles.focusRingOffset != null ? `${styles.focusRingOffset}px` : undefined,
     '--uxm-button-with-icon-focus-color': styles.focusColor as string | undefined,
     '--uxm-button-with-icon-disabled-opacity':
       styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
@@ -81,8 +83,8 @@ export function ButtonWithIconPreview({ styles, variants }: PreviewProps) {
     ...(isDisabled ? { opacity: styles.disabledOpacity as number } : {}),
     ...(isFocused
       ? {
-          outline: `2px solid ${styles.focusRingColor as string}`,
-          outlineOffset: 2,
+          outline: `${(styles.focusRingWidth as number | undefined) ?? 2}px solid ${styles.focusRingColor as string}`,
+          outlineOffset: (styles.focusRingOffset as number | undefined) ?? 2,
         }
       : {}),
   } as unknown as CSSProperties;

@@ -9,6 +9,8 @@ export const selectDropdownDef: ComponentDef = {
     // Default
     { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'fieldColors', showWhen: { state: 'default' } },
     { key: 'borderColor', label: 'Border', control: 'color', defaultValue: 'var(--color-border)', section: 'fieldColors', showWhen: { state: 'default' } },
+    // Falls back to Border; projected only once set apart from it (see the preview).
+    { key: 'borderBottomColor', label: 'Bottom Border Color', control: 'color', defaultValue: 'var(--color-border)', section: 'fieldColors', showWhen: { state: 'default' } },
     { key: 'color', label: 'Text', control: 'color', defaultValue: 'var(--color-text)', section: 'fieldColors', showWhen: { state: 'default' } },
     { key: 'placeholderColor', label: 'Placeholder', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'fieldColors', showWhen: { state: 'default' } },
     // Hover
@@ -17,6 +19,9 @@ export const selectDropdownDef: ComponentDef = {
     // Focus
     { key: 'focusBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-accent)', section: 'fieldColors', showWhen: { state: 'focus' } },
     { key: 'focusRing', label: 'Ring', control: 'color', defaultValue: 'var(--color-accent)', section: 'focusState', showWhen: { state: 'focus' } },
+    // A negative offset draws the ring inside the border (an inset ring).
+    { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 0, max: 4, step: 1, unit: 'px', section: 'focusState', showWhen: { state: 'focus' } },
+    { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'focusState', showWhen: { state: 'focus' } },
     // Disabled
     { key: 'disabledBg', label: 'Background', control: 'color', defaultValue: 'var(--color-surface-alt)', section: 'fieldColors', showWhen: { state: 'disabled' } },
     { key: 'disabledBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-border)', section: 'fieldColors', showWhen: { state: 'disabled' } },
@@ -29,6 +34,10 @@ export const selectDropdownDef: ComponentDef = {
     { key: 'errorMessageSize', label: 'Message Size', control: 'number', defaultValue: 12, min: 10, max: 16, step: 1, unit: 'px', section: 'errorState', showWhen: { state: 'error' } },
     // Shared
     { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 16, step: 1, unit: 'px' },
+    // Every side; the bottom edge has its own width, which wins over it. A
+    // Carbon / Material field is Border Width 0 with a 1px bottom.
+    { key: 'borderWidth', label: 'Border Width', control: 'number', defaultValue: 1, min: 0, max: 4, step: 1, unit: 'px' },
+    { key: 'borderBottomWidth', label: 'Bottom Border Width', control: 'number', defaultValue: 1, min: 0, max: 4, step: 1, unit: 'px' },
     { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 12, min: 4, max: 24, step: 2, unit: 'px' },
     { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 4, max: 20, step: 2, unit: 'px' },
     { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 20, step: 1, unit: 'px' },

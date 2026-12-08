@@ -36,6 +36,7 @@ const ALLOWED = {
   'stat-card.padding': 'CSS default is `16px 20px`; the preview omits it at the default',
   'data-table.sortIconColor': 'CSS default is `currentColor`; the preview omits it at the default',
   'icon.color': 'CSS default is `inherit`; the preview omits it at the default',
+  'data-table.rowHeight': 'CSS default is `auto` (0 = unset); the preview omits it at the default',
   'editable-cell.smallFontSize': '`inherit` and the CSS `1em` are the same font size',
   'lifecycle-group-box.targetColor': '`--color-drop-target` is itself `var(--color-accent)` in tokens.css',
   // ── Deliberate. ──

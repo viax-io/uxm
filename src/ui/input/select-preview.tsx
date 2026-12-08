@@ -27,6 +27,11 @@ function buildVars(styles: Styles): CSSProperties {
   return {
     '--uxm-select-dropdown-bg': styles.backgroundColor as string,
     '--uxm-select-dropdown-border-color': styles.borderColor as string,
+    '--uxm-select-dropdown-border-width': styles.borderWidth != null ? `${styles.borderWidth}px` : undefined,
+    // The bottom edge falls back to the all-sides width and colour, so it's
+    // projected only once moved off its default (as Card's edges are).
+    '--uxm-select-dropdown-border-bottom-width': styles.borderBottomWidth != null && styles.borderBottomWidth !== 1 ? `${styles.borderBottomWidth}px` : undefined,
+    '--uxm-select-dropdown-border-bottom-color': styles.borderBottomColor && styles.borderBottomColor !== 'var(--color-border)' ? (styles.borderBottomColor as string) : undefined,
     '--uxm-select-dropdown-color': styles.color as string,
     '--uxm-select-dropdown-placeholder-color': styles.placeholderColor as string,
     '--uxm-select-dropdown-border-radius': `${styles.borderRadius}px`,
@@ -37,6 +42,8 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-select-dropdown-hover-border': styles.hoverBorder as string,
     '--uxm-select-dropdown-focus-border': styles.focusBorder as string,
     '--uxm-select-dropdown-focus-ring': styles.focusRing as string,
+    '--uxm-select-dropdown-focus-ring-width': styles.focusRingWidth != null ? `${styles.focusRingWidth}px` : undefined,
+    '--uxm-select-dropdown-focus-ring-offset': styles.focusRingOffset != null ? `${styles.focusRingOffset}px` : undefined,
     '--uxm-select-dropdown-disabled-bg': styles.disabledBg as string,
     '--uxm-select-dropdown-disabled-border': styles.disabledBorder as string,
     '--uxm-select-dropdown-disabled-color': styles.disabledColor as string,

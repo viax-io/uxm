@@ -31,6 +31,10 @@ export const dataTableDef: ComponentDef = {
     { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 11, max: 16, step: 1, unit: 'px' },
     { key: 'cellPaddingX', label: 'Cell Padding X', control: 'number', defaultValue: 12, min: 8, max: 24, step: 2, unit: 'px' },
     { key: 'cellPaddingY', label: 'Cell Padding Y', control: 'number', defaultValue: 12, min: 6, max: 20, step: 2, unit: 'px' },
+    // 0 = unset: rows sized by Cell Padding Y and the density, as always. Set,
+    // it is the body cells' height (a minimum, content centred), e.g. 48px
+    // rows with Cell Padding Y at 0.
+    { key: 'rowHeight', label: 'Row Height', control: 'number', defaultValue: 0, min: 0, max: 80, step: 2, unit: 'px' },
   ],
   layoutVariants: [
     {
