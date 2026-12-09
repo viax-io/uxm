@@ -40,14 +40,13 @@ identity:
 | 3 | **Apply** | Generate the CSS and inject it as ONE `<style id="uxm-overrides">` | `<UxmThemeStyle theme>` (+ `<UxmFavicon>`) from `uxm/themes/react` |
 | 4 | **React** | Re-run step 3 whenever the store changes, so a publish (or an embedded save) re-themes live | `useUxmThemeStore(store)` |
 
-**Don't hand-roll any of these.** Before 4.127.0 every app carried its own parser, resolver,
-normaliser and `<style>` writer, and they drifted (a v1 document, an empty `themeId`, a `null`
-override each broke a different one). `uxm/themes` is the one implementation of the document's
-rules; `src/themes/README.md` in [the library](https://github.com/viax-io/uxm) documents it.
+**Don't hand-roll any of these.** A parser, resolver, normaliser or `<style>` writer of the
+app's own drifts from the document's rules (a v1 document, an empty `themeId`, a `null`
+override each break a different one). `uxm/themes` is the one implementation of those rules;
+`src/themes/README.md` in [the library](https://github.com/viax-io/uxm) documents it.
 
-Requires `@viax.io/uxm` **4.127.0** or later for `uxm/themes` / `uxm/themes/react`, **4.129.0**
-for the managers and `applyUxmConfigOp` — installed under the `uxm` alias
-(`"uxm": "npm:@viax.io/uxm@^4.129.0"` in `package.json`, imports `from 'uxm/…'`). Always
+Install `@viax.io/uxm` under the `uxm` alias (`"uxm": "npm:@viax.io/uxm@^4.129.0"` in
+`package.json`, imports `from 'uxm/…'`). Always
 `npm i uxm@npm:@viax.io/uxm@latest`.
 
 **How the store learns of a publish (step 4's trigger):** there is no push channel today. An
@@ -138,8 +137,8 @@ already does); every other file reads the theme store.
 {
   // future sibling keys may appear — preserve them on write
   "portals": {                   // OPTIONAL per-app theme assignment, keyed by portal.id —
-    "vx-demopalooza-fbc4d2a1": { //   see "Per-portal theme assignment" below
-      "name": "demopalooza-portal",
+    "vx-demoacme-fbc4d2a1": { //   see "Per-portal theme assignment" below
+      "name": "demoacme-portal",
       "themeId": "b78c1445-580f-4971-bba6-cf949ea027c9"   // an id from uxmStudio.themes[]
     }
   },
@@ -153,9 +152,9 @@ already does); every other file reads the theme store.
       "fontFamily": "Manrope",   // drives --brand-font via generateOverridesCss
       "headingFontFamily": "Space Grotesk",  // → --brand-heading-font; optional, additive
       "headingFontWeight": "600",            // → --brand-heading-weight ('500'|'600'|'700')
-      "headingTextTransform": "uppercase",   // → --brand-heading-text-transform; optional (4.107.0 and later)
+      "headingTextTransform": "uppercase",   // → --brand-heading-text-transform; optional
       "headingLetterSpacing": "0.05em",      // → --brand-heading-letter-spacing; em, -0.05em..0.2em; optional
-      "monoFontFamily": "IBM Plex Mono",     // → --brand-mono-font; optional — IDs, code (4.102.0 and later; older ones ignore it)
+      "monoFontFamily": "IBM Plex Mono",     // → --brand-mono-font; optional — IDs, code
       // Per-role refinements, layered UNDER the umbrella above. Roles: display
       // (StatCard value, ErrorPage code), h1 (page titles), h2 (section titles).
       "pageTitleFontFamily": "Figtree", "pageTitleFontWeight": "700", "pageTitleScale": "1.25",
@@ -198,7 +197,7 @@ a theme list, a portal table or import/export dialogs: the managers ship them. A
 picker** is different and allowed: it only selects among already-published themes and never
 writes.
 
-### Managing themes and portals (4.129.0)
+### Managing themes and portals
 
 `uxm/studio` ships the UI: `UxmThemesManager` (the theme list: use / add / rename / delete /
 download / import one / export and import all) and `UxmPortalsManager` (the portal table:
@@ -288,8 +287,8 @@ app's `portal.id` from the identity block above:
 
 ```jsonc
 "portals": {
-  "vx-demopalooza-fbc4d2a1": {
-    "name": "demopalooza-portal",
+  "vx-demoacme-fbc4d2a1": {
+    "name": "demoacme-portal",
     "themeId": "b78c1445-580f-4971-bba6-cf949ea027c9"   // an id from uxmStudio.themes[]
   }
 }

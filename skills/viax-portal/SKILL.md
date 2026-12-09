@@ -32,8 +32,8 @@ or roles discovered through the MCP. Free text stays available through the dialo
 Ask these four questions one by one, offering the example as an option:
 
 > "To scaffold the portal I need a few details:
-> 1. **Client display name** (title case) — e.g. `DemoPalooza`
-> 2. **Keycloak realm name** — e.g. `palooza`
+> 1. **Client display name** (title case) — e.g. `DemoAcme`
+> 2. **Keycloak realm name** — e.g. `acme`
 > 3. **viax environment** — e.g. `demo`, `prod`, `qa`
 > 4. **OAuth client ID** — usually `viax-ui`"
 
@@ -52,8 +52,8 @@ Ask these one by one too — offer the URLs derived from realm and env (`https:/
 `https://api.{REALM}.{ENV}.viax.io/graphql`) as options for 5 and 6, and `yes` / `no` for 8–10 with the default first:
 
 > "Now the URLs and branding:
-> 5. **Keycloak base URL** — e.g. `https://auth.palooza.demo.viax.io`
-> 6. **viax GraphQL endpoint** — e.g. `https://api.palooza.demo.viax.io/graphql`
+> 5. **Keycloak base URL** — e.g. `https://auth.acme.demo.viax.io`
+> 6. **viax GraphQL endpoint** — e.g. `https://api.acme.demo.viax.io/graphql`
 > 7. **Target GitHub repository** (org/repo) — leave blank if not yet known
 > 8. **Embed the UXM Studio editor at `/uxm`?** (yes/no) — press Enter for the default `no`. Either way the portal always loads and applies the env's published UXM Studio config (styles/tokens) via `getUxmConfig`; `yes` additionally mounts the live editor inside this portal.
 > 9. **Show a theme picker in the header?** (yes/no) — press Enter for the default `no`. Only say yes if UXM Studio published *multiple* named themes for this client and end users should be able to select among them; read-only (no create/edit/delete), independent of question 8.
