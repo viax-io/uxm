@@ -85,6 +85,14 @@ under the `### Unreleased` heading in SKILL.md; mark catalog rows for unreleased
   repo-root-relative paths. Every skill here ships to consumers, so an absolute local path in
   any of them leaks a developer's machine — scoping this grep to one folder is how one
   survived in `viax-portal` undetected.
+- Distribution rules (`viax-ai-skills`' `CLAUDE.md`) hold for the files here too, or a sync
+  reverts the fix made there: examples use invented realms (`acme` / `Acme…`), never a
+  client's (a finding observed on a real realm keeps its name); and `viax-uxm-theming` /
+  `viax-portal` describe the current library only — no "4.x.y and later", "before 4.x.y" or
+  "(4.x.y)" gates and no history (a dependency floor like `^4.129.0` is fine). `viax-uxm` is
+  exempt: its version notes are CI-stamped by design. Before a sync, check that every
+  `skills/ui/` file on `viax-ai-skills`' `main` matches some version in this repo's history
+  (`git log --all --find-object=<blob> -- skills/<path>`); one that doesn't was edited there.
 - `viax-uxm-theming` drift: it documents the GraphQL operations and the apply pipeline. When the
   config API changes, this skill is the FIRST thing to update — `viax-portal` points at it rather
   than repeating it, so fixing only the portal skill leaves the real source stale.

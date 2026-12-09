@@ -1,7 +1,6 @@
 # Reference implementation — React + Vite
 
-The shape running in production, built on `uxm/themes` + `uxm/themes/react` (`@viax.io/uxm`
-4.127.0 and later). Adapt the file layout freely; the four-step contract in `SKILL.md` is what
+The shape running in production, built on `uxm/themes` + `uxm/themes/react`. Adapt the file layout freely; the four-step contract in `SKILL.md` is what
 must hold. `<app-slug>` below is your app's slug — pick one and use it consistently for storage
 keys and BEM class prefixes.
 

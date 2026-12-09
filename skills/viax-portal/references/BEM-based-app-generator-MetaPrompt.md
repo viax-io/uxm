@@ -373,7 +373,7 @@ Typography is loaded at runtime by the applier's generated CSS (`@import` emitte
 Read it and follow it — the fetch/apply contract, the wire shape, the modes, the
 reference React implementation and the theming gotchas are all there, and they are not
 portal-specific. Do not re-derive any of it here. The implementation is built on
-`uxm/themes` + `uxm/themes/react` (`@viax.io/uxm` 4.127.0 and later): the portal supplies the
+`uxm/themes` + `uxm/themes/react`: the portal supplies the
 transport, the cache and `{{PORTAL_ID}}`; parsing, resolving, sanitising, the CSS and the
 theme store come from the library. **Never generate a hand-rolled resolver, normaliser or
 `<style>` writer.**
