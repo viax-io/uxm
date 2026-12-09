@@ -125,6 +125,12 @@ $raised-shadow: var(
       outline: 2px solid var(--uxm-card-focus-ring-color, var(--color-accent));
       outline-offset: 2px;
     }
+
+    /* `aria-disabled="true"` turns a clickable card off (no click, no key);
+       the cursor stops promising one. */
+    &[aria-disabled="true"] {
+      cursor: not-allowed;
+    }
   }
 }
 

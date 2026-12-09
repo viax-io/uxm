@@ -984,7 +984,7 @@ export const messages: StudioMessages = {
     'Refresh': 'Aktualisieren',
     'Relaxed': 'Locker',
     'Remove Icon': 'Entfernen-Symbol',
-    'Resting': 'Flach',
+    'Resting': 'Grund',
     'Revenue Motion (Trending Up)': 'Revenue Motion (steigend)',
     'Right': 'Rechts',
     'Ring': 'Ring',

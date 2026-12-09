@@ -31,15 +31,17 @@
     transition: color 0.15s;
 
     /* Each `--state-*` class shares its pseudo's rule, so a still Hover or
-       Focus (Studio's showcase, a forced sample) paints what the real one does,
-       as in `tabs.scss` and `input.scss`. */
+       Focus (Studio's showcase, a forced sample) paints what the real one does.
+       Doubled (`.tab.tab--state-hover`) to match the pseudo's (0,2,0), as in
+       `button.scss`: a single class would lose to `--active` below, where the
+       real hover wins. */
     &:hover,
-    &--state-hover {
+    &#{&}--state-hover {
       color: var(--uxm-tabs-underline-hover-text, var(--color-text));
     }
 
     &:focus-visible,
-    &--state-focus {
+    &#{&}--state-focus {
       color: var(--uxm-tabs-underline-focus-text, var(--color-text));
       outline: 2px solid var(--uxm-tabs-underline-focus-ring, var(--color-accent));
       outline-offset: 2px;

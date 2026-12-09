@@ -881,7 +881,8 @@ function ThemeTokensEditor({ shell }: { shell: PreviewShellContext }) {
               <ShadowRow
                 t={t}
                 tToken={tToken}
-                key={tok.cssVar}
+                // Keyed by theme too: a draft typed on Light must not show on Dark.
+                key={`${theme}:${tok.cssVar}`}
                 token={tok}
                 theme={theme}
                 override={overrides[tok.cssVar]}
@@ -948,6 +949,14 @@ function ShadowRow({
   const isOverridden = override !== undefined;
   const [draft, setDraft] = useState<string | null>(null);
   const [invalid, setInvalid] = useState(false);
+  // An invalid value stays in the field as a draft, so reset has to clear it
+  // as well as the override; it also enables reset for that draft alone.
+  const canReset = isOverridden || draft !== null;
+  const reset = () => {
+    setDraft(null);
+    setInvalid(false);
+    onChange(undefined);
+  };
   // Card Shadow Color is a colour the card composes its shadow from; the rest
   // are whole box-shadows.
   const isColor = token.cssVar === '--shadow-card-color';
@@ -996,14 +1005,17 @@ function ShadowRow({
         </span>
       </span>
       <IconButton
-        onClick={() => onChange(undefined)}
-        disabled={!isOverridden}
+        // Mouse down doesn't take focus, so the field's blur (which commits
+        // the draft) can't run first and leave its error behind.
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={reset}
+        disabled={!canReset}
         title={t('Reset to default')}
         aria-label={t('Reset {token}', { token: name })}
         style={{
           '--uxm-icon-button-size': '18px',
           '--uxm-icon-button-radius': '4px',
-          opacity: isOverridden ? 1 : 0.25,
+          opacity: canReset ? 1 : 0.25,
         } as CSSProperties}
       >
         <Icon glyph="refresh" size={12} />

@@ -1012,7 +1012,7 @@ export const messages: StudioMessages = {
     'Refresh': 'Оновити',
     'Relaxed': 'Вільний',
     'Remove Icon': 'Іконка видалення',
-    'Resting': 'Пласка',
+    'Resting': 'Базова',
     'Revenue Motion (Trending Up)': 'Revenue Motion (зростання)',
     'Right': 'Праворуч',
     'Ring': 'Кільце',

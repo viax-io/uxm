@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Card } from '@/ui';
@@ -85,6 +86,60 @@ describe('Card: interactive', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it('a Space key up clicks only after its key down on the card, and not after a blur', () => {
+    const onClick = vi.fn();
+    render(
+      <Card interactive onClick={onClick}>
+        Open
+      </Card>,
+    );
+    const card = screen.getByRole('button');
+    // Focus returned from a dialog that closed on Space's key down: only the key up lands here.
+    fireEvent.keyUp(card, { key: ' ' });
+    expect(onClick).not.toHaveBeenCalled();
+
+    // Focus leaving mid-press drops it, as a native button does.
+    fireEvent.keyDown(card, { key: ' ' });
+    fireEvent.blur(card);
+    fireEvent.keyUp(card, { key: ' ' });
+    expect(onClick).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(card, { key: ' ' });
+    fireEvent.keyUp(card, { key: ' ' });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    // One press, one click: a second key up on its own does nothing.
+    fireEvent.keyUp(card, { key: ' ' });
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('aria-disabled turns it off for keys and pointer, and keeps the Tab stop', () => {
+    const onClick = vi.fn();
+    render(
+      <Card interactive onClick={onClick} aria-disabled="true">
+        Open
+      </Card>,
+    );
+    const card = screen.getByRole('button');
+    expect(card).toHaveAttribute('tabindex', '0');
+    fireEvent.keyDown(card, { key: 'Enter' });
+    fireEvent.keyDown(card, { key: ' ' });
+    fireEvent.keyUp(card, { key: ' ' });
+    fireEvent.click(card);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('a clickable card passes axe', async () => {
+    const { container } = render(
+      <Card interactive onClick={() => {}}>
+        Order 1042 · Ready to ship
+      </Card>,
+    );
+    const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false } } });
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+  });
+
+  // Not a supported layout (a button's content is presentational; see the
+  // README), but the guard keeps a stray inner control from opening the card.
   it('a key on a control inside stays that control\'s', () => {
     const onClick = vi.fn();
     render(
@@ -119,6 +174,7 @@ describe('Card: interactive', () => {
         Open
       </Card>,
     );
+    fireEvent.keyDown(screen.getByRole('button'), { key: ' ' });
     fireEvent.keyUp(screen.getByRole('button'), { key: ' ' });
     expect(onKeyUp).toHaveBeenCalledTimes(1);
     expect(onClick).toHaveBeenCalledTimes(1);

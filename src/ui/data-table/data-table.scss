@@ -72,23 +72,6 @@
   );
 }
 
-/* Under fixed layout a long unbroken value would otherwise push past its
-   column instead of being clipped by it. Only in fixed mode: auto-layout
-   tables keep today's behaviour, where the column grows to fit.
-
-   Scoped to the non-stacked width, and never applied to the actions cell. The
-   clip has no idea a focus ring is not content: a focused control inside a
-   clipped cell loses its outline, and the actions cell (zero vertical padding)
-   and every stacked cell (zero horizontal padding) have no room to spare. A
-   truncated value is a cosmetic problem; an invisible focus ring is 2.4.7. */
-@container (min-width: 481px) {
-  .uxm-data-table__table--fixed .uxm-data-table__td:not(.uxm-data-table__td--actions),
-  .uxm-data-table__table--fixed .uxm-data-table__th:not(.uxm-data-table__th--actions) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-}
-
 // ── A root's rules reach its OWN cells, never a nested table's ──────────────
 // Every rule keyed off the root's stack mode or a root modifier walks down to
 // its cells with child combinators: root > table (or root > scroller > table)
@@ -114,6 +97,28 @@
 $body-row: '> :where(tbody) >';
 $body-cell: '> :where(tbody) > :where(.uxm-data-table__row) >';
 $head-cell: '> :where(.uxm-data-table__head) > :where(tr) >';
+
+/* Under fixed layout a long unbroken value would otherwise push past its
+   column instead of being clipped by it. Only in fixed mode: auto-layout
+   tables keep today's behaviour, where the column grows to fit.
+
+   Scoped to the non-stacked width, and never applied to the actions cell. The
+   clip has no idea a focus ring is not content: a focused control inside a
+   clipped cell loses its outline, and the actions cell (zero vertical padding)
+   and every stacked cell (zero horizontal padding) have no room to spare. A
+   truncated value is a cosmetic problem; an invisible focus ring is 2.4.7.
+
+   Written with `own-table()` like the rules below, so an outer fixed table
+   never clips the cells of a table nested inside it. */
+@container (min-width: 481px) {
+  #{own-table(':where(.uxm-data-table)', '.uxm-data-table__table--fixed')} {
+    #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions),
+    #{$head-cell} .uxm-data-table__th:not(.uxm-data-table__th--actions) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
 
 /* The same clip for the tables that stay tables BELOW 481px: `stackAt={false}`
    at every width, `stackAt={320}` down to 321px. The gate's intent is "while
