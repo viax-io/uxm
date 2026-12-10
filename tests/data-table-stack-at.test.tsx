@@ -343,6 +343,7 @@ describe('DataTable stackAt — a nested table takes only its own', () => {
     ['the 480 blocks', /@container \(max-width: 480px\)/g],
     ['the stackAt presets', /@container \(max-width: (320|640|768|960)px\)/g],
     ['the 320 clip', /@container \(min-width: 321px\)/g],
+    ['the 481 fixed-layout clip', /@container \(min-width: 481px\)/g],
   ])('%s reach their cells with child combinators only', (_, query) => {
     const sel = selectorsIn(query);
     expect(sel.length).toBeGreaterThan(1);

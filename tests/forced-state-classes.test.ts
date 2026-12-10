@@ -28,11 +28,12 @@ const sharesRule = (css: string, declaration: string, pseudo: string, stateClass
 describe('forced state classes', () => {
   it('TabsUnderline: --state-hover and --state-focus share the real pseudos\' rules', () => {
     const css = compiledCss('src/ui/tabs-underline/tabs-underline.scss');
+    // Doubled, so the class has the pseudo's (0,2,0) and wins over `--active`
+    // (0,1,0, later in the sheet) the way a real hover does.
+    const tab = '.uxm-tabs-underline__tab';
+    expect(sharesRule(css, '--uxm-tabs-underline-hover-text', `${tab}:hover`, `${tab}${tab}--state-hover`)).toBe(true);
     expect(
-      sharesRule(css, '--uxm-tabs-underline-hover-text', '.uxm-tabs-underline__tab:hover', '.uxm-tabs-underline__tab--state-hover'),
-    ).toBe(true);
-    expect(
-      sharesRule(css, '--uxm-tabs-underline-focus-ring', '.uxm-tabs-underline__tab:focus-visible', '.uxm-tabs-underline__tab--state-focus'),
+      sharesRule(css, '--uxm-tabs-underline-focus-ring', `${tab}:focus-visible`, `${tab}${tab}--state-focus`),
     ).toBe(true);
   });
 });

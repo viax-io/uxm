@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, useCallback, useId, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { useMemo, useRef, useState, useEffect, useCallback, useId, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 
 import { lightDark, splitLightDark } from '@/lib/light-dark';
@@ -184,8 +184,13 @@ function SingleColorPicker({
   const isNone = value === 'none';
   const token = !isNone && isTokenValue(value) ? findToken(value) : undefined;
   // Hex for the custom picker / native input (must be a literal hex), resolved
-  // live so it reflects the applied brand.
-  const displayHex = isNone ? 'transparent' : liveHex(value, scheme);
+  // live so it reflects the applied brand. Only the custom section reads it,
+  // and resolving a pair's half mounts a probe element and forces a style
+  // pass, so it is resolved once when that section opens, not on every render.
+  const displayHex = useMemo(
+    () => (isNone ? 'transparent' : customMode ? liveHex(value, scheme) : ''),
+    [isNone, customMode, value, scheme],
+  );
   // Colour for the visible swatch marker: paint the token's `var(...)` directly
   // so CSS resolves the applied brand value (and current theme); a raw hex
   // value passes through unchanged.

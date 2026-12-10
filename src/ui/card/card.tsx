@@ -29,8 +29,10 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
    * A card the user clicks: a hover look (`--uxm-card-hover-*`), a focus ring
    * and a pointer cursor, through the `uxm-card--interactive` modifier. With
    * `onClick` too, the card becomes one button (role, Tab stop, Enter /
-   * Space). Alone, for a card whose click target is a link or button inside
-   * it. Opt-in: a card with `onClick` and no `interactive` renders as before.
+   * Space; `aria-disabled="true"` turns it off). Alone, for a card whose
+   * click target is a link inside it — the form to use when the card holds
+   * controls of its own, since a button's content is presentational. Opt-in:
+   * a card with `onClick` and no `interactive` renders as before.
    */
   interactive?: boolean;
 }

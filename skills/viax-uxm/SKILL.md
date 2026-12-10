@@ -96,6 +96,10 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **`Card`** (`interactive` + `onClick`): Space clicks only when its key down was on the card, as on a native button. `aria-disabled="true"` now turns the card off for keys and pointer and keeps it a Tab stop. Don't nest controls inside a card that is a button; use `interactive` with a link inside instead.
+- **`DataTable`**: an outer fixed-layout table (any column with `width`) no longer clips the cells of a table nested inside it.
+- **`TabsUnderline`**: `uxm-tabs-underline__tab--state-hover` / `--state-focus` now win over `--active` the way the real `:hover` / `:focus-visible` do.
+
 ## Workflow
 
 ### Where the documentation lives

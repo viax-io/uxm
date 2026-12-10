@@ -984,7 +984,7 @@ export const messages: StudioMessages = {
     'Refresh': 'Yenile',
     'Relaxed': 'Ferah',
     'Remove Icon': 'Kaldırma simgesi',
-    'Resting': 'Düz',
+    'Resting': 'Temel',
     'Revenue Motion (Trending Up)': 'Revenue Motion (yükseliş)',
     'Right': 'Sağ',
     'Ring': 'Halka',
