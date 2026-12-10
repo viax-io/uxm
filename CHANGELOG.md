@@ -1,3 +1,10 @@
+## [4.136.1](https://github.com/viax-io/uxm/compare/v4.136.0...v4.136.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* follow-ups from the review of [#228](https://github.com/viax-io/uxm/issues/228)–[#248](https://github.com/viax-io/uxm/issues/248) ([40ccbca](https://github.com/viax-io/uxm/commit/40ccbca49c5cd93e233fc41ce833894b09c98825))
+
 # [4.136.0](https://github.com/viax-io/uxm/compare/v4.135.0...v4.136.0) (2026-12-08)
 
 
