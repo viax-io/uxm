@@ -290,7 +290,7 @@ Every component folder ships a `README.md` documenting props, CSS variables, MOD
 [`back-link`](src/ui/back-link/README.md) · [`bulk-action-bar`](src/ui/bulk-action-bar/README.md) · [`button`](src/ui/button/README.md) (Primary/Secondary/Tertiary/Ghost) · [`button-group`](src/ui/button-group/README.md) · [`button-icon`](src/ui/button-icon/README.md) (deprecated → `icon-button` `variant="filled"`) · [`button-with-icon`](src/ui/button-with-icon/README.md) · [`icon-button`](src/ui/icon-button/README.md) · [`inline-action`](src/ui/inline-action/README.md) · [`link`](src/ui/link/README.md)
 
 ### Navigation
-[`app-sidebar`](src/ui/app-sidebar/README.md) · [`app-top-bar`](src/ui/app-top-bar/README.md) · [`breadcrumb`](src/ui/breadcrumb/README.md) · [`filter-tabs`](src/ui/filter-tabs/README.md) · [`menu`](src/ui/menu/README.md) · [`sidebar-nav-item`](src/ui/sidebar-nav-item/README.md) · [`sidebar-nav-trigger`](src/ui/sidebar-nav-trigger/README.md) · [`tabs`](src/ui/tabs/README.md) · [`tabs-underline`](src/ui/tabs-underline/README.md) · [`view-switcher`](src/ui/view-switcher/README.md)
+[`app-sidebar`](src/ui/app-sidebar/README.md) · [`app-tab-bar`](src/ui/app-tab-bar/README.md) · [`app-top-bar`](src/ui/app-top-bar/README.md) · [`breadcrumb`](src/ui/breadcrumb/README.md) · [`filter-tabs`](src/ui/filter-tabs/README.md) · [`menu`](src/ui/menu/README.md) · [`sidebar-nav-item`](src/ui/sidebar-nav-item/README.md) · [`sidebar-nav-trigger`](src/ui/sidebar-nav-trigger/README.md) · [`tabs`](src/ui/tabs/README.md) · [`tabs-underline`](src/ui/tabs-underline/README.md) · [`view-switcher`](src/ui/view-switcher/README.md)
 
 ### Overlays & floating layers
 [`dialog`](src/ui/dialog/README.md) · [`hover-tooltip`](src/ui/hover-tooltip/README.md) · [`listbox`](src/ui/listbox/README.md) (Listbox + MultiListbox) · [`modal`](src/ui/modal/README.md) · [`option-list`](src/ui/option-list/README.md) · [`popover`](src/ui/popover/README.md) · [`toast`](src/ui/toast/README.md) (Toast + Toaster + the `toast.*` API)
@@ -325,10 +325,12 @@ The canonical token catalogue lives in `src/tokens/index.ts` as the `themeTokens
 - `name` — display label shown in MODO's brand-settings editor (e.g. `"Accent Bold"`)
 - `cssVar` — the `--color-*` identifier consumed by components
 - `hex` / `darkHex` — light/dark defaults
-- `group` — one of `surfaces` · `text` · `borders` · `accent` · `highlights` · `categories` · `semantic`
+- `group` — one of `surfaces` · `text` · `borders` · `accent` · `highlights` · `categories` · `categorical` · `semantic` (`categorical` holds the purple / magenta / teal / cyan / orange colours behind `<Tag color>`, which carry no status meaning)
 - `identity` (optional) — promotes the token into the brand editor's Identity section as a top-level knob; reserved for tokens that fan out (the accent base drives the whole ramp)
 
-`tokens.css` and `themeTokens` must stay in lockstep — `npm run check:drift` fails when a `--color-*` variable exists on one side only.
+Elevation lives apart, in `shadowTokens` (`ShadowToken`: `name`, `cssVar`, `light`, `dark`): each entry is a whole `box-shadow` value per theme for a `--shadow-*` variable, because a shadow has no hex, swatch or contrast to check. Brand Settings edits them as text in its **Shadows** group, into the same token map as the colours. Card, TableCard, Menu, Listbox, Calendar and BulkActionBar also take a whole `--uxm-<component>-shadow` that wins over their shadow parts when set.
+
+`tokens.css` and the two catalogues must stay in lockstep — `npm run check:drift` fails when a `--color-*` variable exists on one side only, or when a `shadowTokens` value differs from the `--shadow-*` declared for that theme.
 
 ```ts
 import { themeTokens, findToken } from '@viax.io/uxm/tokens';
@@ -342,6 +344,10 @@ const accent = findToken('--color-accent-bold');
 ```
 
 Each component README's **Design tokens (MODO-configurable)** section names every token the component reads, paired with its `Group / Name` from `themeTokens` — making it straightforward to look up "if I edit X in MODO, what re-tints?"
+
+**Per-theme knob values.** `tokens.css` sets `color-scheme` from `data-theme` (at specificity 0, so a host's own `color-scheme` still wins), so any colour knob can hold `light-dark(<light>, <dark>)` and paint its dark half on a dark page or panel without a token of its own. Studio's colour control offers this as "Add a dark value". Needs Chrome 123, Safari 17.5 or Firefox 120.
+
+**Forced state classes.** For a still sample (a theme review, a design-system import) stateful atoms accept `--state-hover` / `--state-focus` modifier classes (buttons also `--state-active`) — e.g. `uxm-button-primary--state-hover`, `uxm-data-table__row--state-focus`, `uxm-card--state-hover`. They share the real pseudo-classes' rules at the same specificity, so the sample paints exactly what a pointer or keyboard would. Each component README names its classes.
 
 ## Localisation
 
@@ -522,7 +528,7 @@ npm run build        # full dist/ (see the pipeline below)
 npm run typecheck    # tsc --noEmit for src + portal
 npm run lint         # eslint .
 npm run lint:fix     # eslint . --fix
-npm run check:drift  # state-var drift, knob defaults, type-scale, tokens.css ↔ themeTokens parity, studio-i18n and skill-catalog gates
+npm run check:drift  # state-var drift, knob defaults, type-scale, tokens.css ↔ themeTokens / shadowTokens parity, studio-i18n and skill-catalog gates
 npm run i18n:extract # re-scan the registry + t() calls into src/studio/i18n/source-catalog.json
 npm run i18n:gen     # sync every studio dictionary to that catalog (new keys land as null)
 npm run check:studio-i18n # every shipped studio locale is complete
