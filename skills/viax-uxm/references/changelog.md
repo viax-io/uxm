@@ -3037,3 +3037,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.132.0
 
 - `Tag` takes `color` (`TagColor`: `purple` / `magenta` / `teal` / `cyan` / `orange`) for labels with no status meaning, e.g. a design system's tag palette beyond the six types. It paints over `type`, from 15 new `--color-<c>-bg/-text/-border` tokens (light and dark), with `--uxm-tag-<c>-bg/-border/-text` knobs; Studio shows them under a Color variant.
+
+### New in 4.132.1
+
+- `DataTable`: a table nested in another DataTable's cell takes only its own `stackAt`. The stacked rules used to be descendant selectors from the root, so a `stackAt={false}` table under a default one still stacked below 480px of its own width; they now walk to the root's own cells with child combinators, at the same specificity. No API change.
