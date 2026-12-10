@@ -3041,3 +3041,13 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.132.1
 
 - `DataTable`: a table nested in another DataTable's cell takes only its own `stackAt`. The stacked rules used to be descendant selectors from the root, so a `stackAt={false}` table under a default one still stacked below 480px of its own width; they now walk to the root's own cells with child combinators, at the same specificity. No API change.
+
+### New in 4.133.0
+
+- **A whole `box-shadow` per surface, and editable elevation tokens.** Card, TableCard, Menu,
+  Listbox, Calendar and BulkActionBar take `--uxm-<component>-shadow`: a whole `box-shadow`
+  (layers, spread, X offset, `inset`) that wins over their three shadow parts when set; unset,
+  nothing changes. Card also takes `--uxm-card-base-shadow`, a resting shadow on every card that
+  `shadow` replaces. Studio shows them as **Box Shadow** / **Base Shadow** (Card gains an
+  **Elevation** variant: Raised / Resting), and Brand Settings gains a **Shadows** group editing
+  the `--shadow-*` tokens per theme. `shadowTokens` is exported from the tokens layer.
