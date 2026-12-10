@@ -30,7 +30,7 @@ function Example() {
 |------|------|---------|-------------|
 | `children` | `ReactNode` | – | **Required.** Label content. |
 | `type` | `'accent' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral'` | `'neutral'` | Semantic palette. Each value flips the background/border/text trio. |
-| `color` | `'purple' \| 'magenta' \| 'teal' \| 'cyan' \| 'orange'` | – | Categorical colour with no status meaning. Paints over `type`'s background, border and text; unset, `type` paints. |
+| `color` | `'purple' \| 'magenta' \| 'teal' \| 'cyan' \| 'orange'` | – | Categorical colour with no status meaning. Paints over `type`'s background, border and text; unset, `type` paints. Since 4.132.0 this replaces the native `color` attribute, which took any string: a `string` variable no longer type-checks, so narrow it to `TagColor`. |
 | `size` | `'small' \| 'medium'` | `'medium'` | Preset density. `medium` is the standalone tag; `small` is the tighter preset for dense contexts (e.g. status pills inside a data-table row). |
 | `iconLeft` | `ReactNode` | – | Optional leading icon. Rendered inside an `aria-hidden` span. |
 | `className` | `string` | – | Merged with the root class via `cn`. |

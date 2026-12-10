@@ -72,7 +72,7 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>` — any standard div 
 | `--uxm-tabs-underline-focus-text` | `--color-text` | – | Keyboard-focus text colour. |
 | `--uxm-tabs-underline-focus-ring` | `--color-accent` | – | Keyboard-focus outline colour. |
 | `--uxm-tabs-underline-active-text` | `--color-text` | – | Active tab text colour. |
-| `--uxm-tabs-underline-bar-color` | `--color-accent-bold` | – | Active underline bar colour. |
+| `--uxm-tabs-underline-bar-color` | `--color-accent` | – | Active underline bar colour. |
 | `--uxm-tabs-underline-bar-height` | – | `2px` | Active underline bar thickness. |
 | `--uxm-tabs-underline-bar-radius` | – | `2px` | Active underline bar radius. |
 

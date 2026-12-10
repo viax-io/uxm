@@ -20,7 +20,7 @@ export const inputTextDef: ComponentDef = {
     { key: 'focusBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-accent)', section: 'fieldColors', showWhen: { state: 'focus' } },
     { key: 'focusRing', label: 'Ring', control: 'color', defaultValue: 'var(--color-accent)', section: 'focusState', showWhen: { state: 'focus' } },
     // A negative offset draws the ring inside the border (an inset ring).
-    { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 0, max: 4, step: 1, unit: 'px', section: 'focusState', showWhen: { state: 'focus' } },
+    { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'focusState', showWhen: { state: 'focus' } },
     { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'focusState', showWhen: { state: 'focus' } },
     // Disabled
     { key: 'disabledBg', label: 'Background', control: 'color', defaultValue: 'var(--color-surface-alt)', section: 'fieldColors', showWhen: { state: 'disabled' } },
