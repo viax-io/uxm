@@ -10,7 +10,7 @@ BEM-classed components, a single design-token layer, and themable previews. Fram
 
 - **UI primitives** (`@viax.io/uxm/ui`) — BEM-classed React 19 components.
 - **Icon registry** (`@viax.io/uxm/ui`) — `ICONS`, `ICON_IDS`, `ICON_OPTIONS`, `getIcon`, `registerIcons`, `matchesIconQuery`, `IconDef`, `IconName`, `IconOption` for tooling that enumerates or searches the bundled icon set, and for adding your own glyphs to it; see [`icon`](src/ui/icon/README.md).
-- **Design tokens** (`@viax.io/uxm/tokens`) — the canonical `themeTokens` array plus helpers (`findToken`, `resolveHex`, `isTokenValue`) and the `ThemeToken` type.
+- **Design tokens** (`@viax.io/uxm/tokens`) — the canonical `themeTokens` array, the `shadowTokens` elevation array, helpers (`findToken`, `resolveHex`, `isTokenValue`), and the `ThemeToken` and `ShadowToken` types.
 - **Behaviour hooks** (`@viax.io/uxm/hooks`) — `useDismiss`, `useFocusTrap`, `useFocusOnMount`, `useRovingTabIndex`, `useScrollLock`, `usePortal`, `useToastStore` for hosts composing their own floating layers or keyboard widgets.
 - **Themable previews** (`@viax.io/uxm/previews`) — preview components (one per atom, plus composite previews) used by host shells like MODO's brand-settings editor to render live, knob-driven theme exploration.
 - **Studio** (`@viax.io/uxm/studio`) — `UxmApp`, the full design workbench MODO serves at `/uxm`, backend-decoupled through the `StudioPersistence` contract; see [Studio](#studio).

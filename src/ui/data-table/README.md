@@ -257,6 +257,10 @@ nested in another DataTable's cell (a detail row, a review list with a table in 
 reached by the outer table's rules. A `stackAt={false}` table under a default one stays a table
 however narrow it is, and a default table under a `stackAt={false}` one still stacks at its own
 480px. The structural steps sit in `:where()`, so each rule keeps the specificity it had.
+This holds for the stack rules and the fixed-layout clip. The table-mode density rules and the
+scroll shadows (`--scrolled-*`) still reach a nested table's cells, and so do inherited custom
+properties such as `--uxm-data-table-row-height`. Set those on the nested table too when they
+shouldn't carry over.
 
 **Why a prop and not a `--uxm-data-table-*` knob.** A **size** container condition cannot
 contain `var()`: `@container (max-width: var(--bp))` parses, is kept in `cssRules` with its

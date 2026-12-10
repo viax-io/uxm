@@ -74,6 +74,19 @@ describe('css sanitizers', () => {
     expect(safeTokenValue('a\nb')).toBeUndefined();
   });
 
+  it('safeTokenValue keeps a light-dark() pair and still rejects a bad half', () => {
+    for (const ok of [
+      'light-dark(#ffffff, #1b1a18)',
+      'light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.2))',
+      'light-dark(var(--color-accent), var(--x, #123456))',
+    ]) {
+      expect(safeTokenValue(ok)).toBe(ok);
+    }
+    expect(safeTokenValue('light-dark(red, blue; } body { display: none })')).toBeUndefined();
+    expect(safeTokenValue('light-dark(red, rgba(0, 0, 0)')).toBeUndefined();
+    expect(safeTokenValue('light-dark(url(javascript:alert(1)), red)')).toBeUndefined();
+  });
+
   it('safeTokenValue cannot break out of a <style> tag either', () => {
     expect(safeTokenValue('red</style><script>alert(1)</script>')).toBeUndefined();
     expect(safeTokenValue('red<b>')).toBeUndefined();

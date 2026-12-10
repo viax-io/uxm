@@ -22,7 +22,7 @@ export const buttonsDefs: ComponentDef[] = [
       { key: 'activeBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'active' } },
       { key: 'activeColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'active' } },
       { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 0, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
+      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       // Negative draws the ring inside the button (an inset ring).
       { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'focus' } },
@@ -91,7 +91,7 @@ export const buttonsDefs: ComponentDef[] = [
       { key: 'activeBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'active' } },
       // Focus
       { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 0, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
+      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       // Negative draws the ring inside the button (an inset ring).
       { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'focus' } },
@@ -150,7 +150,7 @@ export const buttonsDefs: ComponentDef[] = [
       { key: 'activeBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { state: 'active' } },
       // Focus
       { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 0, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
+      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       // Negative draws the ring inside the button (an inset ring).
       { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'focus' } },
@@ -206,7 +206,7 @@ export const buttonsDefs: ComponentDef[] = [
       { key: 'activeColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'active' } },
       // Focus
       { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 0, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
+      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       // Negative draws the ring inside the button (an inset ring).
       { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'focus' } },
@@ -264,7 +264,7 @@ export const buttonsDefs: ComponentDef[] = [
       { key: 'activeBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'active' } },
       // Focus
       { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 0, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
+      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       // Negative draws the ring inside the button (an inset ring).
       { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'focus' } },
@@ -342,7 +342,7 @@ export const buttonsDefs: ComponentDef[] = [
       { key: 'activeBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'active' } },
       // Focus
       { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 0, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
+      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       // Negative draws the ring inside the button (an inset ring).
       { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
       { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'focus' } },

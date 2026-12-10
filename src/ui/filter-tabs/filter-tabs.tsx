@@ -212,6 +212,8 @@ export function FilterTabs({
                 )}
               >
                 {moreLabel}
+                {/* The stylesheet sizes it at 1em, so it follows the label;
+                    `size` only holds until the CSS loads. */}
                 <Icon
                   glyph="chevron-down"
                   size={12}

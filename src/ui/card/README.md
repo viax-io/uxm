@@ -43,7 +43,7 @@ function Example() {
 | `shadow` | `boolean` | `false` | Adds `uxm-card--shadow`. The shadow itself is built from the `--uxm-card-shadow-*` vars (colour / blur / vertical offset) — tune it rather than accepting a fixed elevation. |
 | `padding` | `number \| string` | – (CSS `24px`) | Inner padding. Number → px, string passthrough. Any value — no fixed scale. Sets `--uxm-card-padding` as an inline style, which beats any stylesheet rule — including a saved theme override for this instance. Omit the prop (it stays unset) to inherit the theme. |
 | `gap` | `number \| string \| boolean` | – | Vertical gap between the card's direct children. When set, adds the `uxm-card--gap` modifier (flex column). A number/string sets `--uxm-card-gap` per instance as an inline style, which likewise overrides a saved theme for this instance; `true` opts into the column while leaving the var unset, so the themed default (workbench-editable) applies instead. Number → px. |
-| `interactive` | `boolean` | `false` | Adds `uxm-card--interactive`: the hover look, a focus ring and a pointer cursor. With `onClick` too, the card becomes one button. See [Interactive cards](#interactive-cards). |
+| `interactive` | `boolean` | `false` | Adds `uxm-card--interactive`: the hover look and a focus ring. With `onClick` too, the card becomes one button and takes a pointer cursor. See [Interactive cards](#interactive-cards). |
 | `className` | `string` | – | Merged with `uxm-card` via `cn`. |
 | `children` | `ReactNode` | – | Card content — arbitrary. |
 | _(any native div attribute)_ | – | – | Spread onto the root `<div className="uxm-card">`. |

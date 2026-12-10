@@ -98,6 +98,9 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **`Card`** `interactive`: the pointer cursor now shows only on a card that is a button (`onClick`, or any `role`). With `interactive` alone the click target is a link inside, which shows its own.
+- **Studio**: a button's or field's focus **Ring Width** can no longer be set below 1px, so a saved theme can't remove the focus indicator.
+
 ## Workflow
 
 ### Where the documentation lives
