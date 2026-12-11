@@ -117,7 +117,7 @@ skill:
 
 - `references/component-catalog.md` — every export, grouped by purpose, with one-line summaries
   and key prop signatures. Use this to pick the right primitive.
-- `references/design-tokens.md` — all 31 MODO-configurable design tokens with hex values,
+- `references/design-tokens.md` — every MODO-configurable design token with hex values,
   groups, and intended use. Use this when wiring custom CSS or token-based styling.
 - `references/quick-recipes.md` — copy-pasteable patterns for the most common compositions
   (page shell, form, list view, theme override).
