@@ -317,7 +317,7 @@ too — darker, denser shadows so elevation still reads on a dark surface.
 | `--shadow-card` | `0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04)` |
 | `--shadow-modal` | `var(--shadow-2xl)` — follows `--shadow-2xl` in both themes |
 | `--shadow-card-color` | `rgba(0,0,0,0.12)` (4.113.0) — the colour `Card`'s `shadow` composes its own box-shadow from; `0.30` in dark |
-| `--shadow-ink` | `#000000` (unreleased) — the ink `Menu`, `Listbox`, `Calendar` and `BulkActionBar` mix their default shadow colour from, each at its own strength (`color-mix(in srgb, var(--shadow-ink) 10%, transparent)` is the `rgba(0,0,0,0.10)` they always painted); same in dark |
+| `--shadow-ink` | `#000000` (unreleased) — the ink `Menu`, `Listbox`, `Calendar`, `BulkActionBar` and `DataTable`'s scroll seam mix their default shadow colour from, each at its own strength (`color-mix(in srgb, var(--shadow-ink) 10%, transparent)` is the `rgba(0,0,0,0.10)` they always painted); same in dark |
 
 Like the colours they are the global fallback layer: components read them through their own
 knob (e.g. `--uxm-app-sidebar-drawer-shadow` → `--shadow-lg`), so override the component
@@ -348,12 +348,11 @@ What goes flat: `SideFlexpane`, `Modal`, `Toast`, `ContentTooltip` (`shadow`), t
 `Menu` / `Listbox` / `Calendar` / `BulkActionBar` panels, the `DateInput`, `TimeInput` and
 `ColorInput` popovers, `Card` (`shadow`) and `TableCard` (`shadow`), the active pill of
 `FilterTabs`, `Tabs`, `ViewSwitcher` and `ExplorerListItem`, `TypeOverviewCard` on hover,
-`AppSidebar`'s edge toggle and drawer, `DataTable`'s scroll arrows, and the `Slider`,
-`RangeSlider` and `ToggleSwitch` thumbs. What stays: focus and selection rings (`0 0 0 Npx`) and
-inset bars (the DataTable active-row rail) — they are not elevation — and `DataTable`'s scroll
-seam, a cue that more columns sit under a pinned one; remove it with
-`--uxm-data-table-scroll-shadow{,-end}: none` if you want it gone. A saved per-component shadow
-knob still wins over the theme. `tests/flat-elevation.test.ts` keeps every new atom on this path.
+`AppSidebar`'s edge toggle and drawer, `DataTable`'s scroll arrows and scroll seam (the shadow a
+pinned column casts, or the edge fade of a table with none pinned — the arrows still show there
+is more), and the `Slider`, `RangeSlider` and `ToggleSwitch` thumbs. What stays: focus and
+selection rings (`0 0 0 Npx`) and inset bars (the DataTable active-row rail) — they are not
+shadows. A saved per-component shadow knob still wins over the theme. `tests/flat-elevation.test.ts` keeps every new atom on this path.
 
 ## Layering (`--z-*`)
 

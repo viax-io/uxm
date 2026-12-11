@@ -121,8 +121,9 @@
   /* The colour Card's `shadow` composes its own box-shadow from (Card needs a
      colour, and --shadow-card is a whole box-shadow). Darker in dark. */
   --shadow-card-color: rgba(0, 0, 0, 0.12);
-  /* The ink the composed floating-surface shadows (Menu, Listbox, Calendar,
-     BulkActionBar) are mixed from, each at its own strength:
+  /* The ink the composed shadows (the Menu, Listbox, Calendar and
+     BulkActionBar panels, DataTable's scroll seam) are mixed from, each at its
+     own strength:
      `color-mix(in srgb, var(--shadow-ink) 10%, transparent)` is exactly the
      `rgba(0, 0, 0, 0.10)` they painted before. A theme tints them with it, or
      sets it to `transparent` (with the scale above at `none`) to go flat. */

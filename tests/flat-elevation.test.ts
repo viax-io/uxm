@@ -15,26 +15,27 @@ import { flatShadowTokens, shadowTokens } from '@/tokens';
  * Brand Settings' "Remove shadows" writes into `brand.tokens`) sets every
  * whole `--shadow-*` to `none` and every shadow colour to `transparent`. That
  * only works while each elevation shadow an atom paints resolves through those
- * tokens. SideFlexpane, Modal and Toast already did; Menu, Listbox, Calendar
- * and BulkActionBar painted a literal `rgba()` colour, so a "flat" modo still
- * had floating dropdowns.
+ * tokens. SideFlexpane, Modal and Toast already did; Menu, Listbox, Calendar,
+ * BulkActionBar and DataTable's scroll seam painted a literal `rgba()` colour,
+ * so a "flat" modo still had floating dropdowns.
  *
  * So: every `box-shadow` and `drop-shadow()` in the compiled `src/ui` sheets
  * is resolved with every `--uxm-*` knob unset (a theme sets no per-component
  * value) and the flat token set in place. What remains must be `none`, an
- * invisible colour, or not elevation at all: a `0 0 0 Npx` focus/selection
- * ring or an `inset` bar.
+ * invisible colour, or not a shadow at all: a `0 0 0 Npx` focus/selection
+ * ring or an `inset` bar. A shadow drawn as a gradient (a colour fading to
+ * `transparent`, like DataTable's scroll edge) must resolve to `transparent`
+ * as well.
  */
 const UI_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../src/ui');
 
-/** Shadows that are not elevation and deliberately stay in a flat theme. */
-const EXEMPT: Record<string, string> = {
-  '--uxm-data-table-scroll-shadow':
-    'the scroll seam says more columns sit under the pinned one: a scroll cue, not elevation; a theme removes it with the knob',
-  '--uxm-data-table-scroll-shadow-end': 'the scroll seam at the end edge; see above',
+/** Colour-to-`transparent` gradients that are not shadows, by selector. */
+const NOT_A_SHADOW: Record<string, string> = {
+  '.uxm-color-input__saturation': 'the colour picker\'s brightness plane (black fading up over the hue)',
 };
 
 type Decl = { file: string; selector: string; prop: string; value: string; local: Map<string, string> };
+type Kind = 'shadow' | 'gradient';
 
 /**
  * An internal default an atom declares on one rule and reads from another on
@@ -44,7 +45,7 @@ type Decl = { file: string; selector: string; prop: string; value: string; local
  */
 const internals = new Map<string, string>();
 
-function shadowDecls(): Decl[] {
+function decls(kind: Kind): Decl[] {
   const out: Decl[] = [];
   for (const file of globSync('*/*.scss', { cwd: UI_DIR })) {
     postcss.parse(sass.compile(resolve(UI_DIR, file)).css).walkRules((rule) => {
@@ -55,7 +56,10 @@ function shadowDecls(): Decl[] {
         if (!internals.has(d.prop)) internals.set(d.prop, d.value);
       });
       rule.walkDecls((d) => {
-        if (d.prop === 'box-shadow' || (d.prop === 'filter' && d.value.includes('drop-shadow('))) {
+        const wanted = kind === 'shadow'
+          ? d.prop === 'box-shadow' || (d.prop === 'filter' && d.value.includes('drop-shadow('))
+          : /^background(-image)?$/.test(d.prop) && d.value.includes('linear-gradient(');
+        if (wanted) {
           out.push({ file, selector: rule.selector, prop: d.prop, value: d.value, local });
         }
       });
@@ -113,14 +117,31 @@ function isElevation(layer: string): boolean {
   if (/^0(px)? 0(px)? 0(px)? /.test(v)) return false; // a ring: spread only, no offset or blur
   // An invisible colour: `transparent`, or ink mixed from `transparent`.
   const colour = v.replace(/^(-?[\d.]+(px)?\s+){2,4}/, '');
-  return !/^(transparent|color-mix\(in srgb, transparent [\d.]+%, transparent\))$/.test(colour);
+  return !INVISIBLE.test(colour);
+}
+
+const INVISIBLE = /^(transparent|color-mix\(in srgb, transparent [\d.]+%, transparent\))$/;
+
+/** Gradients that fade one colour to `transparent`: a soft edge shadow. */
+function fades(theme: Record<string, string>): string[] {
+  const found: string[] = [];
+  for (const d of decls('gradient')) {
+    if (Object.keys(NOT_A_SHADOW).some((sel) => d.selector.includes(sel))) continue;
+    const value = resolveVars(d.value, d.local, theme);
+    for (const m of value.matchAll(/linear-gradient\(/g)) {
+      const parts = topLevel(args(value, m.index + 'linear-gradient'.length).inner);
+      const stops = /^(to |-?[\d.]+deg)/.test(parts[0]) ? parts.slice(1) : parts;
+      if (stops.length === 2 && stops[1] === 'transparent' && !INVISIBLE.test(stops[0])) {
+        found.push(`${d.file} ${d.selector} { ${d.prop}: ${stops.join(', ')} }`);
+      }
+    }
+  }
+  return found;
 }
 
 function elevations(theme: Record<string, string>): string[] {
   const found: string[] = [];
-  for (const d of shadowDecls()) {
-    // Read through an exempt knob: its fallback is that knob's own default.
-    const exempt = Object.keys(EXEMPT).some((name) => new RegExp(`var\\(${name}[,)]`).test(d.value));
+  for (const d of decls('shadow')) {
     let value = resolveVars(d.value, d.local, theme);
     if (d.prop === 'filter') {
       value = [...value.matchAll(/drop-shadow\(/g)]
@@ -128,7 +149,7 @@ function elevations(theme: Record<string, string>): string[] {
         .join(', ');
     }
     for (const layer of topLevel(value)) {
-      if (isElevation(layer) && !exempt) {
+      if (isElevation(layer)) {
         found.push(`${d.file} ${d.selector} { ${d.prop}: ${layer} }`);
       }
     }
@@ -153,10 +174,17 @@ describe('flatShadowTokens', () => {
     expect(elevations({ ...ALIASES, ...flatShadowTokens() })).toEqual([]);
   });
 
+  it('leaves no shadow drawn as a gradient either', () => {
+    expect(fades({ ...ALIASES, ...flatShadowTokens() })).toEqual([]);
+  });
+
   it('is a real check: the default tokens do paint elevation', () => {
     const shadows = elevations({ ...ALIASES, ...lightTheme });
-    for (const atom of ['side-flexpane', 'modal', 'toast', 'menu', 'listbox', 'calendar', 'bulk-action-bar']) {
+    for (const atom of ['side-flexpane', 'modal', 'toast', 'menu', 'listbox', 'calendar', 'bulk-action-bar', 'data-table']) {
       expect(shadows.some((s) => s.startsWith(`${atom}/`)), atom).toBe(true);
     }
+    // DataTable's seam among them, and its edge fade.
+    expect(shadows.some((s) => s.includes('sticky-start') && s.includes(' 6px 0 6px '))).toBe(true);
+    expect(fades({ ...ALIASES, ...lightTheme }).filter((s) => s.startsWith('data-table/'))).toHaveLength(2);
   });
 });

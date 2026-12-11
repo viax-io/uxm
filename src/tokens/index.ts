@@ -83,7 +83,8 @@ export const themeTokens: ThemeToken[] = [
 /**
  * An elevation token: a whole `box-shadow` value, or a colour (Card Shadow
  * Color, which Card's `shadow` composes its own shadow from, and Shadow Ink,
- * which Menu, Listbox, Calendar and BulkActionBar mix theirs from — see
+ * which Menu, Listbox, Calendar, BulkActionBar and DataTable's scroll seam mix
+ * theirs from — see
  * `isShadowColorToken`). Kept apart from `themeTokens` because elevation is
  * not a brand colour: it has no swatch in the palette and no contrast to
  * check. Brand Settings edits these as text, per theme, into the same
@@ -124,7 +125,7 @@ export function isShadowColorToken(cssVar: string): boolean {
 /**
  * The `brand.tokens` values for one theme that remove every shadow an atom
  * paints for elevation: each whole shadow `none`, each shadow colour
- * `transparent`. Focus rings and inset bars are not elevation and stay.
+ * `transparent`. Focus rings and inset bars are not shadows and stay.
  */
 export function flatShadowTokens(): Record<string, string> {
   return Object.fromEntries(
