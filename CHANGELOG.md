@@ -1,3 +1,11 @@
+# [4.137.0](https://github.com/viax-io/uxm/compare/v4.136.2...v4.137.0) (2026-12-11)
+
+
+### Features
+
+* **data-table:** the scroll seam follows the flat theme too ([6f0f2cd](https://github.com/viax-io/uxm/commit/6f0f2cd25f357b828ca26f37284e54f9c5c37317))
+* **tokens:** a theme with no shadows reaches every atom ([90177c2](https://github.com/viax-io/uxm/commit/90177c2c5a82320ee89d7bd771e021cf1b6ff5a2)), closes [#000000](https://github.com/viax-io/uxm/issues/000000)
+
 ## [4.136.2](https://github.com/viax-io/uxm/compare/v4.136.1...v4.136.2) (2026-12-10)
 
 

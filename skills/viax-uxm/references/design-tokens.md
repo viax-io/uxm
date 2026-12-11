@@ -317,7 +317,7 @@ too — darker, denser shadows so elevation still reads on a dark surface.
 | `--shadow-card` | `0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04)` |
 | `--shadow-modal` | `var(--shadow-2xl)` — follows `--shadow-2xl` in both themes |
 | `--shadow-card-color` | `rgba(0,0,0,0.12)` (4.113.0) — the colour `Card`'s `shadow` composes its own box-shadow from; `0.30` in dark |
-| `--shadow-ink` | `#000000` (unreleased) — the ink `Menu`, `Listbox`, `Calendar`, `BulkActionBar` and `DataTable`'s scroll seam mix their default shadow colour from, each at its own strength (`color-mix(in srgb, var(--shadow-ink) 10%, transparent)` is the `rgba(0,0,0,0.10)` they always painted); same in dark |
+| `--shadow-ink` | `#000000` (4.137.0) — the ink `Menu`, `Listbox`, `Calendar`, `BulkActionBar` and `DataTable`'s scroll seam mix their default shadow colour from, each at its own strength (`color-mix(in srgb, var(--shadow-ink) 10%, transparent)` is the `rgba(0,0,0,0.10)` they always painted); same in dark |
 
 Like the colours they are the global fallback layer: components read them through their own
 knob (e.g. `--uxm-app-sidebar-drawer-shadow` → `--shadow-lg`), so override the component
@@ -327,7 +327,7 @@ The tokens are listed in code as `shadowTokens` (4.133.0; `{ name, cssVar, light
 from `@viax.io/uxm/tokens`), all but the `--shadow-modal` alias. Studio's Brand Settings edits
 them under **Shadows**, as text per theme, saved into `brand.tokens` like the colours.
 
-### A theme with no shadows (unreleased)
+### A theme with no shadows (4.137.0)
 
 Every elevation shadow an atom paints resolves through these tokens, so a theme goes flat
 from the token layer alone — no per-component knob, and never a local override of a `.uxm-*`

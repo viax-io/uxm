@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (104 BEM-classed React components as of v4.136.2, design tokens, per-component/per-state themable
+  (104 BEM-classed React components as of v4.137.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.136.2** (104 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.137.0** (104 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.136.2 — current API surface (overrides training data)
+## v4.137.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -40,16 +40,6 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 `references/changelog.md`, in the same format; read it whenever a consumer is pinned below the
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
-
-### New in 4.134.0
-
-- **Forced state classes on buttons and table rows** — `uxm-button-{variant}--state-hover`,
-  `--state-active` and `--state-focus` on the five plain buttons, and
-  `uxm-data-table__row--state-hover` / `--state-focus` on a DataTable row (through `rowProps`),
-  share the real pseudos' rules at the same specificity, so a still sample (a theme review, a
-  design-system import) paints exactly what a pointer or keyboard would. `TabsUnderlineOption`
-  takes a `className` for the same on one tab. Studio's button tiles now use the classes instead
-  of inline colours.
 
 ### New in 4.135.0
 
@@ -85,13 +75,7 @@ catalog.
 - **`Card`** `interactive`: the pointer cursor now shows only on a card that is a button (`onClick`, or any `role`). With `interactive` alone the click target is a link inside, which shows its own.
 - **Studio**: a button's or field's focus **Ring Width** can no longer be set below 1px, so a saved theme can't remove the focus indicator.
 
-### Unreleased
-
-<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
-     PR as the change. At release the pipeline renames this heading to
-     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
-     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
-     the markers, and never append notes under an already-stamped heading. -->
+### New in 4.137.0
 
 - **A theme with no shadows** (tokens): `flatShadowTokens()` from `uxm/tokens` is the set a
   theme writes per light/dark into `brand.tokens` — every `--shadow-*` box-shadow `none`,
@@ -104,6 +88,14 @@ catalog.
   colour entries apart): the ink Menu, Listbox, Calendar, BulkActionBar and DataTable's scroll
   seam mix their default shadow colour from, each at its own strength — the same
   `rgba(0, 0, 0, 0.10 / 0.12 / 0.16 / 0.18)` as before. Tint it to tint those shadows; their `--uxm-*-shadow-color` knobs still win.
+
+### Unreleased
+
+<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
+     PR as the change. At release the pipeline renames this heading to
+     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
+     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
+     the markers, and never append notes under an already-stamped heading. -->
 
 ## Workflow
 

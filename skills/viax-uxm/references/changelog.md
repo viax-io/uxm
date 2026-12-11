@@ -3051,3 +3051,13 @@ reached the published library; now shipped in 2.8.0.
   `shadow` replaces. Studio shows them as **Box Shadow** / **Base Shadow** (Card gains an
   **Elevation** variant: Raised / Resting), and Brand Settings gains a **Shadows** group editing
   the `--shadow-*` tokens per theme. `shadowTokens` is exported from the tokens layer.
+
+### New in 4.134.0
+
+- **Forced state classes on buttons and table rows** — `uxm-button-{variant}--state-hover`,
+  `--state-active` and `--state-focus` on the five plain buttons, and
+  `uxm-data-table__row--state-hover` / `--state-focus` on a DataTable row (through `rowProps`),
+  share the real pseudos' rules at the same specificity, so a still sample (a theme review, a
+  design-system import) paints exactly what a pointer or keyboard would. `TabsUnderlineOption`
+  takes a `className` for the same on one tab. Studio's button tiles now use the classes instead
+  of inline colours.
