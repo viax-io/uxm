@@ -81,11 +81,14 @@ export const themeTokens: ThemeToken[] = [
 ];
 
 /**
- * An elevation token: a whole `box-shadow` value (or, for Card Shadow Color,
- * the colour Card's `shadow` composes its own shadow from). Kept apart from
- * `themeTokens` because a shadow is not a colour: it has no hex, no swatch and
- * no contrast to check. Brand Settings edits these as text, per theme, into
- * the same `brand.tokens` map the colours use.
+ * An elevation token: a whole `box-shadow` value, or a colour (Card Shadow
+ * Color, which Card's `shadow` composes its own shadow from, and Shadow Ink,
+ * which Menu, Listbox, Calendar and BulkActionBar mix theirs from — see
+ * `isShadowColorToken`). Kept apart from `themeTokens` because elevation is
+ * not a brand colour: it has no swatch in the palette and no contrast to
+ * check. Brand Settings edits these as text, per theme, into the same
+ * `brand.tokens` map the colours use; `flatShadowTokens()` is the set a theme
+ * writes to have no shadows at all.
  *
  * Mirrors `index.css` (`:root` for `light`, `[data-theme="dark"]` for `dark`);
  * `scripts/check-token-parity.mjs` fails when the two drift. `--shadow-modal`
@@ -107,7 +110,27 @@ export const shadowTokens: ShadowToken[] = [
   { name: 'Shadow 2XL', cssVar: '--shadow-2xl', light: '0 24px 48px rgba(0, 0, 0, 0.18)', dark: '0 24px 48px rgba(0, 0, 0, 0.55)' },
   { name: 'Card Shadow', cssVar: '--shadow-card', light: '0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04)', dark: '0 1px 2px rgba(0, 0, 0, 0.30), 0 4px 12px rgba(0, 0, 0, 0.25)' },
   { name: 'Card Shadow Color', cssVar: '--shadow-card-color', light: 'rgba(0, 0, 0, 0.12)', dark: 'rgba(0, 0, 0, 0.30)' },
+  { name: 'Shadow Ink', cssVar: '--shadow-ink', light: '#000000', dark: '#000000' },
 ];
+
+/**
+ * The shadow tokens that hold a colour rather than a whole `box-shadow`: a
+ * theme removes those with `transparent`, the rest with `none`.
+ */
+export function isShadowColorToken(cssVar: string): boolean {
+  return cssVar === '--shadow-card-color' || cssVar === '--shadow-ink';
+}
+
+/**
+ * The `brand.tokens` values for one theme that remove every shadow an atom
+ * paints for elevation: each whole shadow `none`, each shadow colour
+ * `transparent`. Focus rings and inset bars are not elevation and stay.
+ */
+export function flatShadowTokens(): Record<string, string> {
+  return Object.fromEntries(
+    shadowTokens.map((tok) => [tok.cssVar, isShadowColorToken(tok.cssVar) ? 'transparent' : 'none']),
+  );
+}
 
 /** Look up a token by its CSS variable string */
 export function findToken(value: string): ThemeToken | undefined {

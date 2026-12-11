@@ -6,11 +6,18 @@ import { Calendar } from '@/ui';
 
 import type { CSSProperties } from 'react';
 
+/** The Shadow Color knob's registry default; the stylesheet's is the same colour mixed from `--shadow-ink`. */
+const SHADOW_COLOR_DEFAULT = 'rgba(0, 0, 0, 0.12)';
+
 function stylesToCssVars(styles: PreviewProps['styles']): CSSProperties {
   const out: Record<string, string> = {};
   for (const [key, value] of Object.entries(styles)) {
     // An empty text knob (Box Shadow) is unset: the parts paint.
     if (value === '') continue;
+    // Shadow Color at its default is omitted: the stylesheet mixes the same
+    // colour from the `--shadow-ink` token, so the canvas follows a theme's
+    // ink (a flat theme's `transparent`) as an app does.
+    if (key === 'shadowColor' && value === SHADOW_COLOR_DEFAULT) continue;
     const cssVar = '--uxm-calendar-' + key.replace(/([A-Z])/g, '-$1').toLowerCase();
     if (typeof value === 'boolean') {
       out[cssVar] = value ? '1' : '0';

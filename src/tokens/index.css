@@ -121,6 +121,12 @@
   /* The colour Card's `shadow` composes its own box-shadow from (Card needs a
      colour, and --shadow-card is a whole box-shadow). Darker in dark. */
   --shadow-card-color: rgba(0, 0, 0, 0.12);
+  /* The ink the composed floating-surface shadows (Menu, Listbox, Calendar,
+     BulkActionBar) are mixed from, each at its own strength:
+     `color-mix(in srgb, var(--shadow-ink) 10%, transparent)` is exactly the
+     `rgba(0, 0, 0, 0.10)` they painted before. A theme tints them with it, or
+     sets it to `transparent` (with the scale above at `none`) to go flat. */
+  --shadow-ink: #000000;
 
   /* ── Typography ──
      No font file is bundled; reference the family name with a system
@@ -293,6 +299,7 @@
   --shadow-2xl: 0 24px 48px rgba(0, 0, 0, 0.55);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.30), 0 4px 12px rgba(0, 0, 0, 0.25);
   --shadow-card-color: rgba(0, 0, 0, 0.30);
+  --shadow-ink: #000000;
 }
 
 /* Light theme, as a SCOPE.
@@ -371,6 +378,7 @@
   --shadow-2xl: 0 24px 48px rgba(0, 0, 0, 0.18);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
   --shadow-card-color: rgba(0, 0, 0, 0.12);
+  --shadow-ink: #000000;
 }
 
 /* Aliases, re-resolved in every theme scope. A custom property holding a

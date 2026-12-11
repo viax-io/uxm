@@ -10,6 +10,9 @@ import type { CSSProperties } from 'react';
 
 type Styles = PreviewProps['styles'];
 
+/** The Shadow Color knob's registry default; the stylesheet's is the same colour mixed from `--shadow-ink`. */
+const SHADOW_COLOR_DEFAULT = 'rgba(0, 0, 0, 0.10)';
+
 /**
  * Project every registry knob onto its CSS custom property. Names follow
  * `--uxm-menu-{kebab(key)}` — matches what generate-css's kebab fallback
@@ -29,7 +32,10 @@ function buildVars(styles: Styles): CSSProperties {
 
     // Shadow composed from Color / Blur / Offset Y (mirrors the Calendar
     // atom's decomposed shadow knobs).
-    '--uxm-menu-shadow-color': styles.shadowColor as string,
+    // Omitted at the default: the stylesheet mixes the same colour from the
+    // `--shadow-ink` token, so the canvas follows a theme's ink (a flat theme's
+    // `transparent`) as an app does. A picked colour is projected as usual.
+    '--uxm-menu-shadow-color': styles.shadowColor === SHADOW_COLOR_DEFAULT ? undefined : (styles.shadowColor as string),
     '--uxm-menu-shadow-blur': `${styles.shadowBlur}px`,
     '--uxm-menu-shadow-offset-y': `${styles.shadowOffsetY}px`,
     // Empty = unset, so the three parts paint.

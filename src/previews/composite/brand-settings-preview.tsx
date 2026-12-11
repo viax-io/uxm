@@ -3,7 +3,7 @@ import { useId, useRef, useState, type CSSProperties } from 'react';
 import { hexToHsl, retintHue } from '@/lib/contrast';
 import type { BrandConfig } from '@/lib/types';
 import type { PreviewProps, PreviewShellContext, PreviewTranslate } from '@/previews/types';
-import { shadowTokens, themeTokens, type ShadowToken, type ThemeToken } from '@/tokens';
+import { flatShadowTokens, isShadowColorToken, shadowTokens, themeTokens, type ShadowToken, type ThemeToken } from '@/tokens';
 import {
   Badge, ButtonGroup, ButtonPrimary, ButtonSecondary, ButtonTertiary, Card, Cluster,
   ColorInputPopover, Dialog, Disclosure, FormField, Icon, IconButton, InlineAction, Modal,
@@ -808,6 +808,22 @@ function ThemeTokensEditor({ shell }: { shell: PreviewShellContext }) {
 
   const hasOverrides = Object.keys(overrides).length > 0;
 
+  // "No shadows" is a theme-wide look, so it writes BOTH themes at once: every
+  // whole shadow `none`, every shadow colour `transparent` (flatShadowTokens).
+  // Flat already, the same action puts the library's shadows back — it drops
+  // every shadow override in both themes, colours untouched.
+  const flat = flatShadowTokens();
+  const isFlat = (['light', 'dark'] as const).every((th) =>
+    Object.entries(flat).every(([cssVar, value]) => brand.tokens?.[th]?.[cssVar] === value));
+  const setFlat = (on: boolean) => {
+    const apply = (map: Record<string, string> | undefined) => {
+      const next = Object.fromEntries(Object.entries(map ?? {}).filter(([cssVar]) => !(cssVar in flat)));
+      if (on) Object.assign(next, flat);
+      return Object.keys(next).length ? next : undefined;
+    };
+    setBrand({ tokens: { ...brand.tokens, light: apply(brand.tokens?.light), dark: apply(brand.tokens?.dark) } });
+  };
+
   return (
     <section>
       {/* The reset sits beside the sentence naming its scope, not beside the
@@ -873,9 +889,14 @@ function ThemeTokensEditor({ shell }: { shell: PreviewShellContext }) {
           </div>
         ))}
         <div>
-          <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 0.6, textTransform: 'uppercase', color: 'var(--color-text-muted)', marginBottom: 6 }}>
-            {t('Shadows')}
-          </div>
+          <Cluster justify="between" align="center" gap={8} style={{ marginBottom: 6 }}>
+            <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 0.6, textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
+              {t('Shadows')}
+            </div>
+            <InlineAction onClick={() => setFlat(!isFlat)}>
+              {isFlat ? t('Restore default shadows') : t('Remove shadows, light and dark')}
+            </InlineAction>
+          </Cluster>
           <Stack gap={4}>
             {shadowTokens.map((tok) => (
               <ShadowRow
@@ -957,9 +978,9 @@ function ShadowRow({
     setInvalid(false);
     onChange(undefined);
   };
-  // Card Shadow Color is a colour the card composes its shadow from; the rest
-  // are whole box-shadows.
-  const isColor = token.cssVar === '--shadow-card-color';
+  // Card Shadow Color and Shadow Ink are colours atoms compose their shadows
+  // from; the rest are whole box-shadows.
+  const isColor = isShadowColorToken(token.cssVar);
 
   const commit = (raw: string) => {
     const v = raw.trim().replace(/\s+/g, ' ');
@@ -995,7 +1016,11 @@ function ShadowRow({
           borderRadius: 3,
           background: 'var(--color-surface)',
           border: '1px solid var(--color-border)',
-          boxShadow: isColor ? `0 3px 6px ${effective}` : effective,
+          // Ink is mixed in at each surface's own strength, so the sample
+          // mixes it too rather than painting a solid black shadow.
+          boxShadow: isColor
+            ? `0 3px 6px ${token.cssVar === '--shadow-ink' ? `color-mix(in srgb, ${effective} 30%, transparent)` : effective}`
+            : effective,
         }}
       />
       <span style={{ color: 'var(--color-text)', fontWeight: isOverridden ? 600 : 400, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

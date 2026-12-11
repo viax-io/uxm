@@ -93,6 +93,18 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **A theme with no shadows** (tokens): `flatShadowTokens()` from `uxm/tokens` is the set a
+  theme writes per light/dark into `brand.tokens` — every `--shadow-*` box-shadow `none`,
+  every shadow colour `transparent` — and every elevation shadow an atom paints follows it
+  (SideFlexpane, Modal, Toast, the Menu / Listbox / Calendar / BulkActionBar panels, popovers,
+  thumbs, active pills, …). Focus rings and inset bars stay. Brand Settings → Shadows has the
+  one-click **Remove shadows, light and dark**. Don't override `.uxm-*` `box-shadow` locally
+  for a flat app. See `references/design-tokens.md` → Elevation.
+- **New token `--shadow-ink`** (`#000000`, in `shadowTokens`; `isShadowColorToken()` tells the
+  colour entries apart): the ink Menu, Listbox, Calendar and BulkActionBar mix their default
+  shadow colour from, each at its own strength — the same `rgba(0, 0, 0, 0.10 / 0.12 / 0.16)` as
+  before. Tint it to tint those shadows; their `--uxm-*-shadow-color` knobs still win.
+
 ## Workflow
 
 ### Where the documentation lives

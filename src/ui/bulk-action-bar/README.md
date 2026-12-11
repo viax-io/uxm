@@ -76,7 +76,7 @@ type BulkAction = {
 | `--uxm-bulk-action-bar-font-size` | – | `14px` | Base font size. |
 | `--uxm-bulk-action-bar-shadow-offset-y` | – | `10px` | Shadow Y offset. |
 | `--uxm-bulk-action-bar-shadow-blur` | – | `28px` | Shadow blur. |
-| `--uxm-bulk-action-bar-shadow-color` | – | `rgba(0, 0, 0, 0.16)` | Shadow colour. |
+| `--uxm-bulk-action-bar-shadow-color` | `--shadow-ink` at 16 % | `rgba(0, 0, 0, 0.16)` | Shadow colour. Unset, it is mixed from the `--shadow-ink` token, so a theme's ink (or a flat theme's `transparent`) reaches it. |
 | `--uxm-bulk-action-bar-shadow` | – | – | A whole `box-shadow`, winning over the three parts above when set. |
 | `--uxm-bulk-action-bar-divider-color` | `--color-border` | – | The 1px vertical rules. |
 | `--uxm-bulk-action-bar-action-color` | `--color-text` | – | Action label colour **and** its focus-ring colour. |

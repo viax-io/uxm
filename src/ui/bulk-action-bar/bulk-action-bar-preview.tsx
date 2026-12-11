@@ -6,6 +6,9 @@ import { BulkActionBar, type BulkAction } from './bulk-action-bar';
 
 type Styles = PreviewProps['styles'];
 
+/** The Shadow Color knob's registry default; the stylesheet's is the same colour mixed from `--shadow-ink`. */
+const SHADOW_COLOR_DEFAULT = 'rgba(0, 0, 0, 0.16)';
+
 /**
  * Project every registry knob onto its CSS custom property. Names follow
  * `--uxm-bulk-action-bar-{kebab(key)}` — exactly what generate-css emits
@@ -24,7 +27,10 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-bulk-action-bar-gap': `${styles.gap}px`,
     '--uxm-bulk-action-bar-font-size': `${styles.fontSize}px`,
 
-    '--uxm-bulk-action-bar-shadow-color': styles.shadowColor as string,
+    // Omitted at the default: the stylesheet mixes the same colour from the
+    // `--shadow-ink` token, so the canvas follows a theme's ink (a flat theme's
+    // `transparent`) as an app does. A picked colour is projected as usual.
+    '--uxm-bulk-action-bar-shadow-color': styles.shadowColor === SHADOW_COLOR_DEFAULT ? undefined : (styles.shadowColor as string),
     '--uxm-bulk-action-bar-shadow-blur': `${styles.shadowBlur}px`,
     '--uxm-bulk-action-bar-shadow-offset-y': `${styles.shadowOffsetY}px`,
     // Empty = unset, so the three parts paint.
