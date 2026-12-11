@@ -36,7 +36,8 @@ export class UxmConfigParseError extends Error {
   }
 }
 
-const isObject = (v: unknown): v is Record<string, unknown> =>
+/** A plain object: not null, not an array. Internal to the themes layer (not in `index.ts`). */
+export const isObject = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === 'object' && !Array.isArray(v);
 
 const asRecord = (v: unknown): Record<string, unknown> => (isObject(v) ? v : {});
