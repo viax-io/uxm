@@ -1,4 +1,5 @@
 import { hslToRgb, rgbToHsl, rgbToHex, type RGB } from '@/lib/contrast';
+import { clamp } from '@/lib/numeric';
 
 /**
  * Color model for ColorInput. Adds the pieces `@/lib/contrast` doesn't cover:
@@ -28,31 +29,16 @@ export interface HSVA {
   a: number;
 }
 
-const clamp = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
-
 /**
- * RGB → HSV. Hue matches the HSL convention (so it lines up with the shared
- * hue slider), but saturation/value use the HSV formulas — that's what a
+ * RGB → HSV. Hue is `rgbToHsl`'s (so it lines up with the shared hue
+ * slider), but saturation/value use the HSV formulas — that's what a
  * rectangular saturation/brightness area needs.
  */
-export function rgbToHsv({ r, g, b }: RGB): { h: number; s: number; v: number } {
-  const rn = r / 255;
-  const gn = g / 255;
-  const bn = b / 255;
-  const max = Math.max(rn, gn, bn);
-  const min = Math.min(rn, gn, bn);
-  const d = max - min;
-  let h = 0;
-  if (d !== 0) {
-    switch (max) {
-      case rn: h = ((gn - bn) / d) % 6; break;
-      case gn: h = (bn - rn) / d + 2; break;
-      default: h = (rn - gn) / d + 4; break;
-    }
-    h *= 60;
-    if (h < 0) h += 360;
-  }
-  const s = max === 0 ? 0 : d / max;
+export function rgbToHsv(rgb: RGB): { h: number; s: number; v: number } {
+  const { h } = rgbToHsl(rgb);
+  const max = Math.max(rgb.r, rgb.g, rgb.b) / 255;
+  const min = Math.min(rgb.r, rgb.g, rgb.b) / 255;
+  const s = max === 0 ? 0 : (max - min) / max;
   return { h, s: s * 100, v: max * 100 };
 }
 

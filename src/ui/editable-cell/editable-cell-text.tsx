@@ -1,11 +1,11 @@
 'use client';
 
 import { cn } from '@/helpers';
+import { maskNumeric } from '@/lib/numeric';
 
 import { Banner } from '../banner';
 import { HoverTooltip } from '../hover-tooltip';
 import { Icon } from '../icon';
-import { maskNumeric } from '../number-input';
 import { Popover } from '../popover';
 
 import type { EditableCellViewProps } from './use-editable-cell';
