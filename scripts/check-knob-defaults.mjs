@@ -42,6 +42,13 @@ const ALLOWED = {
   'select-dropdown.borderBottomWidth': '0 = same as Border Width (CSS falls back to it); the preview omits it at the default',
   'editable-cell.smallFontSize': '`inherit` and the CSS `1em` are the same font size',
   'lifecycle-group-box.targetColor': '`--color-drop-target` is itself `var(--color-accent)` in tokens.css',
+  // ── The CSS default mixes the same colour from the `--shadow-ink` token, so a
+  //    theme's ink (a flat theme's `transparent`) reaches it; the preview omits
+  //    the knob at the default, so the canvas follows the theme too. ──
+  'menu.shadowColor': 'CSS default is `color-mix(--shadow-ink 10%)`, the same rgba(0,0,0,.10); the preview omits it at the default',
+  'listbox.shadowColor': 'CSS default is `color-mix(--shadow-ink 10%)`, the same rgba(0,0,0,.10); the preview omits it at the default',
+  'calendar.shadowColor': 'CSS default is `color-mix(--shadow-ink 12%)`, the same rgba(0,0,0,.12); the preview omits it at the default',
+  'bulk-action-bar.shadowColor': 'CSS default is `color-mix(--shadow-ink 16%)`, the same rgba(0,0,0,.16); the preview omits it at the default',
   // ── Deliberate. ──
   'timeline-entry.dotColor': 'a11y: the Studio default is accent-bold on purpose (see the TimelineEntry README)',
 };

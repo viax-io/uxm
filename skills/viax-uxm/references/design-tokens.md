@@ -317,6 +317,7 @@ too — darker, denser shadows so elevation still reads on a dark surface.
 | `--shadow-card` | `0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04)` |
 | `--shadow-modal` | `var(--shadow-2xl)` — follows `--shadow-2xl` in both themes |
 | `--shadow-card-color` | `rgba(0,0,0,0.12)` (4.113.0) — the colour `Card`'s `shadow` composes its own box-shadow from; `0.30` in dark |
+| `--shadow-ink` | `#000000` (unreleased) — the ink `Menu`, `Listbox`, `Calendar`, `BulkActionBar` and `DataTable`'s scroll seam mix their default shadow colour from, each at its own strength (`color-mix(in srgb, var(--shadow-ink) 10%, transparent)` is the `rgba(0,0,0,0.10)` they always painted); same in dark |
 
 Like the colours they are the global fallback layer: components read them through their own
 knob (e.g. `--uxm-app-sidebar-drawer-shadow` → `--shadow-lg`), so override the component
@@ -325,6 +326,33 @@ variable for one atom and the `--shadow-*` one to change every atom at that elev
 The tokens are listed in code as `shadowTokens` (4.133.0; `{ name, cssVar, light, dark }`,
 from `@viax.io/uxm/tokens`), all but the `--shadow-modal` alias. Studio's Brand Settings edits
 them under **Shadows**, as text per theme, saved into `brand.tokens` like the colours.
+
+### A theme with no shadows (unreleased)
+
+Every elevation shadow an atom paints resolves through these tokens, so a theme goes flat
+from the token layer alone — no per-component knob, and never a local override of a `.uxm-*`
+`box-shadow`. Write `flatShadowTokens()` (from `@viax.io/uxm/tokens`) into both modes:
+
+```ts
+import { flatShadowTokens } from '@viax.io/uxm/tokens';
+
+const flat = flatShadowTokens(); // every --shadow-* box-shadow 'none', every shadow colour 'transparent'
+brand.tokens = { light: { ...brand.tokens?.light, ...flat }, dark: { ...brand.tokens?.dark, ...flat } };
+```
+
+In Studio it is one click: Brand Settings → Shadows → **Remove shadows, light and dark** (and
+**Restore default shadows** to undo). Without the studio, the same declarations in the app's own
+CSS work: `:root { --shadow-xs: none; …; --shadow-card-color: transparent; --shadow-ink: transparent; }`.
+
+What goes flat: `SideFlexpane`, `Modal`, `Toast`, `ContentTooltip` (`shadow`), the
+`Menu` / `Listbox` / `Calendar` / `BulkActionBar` panels, the `DateInput`, `TimeInput` and
+`ColorInput` popovers, `Card` (`shadow`) and `TableCard` (`shadow`), the active pill of
+`FilterTabs`, `Tabs`, `ViewSwitcher` and `ExplorerListItem`, `TypeOverviewCard` on hover,
+`AppSidebar`'s edge toggle and drawer, `DataTable`'s scroll arrows and scroll seam (the shadow a
+pinned column casts, or the edge fade of a table with none pinned — the arrows still show there
+is more), and the `Slider`, `RangeSlider` and `ToggleSwitch` thumbs. What stays: focus and
+selection rings (`0 0 0 Npx`) and inset bars (the DataTable active-row rail) — they are not
+shadows. A saved per-component shadow knob still wins over the theme. `tests/flat-elevation.test.ts` keeps every new atom on this path.
 
 ## Layering (`--z-*`)
 

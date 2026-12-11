@@ -522,7 +522,11 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
    Two shapes. When a column is pinned the shadow is cast BY it, drawn on the
    pinned cells. When nothing is pinned there is no element to hang it on, so
    the ROOT draws it as an inset — otherwise a `scrollable` table with no
-   sticky column got arrows and no shadows at all, which the docs promised. */
+   sticky column got arrows and no shadows at all, which the docs promised.
+
+   Both are mixed from the `--shadow-ink` token at 18% (the `rgb(0 0 0 / 18%)`
+   they always painted), so a theme with no shadows (`--shadow-ink:
+   transparent`) loses the seam too; the arrows still say there is more. */
 .uxm-data-table--scrollable.uxm-data-table--scrolled-start:not(:has(.uxm-data-table__td--sticky-start))::before,
 .uxm-data-table--scrollable.uxm-data-table--scrolled-end:not(:has(.uxm-data-table__td--sticky-end))::after {
   content: '';
@@ -536,11 +540,11 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 }
 .uxm-data-table--scrollable.uxm-data-table--scrolled-start:not(:has(.uxm-data-table__td--sticky-start))::before {
   inset-inline-start: 0;
-  background: linear-gradient(to right, rgb(0 0 0 / 18%), transparent);
+  background: linear-gradient(to right, color-mix(in srgb, var(--shadow-ink, #000000) 18%, transparent), transparent);
 }
 .uxm-data-table--scrollable.uxm-data-table--scrolled-end:not(:has(.uxm-data-table__td--sticky-end))::after {
   inset-inline-end: 0;
-  background: linear-gradient(to left, rgb(0 0 0 / 18%), transparent);
+  background: linear-gradient(to left, color-mix(in srgb, var(--shadow-ink, #000000) 18%, transparent), transparent);
 }
 
 /* No negative spread: `-6px` shortens each cell's shadow by 12px vertically,
@@ -549,7 +553,7 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
    overflow clips the bleed past the first and last rows. */
 .uxm-data-table--scrolled-start .uxm-data-table__th--sticky-start,
 .uxm-data-table--scrolled-start .uxm-data-table__td--sticky-start {
-  box-shadow: var(--uxm-data-table-scroll-shadow, 6px 0 6px rgb(0 0 0 / 18%));
+  box-shadow: var(--uxm-data-table-scroll-shadow, 6px 0 6px color-mix(in srgb, var(--shadow-ink, #000000) 18%, transparent));
 }
 /* Both the active-row rail and the scroll shadow are box-shadows at (0,2,0) on
    the SAME element when the first cell is pinned — the later one simply
@@ -560,11 +564,11 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   > .uxm-data-table__td--sticky-start:first-child {
   box-shadow:
     inset 3px 0 0 0 var(--uxm-data-table-row-active-rail, var(--color-accent-bold)),
-    var(--uxm-data-table-scroll-shadow, 6px 0 6px rgb(0 0 0 / 18%));
+    var(--uxm-data-table-scroll-shadow, 6px 0 6px color-mix(in srgb, var(--shadow-ink, #000000) 18%, transparent));
 }
 .uxm-data-table--scrolled-end .uxm-data-table__th--sticky-end,
 .uxm-data-table--scrolled-end .uxm-data-table__td--sticky-end {
-  box-shadow: var(--uxm-data-table-scroll-shadow-end, -6px 0 6px rgb(0 0 0 / 18%));
+  box-shadow: var(--uxm-data-table-scroll-shadow-end, -6px 0 6px color-mix(in srgb, var(--shadow-ink, #000000) 18%, transparent));
 }
 
 /* The arrows. Centred on the scroller's edges, over the table rather than

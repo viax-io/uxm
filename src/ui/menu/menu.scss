@@ -21,11 +21,12 @@
   border: 1px solid var(--uxm-menu-panel-border, var(--color-border));
   border-radius: var(--uxm-menu-panel-radius, 8px);
   /* Composed from the Color / Blur / Offset Y knobs (same pattern as the
-     Calendar atom) rather than a single box-shadow string. */
+     Calendar atom) rather than a single box-shadow string; the default colour
+     is mixed from the `--shadow-ink` token. */
   /* `--uxm-menu-shadow`: a whole `box-shadow`, winning over the parts. */
   box-shadow: var(
     --uxm-menu-shadow,
-    0 var(--uxm-menu-shadow-offset-y, 6px) var(--uxm-menu-shadow-blur, 20px) var(--uxm-menu-shadow-color, rgba(0, 0, 0, 0.10))
+    0 var(--uxm-menu-shadow-offset-y, 6px) var(--uxm-menu-shadow-blur, 20px) var(--uxm-menu-shadow-color, color-mix(in srgb, var(--shadow-ink, #000000) 10%, transparent))
   );
 }
 .uxm-menu__list {

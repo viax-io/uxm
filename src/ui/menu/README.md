@@ -164,7 +164,7 @@ Restoring bounds is **asymmetric**, because `Popover` treats the two differently
 
 ## CSS variables
 
-Panel: `--uxm-menu-panel-{bg,border,radius,max-height}`, `--uxm-menu-shadow-{color,blur,offset-y}`, `--uxm-menu-shadow` (a whole `box-shadow`, winning over the three parts when set), `--uxm-menu-list-padding`.
+Panel: `--uxm-menu-panel-{bg,border,radius,max-height}`, `--uxm-menu-shadow-{color,blur,offset-y}`, `--uxm-menu-shadow` (a whole `box-shadow`, winning over the three parts when set), `--uxm-menu-list-padding`. Unset, the shadow colour is the `--shadow-ink` token mixed at 10 % (`rgba(0, 0, 0, 0.10)` by default), so a theme's ink, or a flat theme's `transparent`, reaches the panel.
 
 Row: `--uxm-menu-item-{gap,padding-x,padding-y,font-size,radius,color}`, `--uxm-menu-item-active-{bg,color}`, `--uxm-menu-item-disabled-opacity`, `--uxm-menu-item-danger-{color,active-bg}`.
 

@@ -16,13 +16,14 @@
   padding: var(--uxm-bulk-action-bar-padding-y, 8px) var(--uxm-bulk-action-bar-padding-x, 12px);
   font-size: calc(var(--uxm-bulk-action-bar-font-size, 14px) * var(--type-scale, 1));
   /* Composed from the Color / Blur / Offset Y knobs (same pattern as Card,
-     Calendar, Menu, Listbox). The colour fallback is a literal because the
-     knob is a COLOUR and the `--shadow-*` tokens are whole box-shadows. */
+     Calendar, Menu, Listbox). The knob is a COLOUR and the `--shadow-*` scale
+     is whole box-shadows, so the default colour is mixed from the
+     `--shadow-ink` token: a theme that sets it to `transparent` has no shadow. */
   /* `--uxm-bulk-action-bar-shadow`: a whole `box-shadow`, winning over the parts. */
   box-shadow: var(
     --uxm-bulk-action-bar-shadow,
     0 var(--uxm-bulk-action-bar-shadow-offset-y, 10px) var(--uxm-bulk-action-bar-shadow-blur, 28px)
-      var(--uxm-bulk-action-bar-shadow-color, rgba(0, 0, 0, 0.16))
+      var(--uxm-bulk-action-bar-shadow-color, color-mix(in srgb, var(--shadow-ink, #000000) 16%, transparent))
   );
 }
 .uxm-bulk-action-bar__count {

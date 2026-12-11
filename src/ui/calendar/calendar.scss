@@ -3,13 +3,14 @@
 /* Soft elevation so the calendar reads as a floating surface in its popover
    usages (DateInput / TimeInput / EditableCell date). On by default via the
    `shadow` prop; the shadow itself is tunable through the
-   `--uxm-calendar-shadow-*` vars. The colour fallback is a literal because
-   the knob is a COLOUR and the `--shadow-*` tokens are whole box-shadows. */
+   `--uxm-calendar-shadow-*` vars. The knob is a COLOUR and the `--shadow-*`
+   scale is whole box-shadows, so the default colour is mixed from the
+   `--shadow-ink` token: a theme that sets it to `transparent` has no shadow. */
 .uxm-calendar--shadow {
   /* `--uxm-calendar-shadow`: a whole `box-shadow`, winning over the parts. */
   box-shadow: var(
     --uxm-calendar-shadow,
-    0 var(--uxm-calendar-shadow-offset-y, 6px) var(--uxm-calendar-shadow-blur, 20px) var(--uxm-calendar-shadow-color, rgba(0, 0, 0, 0.12))
+    0 var(--uxm-calendar-shadow-offset-y, 6px) var(--uxm-calendar-shadow-blur, 20px) var(--uxm-calendar-shadow-color, color-mix(in srgb, var(--shadow-ink, #000000) 12%, transparent))
   );
 }
 

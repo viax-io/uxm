@@ -150,7 +150,7 @@ Panel keys are bound to the search input when searchable, and to the panel itsel
 | `--uxm-listbox-panel-radius` | – | `8px` | Panel radius. |
 | `--uxm-listbox-shadow-offset-y` | – | `6px` | Shadow Y offset. |
 | `--uxm-listbox-shadow-blur` | – | `20px` | Shadow blur. |
-| `--uxm-listbox-shadow-color` | – | `rgba(0, 0, 0, 0.10)` | Shadow colour. |
+| `--uxm-listbox-shadow-color` | `--shadow-ink` at 10 % | `rgba(0, 0, 0, 0.10)` | Shadow colour. Unset, it is mixed from the `--shadow-ink` token, so a theme's ink (or a flat theme's `transparent`) reaches it. |
 | `--uxm-listbox-shadow` | – | – | A whole `box-shadow` (layers, spread), winning over the three parts above when set. |
 | `--uxm-listbox-search-border` | `--color-border` | – | Rule under the search row. |
 | `--uxm-listbox-search-icon-color` | `--color-text-subtle` | – | Search glyph. |

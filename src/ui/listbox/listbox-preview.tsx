@@ -6,6 +6,9 @@ import { ICONS, Icon } from '@/ui';
 
 type Styles = PreviewProps['styles'];
 
+/** The Shadow Color knob's registry default; the stylesheet's is the same colour mixed from `--shadow-ink`. */
+const SHADOW_COLOR_DEFAULT = 'rgba(0, 0, 0, 0.10)';
+
 /**
  * Project every registry knob onto its CSS custom property. Names follow
  * `--uxm-listbox-{kebab(key)}` — matches what save/route.ts's kebab
@@ -20,7 +23,10 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-listbox-panel-bg': styles.panelBg as string,
     '--uxm-listbox-panel-border': styles.panelBorder as string,
     '--uxm-listbox-panel-radius': `${styles.panelRadius}px`,
-    '--uxm-listbox-shadow-color': styles.shadowColor as string,
+    // Omitted at the default: the stylesheet mixes the same colour from the
+    // `--shadow-ink` token, so the canvas follows a theme's ink (a flat theme's
+    // `transparent`) as an app does. A picked colour is projected as usual.
+    '--uxm-listbox-shadow-color': styles.shadowColor === SHADOW_COLOR_DEFAULT ? undefined : (styles.shadowColor as string),
     '--uxm-listbox-shadow-blur': `${styles.shadowBlur}px`,
     '--uxm-listbox-shadow-offset-y': `${styles.shadowOffsetY}px`,
     // Empty = unset, so the three parts paint.

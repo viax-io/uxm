@@ -515,8 +515,8 @@ DataTable reads a small set of `--uxm-data-table-*` custom properties on the roo
 | `--uxm-data-table-row-active-bg` | `--color-accent-subtle` | – | Fill of the active row. |
 | `--uxm-data-table-row-active-rail` | `--color-accent-bold` | – | The 3px rail on the active row's first cell. Drawn with `box-shadow`, so it costs no layout and can't nudge a measured column width under fixed layout. |
 | `--uxm-data-table-row-active-hover-bg` | `--color-accent-subtle` | – | Active row while hovered — set it if you want hover to read differently there. |
-| `--uxm-data-table-scroll-shadow` | – | `6px 0 6px rgb(0 0 0 / 18%)` | Shadow cast by a `sticky: 'start'` column once scrolled. A full `box-shadow` value, not a colour — CSS-only, deliberately not a studio knob. |
-| `--uxm-data-table-scroll-shadow-end` | – | `-6px 0 6px rgb(0 0 0 / 18%)` | The same for a `sticky: 'end'` column. |
+| `--uxm-data-table-scroll-shadow` | `--shadow-ink` at 18 % | `6px 0 6px rgb(0 0 0 / 18%)` | Shadow cast by a `sticky: 'start'` column once scrolled. A full `box-shadow` value, not a colour — CSS-only, deliberately not a studio knob. |
+| `--uxm-data-table-scroll-shadow-end` | `--shadow-ink` at 18 % | `-6px 0 6px rgb(0 0 0 / 18%)` | The same for a `sticky: 'end'` column. Unset, both seams (and the edge fade a table with no pinned column draws) are mixed from the `--shadow-ink` token, so a theme with no shadows removes them. |
 | `--uxm-data-table-scroll-arrow-bg` | `--color-card` | – | Fill of the scroll arrow buttons. |
 | `--uxm-data-table-scroll-arrow-shadow` | `--shadow-sm` | – | Lift under the arrows, so they read above the rows. |
 | `--uxm-data-table-scroll-focus-color` | `--color-accent-bold` | – | Focus ring on the scroll region. Inset, because the root clips. |

@@ -131,10 +131,12 @@ exports[`@viax.io/uxm public surface > . exports the pinned names 1`] = `
   "ViewSwitcher",
   "contrastRatio",
   "findToken",
+  "flatShadowTokens",
   "getIcon",
   "hexToHsl",
   "hslToHex",
   "hslToRgb",
+  "isShadowColorToken",
   "isTokenValue",
   "matchesIconQuery",
   "parseColor",
@@ -406,6 +408,8 @@ exports[`@viax.io/uxm public surface > ./themes/react exports the pinned names 1
 exports[`@viax.io/uxm public surface > ./tokens exports the pinned names 1`] = `
 [
   "findToken",
+  "flatShadowTokens",
+  "isShadowColorToken",
   "isTokenValue",
   "resolveHex",
   "shadowTokens",
