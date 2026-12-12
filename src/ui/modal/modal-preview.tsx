@@ -56,7 +56,7 @@ export function ModalPreview({ styles, variants }: PreviewProps) {
           width,
           maxWidth: '100%',
           backgroundColor: styles.backgroundColor as string,
-          border: `1px solid ${styles.borderColor}`,
+          border: `${styles.borderWidth}px solid ${styles.borderColor}`,
           borderRadius: styles.borderRadius as number,
           // Shadow comes from the global `--shadow-modal` token — no
           // per-modal knob. CSS will apply it via the .uxm-modal class.
@@ -78,7 +78,7 @@ export function ModalPreview({ styles, variants }: PreviewProps) {
             paddingBlock: styles.paddingY as number,
             // Header divider follows the same `borderColor` as the outer
             // border — one knob controls all chrome lines.
-            borderBottom: `1px solid ${styles.borderColor}`,
+            borderBottom: `${styles.headerDividerWidth}px solid ${styles.borderColor}`,
           }}
         >
           <h2
@@ -128,7 +128,7 @@ export function ModalPreview({ styles, variants }: PreviewProps) {
             paddingInline: styles.paddingX as number,
             paddingBlock: styles.paddingY as number,
             // Footer divider — same `borderColor` as outer border + header.
-            borderTop: `1px solid ${styles.borderColor}`,
+            borderTop: `${styles.footerDividerWidth}px solid ${styles.borderColor}`,
           }}
         >
           <ButtonTertiary>Cancel</ButtonTertiary>

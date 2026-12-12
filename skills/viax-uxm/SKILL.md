@@ -94,6 +94,11 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Modal line widths** — `--uxm-modal-border-width` (the outer border),
+  `--uxm-modal-header-divider-width` (under the header) and `--uxm-modal-footer-divider-width`
+  (above the footer), each `1px`; `0` hides a line, and `--uxm-modal-border-color` still colours
+  all three. Studio: Modal → Border Width / Header Divider Width / Footer Divider Width.
+
 ## Workflow
 
 ### Where the documentation lives

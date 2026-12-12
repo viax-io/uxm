@@ -551,6 +551,9 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   modal: {
     backgroundColor: '--uxm-modal-background-color',
     borderColor: '--uxm-modal-border-color',
+    borderWidth: '--uxm-modal-border-width',
+    headerDividerWidth: '--uxm-modal-header-divider-width',
+    footerDividerWidth: '--uxm-modal-footer-divider-width',
     borderRadius: '--uxm-modal-border-radius',
     paddingX: '--uxm-modal-padding-x',
     paddingY: '--uxm-modal-padding-y',

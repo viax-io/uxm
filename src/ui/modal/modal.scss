@@ -18,7 +18,9 @@
      host (ui.css ships no reset). */
   box-sizing: border-box;
   background-color: var(--uxm-modal-background-color, var(--color-card));
-  border: 1px solid var(--uxm-modal-border-color, var(--color-border));
+  /* Each of the three chrome lines has its own width (0 hides it); the one
+     borderColor colours them all. */
+  border: var(--uxm-modal-border-width, 1px) solid var(--uxm-modal-border-color, var(--color-border));
   border-radius: var(--uxm-modal-border-radius, 12px);
   /* Shadow comes from the global `--shadow-modal` token — designers tune
      elevation once at the brand level, not per-modal. */
@@ -48,7 +50,7 @@
     padding-block: var(--uxm-modal-padding-y, 16px);
     /* Header divider reads the SAME borderColor as the outer modal border —
        one knob controls every chrome line on the modal. */
-    border-bottom: 1px solid var(--uxm-modal-border-color, var(--color-border));
+    border-bottom: var(--uxm-modal-header-divider-width, 1px) solid var(--uxm-modal-border-color, var(--color-border));
   }
 
   &__title {
@@ -82,7 +84,7 @@
     padding-inline: var(--uxm-modal-padding-x, 20px);
     padding-block: var(--uxm-modal-padding-y, 16px);
     /* Footer divider — same borderColor as the rest of the modal chrome. */
-    border-top: 1px solid var(--uxm-modal-border-color, var(--color-border));
+    border-top: var(--uxm-modal-footer-divider-width, 1px) solid var(--uxm-modal-border-color, var(--color-border));
     /* Right-aligned actions by convention; consumers can override per-row. */
     justify-content: flex-end;
   }

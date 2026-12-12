@@ -489,6 +489,11 @@ export const diagramDefs: ComponentDef[] = [
       { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'colors' },
       { key: 'borderColor', label: 'Border', control: 'color', defaultValue: 'var(--color-border)', section: 'colors' },
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 12, min: 0, max: 24, step: 1, unit: 'px' },
+      // The outer border and the lines under the header and above the footer,
+      // each its own width (0 hides it); Border colours all three.
+      { key: 'borderWidth', label: 'Border Width', control: 'slider', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px' },
+      { key: 'headerDividerWidth', label: 'Header Divider Width', control: 'slider', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px' },
+      { key: 'footerDividerWidth', label: 'Footer Divider Width', control: 'slider', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px' },
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 20, min: 8, max: 40, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 16, min: 8, max: 32, step: 2, unit: 'px' },
       { key: 'titleSize', label: 'Title Size', control: 'number', defaultValue: 16, min: 12, max: 24, step: 1, unit: 'px' },
