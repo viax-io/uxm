@@ -1,4 +1,8 @@
-export type Category = 'App' | 'Buttons' | 'Inputs' | 'Display' | 'Feedback' | 'Forms' | 'Composite' | 'Diagram' | 'Icons';
+/**
+ * The brand document shared by the studio and the previews. It lives here,
+ * below both layers, because previews may not import studio; the studio's own
+ * `lib/types.ts` re-exports it, so there is one declaration of each.
+ */
 
 export interface BrandTokens {
   light?: Record<string, string>;
@@ -52,49 +56,6 @@ export interface BrandConfig {
   /** The library's "medium" UI weight ('400' | '500' | '600') → `--font-weight-medium`:
    *  inactive tabs, links, form labels, tags, chips, nav items. Unset = 500.
    *  One step under `strongFontWeight` — move both to keep the hierarchy. */
-  mediumFontWeight?: string;  tokens?: BrandTokens;
-}
-
-export type EditorControlType = 'color' | 'number' | 'select' | 'toggle' | 'slider' | 'text';
-
-export interface StyleProperty {
-  key: string;
-  label: string;
-  control: EditorControlType;
-  defaultValue: string | number | boolean;
-  options?: string[];
-  min?: number;
-  max?: number;
-  step?: number;
-  unit?: string;
-  showWhen?: Record<string, string>;
-  section?: string;
-}
-
-export interface LayoutVariant {
-  key: string;
-  label: string;
-  options: Array<{
-    value: string;
-    label: string;
-    showWhen?: Record<string, string>;
-  }>;
-  defaultValue: string;
-}
-
-export interface ComponentDef {
-  id: string;
-  name: string;
-  category: Category;
-  description: string;
-  styleProperties: StyleProperty[];
-  layoutVariants: LayoutVariant[];
-  canvasBackground?: boolean;
-}
-
-export type StyleOverrides = Record<string, string | number | boolean>;
-
-export interface PreviewProps {
-  styles: Record<string, string | number | boolean>;
-  variants: Record<string, string>;
+  mediumFontWeight?: string;
+  tokens?: BrandTokens;
 }

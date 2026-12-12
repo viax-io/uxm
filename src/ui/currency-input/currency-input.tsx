@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 
 import { cn } from '@/helpers';
+import { clampNumeric, maskNumeric } from '@/lib/numeric';
 
 import {
   CURATED_CURRENCIES,
@@ -85,29 +86,6 @@ export interface CurrencyInputProps
   error?: string;
 }
 
-/** Strip non-digit-non-dot and cap decimals to the active currency's precision. */
-function maskAmount(raw: string, allowNegative: boolean, decimals: number): string {
-  if (raw === '') return '';
-  let negative = false;
-  let body = raw;
-  if (allowNegative && body.startsWith('-')) {
-    negative = true;
-    body = body.slice(1);
-  }
-  body = body.replace(/[^\d.]/g, '');
-  if (decimals === 0) {
-    body = body.replace(/\./g, '');
-  } else {
-    const firstDot = body.indexOf('.');
-    if (firstDot !== -1) {
-      body = body.slice(0, firstDot + 1) + body.slice(firstDot + 1).replace(/\./g, '');
-      const [intPart, decPart = ''] = body.split('.');
-      body = intPart + '.' + decPart.slice(0, decimals);
-    }
-  }
-  return negative ? '-' + body : body;
-}
-
 /** `1234.5` → `1,234.50` (locale-aware). Empty / partial inputs pass through. */
 function formatForDisplay(raw: string, locale: string, decimals: number): string {
   if (raw === '' || raw === '-' || raw === '.') return raw;
@@ -128,18 +106,7 @@ function parseFromDisplay(formatted: string, allowNegative: boolean, decimals: n
     const lastComma = body.lastIndexOf(',');
     body = body.slice(0, lastComma) + '.' + body.slice(lastComma + 1);
   }
-  return maskAmount(body, allowNegative, decimals);
-}
-
-function clampNumeric(value: string, min?: number, max?: number): string {
-  if (value === '' || value === '-' || value === '.') return value;
-  const n = Number(value);
-  if (!Number.isFinite(n)) return value;
-  let clamped = n;
-  if (min !== undefined && clamped < min) clamped = min;
-  if (max !== undefined && clamped > max) clamped = max;
-  if (clamped === n) return value;
-  return String(clamped);
+  return maskNumeric(body, allowNegative, decimals > 0, decimals);
 }
 
 /** Case-insensitive currency filter — matches name, ISO code, or symbol. */
@@ -226,7 +193,7 @@ export function CurrencyInput({
       // strips separators first (rare path — users typically focus
       // before typing).
       const next = focused
-        ? maskAmount(e.target.value, allowNegative, decimals)
+        ? maskNumeric(e.target.value, allowNegative, decimals > 0, decimals)
         : parseFromDisplay(e.target.value, allowNegative, decimals);
       commit({ currency: current.currency, amount: next });
     },
@@ -240,7 +207,7 @@ export function CurrencyInput({
       // so the displayed value matches what the new currency allows.
       const nextCurrency = findCurrency(code, currencies);
       const nextDecimals = nextCurrency?.decimals ?? 2;
-      const reMasked = maskAmount(current.amount, allowNegative, nextDecimals);
+      const reMasked = maskNumeric(current.amount, allowNegative, nextDecimals > 0, nextDecimals);
       commit({ currency: code, amount: reMasked });
     },
     [currencies, current.amount, allowNegative, commit],

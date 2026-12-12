@@ -13,6 +13,7 @@ import {
 
 import { cn } from '@/helpers';
 import { hslToRgb, rgbToHsl } from '@/lib/contrast';
+import { clamp } from '@/lib/numeric';
 
 import { FieldError } from '../field-error';
 import { Icon } from '../icon';
@@ -38,8 +39,6 @@ const FORMAT_LABELS: Record<ColorFormat, string> = {
   rgba: 'RGBA',
   hsl: 'HSL',
 };
-
-const clamp = (n: number, min: number, max: number): number => Math.min(max, Math.max(min, n));
 
 /**
  * Minimal typing for the (Chromium-only) EyeDropper API — not yet in the

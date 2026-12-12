@@ -1,4 +1,5 @@
 import {
+  isObject,
   normalizePortals,
   normalizeStudio,
   sanitizeTheme,
@@ -27,9 +28,6 @@ import type { NamedTheme, PortalMap, ThemeMeta, UxmConfigDocument, UxmStudioSect
  *
  * A full backup is also accepted wherever a themes file or an app list is.
  */
-
-const isObject = (v: unknown): v is Record<string, unknown> =>
-  !!v && typeof v === 'object' && !Array.isArray(v);
 
 // null is harmless (every read is `?? {}`); an array would be walked as a
 // Record<componentId, …> and emit numeric-index selectors.
