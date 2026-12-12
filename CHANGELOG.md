@@ -1,3 +1,10 @@
+# [4.138.0](https://github.com/viax-io/uxm/compare/v4.137.0...v4.138.0) (2026-12-12)
+
+
+### Features
+
+* **banner:** border widths, so an alert's bar down one side can be drawn ([4e57a1d](https://github.com/viax-io/uxm/commit/4e57a1d0f5943208962526d62abeee7903692fd2)), closes [#256](https://github.com/viax-io/uxm/issues/256)
+
 # [4.137.0](https://github.com/viax-io/uxm/compare/v4.136.2...v4.137.0) (2026-12-11)
 
 

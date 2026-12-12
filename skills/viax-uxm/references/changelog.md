@@ -3061,3 +3061,13 @@ reached the published library; now shipped in 2.8.0.
   design-system import) paints exactly what a pointer or keyboard would. `TabsUnderlineOption`
   takes a `className` for the same on one tab. Studio's button tiles now use the classes instead
   of inline colours.
+
+### New in 4.135.0
+
+- **Colour knobs can differ by theme without a token.** `tokens.css` now sets `color-scheme`
+  from `data-theme` (`dark` on `[data-theme="dark"]`, `light` on `[data-theme="light"]`,
+  specificity 0; a page without `data-theme` keeps the browser's own), so a knob holding
+  `light-dark(<light>, <dark>)` picks its dark half on a dark page or panel. Native controls and
+  scrollbars in a themed element follow the theme too. Studio's colour control offers "Add a dark
+  value" and edits the pair as two rows (either half may be None); the Accessibility panel and
+  `parseColor` measure the half that paints. Needs Chrome 123, Safari 17.5 or Firefox 120.

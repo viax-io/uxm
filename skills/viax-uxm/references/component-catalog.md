@@ -1,6 +1,6 @@
 # @viax.io/uxm — Component Catalog
 
-All 104 components exported from `@viax.io/uxm/ui` (as of v4.137.0) — imported as `uxm/ui` through the `uxm` alias (SKILL.md → "Before writing any code"), grouped by intent. Use this file
+All 104 components exported from `@viax.io/uxm/ui` (as of v4.138.0) — imported as `uxm/ui` through the `uxm` alias (SKILL.md → "Before writing any code"), grouped by intent. Use this file
 
 ## Deprecated (removed in the next major — do not use in new code)
 
@@ -110,7 +110,7 @@ Import path for all: `import { … } from 'uxm/ui';`
 
 | Component | Key exports | What it is |
 |-----------|-------------|------------|
-| **Banner** | `Banner`, `BannerVariant`, `BannerProps` | Persistent inline strip; variants `success` / `info` / `warning` / `error`; `title` / `icon` / `children` / optional `onDismiss` (X). Stays until dismissed or removed from state — for transient feedback use `toast.*()`. Replaced `Alert` in 2.0.0. Content line height reads `--type-body-line-height`. (unreleased) `--uxm-banner-border-width` (every side, `1px`) and `--uxm-banner-border-start-width` (the leading edge, winning over it) — `0` + `3px` draws an alert's coloured bar down one side in the variant's border colour. |
+| **Banner** | `Banner`, `BannerVariant`, `BannerProps` | Persistent inline strip; variants `success` / `info` / `warning` / `error`; `title` / `icon` / `children` / optional `onDismiss` (X). Stays until dismissed or removed from state — for transient feedback use `toast.*()`. Replaced `Alert` in 2.0.0. Content line height reads `--type-body-line-height`. (4.138.0) `--uxm-banner-border-width` (every side, `1px`) and `--uxm-banner-border-start-width` (the leading edge, winning over it) — `0` + `3px` draws an alert's coloured bar down one side in the variant's border colour. |
 | **Toast / Toaster / toast** | `Toast`, `Toaster`, `toast`, `ToastVariant`, `ToastProps`, `ToasterProps`, `ToastPosition` | Transient corner notifications. Mount `<Toaster position max />` ONCE at the app root, then fire imperatively: `toast.success('Saved')`, `.info/.warning/.error(message, { duration?, id? })`, `toast.dismiss(id)`. |
 | **Dialog** | `Dialog`, `DialogProps` | Headless modal shell: portal + backdrop + focus trap + scroll lock + Escape/outside-click dismissal (`closeOnEscape` / `closeOnOutsideClick` / `initialFocus`). Controlled via `open` / `onOpenChange`. Pairs with `Modal`. |
 | **Modal** | `Modal`, `ModalSize`, `ModalProps`, `ModalHeaderProps`, `ModalSectionProps` | Standard panel inside Dialog: `<Modal size onClose><Modal.Header/><Modal.Body/><Modal.Footer/></Modal>`. `size: 'sm' \| 'md' \| 'lg' \| 'fullscreen'`; `onClose` renders the header X. |
