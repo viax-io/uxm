@@ -1,3 +1,10 @@
+# [4.139.0](https://github.com/viax-io/uxm/compare/v4.138.0...v4.139.0) (2026-12-12)
+
+
+### Features
+
+* **modal:** widths for its border and its header and footer lines ([3067342](https://github.com/viax-io/uxm/commit/30673425b9c833d07389504b5e402f2290f01500)), closes [#257](https://github.com/viax-io/uxm/issues/257)
+
 # [4.138.0](https://github.com/viax-io/uxm/compare/v4.137.0...v4.138.0) (2026-12-12)
 
 
