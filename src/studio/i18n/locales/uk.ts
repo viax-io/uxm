@@ -1106,6 +1106,7 @@ export const messages: StudioMessages = {
     'Stacked': 'Складений',
     'Standard': 'Стандартний',
     'Start': 'Початок',
+    'Start Border Width': 'Товщина початкової межі',
     'Start Dot': 'Початкова крапка',
     'State': 'Стан',
     'Static': 'Статичний',

@@ -1064,6 +1064,7 @@ export const messages: StudioMessages = {
     'Stacked': '積み重ね',
     'Standard': '標準',
     'Start': '開始',
+    'Start Border Width': '開始側の境界線の太さ',
     'Start Dot': '開始ドット',
     'State': '状態',
     'Static': '静的',

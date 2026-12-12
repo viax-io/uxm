@@ -575,6 +575,8 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   },
   banner: {
     borderRadius: '--uxm-banner-border-radius',
+    borderWidth: '--uxm-banner-border-width',
+    borderStartWidth: '--uxm-banner-border-start-width',
     paddingX: '--uxm-banner-padding-x',
     paddingY: '--uxm-banner-padding-y',
     fontSize: '--uxm-banner-font-size',

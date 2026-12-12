@@ -1078,6 +1078,7 @@ export const messages: StudioMessages = {
     'Stacked': 'Yığılmış',
     'Standard': 'Standart',
     'Start': 'Başlangıç',
+    'Start Border Width': 'Başlangıç kenarlık kalınlığı',
     'Start Dot': 'Başlangıç noktası',
     'State': 'Durum',
     'Static': 'Statik',
