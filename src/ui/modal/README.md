@@ -80,7 +80,10 @@ All three slots throw if rendered outside `<Modal>` — they read the title id a
 | Variable | Fallback token | Default | Affects |
 |----------|----------------|---------|---------|
 | `--uxm-modal-background-color` | `--color-card` | – | Panel surface. |
-| `--uxm-modal-border-color` | `--color-border` | – | Outer border **and both dividers** — one knob controls every chrome line. |
+| `--uxm-modal-border-color` | `--color-border` | – | Outer border **and both dividers** — one knob colours every chrome line. |
+| `--uxm-modal-border-width` | – | `1px` | Outer border width; `0` drops it (the shadow then marks the edge). |
+| `--uxm-modal-header-divider-width` | – | `1px` | The line under the header; `0` hides it. |
+| `--uxm-modal-footer-divider-width` | – | `1px` | The line above the footer; `0` hides it. |
 | `--uxm-modal-border-radius` | – | `12px` | Corner radius (forced to `0` at `fullscreen`). |
 | `--uxm-modal-padding-x` | – | `20px` | Horizontal padding of header, body and footer. |
 | `--uxm-modal-padding-y` | – | `16px` | Vertical padding of header, body and footer. |
