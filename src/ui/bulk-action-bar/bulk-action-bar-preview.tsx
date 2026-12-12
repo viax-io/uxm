@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 
 import { BulkActionBar, type BulkAction } from './bulk-action-bar';
@@ -18,32 +19,22 @@ const SHADOW_COLOR_DEFAULT = 'rgba(0, 0, 0, 0.16)';
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-bulk-action-bar-background-color': styles.backgroundColor as string,
-    '--uxm-bulk-action-bar-color': styles.color as string,
-    '--uxm-bulk-action-bar-border-color': styles.borderColor as string,
-    '--uxm-bulk-action-bar-border-radius': `${styles.borderRadius}px`,
-    '--uxm-bulk-action-bar-padding-x': `${styles.paddingX}px`,
-    '--uxm-bulk-action-bar-padding-y': `${styles.paddingY}px`,
-    '--uxm-bulk-action-bar-gap': `${styles.gap}px`,
-    '--uxm-bulk-action-bar-font-size': `${styles.fontSize}px`,
-
+    ...knobVars('bulk-action-bar', styles, {
+      raw: [
+        'backgroundColor', 'color', 'borderColor', 'actionColor', 'actionHoverBg', 'dangerColor',
+        'dangerHoverBg', 'dividerColor',
+      ],
+      px: [
+        'borderRadius', 'paddingX', 'paddingY', 'gap', 'fontSize', 'shadowBlur', 'shadowOffsetY',
+        'actionRadius',
+      ],
+    }),
     // Omitted at the default: the stylesheet mixes the same colour from the
     // `--shadow-ink` token, so the canvas follows a theme's ink (a flat theme's
     // `transparent`) as an app does. A picked colour is projected as usual.
     '--uxm-bulk-action-bar-shadow-color': styles.shadowColor === SHADOW_COLOR_DEFAULT ? undefined : (styles.shadowColor as string),
-    '--uxm-bulk-action-bar-shadow-blur': `${styles.shadowBlur}px`,
-    '--uxm-bulk-action-bar-shadow-offset-y': `${styles.shadowOffsetY}px`,
     // Empty = unset, so the three parts paint.
     '--uxm-bulk-action-bar-shadow': (styles.shadow as string) || undefined,
-
-    '--uxm-bulk-action-bar-action-color': styles.actionColor as string,
-    '--uxm-bulk-action-bar-action-hover-bg': styles.actionHoverBg as string,
-    '--uxm-bulk-action-bar-action-radius': `${styles.actionRadius}px`,
-
-    '--uxm-bulk-action-bar-danger-color': styles.dangerColor as string,
-    '--uxm-bulk-action-bar-danger-hover-bg': styles.dangerHoverBg as string,
-
-    '--uxm-bulk-action-bar-divider-color': styles.dividerColor as string,
   } as CSSProperties;
 }
 

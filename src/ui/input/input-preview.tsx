@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { TextInput } from '@/ui';
 
@@ -20,36 +21,23 @@ type Styles = PreviewProps['styles'];
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
+    ...knobVars('input-text', styles, {
+      raw: [
+        'borderColor', 'color', 'placeholderColor', 'hoverBg', 'hoverBorder', 'focusBorder',
+        'focusRing', 'disabledBg', 'disabledBorder', 'disabledColor', 'disabledOpacity', 'errorBg',
+        'errorBorder', 'errorColor',
+      ],
+      px: [
+        'borderWidth', 'borderRadius', 'paddingX', 'paddingY', 'fontSize', 'focusRingWidth',
+        'focusRingOffset', 'errorMessageSize',
+      ],
+    }),
     '--uxm-input-text-bg': styles.backgroundColor as string,
-    '--uxm-input-text-border-color': styles.borderColor as string,
-    '--uxm-input-text-border-width': styles.borderWidth != null ? `${styles.borderWidth}px` : undefined,
     // The bottom edge falls back to the all-sides width and colour, so it's
     // projected only once set: a width above 0 (0 is the registry's "same as
     // Border Width"), a colour off its default.
     '--uxm-input-text-border-bottom-width': typeof styles.borderBottomWidth === 'number' && styles.borderBottomWidth > 0 ? `${styles.borderBottomWidth}px` : undefined,
     '--uxm-input-text-border-bottom-color': styles.borderBottomColor && styles.borderBottomColor !== 'var(--color-border)' ? (styles.borderBottomColor as string) : undefined,
-    '--uxm-input-text-color': styles.color as string,
-    '--uxm-input-text-placeholder-color': styles.placeholderColor as string,
-    '--uxm-input-text-border-radius': `${styles.borderRadius}px`,
-    '--uxm-input-text-padding-x': `${styles.paddingX}px`,
-    '--uxm-input-text-padding-y': `${styles.paddingY}px`,
-    '--uxm-input-text-font-size': `${styles.fontSize}px`,
-    '--uxm-input-text-hover-bg': styles.hoverBg as string,
-    '--uxm-input-text-hover-border': styles.hoverBorder as string,
-    '--uxm-input-text-focus-border': styles.focusBorder as string,
-    '--uxm-input-text-focus-ring': styles.focusRing as string,
-    '--uxm-input-text-focus-ring-width': styles.focusRingWidth != null ? `${styles.focusRingWidth}px` : undefined,
-    '--uxm-input-text-focus-ring-offset': styles.focusRingOffset != null ? `${styles.focusRingOffset}px` : undefined,
-    '--uxm-input-text-disabled-bg': styles.disabledBg as string,
-    '--uxm-input-text-disabled-border': styles.disabledBorder as string,
-    '--uxm-input-text-disabled-color': styles.disabledColor as string,
-    '--uxm-input-text-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-input-text-error-bg': styles.errorBg as string,
-    '--uxm-input-text-error-border': styles.errorBorder as string,
-    '--uxm-input-text-error-color': styles.errorColor as string,
-    '--uxm-input-text-error-message-size':
-      styles.errorMessageSize != null ? `${styles.errorMessageSize}px` : undefined,
   } as CSSProperties;
 }
 

@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Select } from '@/ui';
 
@@ -25,36 +26,23 @@ const SAMPLE = [
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
+    ...knobVars('select-dropdown', styles, {
+      raw: [
+        'borderColor', 'color', 'placeholderColor', 'hoverBg', 'hoverBorder', 'focusBorder',
+        'focusRing', 'disabledBg', 'disabledBorder', 'disabledColor', 'disabledOpacity', 'errorBg',
+        'errorBorder', 'errorColor',
+      ],
+      px: [
+        'borderWidth', 'borderRadius', 'paddingX', 'paddingY', 'fontSize', 'focusRingWidth',
+        'focusRingOffset', 'errorMessageSize',
+      ],
+    }),
     '--uxm-select-dropdown-bg': styles.backgroundColor as string,
-    '--uxm-select-dropdown-border-color': styles.borderColor as string,
-    '--uxm-select-dropdown-border-width': styles.borderWidth != null ? `${styles.borderWidth}px` : undefined,
     // The bottom edge falls back to the all-sides width and colour, so it's
     // projected only once set: a width above 0 (0 is the registry's "same as
     // Border Width"), a colour off its default.
     '--uxm-select-dropdown-border-bottom-width': typeof styles.borderBottomWidth === 'number' && styles.borderBottomWidth > 0 ? `${styles.borderBottomWidth}px` : undefined,
     '--uxm-select-dropdown-border-bottom-color': styles.borderBottomColor && styles.borderBottomColor !== 'var(--color-border)' ? (styles.borderBottomColor as string) : undefined,
-    '--uxm-select-dropdown-color': styles.color as string,
-    '--uxm-select-dropdown-placeholder-color': styles.placeholderColor as string,
-    '--uxm-select-dropdown-border-radius': `${styles.borderRadius}px`,
-    '--uxm-select-dropdown-padding-x': `${styles.paddingX}px`,
-    '--uxm-select-dropdown-padding-y': `${styles.paddingY}px`,
-    '--uxm-select-dropdown-font-size': `${styles.fontSize}px`,
-    '--uxm-select-dropdown-hover-bg': styles.hoverBg as string,
-    '--uxm-select-dropdown-hover-border': styles.hoverBorder as string,
-    '--uxm-select-dropdown-focus-border': styles.focusBorder as string,
-    '--uxm-select-dropdown-focus-ring': styles.focusRing as string,
-    '--uxm-select-dropdown-focus-ring-width': styles.focusRingWidth != null ? `${styles.focusRingWidth}px` : undefined,
-    '--uxm-select-dropdown-focus-ring-offset': styles.focusRingOffset != null ? `${styles.focusRingOffset}px` : undefined,
-    '--uxm-select-dropdown-disabled-bg': styles.disabledBg as string,
-    '--uxm-select-dropdown-disabled-border': styles.disabledBorder as string,
-    '--uxm-select-dropdown-disabled-color': styles.disabledColor as string,
-    '--uxm-select-dropdown-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-select-dropdown-error-bg': styles.errorBg as string,
-    '--uxm-select-dropdown-error-border': styles.errorBorder as string,
-    '--uxm-select-dropdown-error-color': styles.errorColor as string,
-    '--uxm-select-dropdown-error-message-size':
-      styles.errorMessageSize != null ? `${styles.errorMessageSize}px` : undefined,
   } as CSSProperties;
 }
 

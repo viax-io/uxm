@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { FileUpload, type FileUploadFileMeta, type FileUploadState } from '@/ui';
 
@@ -14,72 +15,27 @@ type Styles = PreviewProps['styles'];
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
+    ...knobVars('file-upload', styles, {
+      raw: [
+        'color', 'borderColor', 'borderStyle', 'hoverBg', 'hoverBorder', 'dragBg', 'dragBorder',
+        'dragAccent', 'focusBorder', 'focusRing', 'errorBg', 'errorBorder', 'errorColor',
+        'disabledBg', 'disabledBorder', 'disabledColor', 'disabledOpacity', 'iconColor',
+        'helpColor', 'allowedTypesColor', 'rowBg', 'rowBorder', 'rowNameColor', 'rowMetaColor',
+        'rowIconColor', 'removeIconColor', 'downloadIconColor', 'progressFill',
+        'rowDoneBorderColor', 'rowDoneIconColor', 'rowErrorBg', 'rowErrorBorderColor',
+        'rowErrorIconColor', 'rowErrorMetaColor',
+      ],
+      px: [
+        'borderRadius', 'borderWidth', 'paddingX', 'paddingY', 'minHeight', 'gap',
+        'errorMessageSize', 'iconSize', 'titleSize', 'helpSize', 'allowedTypesSize', 'rowRadius',
+        'rowGap', 'rowPaddingX', 'rowPaddingY', 'progressHeight',
+      ],
+    }),
     // Default surface
     '--uxm-file-upload-bg': styles.backgroundColor as string,
-    '--uxm-file-upload-color': styles.color as string,
-    '--uxm-file-upload-border-color': styles.borderColor as string,
-    // Shared geometry
-    '--uxm-file-upload-border-radius': `${styles.borderRadius}px`,
-    '--uxm-file-upload-border-style': styles.borderStyle as string,
-    '--uxm-file-upload-border-width': `${styles.borderWidth}px`,
-    '--uxm-file-upload-padding-x': `${styles.paddingX}px`,
-    '--uxm-file-upload-padding-y': `${styles.paddingY}px`,
-    '--uxm-file-upload-min-height': `${styles.minHeight}px`,
-    '--uxm-file-upload-gap': `${styles.gap}px`,
-    // Hover
-    '--uxm-file-upload-hover-bg': styles.hoverBg as string,
-    '--uxm-file-upload-hover-border': styles.hoverBorder as string,
-    // Drag-over
-    '--uxm-file-upload-drag-bg': styles.dragBg as string,
-    '--uxm-file-upload-drag-border': styles.dragBorder as string,
-    '--uxm-file-upload-drag-accent': styles.dragAccent as string,
-    // Focus
-    '--uxm-file-upload-focus-border': styles.focusBorder as string,
-    '--uxm-file-upload-focus-ring': styles.focusRing as string,
-    // Page-level error
-    '--uxm-file-upload-error-bg': styles.errorBg as string,
-    '--uxm-file-upload-error-border': styles.errorBorder as string,
-    '--uxm-file-upload-error-color': styles.errorColor as string,
-    '--uxm-file-upload-error-message-size': `${styles.errorMessageSize}px`,
-    // Disabled
-    '--uxm-file-upload-disabled-bg': styles.disabledBg as string,
-    '--uxm-file-upload-disabled-border': styles.disabledBorder as string,
-    '--uxm-file-upload-disabled-color': styles.disabledColor as string,
-    '--uxm-file-upload-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    // Icon
-    '--uxm-file-upload-icon-size': `${styles.iconSize}px`,
-    '--uxm-file-upload-icon-color': styles.iconColor as string,
-    // Text
-    '--uxm-file-upload-title-size': `${styles.titleSize}px`,
-    '--uxm-file-upload-help-size': `${styles.helpSize}px`,
-    '--uxm-file-upload-help-color': styles.helpColor as string,
-    '--uxm-file-upload-allowed-types-size': `${styles.allowedTypesSize}px`,
-    '--uxm-file-upload-allowed-types-color': styles.allowedTypesColor as string,
-    // File list — base row knobs
-    '--uxm-file-upload-row-bg': styles.rowBg as string,
-    '--uxm-file-upload-row-border': styles.rowBorder as string,
-    '--uxm-file-upload-row-radius': `${styles.rowRadius}px`,
-    '--uxm-file-upload-row-gap': `${styles.rowGap}px`,
-    '--uxm-file-upload-row-padding-x': `${styles.rowPaddingX}px`,
-    '--uxm-file-upload-row-padding-y': `${styles.rowPaddingY}px`,
-    '--uxm-file-upload-row-name-color': styles.rowNameColor as string,
-    '--uxm-file-upload-row-meta-color': styles.rowMetaColor as string,
-    '--uxm-file-upload-row-icon-color': styles.rowIconColor as string,
-    '--uxm-file-upload-remove-icon-color': styles.removeIconColor as string,
-    '--uxm-file-upload-download-icon-color': styles.downloadIconColor as string,
-    // File list — progress strip (per-row, status="uploading")
-    '--uxm-file-upload-progress-fill': styles.progressFill as string,
-    '--uxm-file-upload-progress-height': `${styles.progressHeight}px`,
     // File list — per-status overrides (done / error) — full state-card
     // treatment: each gets its own bg + border + icon (+ meta for error).
     '--uxm-file-upload-row-done-bg': styles.rowDoneBg as string,
-    '--uxm-file-upload-row-done-border-color': styles.rowDoneBorderColor as string,
-    '--uxm-file-upload-row-done-icon-color': styles.rowDoneIconColor as string,
-    '--uxm-file-upload-row-error-bg': styles.rowErrorBg as string,
-    '--uxm-file-upload-row-error-border-color': styles.rowErrorBorderColor as string,
-    '--uxm-file-upload-row-error-icon-color': styles.rowErrorIconColor as string,
-    '--uxm-file-upload-row-error-meta-color': styles.rowErrorMetaColor as string,
   } as CSSProperties;
 }
 

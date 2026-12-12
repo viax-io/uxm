@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { ICONS, Icon } from '@/ui';
 
@@ -20,43 +21,25 @@ const SHADOW_COLOR_DEFAULT = 'rgba(0, 0, 0, 0.10)';
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-listbox-panel-bg': styles.panelBg as string,
-    '--uxm-listbox-panel-border': styles.panelBorder as string,
-    '--uxm-listbox-panel-radius': `${styles.panelRadius}px`,
+    ...knobVars('listbox', styles, {
+      raw: [
+        'panelBg', 'panelBorder', 'searchBorder', 'searchIconColor', 'searchColor',
+        'searchPlaceholderColor', 'optionDefaultBg', 'optionColor', 'optionActiveBg',
+        'optionActiveColor', 'optionSelectedBg', 'optionSelectedColor', 'optionDisabledOpacity',
+        'groupHeaderColor', 'emptyColor', 'footerBorder',
+      ],
+      px: [
+        'panelRadius', 'shadowBlur', 'shadowOffsetY', 'panelMaxHeight', 'searchFontSize',
+        'optionPaddingX', 'optionPaddingY', 'optionFontSize', 'optionRadius',
+        'groupHeaderFontSize',
+      ],
+    }),
     // Omitted at the default: the stylesheet mixes the same colour from the
     // `--shadow-ink` token, so the canvas follows a theme's ink (a flat theme's
     // `transparent`) as an app does. A picked colour is projected as usual.
     '--uxm-listbox-shadow-color': styles.shadowColor === SHADOW_COLOR_DEFAULT ? undefined : (styles.shadowColor as string),
-    '--uxm-listbox-shadow-blur': `${styles.shadowBlur}px`,
-    '--uxm-listbox-shadow-offset-y': `${styles.shadowOffsetY}px`,
     // Empty = unset, so the three parts paint.
     '--uxm-listbox-shadow': (styles.shadow as string) || undefined,
-    '--uxm-listbox-panel-max-height': `${styles.panelMaxHeight}px`,
-
-    '--uxm-listbox-search-border': styles.searchBorder as string,
-    '--uxm-listbox-search-icon-color': styles.searchIconColor as string,
-    '--uxm-listbox-search-color': styles.searchColor as string,
-    '--uxm-listbox-search-placeholder-color': styles.searchPlaceholderColor as string,
-    '--uxm-listbox-search-font-size': `${styles.searchFontSize}px`,
-
-    '--uxm-listbox-option-padding-x': `${styles.optionPaddingX}px`,
-    '--uxm-listbox-option-padding-y': `${styles.optionPaddingY}px`,
-    '--uxm-listbox-option-font-size': `${styles.optionFontSize}px`,
-    '--uxm-listbox-option-radius': `${styles.optionRadius}px`,
-    '--uxm-listbox-option-default-bg': styles.optionDefaultBg as string,
-    '--uxm-listbox-option-color': styles.optionColor as string,
-    '--uxm-listbox-option-active-bg': styles.optionActiveBg as string,
-    '--uxm-listbox-option-active-color': styles.optionActiveColor as string,
-    '--uxm-listbox-option-selected-bg': styles.optionSelectedBg as string,
-    '--uxm-listbox-option-selected-color': styles.optionSelectedColor as string,
-    '--uxm-listbox-option-disabled-opacity':
-      styles.optionDisabledOpacity != null ? String(styles.optionDisabledOpacity) : undefined,
-
-    '--uxm-listbox-group-header-font-size': `${styles.groupHeaderFontSize}px`,
-    '--uxm-listbox-group-header-color': styles.groupHeaderColor as string,
-
-    '--uxm-listbox-empty-color': styles.emptyColor as string,
-    '--uxm-listbox-footer-border': styles.footerBorder as string,
   } as CSSProperties;
 }
 

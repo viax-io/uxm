@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { PhoneInput, type PhoneValue } from '@/ui';
 
@@ -15,31 +16,15 @@ type Styles = PreviewProps['styles'];
  * registry entry, not phone-input vars, so there are no popover knobs here.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-phone-input-background-color': styles.backgroundColor as string,
-    '--uxm-phone-input-border-color': styles.borderColor as string,
-    '--uxm-phone-input-color': styles.color as string,
-    '--uxm-phone-input-placeholder-color': styles.placeholderColor as string,
-    '--uxm-phone-input-divider-color': styles.dividerColor as string,
-    '--uxm-phone-input-caret-color': styles.caretColor as string,
-    '--uxm-phone-input-border-radius': `${styles.borderRadius}px`,
-    '--uxm-phone-input-padding-x': `${styles.paddingX}px`,
-    '--uxm-phone-input-padding-y': `${styles.paddingY}px`,
-    '--uxm-phone-input-font-size': `${styles.fontSize}px`,
-    '--uxm-phone-input-hover-bg': styles.hoverBg as string,
-    '--uxm-phone-input-hover-border': styles.hoverBorder as string,
-    '--uxm-phone-input-country-hover-bg': styles.countryHoverBg as string,
-    '--uxm-phone-input-focus-border': styles.focusBorder as string,
-    '--uxm-phone-input-focus-ring': styles.focusRing as string,
-    '--uxm-phone-input-disabled-bg': styles.disabledBg as string,
-    '--uxm-phone-input-disabled-border': styles.disabledBorder as string,
-    '--uxm-phone-input-disabled-color': styles.disabledColor as string,
-    '--uxm-phone-input-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-phone-input-error-bg': styles.errorBg as string,
-    '--uxm-phone-input-error-border': styles.errorBorder as string,
-    '--uxm-phone-input-error-color': styles.errorColor as string,
-  } as CSSProperties;
+  return knobVars('phone-input', styles, {
+    raw: [
+      'backgroundColor', 'borderColor', 'color', 'placeholderColor', 'dividerColor',
+      'caretColor', 'hoverBg', 'hoverBorder', 'countryHoverBg', 'focusBorder', 'focusRing',
+      'disabledBg', 'disabledBorder', 'disabledColor', 'disabledOpacity', 'errorBg',
+      'errorBorder', 'errorColor',
+    ],
+    px: ['borderRadius', 'paddingX', 'paddingY', 'fontSize'],
+  });
 }
 
 export function PhoneInputPreview({ styles, variants }: PreviewProps) {

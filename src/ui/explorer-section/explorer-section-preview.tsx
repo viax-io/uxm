@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { ExplorerSection } from '@/ui';
 import { Icon } from '@/ui';
@@ -22,28 +23,16 @@ const SECTIONS: { name: string; count: number; color: string }[] = [
  * real input.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-explorer-section-inactive-bg': styles.inactiveBg as string,
-    '--uxm-explorer-section-inactive-text': styles.inactiveText as string,
-    '--uxm-explorer-section-hover-bg': styles.hoverBg as string,
-    '--uxm-explorer-section-hover-text': styles.hoverText as string,
-    '--uxm-explorer-section-focus-text': styles.focusText as string,
-    '--uxm-explorer-section-focus-ring': styles.focusRing as string,
-    '--uxm-explorer-section-disabled-bg': styles.disabledBg as string,
-    '--uxm-explorer-section-disabled-text': styles.disabledText as string,
-    '--uxm-explorer-section-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-explorer-section-border-radius': `${styles.borderRadius}px`,
-    '--uxm-explorer-section-padding-x': `${styles.paddingX}px`,
-    '--uxm-explorer-section-padding-y': `${styles.paddingY}px`,
-    '--uxm-explorer-section-font-size': `${styles.fontSize}px`,
-    '--uxm-explorer-section-font-weight': styles.fontWeight as string,
-    '--uxm-explorer-section-gap': `${styles.gap}px`,
-    '--uxm-explorer-section-chevron-color': styles.chevronColor as string,
-    '--uxm-explorer-section-chevron-size': `${styles.chevronSize}px`,
-    '--uxm-explorer-section-trailing-color': styles.trailingColor as string,
-    '--uxm-explorer-section-trailing-size': `${styles.trailingSize}px`,
-  } as CSSProperties;
+  return knobVars('explorer-section', styles, {
+    raw: [
+      'inactiveBg', 'inactiveText', 'hoverBg', 'hoverText', 'focusText', 'focusRing',
+      'disabledBg', 'disabledText', 'disabledOpacity', 'fontWeight', 'chevronColor',
+      'trailingColor',
+    ],
+    px: [
+      'borderRadius', 'paddingX', 'paddingY', 'fontSize', 'gap', 'chevronSize', 'trailingSize',
+    ],
+  });
 }
 
 /**

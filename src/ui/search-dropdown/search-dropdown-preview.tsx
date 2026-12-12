@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { ICONS } from '@/ui';
 import { Icon } from '@/ui';
@@ -18,29 +19,18 @@ const DEMO_OPTIONS: SearchDropdownOption[] = ICONS.slice(0, 24).map((g) => ({
 
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-search-dropdown-trigger-bg': styles.triggerBg as string,
-    '--uxm-search-dropdown-trigger-border': styles.triggerBorder as string,
-    '--uxm-search-dropdown-trigger-color': styles.triggerColor as string,
-    '--uxm-search-dropdown-trigger-placeholder-color': styles.triggerPlaceholderColor as string,
-    '--uxm-search-dropdown-trigger-radius': `${styles.triggerRadius}px`,
-    '--uxm-search-dropdown-trigger-padding-x': `${styles.triggerPaddingX}px`,
-    '--uxm-search-dropdown-trigger-padding-y': `${styles.triggerPaddingY}px`,
-    '--uxm-search-dropdown-trigger-font-size': `${styles.triggerFontSize}px`,
-    '--uxm-search-dropdown-trigger-icon-gap': `${styles.triggerIconGap}px`,
-    '--uxm-search-dropdown-trigger-hover-bg': styles.triggerHoverBg as string,
-    '--uxm-search-dropdown-trigger-hover-border': styles.triggerHoverBorder as string,
-    '--uxm-search-dropdown-trigger-focus-border': styles.triggerFocusBorder as string,
-    '--uxm-search-dropdown-trigger-focus-ring': styles.triggerFocusRing as string,
-    '--uxm-search-dropdown-trigger-disabled-bg': styles.triggerDisabledBg as string,
-    '--uxm-search-dropdown-trigger-disabled-border': styles.triggerDisabledBorder as string,
-    '--uxm-search-dropdown-trigger-disabled-color': styles.triggerDisabledColor as string,
-    '--uxm-search-dropdown-trigger-disabled-opacity':
-      styles.triggerDisabledOpacity != null ? String(styles.triggerDisabledOpacity) : undefined,
-    '--uxm-search-dropdown-trigger-error-bg': styles.triggerErrorBg as string,
-    '--uxm-search-dropdown-trigger-error-border': styles.triggerErrorBorder as string,
-    '--uxm-search-dropdown-trigger-error-color': styles.triggerErrorColor as string,
-    '--uxm-search-dropdown-trigger-error-message-size':
-      styles.triggerErrorMessageSize != null ? `${styles.triggerErrorMessageSize}px` : undefined,
+    ...knobVars('search-dropdown', styles, {
+      raw: [
+        'triggerBg', 'triggerBorder', 'triggerColor', 'triggerPlaceholderColor', 'triggerHoverBg',
+        'triggerHoverBorder', 'triggerFocusBorder', 'triggerFocusRing', 'triggerDisabledBg',
+        'triggerDisabledBorder', 'triggerDisabledColor', 'triggerDisabledOpacity',
+        'triggerErrorBg', 'triggerErrorBorder', 'triggerErrorColor',
+      ],
+      px: [
+        'triggerRadius', 'triggerPaddingX', 'triggerPaddingY', 'triggerFontSize', 'triggerIconGap',
+        'triggerErrorMessageSize',
+      ],
+    }),
     // Popover + option-row vars live on the Listbox atom now —
     // SearchDropdown is a thin wrapper that consumes them. Tune via
     // the `listbox` registry entry.

@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { CodeBlock, CodeEditor } from '@/ui';
 
@@ -30,33 +31,18 @@ const SAMPLE_RESULT = `{
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
+    ...knobVars('code-editor', styles, {
+      raw: [
+        'borderColor', 'color', 'placeholderColor', 'lineHeight', 'gutterColor', 'gutterBg',
+        'gutterBorder', 'hoverBorder', 'focusBorder', 'focusRing', 'disabledBg', 'disabledBorder',
+        'disabledColor', 'disabledOpacity', 'errorBorder', 'errorColor',
+      ],
+      px: [
+        'borderRadius', 'paddingX', 'paddingY', 'fontSize', 'minHeight', 'gutterGap',
+        'errorMessageSize',
+      ],
+    }),
     '--uxm-code-editor-bg': styles.backgroundColor as string,
-    '--uxm-code-editor-border-color': styles.borderColor as string,
-    '--uxm-code-editor-color': styles.color as string,
-    '--uxm-code-editor-placeholder-color': styles.placeholderColor as string,
-    '--uxm-code-editor-border-radius': `${styles.borderRadius}px`,
-    '--uxm-code-editor-padding-x': `${styles.paddingX}px`,
-    '--uxm-code-editor-padding-y': `${styles.paddingY}px`,
-    '--uxm-code-editor-font-size': `${styles.fontSize}px`,
-    '--uxm-code-editor-line-height':
-      styles.lineHeight != null ? String(styles.lineHeight) : undefined,
-    '--uxm-code-editor-min-height': `${styles.minHeight}px`,
-    '--uxm-code-editor-gutter-color': styles.gutterColor as string,
-    '--uxm-code-editor-gutter-bg': styles.gutterBg as string,
-    '--uxm-code-editor-gutter-border': styles.gutterBorder as string,
-    '--uxm-code-editor-gutter-gap': `${styles.gutterGap}px`,
-    '--uxm-code-editor-hover-border': styles.hoverBorder as string,
-    '--uxm-code-editor-focus-border': styles.focusBorder as string,
-    '--uxm-code-editor-focus-ring': styles.focusRing as string,
-    '--uxm-code-editor-disabled-bg': styles.disabledBg as string,
-    '--uxm-code-editor-disabled-border': styles.disabledBorder as string,
-    '--uxm-code-editor-disabled-color': styles.disabledColor as string,
-    '--uxm-code-editor-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-code-editor-error-border': styles.errorBorder as string,
-    '--uxm-code-editor-error-color': styles.errorColor as string,
-    '--uxm-code-editor-error-message-size':
-      styles.errorMessageSize != null ? `${styles.errorMessageSize}px` : undefined,
   } as CSSProperties;
 }
 

@@ -1,4 +1,5 @@
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Avatar, Icon } from '@/ui';
 
@@ -14,35 +15,17 @@ type Styles = PreviewProps['styles'];
  * kebab fallback produces — so no PER_COMPONENT_MAPPING entry is needed.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-sidebar-nav-trigger-padding-x': `${styles.paddingX}px`,
-    '--uxm-sidebar-nav-trigger-padding-y': `${styles.paddingY}px`,
-    '--uxm-sidebar-nav-trigger-gap': `${styles.gap}px`,
-    '--uxm-sidebar-nav-trigger-border-radius': `${styles.borderRadius}px`,
-
-    '--uxm-sidebar-nav-trigger-bg': styles.bg as string,
-    '--uxm-sidebar-nav-trigger-hover-bg': styles.hoverBg as string,
-    '--uxm-sidebar-nav-trigger-outlined-bg': styles.outlinedBg as string,
-    '--uxm-sidebar-nav-trigger-outlined-border': styles.outlinedBorder as string,
-    '--uxm-sidebar-nav-trigger-focus-ring': styles.focusRing as string,
-
-    '--uxm-sidebar-nav-trigger-font-size': `${styles.fontSize}px`,
-    '--uxm-sidebar-nav-trigger-font-weight': styles.fontWeight as string,
-    '--uxm-sidebar-nav-trigger-value-color': styles.valueColor as string,
-
-    '--uxm-sidebar-nav-trigger-caption-font-size': `${styles.captionFontSize}px`,
-    '--uxm-sidebar-nav-trigger-caption-font-weight': styles.captionFontWeight as string,
-    '--uxm-sidebar-nav-trigger-caption-letter-spacing': `${styles.captionLetterSpacing}em`,
-    '--uxm-sidebar-nav-trigger-caption-text-transform': styles.captionTextTransform as string,
-    '--uxm-sidebar-nav-trigger-caption-color': styles.captionColor as string,
-    '--uxm-sidebar-nav-trigger-caption-gap': `${styles.captionGap}px`,
-
-    '--uxm-sidebar-nav-trigger-collapsed-size': `${styles.collapsedSize}px`,
-
-    '--uxm-sidebar-nav-trigger-icon-size': `${styles.iconSize}px`,
-    '--uxm-sidebar-nav-trigger-icon-color': styles.iconColor as string,
-    '--uxm-sidebar-nav-trigger-trailing-color': styles.trailingColor as string,
-  } as CSSProperties;
+  return knobVars('sidebar-nav-trigger', styles, {
+    raw: [
+      'bg', 'hoverBg', 'outlinedBg', 'outlinedBorder', 'focusRing', 'fontWeight', 'valueColor',
+      'captionFontWeight', 'captionTextTransform', 'captionColor', 'iconColor', 'trailingColor',
+    ],
+    px: [
+      'paddingX', 'paddingY', 'gap', 'borderRadius', 'fontSize', 'captionFontSize', 'captionGap',
+      'collapsedSize', 'iconSize',
+    ],
+    em: ['captionLetterSpacing'],
+  });
 }
 
 /**

@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import {
   EditableCell,
@@ -23,7 +24,14 @@ const sectionLabel = {
 
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-editable-cell-radius': `${styles.radius}px`,
+    ...knobVars('editable-cell', styles, {
+      raw: [
+        'hoverBg', 'hoverBorder', 'pencilColor', 'focusBorder', 'focusRing', 'color',
+        'placeholderColor', 'inputBg', 'inputColor', 'inputBorder', 'inputFocusBorder',
+        'clearColor', 'clearHoverBg', 'warningBorder',
+      ],
+      px: ['radius'],
+    }),
     // Per-size width caps — passed verbatim, never px-suffixed: both knobs are
     // selects whose values are already CSS (`none` / `320px`), matching the
     // Font Size pair below.
@@ -42,21 +50,7 @@ function buildVars(styles: Styles): CSSProperties {
     '--uxm-editable-cell-medium-padding-x': `${styles.mediumPaddingX ?? 12}px`,
     '--uxm-editable-cell-medium-padding-y': `${styles.mediumPaddingY ?? 10}px`,
     '--uxm-editable-cell-medium-font-size': (styles.mediumFontSize as string) ?? '14px',
-    '--uxm-editable-cell-hover-bg': styles.hoverBg as string,
-    '--uxm-editable-cell-hover-border': styles.hoverBorder as string,
-    '--uxm-editable-cell-pencil-color': styles.pencilColor as string,
-    '--uxm-editable-cell-focus-border': styles.focusBorder as string,
-    '--uxm-editable-cell-focus-ring': styles.focusRing as string,
-    '--uxm-editable-cell-color': styles.color as string,
-    '--uxm-editable-cell-placeholder-color': styles.placeholderColor as string,
     '--uxm-editable-cell-disabled-opacity': String(styles.disabledOpacity ?? 0.55),
-    '--uxm-editable-cell-input-bg': styles.inputBg as string,
-    '--uxm-editable-cell-input-color': styles.inputColor as string,
-    '--uxm-editable-cell-input-border': styles.inputBorder as string,
-    '--uxm-editable-cell-input-focus-border': styles.inputFocusBorder as string,
-    '--uxm-editable-cell-clear-color': styles.clearColor as string,
-    '--uxm-editable-cell-clear-hover-bg': styles.clearHoverBg as string,
-    '--uxm-editable-cell-warning-border': styles.warningBorder as string,
     '--uxm-editable-cell-error-border': styles.errorBorder as string,
     width: 280,
     // The canvas' own font is larger than a table's, which would make a `small`

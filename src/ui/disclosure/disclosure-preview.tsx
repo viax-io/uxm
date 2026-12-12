@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Disclosure } from '@/ui';
 import { Icon } from '@/ui';
@@ -17,25 +18,13 @@ type Styles = PreviewProps['styles'];
  * + keyboard.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-disclosure-inactive-bg': styles.inactiveBg as string,
-    '--uxm-disclosure-inactive-text': styles.inactiveText as string,
-    '--uxm-disclosure-hover-bg': styles.hoverBg as string,
-    '--uxm-disclosure-hover-text': styles.hoverText as string,
-    '--uxm-disclosure-focus-text': styles.focusText as string,
-    '--uxm-disclosure-focus-ring': styles.focusRing as string,
-    '--uxm-disclosure-disabled-bg': styles.disabledBg as string,
-    '--uxm-disclosure-disabled-text': styles.disabledText as string,
-    '--uxm-disclosure-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-disclosure-border-radius': `${styles.borderRadius}px`,
-    '--uxm-disclosure-padding-x': `${styles.paddingX}px`,
-    '--uxm-disclosure-padding-y': `${styles.paddingY}px`,
-    '--uxm-disclosure-gap': `${styles.gap}px`,
-    '--uxm-disclosure-font-size': `${styles.fontSize}px`,
-    '--uxm-disclosure-chevron-color': styles.chevronColor as string,
-    '--uxm-disclosure-chevron-size': `${styles.chevronSize}px`,
-  } as CSSProperties;
+  return knobVars('disclosure', styles, {
+    raw: [
+      'inactiveBg', 'inactiveText', 'hoverBg', 'hoverText', 'focusText', 'focusRing',
+      'disabledBg', 'disabledText', 'disabledOpacity', 'chevronColor',
+    ],
+    px: ['borderRadius', 'paddingX', 'paddingY', 'gap', 'fontSize', 'chevronSize'],
+  });
 }
 
 const ICON_TILE_STYLE: CSSProperties = {

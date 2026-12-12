@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { TimeInput, type TimeInputFormat } from '@/ui';
 
@@ -15,42 +16,19 @@ type Styles = PreviewProps['styles'];
  * `--error` modifier on the wrapper).
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-time-input-background-color': styles.backgroundColor as string,
-    '--uxm-time-input-border-color': styles.borderColor as string,
-    '--uxm-time-input-color': styles.color as string,
-    '--uxm-time-input-placeholder-color': styles.placeholderColor as string,
-    '--uxm-time-input-border-radius': `${styles.borderRadius}px`,
-    '--uxm-time-input-padding-x': `${styles.paddingX}px`,
-    '--uxm-time-input-padding-y': `${styles.paddingY}px`,
-    '--uxm-time-input-font-size': `${styles.fontSize}px`,
-    '--uxm-time-input-icon-color': styles.iconColor as string,
-    '--uxm-time-input-icon-size': `${styles.iconSize}px`,
-    '--uxm-time-input-icon-offset': `${styles.iconOffset}px`,
-    '--uxm-time-input-icon-hover-color': styles.iconHoverColor as string,
-    '--uxm-time-input-hover-bg': styles.hoverBg as string,
-    '--uxm-time-input-hover-border': styles.hoverBorder as string,
-    '--uxm-time-input-focus-border': styles.focusBorder as string,
-    '--uxm-time-input-focus-ring': styles.focusRing as string,
-    '--uxm-time-input-disabled-bg': styles.disabledBg as string,
-    '--uxm-time-input-disabled-border': styles.disabledBorder as string,
-    '--uxm-time-input-disabled-color': styles.disabledColor as string,
-    '--uxm-time-input-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-time-input-error-bg': styles.errorBg as string,
-    '--uxm-time-input-error-border': styles.errorBorder as string,
-    '--uxm-time-input-error-color': styles.errorColor as string,
-    '--uxm-time-input-error-message-size':
-      styles.errorMessageSize != null ? `${styles.errorMessageSize}px` : undefined,
-    '--uxm-time-input-meridiem-color': styles.meridiemColor as string,
-    '--uxm-time-input-popover-bg': styles.popoverBg as string,
-    '--uxm-time-input-popover-border': styles.popoverBorder as string,
-    '--uxm-time-input-popover-radius': `${styles.popoverRadius}px`,
-    '--uxm-time-input-popover-head-bg': styles.popoverHeadBg as string,
-    '--uxm-time-input-popover-row-hover-bg': styles.popoverRowHoverBg as string,
-    '--uxm-time-input-popover-row-selected-bg': styles.popoverRowSelectedBg as string,
-    '--uxm-time-input-popover-row-selected-color': styles.popoverRowSelectedColor as string,
-  } as CSSProperties;
+  return knobVars('time-input', styles, {
+    raw: [
+      'backgroundColor', 'borderColor', 'color', 'placeholderColor', 'iconColor',
+      'iconHoverColor', 'hoverBg', 'hoverBorder', 'focusBorder', 'focusRing', 'disabledBg',
+      'disabledBorder', 'disabledColor', 'disabledOpacity', 'errorBg', 'errorBorder',
+      'errorColor', 'meridiemColor', 'popoverBg', 'popoverBorder', 'popoverHeadBg',
+      'popoverRowHoverBg', 'popoverRowSelectedBg', 'popoverRowSelectedColor',
+    ],
+    px: [
+      'borderRadius', 'paddingX', 'paddingY', 'fontSize', 'iconSize', 'iconOffset',
+      'errorMessageSize', 'popoverRadius',
+    ],
+  });
 }
 
 export function TimeInputPreview({ styles, variants }: PreviewProps) {

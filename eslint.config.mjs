@@ -123,8 +123,8 @@ export default tseslint.config(
           {
             target: './src/ui',
             from: './src/previews',
-            except: ['./types.ts', './demo-row-actions.tsx'],
-            message: 'src/ui may only read the preview contract (src/previews/types.ts) and demo-row-actions, never the previews barrel or composites.',
+            except: ['./types.ts', './demo-row-actions.tsx', './knob-vars.ts'],
+            message: 'src/ui may only read the preview contract (src/previews/types.ts), demo-row-actions and knob-vars, never the previews barrel or composites.',
           },
           {
             target: './src/previews',

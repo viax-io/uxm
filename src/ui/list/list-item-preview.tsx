@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon, IconTile } from '@/ui';
 import { List, ListItem, type ListVariant } from '@/ui';
@@ -22,34 +23,17 @@ type Leading = 'icon' | 'media';
  * pointer + keyboard.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-list-item-inactive-bg': styles.inactiveBg as string,
-    '--uxm-list-item-inactive-text': styles.inactiveText as string,
-    '--uxm-list-item-hover-bg': styles.hoverBg as string,
-    '--uxm-list-item-hover-text': styles.hoverText as string,
-    '--uxm-list-item-focus-text': styles.focusText as string,
-    '--uxm-list-item-focus-ring': styles.focusRing as string,
-    '--uxm-list-item-active-bg': styles.activeBg as string,
-    '--uxm-list-item-active-text': styles.activeText as string,
-    '--uxm-list-item-disabled-bg': styles.disabledBg as string,
-    '--uxm-list-item-disabled-text': styles.disabledText as string,
-    '--uxm-list-item-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-list-item-border-color': styles.borderColor as string,
-    '--uxm-list-item-border-radius': `${styles.borderRadius}px`,
-    '--uxm-list-item-padding-x': `${styles.paddingX}px`,
-    '--uxm-list-item-padding-y': `${styles.paddingY}px`,
-    '--uxm-list-item-gap': `${styles.gap}px`,
-    '--uxm-list-item-font-size': `${styles.fontSize}px`,
-    '--uxm-list-item-value-color': styles.valueColor as string,
-    '--uxm-list-item-value-size': `${styles.valueSize}px`,
-    '--uxm-list-item-icon-bg': styles.iconBg as string,
-    '--uxm-list-item-icon-color': styles.iconColor as string,
-    '--uxm-list-item-icon-size': `${styles.iconSize}px`,
-    '--uxm-list-item-icon-radius': `${styles.iconRadius}px`,
-    '--uxm-list-item-media-size': `${styles.mediaSize}px`,
-    '--uxm-list-item-chevron-color': styles.chevronColor as string,
-  } as CSSProperties;
+  return knobVars('list-item', styles, {
+    raw: [
+      'inactiveBg', 'inactiveText', 'hoverBg', 'hoverText', 'focusText', 'focusRing', 'activeBg',
+      'activeText', 'disabledBg', 'disabledText', 'disabledOpacity', 'borderColor', 'valueColor',
+      'iconBg', 'iconColor', 'chevronColor',
+    ],
+    px: [
+      'borderRadius', 'paddingX', 'paddingY', 'gap', 'fontSize', 'valueSize', 'iconSize',
+      'iconRadius', 'mediaSize',
+    ],
+  });
 }
 
 /**

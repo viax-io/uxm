@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { CurrencyInput, type CurrencyValue } from '@/ui';
 
@@ -16,34 +17,15 @@ type Styles = PreviewProps['styles'];
  * inner amount input has focus.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-currency-input-background-color': styles.backgroundColor as string,
-    '--uxm-currency-input-border-color': styles.borderColor as string,
-    '--uxm-currency-input-color': styles.color as string,
-    '--uxm-currency-input-placeholder-color': styles.placeholderColor as string,
-    '--uxm-currency-input-divider-color': styles.dividerColor as string,
-    '--uxm-currency-input-symbol-color': styles.symbolColor as string,
-    '--uxm-currency-input-caret-color': styles.caretColor as string,
-    '--uxm-currency-input-border-radius': `${styles.borderRadius}px`,
-    '--uxm-currency-input-padding-x': `${styles.paddingX}px`,
-    '--uxm-currency-input-padding-y': `${styles.paddingY}px`,
-    '--uxm-currency-input-font-size': `${styles.fontSize}px`,
-    '--uxm-currency-input-hover-bg': styles.hoverBg as string,
-    '--uxm-currency-input-hover-border': styles.hoverBorder as string,
-    '--uxm-currency-input-picker-hover-bg': styles.pickerHoverBg as string,
-    '--uxm-currency-input-focus-border': styles.focusBorder as string,
-    '--uxm-currency-input-focus-ring': styles.focusRing as string,
-    '--uxm-currency-input-disabled-bg': styles.disabledBg as string,
-    '--uxm-currency-input-disabled-border': styles.disabledBorder as string,
-    '--uxm-currency-input-disabled-color': styles.disabledColor as string,
-    '--uxm-currency-input-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-currency-input-error-bg': styles.errorBg as string,
-    '--uxm-currency-input-error-border': styles.errorBorder as string,
-    '--uxm-currency-input-error-color': styles.errorColor as string,
-    '--uxm-currency-input-error-message-size':
-      styles.errorMessageSize != null ? `${styles.errorMessageSize}px` : undefined,
-  } as CSSProperties;
+  return knobVars('currency-input', styles, {
+    raw: [
+      'backgroundColor', 'borderColor', 'color', 'placeholderColor', 'dividerColor',
+      'symbolColor', 'caretColor', 'hoverBg', 'hoverBorder', 'pickerHoverBg', 'focusBorder',
+      'focusRing', 'disabledBg', 'disabledBorder', 'disabledColor', 'disabledOpacity', 'errorBg',
+      'errorBorder', 'errorColor',
+    ],
+    px: ['borderRadius', 'paddingX', 'paddingY', 'fontSize', 'errorMessageSize'],
+  });
 }
 
 export function CurrencyInputPreview({ styles, variants }: PreviewProps) {

@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon, LanguageSwitcher } from '@/ui';
 
@@ -11,24 +12,13 @@ type Styles = PreviewProps['styles'];
 const DEMO_LOCALES = ['en-US', 'de-DE', 'uk-UA', 'fr-FR', 'ja-JP', 'pl-PL'];
 
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-language-switcher-bg': styles.bg as string,
-    '--uxm-language-switcher-border-color': styles.borderColor as string,
-    '--uxm-language-switcher-radius': `${styles.radius}px`,
-    '--uxm-language-switcher-color': styles.color as string,
-    '--uxm-language-switcher-font-size': `${styles.fontSize}px`,
-    '--uxm-language-switcher-gap': `${styles.gap}px`,
-    '--uxm-language-switcher-padding-x': `${styles.paddingX}px`,
-    '--uxm-language-switcher-padding-y': `${styles.paddingY}px`,
-    '--uxm-language-switcher-hover-bg': styles.hoverBg as string,
-    '--uxm-language-switcher-hover-border-color': styles.hoverBorderColor as string,
-    '--uxm-language-switcher-open-bg': styles.openBg as string,
-    '--uxm-language-switcher-open-border-color': styles.openBorderColor as string,
-    '--uxm-language-switcher-focus-ring': styles.focusRing as string,
-    '--uxm-language-switcher-caret-color': styles.caretColor as string,
-    '--uxm-language-switcher-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-  } as CSSProperties;
+  return knobVars('language-switcher', styles, {
+    raw: [
+      'bg', 'borderColor', 'color', 'hoverBg', 'hoverBorderColor', 'openBg', 'openBorderColor',
+      'focusRing', 'caretColor', 'disabledOpacity',
+    ],
+    px: ['radius', 'fontSize', 'gap', 'paddingX', 'paddingY'],
+  });
 }
 
 /**

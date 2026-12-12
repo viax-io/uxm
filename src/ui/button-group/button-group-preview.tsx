@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { ButtonGroup } from '@/ui';
 
@@ -23,25 +24,13 @@ const INTERACTIVE_OPTIONS = [
  * pointer + keyboard.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-button-group-border-color': styles.borderColor as string,
-    '--uxm-button-group-border-radius': `${styles.borderRadius}px`,
-    '--uxm-button-group-inactive-bg': styles.inactiveBg as string,
-    '--uxm-button-group-inactive-text': styles.inactiveText as string,
-    '--uxm-button-group-hover-bg': styles.hoverBg as string,
-    '--uxm-button-group-hover-text': styles.hoverText as string,
-    '--uxm-button-group-focus-text': styles.focusText as string,
-    '--uxm-button-group-focus-ring': styles.focusRing as string,
-    '--uxm-button-group-active-bg': styles.activeBg as string,
-    '--uxm-button-group-active-text': styles.activeText as string,
-    '--uxm-button-group-disabled-bg': styles.disabledBg as string,
-    '--uxm-button-group-disabled-text': styles.disabledText as string,
-    '--uxm-button-group-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-button-group-padding-x': `${styles.paddingX}px`,
-    '--uxm-button-group-padding-y': `${styles.paddingY}px`,
-    '--uxm-button-group-font-size': `${styles.fontSize}px`,
-  } as CSSProperties;
+  return knobVars('button-group', styles, {
+    raw: [
+      'borderColor', 'inactiveBg', 'inactiveText', 'hoverBg', 'hoverText', 'focusText',
+      'focusRing', 'activeBg', 'activeText', 'disabledBg', 'disabledText', 'disabledOpacity',
+    ],
+    px: ['borderRadius', 'paddingX', 'paddingY', 'fontSize'],
+  });
 }
 
 /**

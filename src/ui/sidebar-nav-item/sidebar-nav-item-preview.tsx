@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
 import { SidebarNavItem } from '@/ui';
@@ -22,33 +23,17 @@ const INTERACTIVE_ITEMS = [
  * on real pointer + keyboard.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-sidebar-nav-item-inactive-bg': styles.inactiveBg as string,
-    '--uxm-sidebar-nav-item-inactive-text': styles.inactiveText as string,
-    '--uxm-sidebar-nav-item-hover-bg': styles.hoverBg as string,
-    '--uxm-sidebar-nav-item-hover-text': styles.hoverText as string,
-    '--uxm-sidebar-nav-item-focus-text': styles.focusText as string,
-    '--uxm-sidebar-nav-item-focus-ring': styles.focusRing as string,
-    '--uxm-sidebar-nav-item-active-bg': styles.activeBg as string,
-    '--uxm-sidebar-nav-item-active-text': styles.activeText as string,
-    '--uxm-sidebar-nav-item-disabled-bg': styles.disabledBg as string,
-    '--uxm-sidebar-nav-item-disabled-text': styles.disabledText as string,
-    '--uxm-sidebar-nav-item-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-sidebar-nav-item-border-radius': `${styles.borderRadius}px`,
-    '--uxm-sidebar-nav-item-padding-x': `${styles.paddingX}px`,
-    '--uxm-sidebar-nav-item-padding-y': `${styles.paddingY}px`,
-    '--uxm-sidebar-nav-item-gap': `${styles.gap}px`,
-    '--uxm-sidebar-nav-item-font-size': `${styles.fontSize}px`,
-    '--uxm-sidebar-nav-item-font-weight': styles.fontWeight as string,
-    '--uxm-sidebar-nav-item-icon-bg': styles.iconBg as string,
-    '--uxm-sidebar-nav-item-icon-color': styles.iconColor as string,
-    '--uxm-sidebar-nav-item-icon-box-size': `${styles.iconBoxSize}px`,
-    '--uxm-sidebar-nav-item-icon-radius': `${styles.iconRadius}px`,
-    '--uxm-sidebar-nav-item-icon-size': `${styles.iconSize}px`,
-    '--uxm-sidebar-nav-item-icon-count-bg': styles.iconCountBg as string,
-    '--uxm-sidebar-nav-item-icon-count-text': styles.iconCountText as string,
-  } as CSSProperties;
+  return knobVars('sidebar-nav-item', styles, {
+    raw: [
+      'inactiveBg', 'inactiveText', 'hoverBg', 'hoverText', 'focusText', 'focusRing', 'activeBg',
+      'activeText', 'disabledBg', 'disabledText', 'disabledOpacity', 'fontWeight', 'iconBg',
+      'iconColor', 'iconCountBg', 'iconCountText',
+    ],
+    px: [
+      'borderRadius', 'paddingX', 'paddingY', 'gap', 'fontSize', 'iconBoxSize', 'iconRadius',
+      'iconSize',
+    ],
+  });
 }
 
 /**

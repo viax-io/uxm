@@ -1,6 +1,7 @@
 import { useState, type AnchorHTMLAttributes, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { FilterTabs } from '@/ui';
 
@@ -34,29 +35,15 @@ const NAV_MORE = [
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-filter-tabs-track-bg': styles.trackBg as string,
-    '--uxm-filter-tabs-track-border': styles.trackBorder as string,
-    '--uxm-filter-tabs-track-radius': `${styles.trackRadius}px`,
-    '--uxm-filter-tabs-track-padding': `${styles.trackPadding}px`,
-    '--uxm-filter-tabs-gap': `${styles.gap}px`,
-    '--uxm-filter-tabs-inactive-text': styles.inactiveText as string,
-    '--uxm-filter-tabs-hover-bg': styles.hoverBg as string,
-    '--uxm-filter-tabs-hover-text': styles.hoverText as string,
-    '--uxm-filter-tabs-focus-text': styles.focusText as string,
-    '--uxm-filter-tabs-focus-ring': styles.focusRing as string,
-    '--uxm-filter-tabs-active-bg': styles.activeBg as string,
-    '--uxm-filter-tabs-active-text': styles.activeText as string,
-    '--uxm-filter-tabs-disabled-text': styles.disabledText as string,
-    '--uxm-filter-tabs-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-filter-tabs-tab-radius': `${styles.tabRadius}px`,
-    '--uxm-filter-tabs-padding-x': `${styles.paddingX}px`,
-    '--uxm-filter-tabs-padding-y': `${styles.paddingY}px`,
-    '--uxm-filter-tabs-font-size': `${styles.fontSize}px`,
-    '--uxm-filter-tabs-font-weight': styles.fontWeight as string,
-    '--uxm-filter-tabs-text-transform': styles.textTransform as string,
+    ...knobVars('filter-tabs', styles, {
+      raw: [
+        'trackBg', 'trackBorder', 'inactiveText', 'hoverBg', 'hoverText', 'focusText', 'focusRing',
+        'activeBg', 'activeText', 'disabledText', 'disabledOpacity', 'fontWeight', 'textTransform',
+      ],
+      px: ['trackRadius', 'trackPadding', 'gap', 'tabRadius', 'paddingX', 'paddingY', 'fontSize'],
+      em: ['letterSpacing'],
+    }),
     '--uxm-filter-tabs-white-space': styles.whiteSpace && styles.whiteSpace !== 'inherit' ? (styles.whiteSpace as string) : undefined,
-    '--uxm-filter-tabs-letter-spacing': `${styles.letterSpacing}em`,
   } as CSSProperties;
 }
 

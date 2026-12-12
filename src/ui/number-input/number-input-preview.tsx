@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { NumberInput } from '@/ui';
 
@@ -16,29 +17,15 @@ type Styles = PreviewProps['styles'];
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
+    ...knobVars('number-input', styles, {
+      raw: [
+        'borderColor', 'color', 'placeholderColor', 'hoverBg', 'hoverBorder', 'focusBorder',
+        'focusRing', 'disabledBg', 'disabledBorder', 'disabledColor', 'disabledOpacity', 'errorBg',
+        'errorBorder', 'errorColor', 'textAlign',
+      ],
+      px: ['borderRadius', 'paddingX', 'paddingY', 'fontSize', 'errorMessageSize'],
+    }),
     '--uxm-number-input-bg': styles.backgroundColor as string,
-    '--uxm-number-input-border-color': styles.borderColor as string,
-    '--uxm-number-input-color': styles.color as string,
-    '--uxm-number-input-placeholder-color': styles.placeholderColor as string,
-    '--uxm-number-input-border-radius': `${styles.borderRadius}px`,
-    '--uxm-number-input-padding-x': `${styles.paddingX}px`,
-    '--uxm-number-input-padding-y': `${styles.paddingY}px`,
-    '--uxm-number-input-font-size': `${styles.fontSize}px`,
-    '--uxm-number-input-hover-bg': styles.hoverBg as string,
-    '--uxm-number-input-hover-border': styles.hoverBorder as string,
-    '--uxm-number-input-focus-border': styles.focusBorder as string,
-    '--uxm-number-input-focus-ring': styles.focusRing as string,
-    '--uxm-number-input-disabled-bg': styles.disabledBg as string,
-    '--uxm-number-input-disabled-border': styles.disabledBorder as string,
-    '--uxm-number-input-disabled-color': styles.disabledColor as string,
-    '--uxm-number-input-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-number-input-error-bg': styles.errorBg as string,
-    '--uxm-number-input-error-border': styles.errorBorder as string,
-    '--uxm-number-input-error-color': styles.errorColor as string,
-    '--uxm-number-input-error-message-size':
-      styles.errorMessageSize != null ? `${styles.errorMessageSize}px` : undefined,
-    '--uxm-number-input-text-align': styles.textAlign as string,
   } as CSSProperties;
 }
 
