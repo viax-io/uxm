@@ -249,6 +249,10 @@ export const feedbackDefs: ComponentDef[] = [
       { key: 'errorBorder', label: 'Border Color', control: 'color', defaultValue: 'var(--color-danger-border)', section: 'colors', showWhen: { variant: 'error' } },
       // ── Shape (variant-agnostic) ──
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 16, step: 1, unit: 'px' },
+      // Every side; Start Border Width wins over it on the leading edge, so
+      // 0 here and 3 there draws a coloured bar down one side (Carbon).
+      { key: 'borderWidth', label: 'Border Width', control: 'slider', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px' },
+      { key: 'borderStartWidth', label: 'Start Border Width', control: 'slider', defaultValue: 1, min: 0, max: 8, step: 1, unit: 'px' },
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 16, min: 8, max: 32, step: 4, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 12, min: 4, max: 24, step: 4, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 20, step: 1, unit: 'px' },

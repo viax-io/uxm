@@ -5,7 +5,12 @@
   align-items: flex-start;
   gap: 12px;
   padding: var(--uxm-banner-padding-y, 12px) var(--uxm-banner-padding-x, 16px);
-  border: 1px solid;
+  /* One width for every side, and the leading edge's own, which wins over
+     it: a 0 all round with a 3px start draws an alert's coloured bar down
+     one side. Both take the variant's border colour below; the logical
+     property keeps the bar on the leading edge in a right-to-left page. */
+  border: var(--uxm-banner-border-width, 1px) solid;
+  border-inline-start-width: var(--uxm-banner-border-start-width, var(--uxm-banner-border-width, 1px));
   border-radius: var(--uxm-banner-border-radius, 8px);
   font-size: calc(var(--uxm-banner-font-size, 14px) * var(--type-scale, 1));
 }

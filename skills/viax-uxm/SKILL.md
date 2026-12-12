@@ -97,6 +97,11 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Banner border widths** — `--uxm-banner-border-width` sets every side (`1px`) and
+  `--uxm-banner-border-start-width` the leading edge, winning over it. `0` and `3px` draw an
+  alert's coloured bar down one side (Carbon's inline notification) in the variant's border
+  colour. Studio: Banner → Border Width / Start Border Width.
+
 ## Workflow
 
 ### Where the documentation lives

@@ -1078,6 +1078,7 @@ export const messages: StudioMessages = {
     'Stacked': 'Gestapeld',
     'Standard': 'Standaard',
     'Start': 'Begin',
+    'Start Border Width': 'Randbreedte aan begin',
     'Start Dot': 'Beginpunt',
     'State': 'Status',
     'Static': 'Statisch',
