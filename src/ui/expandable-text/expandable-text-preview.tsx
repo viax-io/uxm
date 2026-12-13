@@ -1,4 +1,5 @@
 
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { ExpandableText } from '@/ui';
 
@@ -27,18 +28,13 @@ const sectionLabel = {
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-expandable-text-color': styles.color as string,
-    '--uxm-expandable-text-font-size': `${styles.fontSize}px`,
+    ...knobVars('expandable-text', styles, {
+      raw: ['color', 'toggleColor', 'toggleHoverColor', 'toggleFontWeight', 'focusRing'],
+      px: ['fontSize', 'gap', 'toggleFontSize', 'toggleGap'],
+    }),
     // Absent while untouched (`followsBrand`), so the brand's body line height
     // reaches the canvas as it reaches an app.
     '--uxm-expandable-text-line-height': styles.lineHeight != null ? String(styles.lineHeight) : undefined,
-    '--uxm-expandable-text-gap': `${styles.gap}px`,
-    '--uxm-expandable-text-toggle-color': styles.toggleColor as string,
-    '--uxm-expandable-text-toggle-hover-color': styles.toggleHoverColor as string,
-    '--uxm-expandable-text-toggle-font-size': `${styles.toggleFontSize}px`,
-    '--uxm-expandable-text-toggle-font-weight': styles.toggleFontWeight as string,
-    '--uxm-expandable-text-toggle-gap': `${styles.toggleGap}px`,
-    '--uxm-expandable-text-focus-ring': styles.focusRing as string,
   } as CSSProperties;
 }
 

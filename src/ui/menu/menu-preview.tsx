@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon, ViewSwitcher } from '@/ui';
 
@@ -25,54 +26,31 @@ const SHADOW_COLOR_DEFAULT = 'rgba(0, 0, 0, 0.10)';
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-menu-panel-bg': styles.panelBg as string,
-    '--uxm-menu-panel-border': styles.panelBorder as string,
-    '--uxm-menu-panel-radius': `${styles.panelRadius}px`,
-    '--uxm-menu-panel-max-height': `${styles.panelMaxHeight}px`,
-
+    ...knobVars('menu', styles, {
+      raw: [
+        'panelBg', 'panelBorder', 'itemColor', 'itemActiveBg', 'itemActiveColor',
+        'itemDisabledOpacity', 'itemDangerColor', 'itemDangerActiveBg', 'itemIconColor',
+        'itemCurrentFontWeight', 'itemHintColor', 'itemSubtitleColor', 'separatorColor',
+        'controlLabelColor',
+      ],
+      px: [
+        'panelRadius', 'panelMaxHeight', 'shadowBlur', 'shadowOffsetY', 'itemPaddingX',
+        'itemPaddingY', 'itemFontSize', 'itemRadius', 'itemHintFontSize', 'itemSubtitleFontSize',
+        'itemSubtitleGap', 'controlGap',
+      ],
+    }),
     // Shadow composed from Color / Blur / Offset Y (mirrors the Calendar
     // atom's decomposed shadow knobs).
     // Omitted at the default: the stylesheet mixes the same colour from the
     // `--shadow-ink` token, so the canvas follows a theme's ink (a flat theme's
     // `transparent`) as an app does. A picked colour is projected as usual.
     '--uxm-menu-shadow-color': styles.shadowColor === SHADOW_COLOR_DEFAULT ? undefined : (styles.shadowColor as string),
-    '--uxm-menu-shadow-blur': `${styles.shadowBlur}px`,
-    '--uxm-menu-shadow-offset-y': `${styles.shadowOffsetY}px`,
     // Empty = unset, so the three parts paint.
     '--uxm-menu-shadow': (styles.shadow as string) || undefined,
-
-    '--uxm-menu-item-padding-x': `${styles.itemPaddingX}px`,
-    '--uxm-menu-item-padding-y': `${styles.itemPaddingY}px`,
-    '--uxm-menu-item-font-size': `${styles.itemFontSize}px`,
-    '--uxm-menu-item-radius': `${styles.itemRadius}px`,
-    '--uxm-menu-item-color': styles.itemColor as string,
-    '--uxm-menu-item-active-bg': styles.itemActiveBg as string,
-    '--uxm-menu-item-active-color': styles.itemActiveColor as string,
-    '--uxm-menu-item-disabled-opacity':
-      styles.itemDisabledOpacity != null ? String(styles.itemDisabledOpacity) : undefined,
-    '--uxm-menu-item-danger-color': styles.itemDangerColor as string,
-    '--uxm-menu-item-danger-active-bg': styles.itemDangerActiveBg as string,
-    '--uxm-menu-item-icon-color': styles.itemIconColor as string,
 
     // Current row (a switcher's active entry) — weight + checkmark only; the
     // colour deliberately comes from `itemColor` / the danger tone.
     '--uxm-menu-item-current-bg': styles.itemCurrentBg as string,
-    '--uxm-menu-item-current-font-weight': styles.itemCurrentFontWeight as string,
-
-    // Trailing hint (shortcut echo).
-    '--uxm-menu-item-hint-font-size': `${styles.itemHintFontSize}px`,
-    '--uxm-menu-item-hint-color': styles.itemHintColor as string,
-
-    // Two-line (headline + subtitle) rows.
-    '--uxm-menu-item-subtitle-font-size': `${styles.itemSubtitleFontSize}px`,
-    '--uxm-menu-item-subtitle-color': styles.itemSubtitleColor as string,
-    '--uxm-menu-item-subtitle-gap': `${styles.itemSubtitleGap}px`,
-
-    '--uxm-menu-separator-color': styles.separatorColor as string,
-
-    // Control row (MenuControlRow).
-    '--uxm-menu-control-gap': `${styles.controlGap}px`,
-    '--uxm-menu-control-label-color': styles.controlLabelColor as string,
   } as CSSProperties;
 }
 

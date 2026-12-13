@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { DateInput, type DateInputFormat, type DateInputMode } from '@/ui';
 
@@ -15,32 +16,15 @@ type Styles = PreviewProps['styles'];
  * `--error` modifier on the wrapper).
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-date-input-background-color': styles.backgroundColor as string,
-    '--uxm-date-input-border-color': styles.borderColor as string,
-    '--uxm-date-input-color': styles.color as string,
-    '--uxm-date-input-placeholder-color': styles.placeholderColor as string,
-    '--uxm-date-input-border-radius': `${styles.borderRadius}px`,
-    '--uxm-date-input-padding-x': `${styles.paddingX}px`,
-    '--uxm-date-input-padding-y': `${styles.paddingY}px`,
-    '--uxm-date-input-font-size': `${styles.fontSize}px`,
-    '--uxm-date-input-icon-color': styles.iconColor as string,
-    '--uxm-date-input-icon-size': `${styles.iconSize}px`,
-    '--uxm-date-input-icon-offset': `${styles.iconOffset}px`,
-    '--uxm-date-input-icon-hover-color': styles.iconHoverColor as string,
-    '--uxm-date-input-hover-bg': styles.hoverBg as string,
-    '--uxm-date-input-hover-border': styles.hoverBorder as string,
-    '--uxm-date-input-focus-border': styles.focusBorder as string,
-    '--uxm-date-input-focus-ring': styles.focusRing as string,
-    '--uxm-date-input-disabled-bg': styles.disabledBg as string,
-    '--uxm-date-input-disabled-border': styles.disabledBorder as string,
-    '--uxm-date-input-disabled-color': styles.disabledColor as string,
-    '--uxm-date-input-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-date-input-error-bg': styles.errorBg as string,
-    '--uxm-date-input-error-border': styles.errorBorder as string,
-    '--uxm-date-input-error-color': styles.errorColor as string,
-  } as CSSProperties;
+  return knobVars('date-input', styles, {
+    raw: [
+      'backgroundColor', 'borderColor', 'color', 'placeholderColor', 'iconColor',
+      'iconHoverColor', 'hoverBg', 'hoverBorder', 'focusBorder', 'focusRing', 'disabledBg',
+      'disabledBorder', 'disabledColor', 'disabledOpacity', 'errorBg', 'errorBorder',
+      'errorColor',
+    ],
+    px: ['borderRadius', 'paddingX', 'paddingY', 'fontSize', 'iconSize', 'iconOffset'],
+  });
 }
 
 export function DateInputPreview({ styles, variants }: PreviewProps) {

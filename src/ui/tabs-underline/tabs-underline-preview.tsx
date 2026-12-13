@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
 import { TabsUnderline } from '@/ui';
@@ -27,29 +28,18 @@ const OVERFLOW_TABS = [
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-tabs-underline-track-border-color': styles.trackBorderColor as string,
-    '--uxm-tabs-underline-track-border-width': `${styles.trackBorderWidth}px`,
-    '--uxm-tabs-underline-gap': `${styles.gap}px`,
-    '--uxm-tabs-underline-inactive-text': styles.inactiveText as string,
-    '--uxm-tabs-underline-hover-text': styles.hoverText as string,
-    '--uxm-tabs-underline-focus-text': styles.focusText as string,
-    '--uxm-tabs-underline-focus-ring': styles.focusRing as string,
-    '--uxm-tabs-underline-active-text': styles.activeText as string,
-    '--uxm-tabs-underline-bar-color': styles.barColor as string,
-    '--uxm-tabs-underline-disabled-text': styles.disabledText as string,
-    '--uxm-tabs-underline-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-tabs-underline-bar-height': `${styles.barHeight}px`,
-    '--uxm-tabs-underline-bar-radius': `${styles.barRadius}px`,
-    '--uxm-tabs-underline-padding-x': `${styles.paddingX}px`,
-    '--uxm-tabs-underline-padding-y': `${styles.paddingY}px`,
-    '--uxm-tabs-underline-font-size': `${styles.fontSize}px`,
-    '--uxm-tabs-underline-font-weight': styles.fontWeight as string,
-    '--uxm-tabs-underline-text-transform': styles.textTransform as string,
+    ...knobVars('tabs-underline', styles, {
+      raw: [
+        'trackBorderColor', 'inactiveText', 'hoverText', 'focusText', 'focusRing', 'activeText',
+        'barColor', 'disabledText', 'disabledOpacity', 'fontWeight', 'textTransform',
+      ],
+      px: [
+        'trackBorderWidth', 'gap', 'barHeight', 'barRadius', 'paddingX', 'paddingY', 'fontSize',
+        'iconSize', 'iconGap',
+      ],
+      em: ['letterSpacing'],
+    }),
     '--uxm-tabs-underline-white-space': styles.whiteSpace && styles.whiteSpace !== 'inherit' ? (styles.whiteSpace as string) : undefined,
-    '--uxm-tabs-underline-letter-spacing': `${styles.letterSpacing}em`,
-    '--uxm-tabs-underline-icon-size': `${styles.iconSize}px`,
-    '--uxm-tabs-underline-icon-gap': `${styles.iconGap}px`,
   } as CSSProperties;
 }
 

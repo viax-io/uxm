@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
 import { ViewSwitcher } from '@/ui';
@@ -24,26 +25,13 @@ const VIEW_GLYPH: Record<View, string> = {
  * `:disabled` rules on real pointer + keyboard.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-view-switcher-track-bg': styles.trackBg as string,
-    '--uxm-view-switcher-track-border': styles.trackBorder as string,
-    '--uxm-view-switcher-track-radius': `${styles.trackRadius}px`,
-    '--uxm-view-switcher-track-padding': `${styles.trackPadding}px`,
-    '--uxm-view-switcher-gap': `${styles.gap}px`,
-    '--uxm-view-switcher-inactive-icon': styles.inactiveIcon as string,
-    '--uxm-view-switcher-hover-bg': styles.hoverBg as string,
-    '--uxm-view-switcher-hover-icon': styles.hoverIcon as string,
-    '--uxm-view-switcher-focus-icon': styles.focusIcon as string,
-    '--uxm-view-switcher-focus-ring': styles.focusRing as string,
-    '--uxm-view-switcher-active-bg': styles.activeBg as string,
-    '--uxm-view-switcher-active-icon': styles.activeIcon as string,
-    '--uxm-view-switcher-disabled-icon': styles.disabledIcon as string,
-    '--uxm-view-switcher-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-view-switcher-button-size': `${styles.buttonSize}px`,
-    '--uxm-view-switcher-button-radius': `${styles.buttonRadius}px`,
-    '--uxm-view-switcher-icon-size': `${styles.iconSize}px`,
-  } as CSSProperties;
+  return knobVars('view-switcher', styles, {
+    raw: [
+      'trackBg', 'trackBorder', 'inactiveIcon', 'hoverBg', 'hoverIcon', 'focusIcon', 'focusRing',
+      'activeBg', 'activeIcon', 'disabledIcon', 'disabledOpacity',
+    ],
+    px: ['trackRadius', 'trackPadding', 'gap', 'buttonSize', 'buttonRadius', 'iconSize'],
+  });
 }
 
 /**

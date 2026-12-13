@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { ColorInput, ColorInputPopover } from '@/ui';
 
@@ -13,21 +14,14 @@ type Styles = PreviewProps['styles'];
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
+    ...knobVars('color-input', styles, {
+      raw: [
+        'borderColor', 'color', 'hoverBorder', 'focusBorder', 'focusRing', 'errorBorder',
+        'errorColor', 'disabledOpacity',
+      ],
+      px: ['borderRadius', 'paddingX', 'paddingY', 'fontSize', 'areaHeight'],
+    }),
     '--uxm-color-input-bg': styles.backgroundColor as string,
-    '--uxm-color-input-border-color': styles.borderColor as string,
-    '--uxm-color-input-color': styles.color as string,
-    '--uxm-color-input-border-radius': `${styles.borderRadius}px`,
-    '--uxm-color-input-padding-x': `${styles.paddingX}px`,
-    '--uxm-color-input-padding-y': `${styles.paddingY}px`,
-    '--uxm-color-input-font-size': `${styles.fontSize}px`,
-    '--uxm-color-input-area-height': `${styles.areaHeight}px`,
-    '--uxm-color-input-hover-border': styles.hoverBorder as string,
-    '--uxm-color-input-focus-border': styles.focusBorder as string,
-    '--uxm-color-input-focus-ring': styles.focusRing as string,
-    '--uxm-color-input-error-border': styles.errorBorder as string,
-    '--uxm-color-input-error-color': styles.errorColor as string,
-    '--uxm-color-input-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
     '--uxm-color-input-panel-bg': styles.backgroundColor as string,
     '--uxm-color-input-panel-border': styles.borderColor as string,
   } as CSSProperties;

@@ -1,4 +1,5 @@
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
 import { type LinkUnderline } from '@/ui';
@@ -18,21 +19,15 @@ type Styles = PreviewProps['styles'];
  * intended preview.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-link-inactive-text': styles.inactiveText as string,
-    '--uxm-link-hover-text': styles.hoverText as string,
-    '--uxm-link-focus-text': styles.focusText as string,
-    '--uxm-link-focus-ring': styles.focusRing as string,
-    '--uxm-link-disabled-text': styles.disabledText as string,
-    '--uxm-link-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-link-font-size': `${styles.fontSize}px`,
-    '--uxm-link-font-weight': styles.fontWeight as string,
-    '--uxm-link-underline-offset': `${styles.underlineOffset}px`,
-    '--uxm-link-underline-thickness': `${styles.underlineThickness}px`,
-    '--uxm-link-external-icon-size': `${styles.externalIconSize}px`,
-    '--uxm-link-external-icon-gap': `${styles.externalIconGap}px`,
-  } as CSSProperties;
+  return knobVars('link', styles, {
+    raw: [
+      'inactiveText', 'hoverText', 'focusText', 'focusRing', 'disabledText', 'disabledOpacity',
+      'fontWeight',
+    ],
+    px: [
+      'fontSize', 'underlineOffset', 'underlineThickness', 'externalIconSize', 'externalIconGap',
+    ],
+  });
 }
 
 export function LinkPreview({ styles, variants }: PreviewProps) {

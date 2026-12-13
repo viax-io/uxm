@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
 import { Tabs } from '@/ui';
@@ -23,29 +24,17 @@ const INTERACTIVE_TABS = [
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-tabs-track-bg': styles.trackBg as string,
-    '--uxm-tabs-track-border': styles.trackBorder as string,
-    '--uxm-tabs-track-radius': `${styles.trackRadius}px`,
-    '--uxm-tabs-track-padding': `${styles.trackPadding}px`,
-    '--uxm-tabs-gap': `${styles.gap}px`,
-    '--uxm-tabs-inactive-text': styles.inactiveText as string,
-    '--uxm-tabs-hover-bg': styles.hoverBg as string,
-    '--uxm-tabs-hover-text': styles.hoverText as string,
-    '--uxm-tabs-focus-text': styles.focusText as string,
-    '--uxm-tabs-focus-ring': styles.focusRing as string,
-    '--uxm-tabs-active-bg': styles.activeBg as string,
-    '--uxm-tabs-active-text': styles.activeText as string,
-    '--uxm-tabs-disabled-text': styles.disabledText as string,
-    '--uxm-tabs-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-tabs-tab-radius': `${styles.tabRadius}px`,
-    '--uxm-tabs-padding-x': `${styles.paddingX}px`,
-    '--uxm-tabs-padding-y': `${styles.paddingY}px`,
-    '--uxm-tabs-font-size': `${styles.fontSize}px`,
-    '--uxm-tabs-font-weight': styles.fontWeight as string,
+    ...knobVars('tabs', styles, {
+      raw: [
+        'trackBg', 'trackBorder', 'inactiveText', 'hoverBg', 'hoverText', 'focusText', 'focusRing',
+        'activeBg', 'activeText', 'disabledText', 'disabledOpacity', 'fontWeight',
+      ],
+      px: [
+        'trackRadius', 'trackPadding', 'gap', 'tabRadius', 'paddingX', 'paddingY', 'fontSize',
+        'iconSize', 'iconGap',
+      ],
+    }),
     '--uxm-tabs-white-space': styles.whiteSpace && styles.whiteSpace !== 'inherit' ? (styles.whiteSpace as string) : undefined,
-    '--uxm-tabs-icon-size': `${styles.iconSize}px`,
-    '--uxm-tabs-icon-gap': `${styles.iconGap}px`,
   } as CSSProperties;
 }
 

@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { ExplorerListItem } from '@/ui';
 
@@ -22,32 +23,17 @@ const INTERACTIVE_ROWS = [
  * on real pointer + keyboard.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-explorer-list-item-inactive-bg': styles.inactiveBg as string,
-    '--uxm-explorer-list-item-inactive-text': styles.inactiveText as string,
-    '--uxm-explorer-list-item-hover-bg': styles.hoverBg as string,
-    '--uxm-explorer-list-item-hover-text': styles.hoverText as string,
-    '--uxm-explorer-list-item-focus-text': styles.focusText as string,
-    '--uxm-explorer-list-item-focus-ring': styles.focusRing as string,
-    '--uxm-explorer-list-item-active-bg': styles.activeBg as string,
-    '--uxm-explorer-list-item-active-text': styles.activeText as string,
-    '--uxm-explorer-list-item-disabled-bg': styles.disabledBg as string,
-    '--uxm-explorer-list-item-disabled-text': styles.disabledText as string,
-    '--uxm-explorer-list-item-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-explorer-list-item-border-radius': `${styles.borderRadius}px`,
-    '--uxm-explorer-list-item-padding-x': `${styles.paddingX}px`,
-    '--uxm-explorer-list-item-padding-y': `${styles.paddingY}px`,
-    '--uxm-explorer-list-item-font-size': `${styles.fontSize}px`,
-    '--uxm-explorer-list-item-font-weight': styles.fontWeight as string,
-    '--uxm-explorer-list-item-gap': `${styles.gap}px`,
-    '--uxm-explorer-list-item-rail-color': styles.railColor as string,
-    '--uxm-explorer-list-item-rail-width': `${styles.railWidth}px`,
-    '--uxm-explorer-list-item-rail-height': `${styles.railHeight}px`,
-    '--uxm-explorer-list-item-rail-radius': `${styles.railRadius}px`,
-    '--uxm-explorer-list-item-trailing-color': styles.trailingColor as string,
-    '--uxm-explorer-list-item-trailing-size': `${styles.trailingSize}px`,
-  } as CSSProperties;
+  return knobVars('explorer-list-item', styles, {
+    raw: [
+      'inactiveBg', 'inactiveText', 'hoverBg', 'hoverText', 'focusText', 'focusRing', 'activeBg',
+      'activeText', 'disabledBg', 'disabledText', 'disabledOpacity', 'fontWeight', 'railColor',
+      'trailingColor',
+    ],
+    px: [
+      'borderRadius', 'paddingX', 'paddingY', 'fontSize', 'gap', 'railWidth', 'railHeight',
+      'railRadius', 'trailingSize',
+    ],
+  });
 }
 
 /**

@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Breadcrumb, type BreadcrumbSeparator } from '@/ui';
 import { Icon } from '@/ui';
@@ -25,24 +26,13 @@ const ITEMS = [
  * styling against the projected vars.
  */
 function buildVars(styles: Styles): CSSProperties {
-  return {
-    '--uxm-breadcrumb-inactive-text': styles.inactiveText as string,
-    '--uxm-breadcrumb-hover-text': styles.hoverText as string,
-    '--uxm-breadcrumb-focus-text': styles.focusText as string,
-    '--uxm-breadcrumb-focus-ring': styles.focusRing as string,
-    '--uxm-breadcrumb-active-text': styles.activeText as string,
-    '--uxm-breadcrumb-active-font-weight': styles.activeFontWeight as string,
-    '--uxm-breadcrumb-disabled-text': styles.disabledText as string,
-    '--uxm-breadcrumb-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-breadcrumb-link-weight': styles.linkWeight as string,
-    '--uxm-breadcrumb-separator-color': styles.separatorColor as string,
-    '--uxm-breadcrumb-separator-size': `${styles.separatorSize}px`,
-    '--uxm-breadcrumb-font-size': `${styles.fontSize}px`,
-    '--uxm-breadcrumb-gap': `${styles.gap}px`,
-    '--uxm-breadcrumb-underline-offset': `${styles.underlineOffset}px`,
-    '--uxm-breadcrumb-underline-thickness': `${styles.underlineThickness}px`,
-  } as CSSProperties;
+  return knobVars('breadcrumb', styles, {
+    raw: [
+      'inactiveText', 'hoverText', 'focusText', 'focusRing', 'activeText', 'activeFontWeight',
+      'disabledText', 'disabledOpacity', 'linkWeight', 'separatorColor',
+    ],
+    px: ['separatorSize', 'fontSize', 'gap', 'underlineOffset', 'underlineThickness'],
+  });
 }
 
 /**

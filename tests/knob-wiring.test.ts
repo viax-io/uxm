@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
+import { knobVars } from '@/previews/knob-vars';
 import { registry } from '@/studio/lib/registry';
 import type { BrandConfig } from '@/studio/lib/types';
 import { generateOverridesCss } from '@/studio/persistence/generate-css';
@@ -154,7 +155,15 @@ describe('Studio knob wiring', () => {
       const text = stripComments(readFileSync(file, 'utf8'));
       // Object keys only (`'--uxm-x': …`, `['--uxm-x' as string]: …`); a
       // template-built name (`--uxm-${id}-…`) has no closing quote here.
-      for (const [, cssVar] of text.matchAll(/['"`](--uxm-[a-z0-9-]+)['"`]\s*(?:as string\s*)?\]?\s*:/g)) {
+      const names = [...text.matchAll(/['"`](--uxm-[a-z0-9-]+)['"`]\s*(?:as string\s*)?\]?\s*:/g)].map((m) => m[1]);
+      // `knobVars('<id>', styles, { raw: [...], px: [...], em: [...] })` builds
+      // its names from the knob keys; expand each call through the helper
+      // itself, so the naming rule checked is the one that runs.
+      for (const [, id, lists] of text.matchAll(/knobVars\(\s*'([a-z0-9-]+)'\s*,\s*\w+\s*,\s*\{([\s\S]*?)\}\s*\)/g)) {
+        const keys = [...lists.matchAll(/'(\w+)'/g)].map((m) => m[1]);
+        names.push(...Object.keys(knobVars(id, Object.fromEntries(keys.map((k) => [k, 'x'])), { raw: keys })));
+      }
+      for (const cssVar of names) {
         projected += 1;
         if (!readersOf(cssVar).length) unread.push(`${cssVar} (${file.slice(file.indexOf('src/'))})`);
       }
