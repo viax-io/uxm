@@ -1,3 +1,5 @@
+import { fieldKnobs } from '../knobs';
+
 import type { ComponentDef } from '../../types';
 
 export const languageSwitcherDef: ComponentDef = {
@@ -26,7 +28,7 @@ export const languageSwitcherDef: ComponentDef = {
     { key: 'radius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 24, step: 1, unit: 'px' },
     { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 10, min: 4, max: 32, step: 1, unit: 'px' },
     { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 7, min: 2, max: 20, step: 1, unit: 'px' },
-    { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 20, step: 1, unit: 'px' },
+    ...fieldKnobs({ fontSize: 13 }),
     { key: 'gap', label: 'Gap', control: 'number', defaultValue: 6, min: 0, max: 16, step: 1, unit: 'px' },
   ],
   layoutVariants: [

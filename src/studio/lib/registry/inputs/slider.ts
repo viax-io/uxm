@@ -1,3 +1,5 @@
+import { fieldKnobs } from '../knobs';
+
 import type { ComponentDef } from '../../types';
 
 export const sliderDef: ComponentDef = {
@@ -17,7 +19,7 @@ export const sliderDef: ComponentDef = {
     // Focus — single shared ring around the thumb / track
     { key: 'focusRing', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'focusState', showWhen: { state: 'focus' } },
     // Disabled — shared opacity
-    { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'disabledState', showWhen: { state: 'disabled' } },
+    ...fieldKnobs({ disabledOpacity: 0.4 }),
     // Shared style — always visible
     { key: 'trackHeight', label: 'Track Height', control: 'number', defaultValue: 6, min: 2, max: 16, step: 1, unit: 'px' },
     { key: 'trackRadius', label: 'Track Radius', control: 'slider', defaultValue: 999, min: 0, max: 999, step: 1, unit: 'px' },

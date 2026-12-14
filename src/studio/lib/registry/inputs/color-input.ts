@@ -1,3 +1,5 @@
+import { fieldKnobs } from '../knobs';
+
 import type { ComponentDef } from '../../types';
 
 export const colorInputDef: ComponentDef = {
@@ -8,24 +10,24 @@ export const colorInputDef: ComponentDef = {
   styleProperties: [
     // Default
     { key: 'backgroundColor', label: 'Field / Panel Background', control: 'color', defaultValue: 'var(--color-card)', section: 'fieldColors', showWhen: { state: 'default' } },
-    { key: 'borderColor', label: 'Border', control: 'color', defaultValue: 'var(--color-border)', section: 'fieldColors', showWhen: { state: 'default' } },
-    { key: 'color', label: 'Text', control: 'color', defaultValue: 'var(--color-text)', section: 'fieldColors', showWhen: { state: 'default' } },
-    // Hover
-    { key: 'hoverBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-accent)', section: 'fieldColors', showWhen: { state: 'hover' } },
-    // Focus
-    { key: 'focusBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-accent)', section: 'fieldColors', showWhen: { state: 'focus' } },
-    { key: 'focusRing', label: 'Ring', control: 'color', defaultValue: 'var(--color-accent)', section: 'focusState', showWhen: { state: 'focus' } },
-    // Disabled
-    { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.6, min: 0.1, max: 1, step: 0.05, section: 'disabledState', showWhen: { state: 'disabled' } },
-    // Error
-    { key: 'errorBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'fieldColors', showWhen: { state: 'error' } },
-    { key: 'errorColor', label: 'Message', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'errorState', showWhen: { state: 'error' } },
+    ...fieldKnobs({
+      borderColor: 'var(--color-border)',
+      color: 'var(--color-text)',
+      // Hover
+      hoverBorder: 'var(--color-accent)',
+      // Focus
+      focusBorder: 'var(--color-accent)',
+      focusRing: 'var(--color-accent)',
+      // Disabled
+      disabledOpacity: 0.6,
+      // Error
+      errorBorder: 'var(--color-danger-text)',
+      errorColor: 'var(--color-danger-text)',
+    }),
     // Shared
     { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 24, step: 1, unit: 'px' },
     { key: 'areaHeight', label: 'Area Height', control: 'slider', defaultValue: 160, min: 100, max: 240, step: 4, unit: 'px' },
-    { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 10, min: 4, max: 24, step: 2, unit: 'px' },
-    { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 8, min: 4, max: 20, step: 2, unit: 'px' },
-    { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 20, step: 1, unit: 'px' },
+    ...fieldKnobs({ paddingX: 10, paddingY: 8, fontSize: 14 }),
   ],
   layoutVariants: [
     {

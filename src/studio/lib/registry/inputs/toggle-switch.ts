@@ -1,3 +1,5 @@
+import { fieldKnobs } from '../knobs';
+
 import type { ComponentDef } from '../../types';
 
 export const toggleSwitchDef: ComponentDef = {
@@ -26,14 +28,13 @@ export const toggleSwitchDef: ComponentDef = {
     // off and on; splitting it into two knobs was overkill).
     { key: 'focusRing', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'focusState', showWhen: { state: 'focus' } },
     // Disabled — shared opacity
-    { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'disabledState', showWhen: { state: 'disabled' } },
+    ...fieldKnobs({ disabledOpacity: 0.4 }),
     // Shared — always visible
     { key: 'width', label: 'Width', control: 'number', defaultValue: 44, min: 32, max: 64, step: 4, unit: 'px' },
     { key: 'height', label: 'Height', control: 'number', defaultValue: 24, min: 18, max: 36, step: 2, unit: 'px' },
     // Error — the track + label stay neutral; the message below is the sole
     // signal (errorColor colors it, errorMessageSize sizes it).
-    { key: 'errorColor', label: 'Message', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'errorState', showWhen: { state: 'error' } },
-    { key: 'errorMessageSize', label: 'Message Size', control: 'number', defaultValue: 12, min: 10, max: 16, step: 1, unit: 'px', section: 'errorState', showWhen: { state: 'error' } },
+    ...fieldKnobs({ errorColor: 'var(--color-danger-text)', errorMessageSize: 12 }),
   ],
   layoutVariants: [
     {

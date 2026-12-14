@@ -1,3 +1,5 @@
+import { fieldKnobs } from '../knobs';
+
 import type { ComponentDef } from '../../types';
 
 export const radioGroupDef: ComponentDef = {
@@ -25,14 +27,13 @@ export const radioGroupDef: ComponentDef = {
     // Focus — single shared ring color
     { key: 'focusRing', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'focusState', showWhen: { state: 'focus' } },
     // Disabled — shared opacity
-    { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'disabledState', showWhen: { state: 'disabled' } },
+    ...fieldKnobs({ disabledOpacity: 0.4 }),
     // Shared — always visible
     { key: 'size', label: 'Size', control: 'number', defaultValue: 20, min: 14, max: 32, step: 2, unit: 'px' },
     { key: 'gap', label: 'Item Gap', control: 'number', defaultValue: 16, min: 4, max: 32, step: 4, unit: 'px' },
     // Error — the circles + option labels stay neutral; the group message
     // below is the sole signal (errorColor colors it, errorMessageSize sizes it).
-    { key: 'errorColor', label: 'Message', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'errorState', showWhen: { state: 'error' } },
-    { key: 'errorMessageSize', label: 'Message Size', control: 'number', defaultValue: 12, min: 10, max: 16, step: 1, unit: 'px', section: 'errorState', showWhen: { state: 'error' } },
+    ...fieldKnobs({ errorColor: 'var(--color-danger-text)', errorMessageSize: 12 }),
     // Card presentation — geometry only. The frame, hover and focus colours
     // come from the shared `--uxm-radio-group-*` vars the row already uses, so
     // a theme cannot drift between the two presentations.
