@@ -1,41 +1,12 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
+import { allKnobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Chip, type ChipMode } from '@/ui';
 import { Icon } from '@/ui';
 
 function PlusIcon() {
   return <Icon glyph="plus" size={16} strokeWidth={2} aria-hidden />;
-}
-
-/**
- * Project the resolved style knobs onto `--uxm-chip-{kebab(key)}` CSS
- * custom properties, applied INLINE on each chip element (not on a
- * wrapper).
- *
- * Why per-element instead of cascade-from-wrapper: when the editor has
- * already published overrides to components.css, those declarations
- * sit on `.uxm-chip { --uxm-chip-…: … }` AT the chip element's class.
- * For custom properties, an own-class declaration beats a value
- * inherited from an ancestor — so a wrapper-level inline style for
- * the slider value would lose to the saved override and the live
- * preview wouldn't react. Inline style on the chip element itself
- * wins (inline > class specificity), so slider drags flash through
- * even when a saved override exists.
- */
-function stylesToCssVars(styles: PreviewProps['styles']): CSSProperties {
-  const out: Record<string, string> = {};
-  for (const [key, value] of Object.entries(styles)) {
-    const cssVar = '--uxm-chip-' + key.replace(/([A-Z])/g, '-$1').toLowerCase();
-    if (typeof value === 'boolean') {
-      out[cssVar] = value ? '1' : '0';
-    } else if (typeof value === 'number') {
-      out[cssVar] = `${value}px`;
-    } else {
-      out[cssVar] = String(value);
-    }
-  }
-  return out as CSSProperties;
 }
 
 /**
@@ -62,7 +33,10 @@ export function ChipPreview({ styles, variants }: PreviewProps) {
   // canvas without real keyboard interaction. Applied to every chip in
   // the preview so the focus visual is unambiguous regardless of mode.
   const focusClass = stateVariant === 'focus' ? 'uxm-chip--state-focus' : undefined;
-  const chipStyle = stylesToCssVars(styles);
+  // Knobs project INLINE on each chip, not on a wrapper: a saved override on
+  // `.uxm-chip { --uxm-chip-…: … }` beats a value inherited from an ancestor,
+  // so only an own inline style lets slider drags show through it.
+  const chipStyle = allKnobVars('chip', styles);
 
   // For Hover (any mode) and Selected on non-filter modes, paint the
   // forced-state colors inline. Inline > class specificity, so the

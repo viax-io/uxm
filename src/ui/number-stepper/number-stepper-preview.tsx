@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { FieldError, Icon, IconButton, NumberStepper } from '@/ui';
 
@@ -16,32 +17,21 @@ type Styles = PreviewProps['styles'];
  */
 function buildVars(styles: Styles): CSSProperties {
   return {
-    '--uxm-number-stepper-input-bg': styles.backgroundColor as string,
-    '--uxm-number-stepper-input-border': styles.borderColor as string,
-    '--uxm-number-stepper-input-color': styles.color as string,
-    '--uxm-number-stepper-placeholder-color': styles.placeholderColor as string,
-    '--uxm-number-stepper-hover-bg': styles.hoverBg as string,
-    '--uxm-number-stepper-hover-border': styles.hoverBorder as string,
-    '--uxm-number-stepper-focus-border': styles.focusBorder as string,
-    '--uxm-number-stepper-focus-ring': styles.focusRing as string,
-    '--uxm-number-stepper-disabled-bg': styles.disabledBg as string,
-    '--uxm-number-stepper-disabled-border': styles.disabledBorder as string,
-    '--uxm-number-stepper-disabled-color': styles.disabledColor as string,
-    '--uxm-number-stepper-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-number-stepper-error-bg': styles.errorBg as string,
-    '--uxm-number-stepper-error-border': styles.errorBorder as string,
-    '--uxm-number-stepper-error-color': styles.errorColor as string,
-    '--uxm-number-stepper-error-message-size':
-      styles.errorMessageSize != null ? `${styles.errorMessageSize}px` : undefined,
-    '--uxm-number-stepper-input-width': `${styles.inputWidth}px`,
-    '--uxm-number-stepper-input-radius': `${styles.borderRadius}px`,
-    '--uxm-number-stepper-input-padding-x': `${styles.paddingX}px`,
-    '--uxm-number-stepper-input-padding-y': `${styles.paddingY}px`,
-    '--uxm-number-stepper-font-size': `${styles.fontSize}px`,
-    '--uxm-number-stepper-gap': `${styles.gap}px`,
-    '--uxm-number-stepper-unit-color': styles.unitColor as string,
-    '--uxm-number-stepper-unit-size': `${styles.unitSize}px`,
+    ...knobVars('number-stepper', styles, {
+      raw: [
+        'placeholderColor', 'hoverBg', 'hoverBorder', 'focusBorder', 'focusRing',
+        'disabledBg', 'disabledBorder', 'disabledColor', 'disabledOpacity',
+        'errorBg', 'errorBorder', 'errorColor', 'unitColor',
+      ],
+      px: ['errorMessageSize', 'inputWidth', 'fontSize', 'gap', 'unitSize'],
+    }),
+    // The field's own knobs drive the inner input's `--…-input-*` vars.
+    ...(styles.backgroundColor != null && { '--uxm-number-stepper-input-bg': styles.backgroundColor }),
+    ...(styles.borderColor != null && { '--uxm-number-stepper-input-border': styles.borderColor }),
+    ...(styles.color != null && { '--uxm-number-stepper-input-color': styles.color }),
+    ...(styles.borderRadius != null && { '--uxm-number-stepper-input-radius': `${styles.borderRadius}px` }),
+    ...(styles.paddingX != null && { '--uxm-number-stepper-input-padding-x': `${styles.paddingX}px` }),
+    ...(styles.paddingY != null && { '--uxm-number-stepper-input-padding-y': `${styles.paddingY}px` }),
   } as CSSProperties;
 }
 

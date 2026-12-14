@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { cn } from '@/helpers';
+import { allKnobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Calendar } from '@/ui';
 
@@ -8,27 +9,6 @@ import type { CSSProperties } from 'react';
 
 /** The Shadow Color knob's registry default; the stylesheet's is the same colour mixed from `--shadow-ink`. */
 const SHADOW_COLOR_DEFAULT = 'rgba(0, 0, 0, 0.12)';
-
-function stylesToCssVars(styles: PreviewProps['styles']): CSSProperties {
-  const out: Record<string, string> = {};
-  for (const [key, value] of Object.entries(styles)) {
-    // An empty text knob (Box Shadow) is unset: the parts paint.
-    if (value === '') continue;
-    // Shadow Color at its default is omitted: the stylesheet mixes the same
-    // colour from the `--shadow-ink` token, so the canvas follows a theme's
-    // ink (a flat theme's `transparent`) as an app does.
-    if (key === 'shadowColor' && value === SHADOW_COLOR_DEFAULT) continue;
-    const cssVar = '--uxm-calendar-' + key.replace(/([A-Z])/g, '-$1').toLowerCase();
-    if (typeof value === 'boolean') {
-      out[cssVar] = value ? '1' : '0';
-    } else if (typeof value === 'number') {
-      out[cssVar] = `${value}px`;
-    } else {
-      out[cssVar] = String(value);
-    }
-  }
-  return out as CSSProperties;
-}
 
 // Pinned so today's outline always lands on a visible cell in the demo —
 // real "today" would drift past the preview as the calendar ages.
@@ -96,7 +76,13 @@ const stateLabels: Record<string, string> = {
 
 export function CalendarPreview({ styles, variants }: PreviewProps) {
   const cellState = (variants.cellState as string) ?? 'default';
-  const calStyle = stylesToCssVars(styles);
+  const calStyle = allKnobVars('calendar', styles, {
+    // An empty text knob (Box Shadow) is unset: the parts paint. Shadow Color
+    // at its default is omitted: the stylesheet mixes the same colour from the
+    // `--shadow-ink` token, so the canvas follows a theme's ink (a flat theme's
+    // `transparent`) as an app does.
+    omit: (key, value) => value === '' || (key === 'shadowColor' && value === SHADOW_COLOR_DEFAULT),
+  });
 
   // Month is held in preview state so prev/next nav + outside-month clicks
   // actually move the displayed month in the live Calendar.

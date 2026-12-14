@@ -37,3 +37,38 @@ export function knobVars(
   }
   return out as CSSProperties;
 }
+
+/**
+ * Project EVERY knob in `styles` onto `--uxm-<id>-<kebab(key)>`, by the value's
+ * type: a boolean as `1` / `0`, a number as a length in `px` (or `em` / no unit
+ * for the keys listed), anything else as its string. For previews whose
+ * registry keys all map one-to-one onto the atom's vars.
+ *
+ * `omit` drops a knob before projection — a value the stylesheet must keep
+ * painting from its own fallback (an empty text knob, a registry default that
+ * stands in for a token). A knob with no value sets no var, as in `knobVars`.
+ */
+export function allKnobVars(
+  id: string,
+  styles: PreviewProps['styles'],
+  {
+    em = [],
+    unitless = [],
+    omit,
+  }: {
+    em?: readonly string[];
+    unitless?: readonly string[];
+    omit?: (key: string, value: PreviewProps['styles'][string]) => boolean;
+  } = {},
+): CSSProperties {
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(styles)) {
+    if (value == null || omit?.(key, value)) continue;
+    const cssVar = `--uxm-${id}-${kebab(key)}`;
+    if (typeof value === 'boolean') out[cssVar] = value ? '1' : '0';
+    else if (typeof value === 'number') {
+      out[cssVar] = `${value}${unitless.includes(key) ? '' : em.includes(key) ? 'em' : 'px'}`;
+    } else out[cssVar] = String(value);
+  }
+  return out as CSSProperties;
+}

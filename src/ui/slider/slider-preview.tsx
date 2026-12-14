@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { RangeSlider } from '@/ui';
 import { Slider } from '@/ui';
@@ -18,18 +19,11 @@ function buildVars(styles: Styles, showcaseState?: string): CSSProperties {
   const forced = showcaseState === 'hover' ? styles.hoverThumbColor : undefined;
 
   return {
-    '--uxm-slider-track-color': styles.trackColor as string,
-    '--uxm-slider-accent-color': styles.accentColor as string,
+    ...knobVars('slider', styles, {
+      raw: ['trackColor', 'accentColor', 'hoverThumbColor', 'focusRing', 'disabledOpacity', 'valueColor'],
+      px: ['trackHeight', 'trackRadius', 'thumbSize', 'valueSize'],
+    }),
     '--uxm-slider-thumb-color': (forced ?? styles.thumbColor) as string,
-    '--uxm-slider-hover-thumb-color': styles.hoverThumbColor as string,
-    '--uxm-slider-focus-ring': styles.focusRing as string,
-    '--uxm-slider-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-slider-track-height': `${styles.trackHeight}px`,
-    '--uxm-slider-track-radius': `${styles.trackRadius}px`,
-    '--uxm-slider-thumb-size': `${styles.thumbSize}px`,
-    '--uxm-slider-value-color': styles.valueColor as string,
-    '--uxm-slider-value-size': `${styles.valueSize}px`,
     width: 280,
   } as CSSProperties;
 }
