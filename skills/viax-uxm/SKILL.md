@@ -86,6 +86,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Types**: `RadioGroupVariant` (`'default' | 'card'`), `RadioGroupIndicator` (`'hidden' | 'corner'`) and `ColorInputLabels` (ColorInput's `labels` prop) are now exported from `uxm/ui`, so a wrapper can type those props without `RadioGroupProps['variant']`-style lookups.
+
 ## Workflow
 
 ### Where the documentation lives

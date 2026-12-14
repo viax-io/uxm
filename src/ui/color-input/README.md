@@ -72,7 +72,7 @@ interface ColorInputLabels {
 }
 ```
 
-These are grouped into one object rather than seven flat props because none is individually interesting and a consumer localising the picker sets **all** of them at once — one object keeps that a single spread from their own dictionary. Every field is optional and falls back to the English default.
+`ColorInputLabels` is exported from `@viax.io/uxm/ui`, so a consumer's dictionary can be typed against it. These are grouped into one object rather than seven flat props because none is individually interesting and a consumer localising the picker sets **all** of them at once — one object keeps that a single spread from their own dictionary. Every field is optional and falls back to the English default.
 
 ```ts
 type ColorFormat = 'hex' | 'rgb' | 'rgba' | 'hsl';

@@ -139,7 +139,7 @@ export type { InlineActionProps } from './inline-action';
 export { InlineFilter } from './inline-filter';
 export type { InlineFilterProps } from './inline-filter';
 export { ColorInput, ColorInputPopover } from './color-input';
-export type { ColorFormat, ColorInputPopoverProps, ColorInputProps } from './color-input';
+export type { ColorFormat, ColorInputLabels, ColorInputPopoverProps, ColorInputProps } from './color-input';
 export { InputWithIcon } from './input-with-icon';
 export type { InputWithIconProps } from './input-with-icon';
 export { Select, Textarea, TextInput } from './input';
@@ -210,7 +210,13 @@ export type { ProgressBarProps, ProgressBarVariant } from './progress-bar';
 export { PropertyField, PropertyGrid } from './property-field';
 export type { PropertyFieldProps, PropertyGridProps } from './property-field';
 export { RadioGroup, RadioOption } from './radio-group';
-export type { RadioGroupDirection, RadioGroupProps, RadioOptionProps } from './radio-group';
+export type {
+  RadioGroupDirection,
+  RadioGroupIndicator,
+  RadioGroupProps,
+  RadioGroupVariant,
+  RadioOptionProps,
+} from './radio-group';
 export { RangeBar } from './range-bar';
 export type { RangeBarProps, RangeBarType } from './range-bar';
 export { RangeSlider } from './range-slider';
