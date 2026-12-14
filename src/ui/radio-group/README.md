@@ -39,8 +39,8 @@ function PlanPicker() {
 | `defaultValue` | `string` | – | Initial selection for uncontrolled usage. |
 | `onChange` | `(value: string, e: ChangeEvent<HTMLInputElement>) => void` | – | Group-level change callback. |
 | `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | Lays children out as a column or row. |
-| `variant` | `'default' \| 'card'` | `'default'` | Option presentation. `default` is the `[circle] label` row. `card` renders each option as a selectable tile — the option's `children` fill the card body and the selected state is an accent frame — for a visual single-select (layout picker, plan tiers, theme swatches). |
-| `indicator` | `'hidden' \| 'corner'` | `'hidden'` | **Card mode only.** `hidden` drops the circle (the frame is the affordance); `corner` pins it to the tile's top-right for redundancy. Ignored when `variant` is `default`. |
+| `variant` | `RadioGroupVariant` | `'default'` | Option presentation. `default` is the `[circle] label` row. `card` renders each option as a selectable tile — the option's `children` fill the card body and the selected state is an accent frame — for a visual single-select (layout picker, plan tiers, theme swatches). |
+| `indicator` | `RadioGroupIndicator` | `'hidden'` | **Card mode only.** `hidden` drops the circle (the frame is the affordance); `corner` pins it to the tile's top-right for redundancy. Ignored when `variant` is `default`. |
 | `className` | `string` | – | Merged with the root class via `cn`. |
 | `children` | `ReactNode` | – | One or more `RadioOption` elements. |
 | `id` / `aria-describedby` | `string` | – | Forwarded to the `role="radiogroup"` root. `FormField` injects both (label association + hint), so the atom is hint-associable; describedby merges with the atom's own error-message id, consumer ids first. |
@@ -65,6 +65,15 @@ type RadioGroupDirection = 'vertical' | 'horizontal';
 ```
 
 Exported as a string union so consumers can build orientation toggles without re-declaring literals.
+
+### `RadioGroupVariant` / `RadioGroupIndicator`
+
+```ts
+type RadioGroupVariant = 'default' | 'card';
+type RadioGroupIndicator = 'hidden' | 'corner';
+```
+
+The `variant` and `indicator` props' unions, exported for a wrapper that passes them through.
 
 ## CSS variables
 
