@@ -141,9 +141,13 @@ function stripVariantKeysFromOverrides(
       // left in it would only raise a phantom Reset on the component.
       ...(RETIRED_KEYS[compId] ?? []),
     ]);
+    const colorKeys = new Set(def.styleProperties.filter((p) => p.control === 'color').map((p) => p.key));
     const filtered: StyleOverrides = {};
     for (const [k, v] of Object.entries(compOverrides)) {
-      if (!variantKeys.has(k)) filtered[k] = v;
+      if (variantKeys.has(k)) continue;
+      // A colour knob set to None before the picker wrote `transparent` holds
+      // `none`, which no colour property takes; load it as what it meant.
+      filtered[k] = colorKeys.has(k) && typeof v === 'string' && v.trim().toLowerCase() === 'none' ? 'transparent' : v;
     }
     if (Object.keys(filtered).length > 0) cleaned[compId] = filtered;
   }

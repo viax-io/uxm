@@ -8,6 +8,7 @@ import { SectionHeader } from '@/ui';
 
 import { useStudioT } from '../i18n';
 import { COLOR_GROUP_LABELS, COLOR_GROUP_ORDER } from '../lib/color-group-labels';
+import { isNoneColor } from '../lib/none-color';
 
 interface ColorPickerProps {
   label: string;
@@ -118,7 +119,7 @@ function opaqueHex(hex: string): string {
  * so a colour that matches no token can still differ by theme. The footer's
  * "Add a dark value" makes such a pair from the current value; the dark row's
  * remove button goes back to one value (the light half). Either half may be
- * None, written `transparent` inside the function (a border only in dark).
+ * None, written `transparent` like a single None (a border only in dark).
  *
  * The light row keeps its place in the tree whether or not the dark row is
  * there, so its trigger keeps focus across Add, and Remove hands focus to it.
@@ -127,9 +128,7 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
   const t = useStudioT();
   const lightTriggerRef = useRef<HTMLButtonElement>(null);
   const pair = splitLightDark(value);
-  // `transparent` inside the pair is how a None half is written; show it as None.
-  const half = (v: string) => (v.toLowerCase() === 'transparent' ? 'none' : v);
-  const light = pair ? half(pair.light) : value;
+  const light = pair ? pair.light : value;
   return (
     <div className="space-y-1.5" role={pair ? 'group' : undefined} aria-label={pair ? label : undefined}>
       <SingleColorPicker
@@ -145,7 +144,7 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
           label={t('chrome', 'Dark value')}
           subordinate
           scheme="dark"
-          value={half(pair.dark)}
+          value={pair.dark}
           onChange={(v) => onChange(lightDark(pair.light, String(v)))}
           labelAddon={(
             <button
@@ -181,7 +180,9 @@ function SingleColorPicker({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const nativePickerRef = useRef<HTMLInputElement>(null);
 
-  const isNone = value === 'none';
+  // None is written `transparent` (a valid value for every colour property);
+  // `none`, which saves before it carry, reads as None too.
+  const isNone = isNoneColor(value);
   const token = !isNone && isTokenValue(value) ? findToken(value) : undefined;
   // Hex for the custom picker / native input (must be a literal hex), resolved
   // live so it reflects the applied brand. Only the custom section reads it,
@@ -274,9 +275,10 @@ function SingleColorPicker({
           {/* Theme tokens list */}
           {!customMode && (
             <div className="max-h-[280px] overflow-y-auto py-1">
-              {/* "None" — explicit no-color sentinel; renderers treat as transparent. */}
+              {/* "None": written `transparent`. `none` is no colour value, so in a
+                  colour property it was invalid and painted `currentColor`. */}
               <button
-                onClick={() => { onChange('none'); setOpen(false); }}
+                onClick={() => { onChange('transparent'); setOpen(false); }}
                 className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[12px] transition-colors ${
                   isNone
                     ? 'bg-accent-subtle/50 text-text font-medium'
