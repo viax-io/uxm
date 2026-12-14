@@ -30,16 +30,22 @@ function plainButtonStateProps(
   const forced = state === 'hover' || state === 'active' || state === 'focus';
 
   const gapVar = `--uxm-button-${variant}-gap` as const;
+  // The primary's hover / active border falls back to its resting border
+  // colour, so at the default (`transparent`) it stays unset here, as a saved
+  // theme leaves it: projected, a resting colour set alone would vanish on
+  // hover in the canvas while an app keeps it.
+  const stateBorder = (value: unknown) =>
+    variant === 'primary' && value === 'transparent' ? undefined : (value as string | undefined);
   const style: CSSProperties = {
     [`--uxm-button-${variant}-background-color`]: styles.backgroundColor as string | undefined,
     [`--uxm-button-${variant}-color`]: styles.color as string | undefined,
     [`--uxm-button-${variant}-border-color`]: styles.borderColor as string | undefined,
     [`--uxm-button-${variant}-hover-background-color`]: styles.hoverBackgroundColor as string | undefined,
     [`--uxm-button-${variant}-hover-color`]: styles.hoverColor as string | undefined,
-    [`--uxm-button-${variant}-hover-border-color`]: styles.hoverBorderColor as string | undefined,
+    [`--uxm-button-${variant}-hover-border-color`]: stateBorder(styles.hoverBorderColor),
     [`--uxm-button-${variant}-active-background-color`]: styles.activeBackgroundColor as string | undefined,
     [`--uxm-button-${variant}-active-color`]: styles.activeColor as string | undefined,
-    [`--uxm-button-${variant}-active-border-color`]: styles.activeBorderColor as string | undefined,
+    [`--uxm-button-${variant}-active-border-color`]: stateBorder(styles.activeBorderColor),
     [`--uxm-button-${variant}-focus-ring-color`]: styles.focusRingColor as string | undefined,
     [`--uxm-button-${variant}-focus-ring-width`]: styles.focusRingWidth != null ? `${styles.focusRingWidth}px` : undefined,
     [`--uxm-button-${variant}-focus-ring-offset`]: styles.focusRingOffset != null ? `${styles.focusRingOffset}px` : undefined,
