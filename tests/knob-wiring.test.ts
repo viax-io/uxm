@@ -158,8 +158,9 @@ describe('Studio knob wiring', () => {
       const names = [...text.matchAll(/['"`](--uxm-[a-z0-9-]+)['"`]\s*(?:as string\s*)?\]?\s*:/g)].map((m) => m[1]);
       // `knobVars('<id>', styles, { raw: [...], px: [...], em: [...] })` builds
       // its names from the knob keys; expand each call through the helper
-      // itself, so the naming rule checked is the one that runs.
-      for (const [, id, lists] of text.matchAll(/knobVars\(\s*'([a-z0-9-]+)'\s*,\s*\w+\s*,\s*\{([\s\S]*?)\}\s*\)/g)) {
+      // itself, so the naming rule checked is the one that runs. (`allKnobVars`
+      // projects every registry key, so it has no list to expand here.)
+      for (const [, id, lists] of text.matchAll(/(?<!\w)knobVars\(\s*'([a-z0-9-]+)'\s*,\s*\w+\s*,\s*\{([\s\S]*?)\}\s*\)/g)) {
         const keys = [...lists.matchAll(/'(\w+)'/g)].map((m) => m[1]);
         names.push(...Object.keys(knobVars(id, Object.fromEntries(keys.map((k) => [k, 'x'])), { raw: keys })));
       }

@@ -1,23 +1,7 @@
+import { allKnobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Thumbnail, type ThumbnailFit } from '@/ui';
 
-import type { CSSProperties } from 'react';
-
-function stylesToCssVars(styles: PreviewProps['styles']): CSSProperties {
-  const out: Record<string, string> = {};
-  for (const [key, value] of Object.entries(styles)) {
-    const cssVar = '--uxm-thumbnail-' + key.replace(/([A-Z])/g, '-$1').toLowerCase();
-    if (typeof value === 'boolean') {
-      out[cssVar] = value ? '1' : '0';
-    } else if (typeof value === 'number') {
-      // The icon size is a ratio of the frame; every other number is a length.
-      out[cssVar] = key === 'placeholderScale' ? String(value) : `${value}px`;
-    } else {
-      out[cssVar] = String(value);
-    }
-  }
-  return out as CSSProperties;
-}
 
 // Neutral grey landscape, 16:10 — wider than a square frame so `cover` (crop)
 // and `contain` (letterbox) render visibly different against the frame's bg.
@@ -41,7 +25,7 @@ export function ThumbnailPreview({ styles, variants }: PreviewProps) {
   const fit = ((variants.fit as string) ?? 'cover') as ThumbnailFit;
   const state = (variants.state as string) ?? 'image';
   const wide = variants.shape === 'wide';
-  const thumbStyle = stylesToCssVars(styles);
+  const thumbStyle = allKnobVars('thumbnail', styles, { unitless: ['placeholderScale'] });
   const src = state === 'placeholder' ? undefined : state === 'failed' ? FAILED_SRC : SAMPLE_SRC;
 
   const thumbnail = (

@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
 import { InputWithIcon } from '@/ui';
@@ -8,33 +9,18 @@ import { InputWithIcon } from '@/ui';
 type Styles = PreviewProps['styles'];
 
 function buildVars(styles: Styles): CSSProperties {
-  const iconSize = styles.iconSize as number;
   return {
-    '--uxm-input-with-icon-bg': styles.backgroundColor as string,
-    '--uxm-input-with-icon-border-color': styles.borderColor as string,
-    '--uxm-input-with-icon-radius': `${styles.borderRadius}px`,
-    '--uxm-input-with-icon-padding-x': `${styles.paddingX}px`,
-    '--uxm-input-with-icon-padding-y': `${styles.paddingY}px`,
-    '--uxm-input-with-icon-font-size': `${styles.fontSize}px`,
-    '--uxm-input-with-icon-color': styles.color as string,
-    '--uxm-input-with-icon-placeholder-color': styles.placeholderColor as string,
-    '--uxm-input-with-icon-icon-color': styles.iconColor as string,
-    '--uxm-input-with-icon-icon-size': `${iconSize}px`,
-    '--uxm-input-with-icon-icon-offset': `${styles.iconOffset}px`,
-    '--uxm-input-with-icon-hover-bg': styles.hoverBg as string,
-    '--uxm-input-with-icon-hover-border': styles.hoverBorder as string,
-    '--uxm-input-with-icon-focus-border': styles.focusBorder as string,
-    '--uxm-input-with-icon-focus-ring': styles.focusRing as string,
-    '--uxm-input-with-icon-disabled-bg': styles.disabledBg as string,
-    '--uxm-input-with-icon-disabled-border': styles.disabledBorder as string,
-    '--uxm-input-with-icon-disabled-color': styles.disabledColor as string,
-    '--uxm-input-with-icon-disabled-opacity':
-      styles.disabledOpacity != null ? String(styles.disabledOpacity) : undefined,
-    '--uxm-input-with-icon-error-bg': styles.errorBg as string,
-    '--uxm-input-with-icon-error-border': styles.errorBorder as string,
-    '--uxm-input-with-icon-error-color': styles.errorColor as string,
-    '--uxm-input-with-icon-error-message-size':
-      styles.errorMessageSize != null ? `${styles.errorMessageSize}px` : undefined,
+    ...knobVars('input-with-icon', styles, {
+      raw: [
+        'borderColor', 'color', 'placeholderColor', 'iconColor',
+        'hoverBg', 'hoverBorder', 'focusBorder', 'focusRing',
+        'disabledBg', 'disabledBorder', 'disabledColor', 'disabledOpacity',
+        'errorBg', 'errorBorder', 'errorColor',
+      ],
+      px: ['paddingX', 'paddingY', 'fontSize', 'iconSize', 'iconOffset', 'errorMessageSize'],
+    }),
+    ...(styles.backgroundColor != null && { '--uxm-input-with-icon-bg': styles.backgroundColor }),
+    ...(styles.borderRadius != null && { '--uxm-input-with-icon-radius': `${styles.borderRadius}px` }),
     width: 320,
   } as CSSProperties;
 }
