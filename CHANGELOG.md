@@ -1,3 +1,10 @@
+# [4.141.0](https://github.com/viax-io/uxm/compare/v4.140.1...v4.141.0) (2026-12-14)
+
+
+### Features
+
+* **ui:** export RadioGroupVariant, RadioGroupIndicator and ColorInputLabels ([4fd0827](https://github.com/viax-io/uxm/commit/4fd0827e385289f626c45ea6a6865663eb966ea7))
+
 ## [4.140.1](https://github.com/viax-io/uxm/compare/v4.140.0...v4.140.1) (2026-12-14)
 
 
