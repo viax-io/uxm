@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-
 import { cn } from '@/helpers';
 
+import { useControllableState } from '../../hooks/use-controllable-state';
 import { useRovingTabIndex } from '../../hooks/use-roving-tab-index';
 
 import type { HTMLAttributes, ReactNode } from 'react';
@@ -32,14 +31,7 @@ export function Tabs({
   className,
   ...rest
 }: TabsProps) {
-  const isControlled = value !== undefined;
-  const [internal, setInternal] = useState<string>(defaultValue ?? options[0]?.value ?? '');
-  const active = isControlled ? value : internal;
-
-  const select = (next: string) => {
-    if (!isControlled) setInternal(next);
-    onChange?.(next);
-  };
+  const [active, select] = useControllableState(value, defaultValue ?? options[0]?.value ?? '', onChange);
 
   // Roving tabindex: only the active tab is a Tab stop; ArrowLeft/Right +
   // Home/End move (and select) within the group, matching the ARIA tabs

@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 import { cn } from '@/helpers';
 
+import { useControllableState } from '../../hooks/use-controllable-state';
 import { useRovingTabIndex } from '../../hooks/use-roving-tab-index';
 import { Icon } from '../icon';
 import { Menu } from '../menu';
@@ -116,14 +117,7 @@ export function TabsUnderline({
   className,
   ...rest
 }: TabsUnderlineProps) {
-  const isControlled = value !== undefined;
-  const [internal, setInternal] = useState<string>(defaultValue ?? options[0]?.value ?? '');
-  const active = isControlled ? value : internal;
-
-  const select = (next: string) => {
-    if (!isControlled) setInternal(next);
-    onChange?.(next);
-  };
+  const [active, select] = useControllableState(value, defaultValue ?? options[0]?.value ?? '', onChange);
 
   const folds = overflow === 'menu';
   const rootRef = useRef<HTMLDivElement>(null);
