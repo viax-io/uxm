@@ -2,12 +2,12 @@
 
 import { cn } from '@/helpers';
 
-import { Banner } from '../banner';
 import { ButtonGhost } from '../button';
 import { HoverTooltip } from '../hover-tooltip';
 import { Icon } from '../icon';
 import { Listbox, MultiListbox, type ListboxRenderTriggerState } from '../listbox';
-import { Popover } from '../popover';
+
+import { EditableCellErrorPopover } from './editable-cell-parts';
 
 import type { EditableCellOption } from './editable-cell.types';
 import type { EditableCellViewProps } from './use-editable-cell';
@@ -175,28 +175,7 @@ export function EditableCellSelectView({ props, cell }: EditableCellViewProps) {
               <Icon glyph="close" size={12} />
             </button>
           )}
-          <Popover
-            open={Boolean(shownError)}
-            onOpenChange={(next) => {
-              if (!next) setError(null);
-            }}
-            anchor={wrapRef}
-            placement="bottom-start"
-            closeOnEscape={false}
-            closeOnOutsideClick={false}
-            restoreFocus={false}
-            role="presentation"
-          >
-            {shownError && (
-              <Banner
-                variant={shownError.severity}
-                id="uxm-editable-cell__error"
-                className="uxm-editable-cell__error-banner"
-              >
-                {shownError.message}
-              </Banner>
-            )}
-          </Popover>
+          <EditableCellErrorPopover anchor={wrapRef} error={shownError} onDismiss={() => setError(null)} />
         </span>
       );
     }
@@ -318,28 +297,7 @@ export function EditableCellSelectView({ props, cell }: EditableCellViewProps) {
             <Icon glyph="close" size={12} />
           </button>
         )}
-        <Popover
-          open={Boolean(shownError)}
-          onOpenChange={(next) => {
-            if (!next) setError(null);
-          }}
-          anchor={wrapRef}
-          placement="bottom-start"
-          closeOnEscape={false}
-          closeOnOutsideClick={false}
-          restoreFocus={false}
-          role="presentation"
-        >
-          {shownError && (
-            <Banner
-              variant={shownError.severity}
-              id="uxm-editable-cell__error"
-              className="uxm-editable-cell__error-banner"
-            >
-              {shownError.message}
-            </Banner>
-          )}
-        </Popover>
+        <EditableCellErrorPopover anchor={wrapRef} error={shownError} onDismiss={() => setError(null)} />
       </span>
     );
   }
