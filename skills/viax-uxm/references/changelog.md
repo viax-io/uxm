@@ -3084,3 +3084,9 @@ reached the published library; now shipped in 2.8.0.
   `<Card interactive onClick>`, dropping its own Enter / Space handler, or it opens twice.
   `uxm-card--state-hover` / `--state-focus` force the look on a still sample. A static card is
   unchanged and stays a server component.
+
+### New in 4.136.1
+
+- **`Card`** (`interactive` + `onClick`): Space clicks only when its key down was on the card, as on a native button. `aria-disabled="true"` now turns the card off for keys and pointer and keeps it a Tab stop. Don't nest controls inside a card that is a button; use `interactive` with a link inside instead.
+- **`DataTable`**: an outer fixed-layout table (any column with `width`) no longer clips the cells of a table nested inside it.
+- **`TabsUnderline`**: `uxm-tabs-underline__tab--state-hover` / `--state-focus` now win over `--active` the way the real `:hover` / `:focus-visible` do.

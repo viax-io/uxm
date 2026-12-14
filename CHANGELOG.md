@@ -1,3 +1,10 @@
+# [4.140.0](https://github.com/viax-io/uxm/compare/v4.139.0...v4.140.0) (2026-12-14)
+
+
+### Features
+
+* **button:** border width and colour on Button — Primary ([28261ab](https://github.com/viax-io/uxm/commit/28261ab1b7cb95789fe33e48131d967a2a2572e3)), closes [#265](https://github.com/viax-io/uxm/issues/265)
+
 # [4.139.0](https://github.com/viax-io/uxm/compare/v4.138.0...v4.139.0) (2026-12-12)
 
 
