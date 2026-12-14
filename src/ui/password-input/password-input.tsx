@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-
 import { cn } from '@/helpers';
 
+import { useControllableState } from '../../hooks/use-controllable-state';
 import { Icon } from '../icon';
 
 import type { InputHTMLAttributes } from 'react';
@@ -42,15 +41,9 @@ export function PasswordInput({
   autoComplete = 'current-password',
   ...rest
 }: PasswordInputProps) {
-  const [internalVisible, setInternalVisible] = useState(defaultVisible);
-  const isControlled = visible !== undefined;
-  const current = isControlled ? visible : internalVisible;
+  const [current, setVisible] = useControllableState(visible, defaultVisible, onToggleVisible);
 
-  const handleToggle = () => {
-    const next = !current;
-    if (!isControlled) setInternalVisible(next);
-    onToggleVisible?.(next);
-  };
+  const handleToggle = () => setVisible(!current);
 
   return (
     <div className={cn('uxm-password-input', className)}>

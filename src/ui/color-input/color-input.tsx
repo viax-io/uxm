@@ -15,6 +15,7 @@ import { cn } from '@/helpers';
 import { hslToRgb, rgbToHsl } from '@/lib/contrast';
 import { clamp } from '@/lib/numeric';
 
+import { useControllableState } from '../../hooks/use-controllable-state';
 import { FieldError } from '../field-error';
 import { Icon } from '../icon';
 import { Select } from '../input';
@@ -622,21 +623,8 @@ export function ColorInputPopover({
 }: ColorInputPopoverProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  const isOpenControlled = open !== undefined;
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-  const isOpen = isOpenControlled ? open : uncontrolledOpen;
-  const setOpen = (next: boolean) => {
-    if (!isOpenControlled) setUncontrolledOpen(next);
-    onOpenChange?.(next);
-  };
-
-  const isColorControlled = value !== undefined;
-  const [internalColor, setInternalColor] = useState(defaultValue ?? '#000000');
-  const currentColor = isColorControlled ? value : internalColor;
-  const handleChange = (color: string) => {
-    if (!isColorControlled) setInternalColor(color);
-    onChange?.(color);
-  };
+  const [isOpen, setOpen] = useControllableState(open, defaultOpen, onOpenChange);
+  const [currentColor, handleChange] = useControllableState(value, defaultValue ?? '#000000', onChange);
 
   return (
     <>

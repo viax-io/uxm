@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from 'react';
 import { cn } from '@/helpers';
 import { clampNumeric, maskNumeric } from '@/lib/numeric';
 
+import { useControllableState } from '../../hooks/use-controllable-state';
 import {
   CURATED_CURRENCIES,
   findCurrency,
@@ -164,11 +165,11 @@ export function CurrencyInput({
   // `currencies[0]` when the consumer restricts the list, `'USD'` only when
   // no list is given at all. Hardcoding `'USD'` here would desync every
   // `onChange` from the displayed currency whenever `currencies` excludes it.
-  const [internal, setInternal] = useState<CurrencyValue>(
-    () => defaultValue ?? { currency: currencies[0]?.code ?? 'USD', amount: '' },
+  const [current, commit] = useControllableState<CurrencyValue>(
+    value,
+    defaultValue ?? { currency: currencies[0]?.code ?? 'USD', amount: '' },
+    onChange,
   );
-  const isControlled = value !== undefined;
-  const current = isControlled ? value : internal;
 
   const [focused, setFocused] = useState(false);
   // The field wrapper is the picker's popover anchor: the clickable trigger is
@@ -177,14 +178,6 @@ export function CurrencyInput({
 
   const currency = findCurrency(current.currency, currencies) ?? currencies[0];
   const decimals = currency.decimals;
-
-  const commit = useCallback(
-    (next: CurrencyValue) => {
-      if (!isControlled) setInternal(next);
-      onChange?.(next);
-    },
-    [isControlled, onChange],
-  );
 
   const handleAmountChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {

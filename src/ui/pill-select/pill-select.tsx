@@ -4,6 +4,7 @@ import { useId, useMemo, useState } from 'react';
 
 import { cn, mergeDescribedBy } from '@/helpers';
 
+import { useControllableState } from '../../hooks/use-controllable-state';
 import { ButtonGhost } from '../button';
 import { Chip } from '../chip';
 import { FieldError } from '../field-error';
@@ -95,9 +96,7 @@ export function PillSelect({
   ...rest
 }: PillSelectProps) {
   const errorId = useId();
-  const isControlled = value !== undefined;
-  const [internal, setInternal] = useState<string[]>(defaultValue);
-  const selected = isControlled ? value : internal;
+  const [selected, select] = useControllableState<string[]>(value, defaultValue, onChange);
 
   // Required is enforced here (not in MultiListbox) because PillSelect empties
   // via the chip × buttons, which bypass the dropdown — `setSelected` is the
@@ -106,8 +105,7 @@ export function PillSelect({
   const shownError = error ?? reqError ?? undefined;
 
   const setSelected = (next: string[]) => {
-    if (!isControlled) setInternal(next);
-    onChange?.(next);
+    select(next);
     if (required) {
       setReqError(next.length === 0 ? (requiredMessage ?? DEFAULT_MULTI_REQUIRED_MESSAGE) : null);
     }
