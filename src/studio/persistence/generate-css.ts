@@ -52,6 +52,18 @@ function toCSS(key: string, componentId: string): string {
   return `--uxm-${componentId}-${kebab}`;
 }
 
+/**
+ * Keys whose value can be `none`: text transform, a max size, an icon's vector
+ * effect, a shadow, a dash pattern, a border style, a background image, text
+ * decoration, transform, filter, outline, and the real properties
+ * `background`, `display` and `cursor` an overrides document may carry.
+ * Colour knob keys follow no one pattern (`focusText`, `currentRing`), so this
+ * names the exceptions instead. tests/color-none.test.tsx checks it against
+ * every registry knob.
+ */
+const NONE_IS_A_VALUE =
+  /(?:textTransform|maxWidth|maxHeight|vectorEffect|shadow|dashPattern|borderStyle|backgroundImage|textDecoration|transform|filter|outline)$|^(?:background|display|cursor)$/i;
+
 function formatValue(value: string | number | boolean, key: string): string {
   if (typeof value === 'boolean') return value ? '1' : '0';
   if (typeof value === 'number') {
@@ -77,6 +89,12 @@ function formatValue(value: string | number | boolean, key: string): string {
     if (key === 'speed' || /(Speed|Duration)$/.test(key)) return `${value}ms`;
     return `${value}px`;
   }
+  // "None" on a colour knob was saved as `none` before the picker wrote
+  // `transparent`. No colour property takes `none`: the declaration went
+  // invalid and painted `currentColor` (a border in the text colour). The
+  // registry isn't loaded here (apps run this at runtime), so every key is
+  // read as a colour except the ones where `none` is a real value.
+  if (value.trim().toLowerCase() === 'none' && !NONE_IS_A_VALUE.test(key)) return 'transparent';
   // String style-override values are user/attacker-controlled and persisted
   // to a stylesheet served to every browser session — sanitise the same way
   // as brand token values so one can't break out of the declaration (e.g.
