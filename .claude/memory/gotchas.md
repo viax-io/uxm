@@ -786,3 +786,32 @@ whether the save reaches the component. Fix the mapping or the default, don't
 extend `ALLOWED` to get green. A preview renders the component itself, never a
 copy, and leaves a variable unset at the default when the CSS default has no
 knob value (`currentColor`, `6px 12px`), so the canvas runs the same fallback.
+
+
+---
+
+## A SCSS mixin that builds a `--uxm-*` name hides it from the source scanners
+
+Several gates find the variables a stylesheet reads by scanning the `.scss`
+**source text** for `--uxm-[a-z0-9-]+`, not the compiled CSS:
+
+- `tests/theming-contract.test.ts` — the public snapshot of every `--uxm-*`
+  variable `src/ui` reads;
+- `tests/knob-wiring.test.ts` — "every var a preview projects is read by an atom";
+- `scripts/check-state-var-drift.mjs` and `scripts/sweep-type-scale.mjs`.
+
+A mixin such as `@mixin focus-ring($id) { outline: var(--uxm-#{$id}-focus-ring-width, 2px) … }`
+compiles to exactly the same CSS, but its call sites no longer contain the
+names. The snapshot then shows them as removed — a minus line reads as a
+MAJOR — and the wiring and drift gates stop seeing those reads. Their failures
+would be false, and a gate edited to pass would check less than before.
+(`check:knob-defaults` and the tests built on `tests/compiled-css.ts` compile
+first, so they are unaffected.)
+
+The dedup audit of 11-12-2026 dropped its SCSS-partials step (focus ring, row
+and thumb/track partials) for this reason: about 360 duplicated lines, 2.8 % of
+the SCSS, against four gates.
+
+**How to apply:** keep `--uxm-*` names literal in `src/ui` stylesheets. A mixin
+that takes the full names as arguments is fine; one that interpolates them is
+not, unless those gates are first moved to the compiled CSS in a PR of its own.
