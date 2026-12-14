@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 
 import { cn } from '@/helpers';
 
+import { useControllableState } from '../../hooks/use-controllable-state';
 import {
   CURATED_COUNTRIES,
   findCountry,
@@ -91,22 +92,12 @@ export function PhoneInput({
   disabled,
   ...rest
 }: PhoneInputProps) {
-  const [internal, setInternal] = useState<PhoneValue>(() => defaultValue ?? EMPTY_VALUE);
-  const isControlled = value !== undefined;
-  const current = isControlled ? value : internal;
+  const [current, commit] = useControllableState<PhoneValue>(value, defaultValue ?? EMPTY_VALUE, onChange);
   // The field wrapper is the popover anchor: the clickable trigger is the
   // small country button, but the panel should span the full field width.
   const containerRef = useRef<HTMLDivElement>(null);
 
   const country = findCountry(current.country, countries) ?? countries[0];
-
-  const commit = useCallback(
-    (next: PhoneValue) => {
-      if (!isControlled) setInternal(next);
-      onChange?.(next);
-    },
-    [isControlled, onChange],
-  );
 
   const handleNumberChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {

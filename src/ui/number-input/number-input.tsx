@@ -1,12 +1,14 @@
 'use client';
 
-import { useCallback, useId, useState } from 'react';
+import { useCallback, useId } from 'react';
 
 import { cn, mergeDescribedBy } from '@/helpers';
 import { clampNumeric, maskNumeric } from '@/lib/numeric';
 import { FieldError } from '@/ui/field-error';
 import { Icon } from '@/ui/icon';
 import { IconButton } from '@/ui/icon-button';
+
+import { useControllableState } from '../../hooks/use-controllable-state';
 
 import type { ChangeEvent, FocusEvent, InputHTMLAttributes } from 'react';
 
@@ -88,19 +90,17 @@ export function NumberInput({
   ...rest
 }: NumberInputProps) {
   const errorId = useId();
-  const [internal, setInternal] = useState<string>(
-    () => maskNumeric(defaultValue ?? '', allowNegative, allowDecimal, decimals),
+  const [current, setValue] = useControllableState(
+    value,
+    maskNumeric(defaultValue ?? '', allowNegative, allowDecimal, decimals),
+    onChange,
   );
-  const isControlled = value !== undefined;
-  const current = isControlled ? value : internal;
 
   const handleChange = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {
-      const next = maskNumeric(e.target.value, allowNegative, allowDecimal, decimals);
-      if (!isControlled) setInternal(next);
-      onChange?.(next);
+      setValue(maskNumeric(e.target.value, allowNegative, allowDecimal, decimals));
     },
-    [allowNegative, allowDecimal, decimals, isControlled, onChange],
+    [allowNegative, allowDecimal, decimals, setValue],
   );
 
   const handleBlur = useCallback(
@@ -109,22 +109,16 @@ export function NumberInput({
       // the bounds. Doing this per-keystroke would yank values out
       // from under the cursor as they type, which feels broken.
       const clamped = clampNumeric(current ?? '', min, max);
-      if (clamped !== current) {
-        if (!isControlled) setInternal(clamped);
-        onChange?.(clamped);
-      }
+      if (clamped !== current) setValue(clamped);
       onBlur?.(e);
     },
-    [current, min, max, isControlled, onChange, onBlur],
+    [current, min, max, setValue, onBlur],
   );
 
   // Clear owns its own reset: wipe uncontrolled state and notify via
   // onChange(""). Mirrors Select / DateInput (components that hold their own
   // value state, unlike TextInput which needs an onClear).
-  const handleClear = useCallback(() => {
-    if (!isControlled) setInternal('');
-    onChange?.('');
-  }, [isControlled, onChange]);
+  const handleClear = useCallback(() => setValue(''), [setValue]);
   const showClear = clearable && !!current && !disabled;
 
   const input = (

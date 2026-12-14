@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 /**
  * The controlled / uncontrolled bridge an atom with a `value` / `defaultValue`
@@ -20,9 +20,14 @@ export function useControllableState<T>(
 ): [T, (next: T) => void] {
   const isControlled = value !== undefined;
   const [internal, setInternal] = useState<T>(defaultValue);
-  const set = (next: T) => {
-    if (!isControlled) setInternal(next);
-    onChange?.(next);
-  };
+  // Stable while control mode and `onChange` are, so atoms can list it in
+  // their own `useCallback` deps.
+  const set = useCallback(
+    (next: T) => {
+      if (!isControlled) setInternal(next);
+      onChange?.(next);
+    },
+    [isControlled, onChange],
+  );
   return [isControlled ? value : internal, set];
 }
