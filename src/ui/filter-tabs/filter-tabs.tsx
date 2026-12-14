@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 
 import { cn } from '@/helpers';
 
+import { useControllableState } from '../../hooks/use-controllable-state';
 import { useRovingTabIndex } from '../../hooks/use-roving-tab-index';
 import { Icon } from '../icon';
 import { Menu } from '../menu';
@@ -73,19 +74,12 @@ export function FilterTabs({
   className,
   ...rest
 }: FilterTabsProps) {
-  const isControlled = value !== undefined;
   const isNav = options.some((opt) => opt.href !== undefined);
   // A tablist always has a selected tab, so it falls back to the first. A nav
   // doesn't: without `value` or `defaultValue` it can't know the current route,
   // and marking the first link `aria-current="page"` would announce a page the
   // user isn't on. Nothing is current until they pick one.
-  const [internal, setInternal] = useState<string>(defaultValue ?? (isNav ? '' : (options[0]?.value ?? '')));
-  const active = isControlled ? value : internal;
-
-  const select = (next: string) => {
-    if (!isControlled) setInternal(next);
-    onChange?.(next);
-  };
+  const [active, select] = useControllableState(value, defaultValue ?? (isNav ? '' : (options[0]?.value ?? '')), onChange);
 
   // Roving tabindex: only the active tab is a Tab stop; ArrowLeft/Right +
   // Home/End move (and select) within the group, matching the ARIA tabs

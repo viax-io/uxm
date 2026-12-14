@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-
 import { cn } from '@/helpers';
+
+import { useControllableState } from '../../hooks/use-controllable-state';
 
 import type { HTMLAttributes } from 'react';
 
@@ -29,20 +29,12 @@ export function ButtonGroup({
   className,
   ...rest
 }: ButtonGroupProps) {
-  const isControlled = value !== undefined;
-  const [internal, setInternal] = useState<string>(defaultValue ?? options[0]?.value ?? '');
+  const [current, select] = useControllableState(value, defaultValue ?? options[0]?.value ?? '', onChange);
   // Derived on render (no effect): if the uncontrolled value no longer
   // exists in `options` (e.g. the seeded/selected option was removed),
   // fall back to the first option instead of pointing at a stale value.
-  const resolvedInternal = options.some((opt) => opt.value === internal)
-    ? internal
-    : (options[0]?.value ?? '');
-  const active = isControlled ? value : resolvedInternal;
-
-  const select = (next: string) => {
-    if (!isControlled) setInternal(next);
-    onChange?.(next);
-  };
+  const active =
+    value !== undefined || options.some((opt) => opt.value === current) ? current : (options[0]?.value ?? '');
 
   return (
     <div role="group" className={cn('uxm-button-group', className)} {...rest}>
