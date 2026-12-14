@@ -445,7 +445,9 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
   'button-primary': {
     backgroundColor: '--uxm-button-primary-background-color',
     color: '--uxm-button-primary-color',
+    borderColor: '--uxm-button-primary-border-color',
     borderRadius: '--uxm-button-primary-border-radius',
+    borderWidth: '--uxm-button-primary-border-width',
     fontSize: '--uxm-button-primary-font-size',
     fontWeight: '--uxm-button-primary-font-weight',
     paddingX: '--uxm-button-primary-padding-x',

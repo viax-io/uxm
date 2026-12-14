@@ -17,13 +17,16 @@ export const buttonsDefs: ComponentDef[] = [
       // text (contrast-safe with white text — a brighter accent would fail);
       // active returns to bold. Matches the atom's `--uxm-button-primary-*`
       // fallbacks so the studio default equals the shipped default.
-      ...stateColorKnobs('default', { background: 'var(--color-accent-bold)', color: 'var(--color-text-inverse)' }),
-      ...stateColorKnobs('hover', { background: 'color-mix(in srgb, var(--color-accent-bold) 88%, var(--color-text))', color: 'var(--color-text-inverse)' }),
-      ...stateColorKnobs('active', { background: 'var(--color-accent-bold)', color: 'var(--color-text-inverse)' }),
+      // Border: none by default (transparent, width 0). Hover and active
+      // follow the resting border colour unless set.
+      ...stateColorKnobs('default', { background: 'var(--color-accent-bold)', color: 'var(--color-text-inverse)', border: 'transparent' }),
+      ...stateColorKnobs('hover', { background: 'color-mix(in srgb, var(--color-accent-bold) 88%, var(--color-text))', color: 'var(--color-text-inverse)', border: 'transparent' }),
+      ...stateColorKnobs('active', { background: 'var(--color-accent-bold)', color: 'var(--color-text-inverse)', border: 'transparent' }),
       ...focusKnobs({ ringColor: 'var(--color-accent)', color: 'var(--color-text-inverse)' }),
       ...disabledKnobs('var(--color-text-inverse)'),
       // Shared style — always visible.
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 24, step: 1, unit: 'px' },
+      { key: 'borderWidth', label: 'Border Width', control: 'number', defaultValue: 0, min: 0, max: 4, step: 0.5, unit: 'px' },
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 20, min: 4, max: 48, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 2, max: 24, step: 2, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 24, step: 1, unit: 'px' },

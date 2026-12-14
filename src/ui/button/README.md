@@ -60,6 +60,8 @@ Every variant also takes `--uxm-button-{variant}-text-transform` (default `none`
 
 The focus ring: `--uxm-button-{variant}-focus-ring-width` (default `2px`) and `--uxm-button-{variant}-focus-ring-offset` (default `2px`; `0` sits flush, a negative value draws the ring inside the button), beside `-focus-ring-color`. `ButtonDanger` and `ButtonWithIcon` take the same two.
 
+`ButtonPrimary` draws no border by default, and takes `--uxm-button-primary-border-width` (default `0px`) and `--uxm-button-primary-border-color` (default `transparent`), with `-hover-border-color` and `-active-border-color`, each falling back to the resting colour. Set them to outline the button in a shade of its own fill, as GitHub's Primer does (`1px` of `rgba(31, 35, 40, 0.15)`). A width above `0` makes the button that much larger, as Secondary's border does; take the same off `-padding-x` / `-padding-y` to keep its size. Studio saves a state's colour only when it differs from its `transparent` default, so once a resting colour is set, Studio can't make hover or active transparent again; set `--uxm-button-primary-hover-border-color: transparent` in CSS for that.
+
 And `--uxm-button-{variant}-white-space` (`normal` \| `nowrap`; unset, it inherits): the label inherits its wrapping as before; `nowrap` keeps a squeezed label ("Sign out" beside a wide picker) on one line, so the button grows instead of growing a second line.
 
 ## Design tokens (MODO-configurable)

@@ -17,7 +17,11 @@
 .uxm-button-primary {
   align-items: center;
   background-color: var(--uxm-button-primary-background-color, var(--color-accent-bold));
-  border: none;
+  /* No border by default (0px, transparent), as before. A theme can outline
+     the button in a shade of its fill (Primer's 1px darker edge); a width
+     above 0 makes the button that much larger, as on Secondary. Hover and
+     active follow the resting colour unless set. */
+  border: var(--uxm-button-primary-border-width, 0px) solid var(--uxm-button-primary-border-color, transparent);
   border-radius: var(--uxm-button-primary-border-radius, 8px);
   color: var(--uxm-button-primary-color, var(--color-text-inverse));
   cursor: pointer;
@@ -32,7 +36,7 @@
   gap: var(--uxm-button-primary-gap, 8px);
   justify-content: center;
   padding: var(--uxm-button-primary-padding-y, 10px) var(--uxm-button-primary-padding-x, 20px);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
   &#{&}--state-hover,
   &:hover {
@@ -43,12 +47,14 @@
       --uxm-button-primary-hover-background-color,
       color-mix(in srgb, var(--color-accent-bold) 88%, var(--color-text))
     );
+    border-color: var(--uxm-button-primary-hover-border-color, var(--uxm-button-primary-border-color, transparent));
     color: var(--uxm-button-primary-hover-color, var(--color-text-inverse));
   }
 
   &#{&}--state-active,
   &:active {
     background-color: var(--uxm-button-primary-active-background-color, var(--color-accent-bold));
+    border-color: var(--uxm-button-primary-active-border-color, var(--uxm-button-primary-border-color, transparent));
     color: var(--uxm-button-primary-active-color, var(--color-text-inverse));
   }
 
