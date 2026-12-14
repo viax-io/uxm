@@ -87,3 +87,48 @@ export function labelTypeKnobs(fontWeight: '400' | '500' | '600' | '700'): Style
     { key: 'whiteSpace', label: 'Label Wrapping', control: 'select', defaultValue: 'inherit', options: ['inherit', 'normal', 'nowrap'] },
   ];
 }
+
+/**
+ * The input family's shared knobs — the field's colours per state, its focus
+ * ring, disabled opacity, error message and box size — with the label, control,
+ * range, section and state each takes in every field that has it. Only the
+ * default differs from field to field.
+ */
+const FIELD_KNOBS = {
+  backgroundColor: { label: 'Background', control: 'color', section: 'fieldColors', showWhen: { state: 'default' } },
+  borderColor: { label: 'Border', control: 'color', section: 'fieldColors', showWhen: { state: 'default' } },
+  color: { label: 'Text', control: 'color', section: 'fieldColors', showWhen: { state: 'default' } },
+  placeholderColor: { label: 'Placeholder', control: 'color', section: 'fieldColors', showWhen: { state: 'default' } },
+  hoverBg: { label: 'Background', control: 'color', section: 'fieldColors', showWhen: { state: 'hover' } },
+  hoverBorder: { label: 'Border', control: 'color', section: 'fieldColors', showWhen: { state: 'hover' } },
+  focusBorder: { label: 'Border', control: 'color', section: 'fieldColors', showWhen: { state: 'focus' } },
+  focusRing: { label: 'Ring', control: 'color', section: 'focusState', showWhen: { state: 'focus' } },
+  // A negative offset draws the ring inside the border (an inset ring).
+  focusRingWidth: { label: 'Ring Width', control: 'number', min: 1, max: 4, step: 1, unit: 'px', section: 'focusState', showWhen: { state: 'focus' } },
+  focusRingOffset: { label: 'Ring Offset', control: 'number', min: -4, max: 6, step: 1, unit: 'px', section: 'focusState', showWhen: { state: 'focus' } },
+  disabledBg: { label: 'Background', control: 'color', section: 'fieldColors', showWhen: { state: 'disabled' } },
+  disabledBorder: { label: 'Border', control: 'color', section: 'fieldColors', showWhen: { state: 'disabled' } },
+  disabledColor: { label: 'Text', control: 'color', section: 'fieldColors', showWhen: { state: 'disabled' } },
+  disabledOpacity: { label: 'Opacity', control: 'slider', min: 0.1, max: 1, step: 0.05, section: 'disabledState', showWhen: { state: 'disabled' } },
+  errorBg: { label: 'Background', control: 'color', section: 'fieldColors', showWhen: { state: 'error' } },
+  errorBorder: { label: 'Border', control: 'color', section: 'fieldColors', showWhen: { state: 'error' } },
+  errorColor: { label: 'Message', control: 'color', section: 'errorState', showWhen: { state: 'error' } },
+  errorMessageSize: { label: 'Message Size', control: 'number', min: 10, max: 16, step: 1, unit: 'px', section: 'errorState', showWhen: { state: 'error' } },
+  paddingX: { label: 'Padding X', control: 'number', min: 4, max: 24, step: 2, unit: 'px' },
+  paddingY: { label: 'Padding Y', control: 'number', min: 4, max: 20, step: 2, unit: 'px' },
+  fontSize: { label: 'Font Size', control: 'number', min: 10, max: 20, step: 1, unit: 'px' },
+} satisfies Record<string, Omit<StyleProperty, 'key' | 'defaultValue'>>;
+
+export type FieldKnobKey = keyof typeof FIELD_KNOBS;
+
+/**
+ * Input-family knobs from their defaults, in the order given:
+ * `fieldKnobs({ backgroundColor: 'var(--color-card)', hoverBorder: 'var(--color-accent)' })`.
+ * A field whose knob differs in label or range writes that knob out instead.
+ */
+export function fieldKnobs(defaults: Partial<Record<FieldKnobKey, string | number>>): StyleProperty[] {
+  return (Object.entries(defaults) as [FieldKnobKey, string | number][]).map(([key, defaultValue]) => {
+    const { label, control, ...rest } = FIELD_KNOBS[key];
+    return { key, label, control, defaultValue, ...rest, ...('showWhen' in rest ? { showWhen: { ...rest.showWhen } } : {}) } as StyleProperty;
+  });
+}

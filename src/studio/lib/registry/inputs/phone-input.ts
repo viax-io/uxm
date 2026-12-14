@@ -1,3 +1,5 @@
+import { fieldKnobs } from '../knobs';
+
 import type { ComponentDef } from '../../types';
 
 export const phoneInputDef: ComponentDef = {
@@ -7,32 +9,34 @@ export const phoneInputDef: ComponentDef = {
   description: 'International phone field: leading country picker (flag + dial code) with a searchable popover, followed by a national number input with per-country digit masking. Value is an object `{ country, number }` — `country` is the ISO-3166 alpha-2 code, `number` is raw digits. The component handles display formatting and consumers get clean digits back.',
   styleProperties: [
     // Default
-    { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'fieldColors', showWhen: { state: 'default' } },
-    { key: 'borderColor', label: 'Border', control: 'color', defaultValue: 'var(--color-border)', section: 'fieldColors', showWhen: { state: 'default' } },
-    { key: 'color', label: 'Text', control: 'color', defaultValue: 'var(--color-text)', section: 'fieldColors', showWhen: { state: 'default' } },
-    { key: 'placeholderColor', label: 'Placeholder', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'fieldColors', showWhen: { state: 'default' } },
-    // Hover
-    { key: 'hoverBg', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'fieldColors', showWhen: { state: 'hover' } },
-    { key: 'hoverBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-accent)', section: 'fieldColors', showWhen: { state: 'hover' } },
+    ...fieldKnobs({
+      backgroundColor: 'var(--color-card)',
+      borderColor: 'var(--color-border)',
+      color: 'var(--color-text)',
+      placeholderColor: 'var(--color-text-muted)',
+      // Hover
+      hoverBg: 'var(--color-card)',
+      hoverBorder: 'var(--color-accent)',
+    }),
     { key: 'countryHoverBg', label: 'Country Hover', control: 'color', defaultValue: 'var(--color-surface-alt)', section: 'fieldColors', showWhen: { state: 'hover' } },
     // Focus
-    { key: 'focusBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-accent)', section: 'fieldColors', showWhen: { state: 'focus' } },
-    { key: 'focusRing', label: 'Ring', control: 'color', defaultValue: 'var(--color-accent)', section: 'focusState', showWhen: { state: 'focus' } },
-    // Disabled
-    { key: 'disabledBg', label: 'Background', control: 'color', defaultValue: 'var(--color-surface-alt)', section: 'fieldColors', showWhen: { state: 'disabled' } },
-    { key: 'disabledBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-border)', section: 'fieldColors', showWhen: { state: 'disabled' } },
-    { key: 'disabledColor', label: 'Text', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'fieldColors', showWhen: { state: 'disabled' } },
-    { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.6, min: 0.1, max: 1, step: 0.05, section: 'disabledState', showWhen: { state: 'disabled' } },
-    // Error
-    { key: 'errorBg', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'fieldColors', showWhen: { state: 'error' } },
-    { key: 'errorBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'fieldColors', showWhen: { state: 'error' } },
-    { key: 'errorColor', label: 'Message', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'errorState', showWhen: { state: 'error' } },
-    { key: 'errorMessageSize', label: 'Message Size', control: 'number', defaultValue: 12, min: 10, max: 16, step: 1, unit: 'px', section: 'errorState', showWhen: { state: 'error' } },
+    ...fieldKnobs({
+      focusBorder: 'var(--color-accent)',
+      focusRing: 'var(--color-accent)',
+      // Disabled
+      disabledBg: 'var(--color-surface-alt)',
+      disabledBorder: 'var(--color-border)',
+      disabledColor: 'var(--color-text-muted)',
+      disabledOpacity: 0.6,
+      // Error
+      errorBg: 'var(--color-card)',
+      errorBorder: 'var(--color-danger-text)',
+      errorColor: 'var(--color-danger-text)',
+      errorMessageSize: 12,
+    }),
     // Shared geometry — same across all states
     { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 99, step: 1, unit: 'px' },
-    { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 12, min: 4, max: 24, step: 2, unit: 'px' },
-    { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 4, max: 20, step: 2, unit: 'px' },
-    { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 20, step: 1, unit: 'px' },
+    ...fieldKnobs({ paddingX: 12, paddingY: 10, fontSize: 14 }),
     // Shared trim — picker chrome that stays constant across states.
     // Country divider + caret don't morph between hover / focus /
     // disabled in any meaningful way (the field bg + border do all

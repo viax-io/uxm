@@ -1,3 +1,5 @@
+import { fieldKnobs } from '../knobs';
+
 import type { ComponentDef } from '../../types';
 
 export const numberStepperDef: ComponentDef = {
@@ -11,29 +13,31 @@ export const numberStepperDef: ComponentDef = {
     // and disabled-opacity. Steppers and unit suffix stay shared
     // across states (separate sub-elements).
     // Default
-    { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-surface)', section: 'fieldColors', showWhen: { state: 'default' } },
-    { key: 'borderColor', label: 'Border', control: 'color', defaultValue: 'var(--color-border)', section: 'fieldColors', showWhen: { state: 'default' } },
-    { key: 'color', label: 'Text', control: 'color', defaultValue: 'var(--color-text-strong)', section: 'fieldColors', showWhen: { state: 'default' } },
-    { key: 'placeholderColor', label: 'Placeholder', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'fieldColors', showWhen: { state: 'default' } },
-    // Hover
-    { key: 'hoverBg', label: 'Background', control: 'color', defaultValue: 'var(--color-surface)', section: 'fieldColors', showWhen: { state: 'hover' } },
-    { key: 'hoverBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-accent)', section: 'fieldColors', showWhen: { state: 'hover' } },
-    // Focus
-    { key: 'focusBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-accent)', section: 'fieldColors', showWhen: { state: 'focus' } },
-    { key: 'focusRing', label: 'Ring', control: 'color', defaultValue: 'var(--color-accent)', section: 'focusState', showWhen: { state: 'focus' } },
-    // Disabled
-    { key: 'disabledBg', label: 'Background', control: 'color', defaultValue: 'var(--color-surface-alt)', section: 'fieldColors', showWhen: { state: 'disabled' } },
-    { key: 'disabledBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-border)', section: 'fieldColors', showWhen: { state: 'disabled' } },
-    { key: 'disabledColor', label: 'Text', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'fieldColors', showWhen: { state: 'disabled' } },
-    { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.6, min: 0.1, max: 1, step: 0.05, section: 'disabledState', showWhen: { state: 'disabled' } },
-    // Error — out-of-range typed values, server-side rejection, or
-    // custom business-rule failures (step buttons can't be the
-    // sole error trigger because they enforce min/max themselves;
-    // error mode is for the typing path + external validation).
-    { key: 'errorBg', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'fieldColors', showWhen: { state: 'error' } },
-    { key: 'errorBorder', label: 'Border', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'fieldColors', showWhen: { state: 'error' } },
-    { key: 'errorColor', label: 'Message', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'errorState', showWhen: { state: 'error' } },
-    { key: 'errorMessageSize', label: 'Message Size', control: 'number', defaultValue: 12, min: 10, max: 16, step: 1, unit: 'px', section: 'errorState', showWhen: { state: 'error' } },
+    ...fieldKnobs({
+      backgroundColor: 'var(--color-surface)',
+      borderColor: 'var(--color-border)',
+      color: 'var(--color-text-strong)',
+      placeholderColor: 'var(--color-text-muted)',
+      // Hover
+      hoverBg: 'var(--color-surface)',
+      hoverBorder: 'var(--color-accent)',
+      // Focus
+      focusBorder: 'var(--color-accent)',
+      focusRing: 'var(--color-accent)',
+      // Disabled
+      disabledBg: 'var(--color-surface-alt)',
+      disabledBorder: 'var(--color-border)',
+      disabledColor: 'var(--color-text-muted)',
+      disabledOpacity: 0.6,
+      // Error — out-of-range typed values, server-side rejection, or
+      // custom business-rule failures (step buttons can't be the
+      // sole error trigger because they enforce min/max themselves;
+      // error mode is for the typing path + external validation).
+      errorBg: 'var(--color-card)',
+      errorBorder: 'var(--color-danger-text)',
+      errorColor: 'var(--color-danger-text)',
+      errorMessageSize: 12,
+    }),
     // ── Shared input geometry (applies to every state)
     { key: 'inputWidth', label: 'Input Width', control: 'number', defaultValue: 64, min: 32, max: 160, step: 4, unit: 'px' },
     { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 6, min: 0, max: 12, step: 1, unit: 'px' },
