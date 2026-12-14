@@ -1,3 +1,10 @@
+## [4.140.1](https://github.com/viax-io/uxm/compare/v4.140.0...v4.140.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **studio:** None on a colour knob is transparent, not `none` ([b92872a](https://github.com/viax-io/uxm/commit/b92872a416da74ea2c86aea9001adfce8f162887))
+
 # [4.140.0](https://github.com/viax-io/uxm/compare/v4.139.0...v4.140.0) (2026-12-14)
 
 
