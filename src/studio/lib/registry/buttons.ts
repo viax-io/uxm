@@ -1,5 +1,7 @@
 import { ICON_OPTIONS } from '@/ui';
 
+import { disabledKnobs, focusKnobs, labelTypeKnobs, STATE_VARIANT, stateColorKnobs } from './knobs';
+
 import type { ComponentDef } from '../types';
 
 export const buttonsDefs: ComponentDef[] = [
@@ -15,44 +17,20 @@ export const buttonsDefs: ComponentDef[] = [
       // text (contrast-safe with white text — a brighter accent would fail);
       // active returns to bold. Matches the atom's `--uxm-button-primary-*`
       // fallbacks so the studio default equals the shipped default.
-      { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'color', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'hoverBackgroundColor', label: 'Background', control: 'color', defaultValue: 'color-mix(in srgb, var(--color-accent-bold) 88%, var(--color-text))', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'activeBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      // Negative draws the ring inside the button (an inset ring).
-      { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'states', showWhen: { state: 'disabled' } },
-      { key: 'disabledColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'disabled' } },
+      ...stateColorKnobs('default', { background: 'var(--color-accent-bold)', color: 'var(--color-text-inverse)' }),
+      ...stateColorKnobs('hover', { background: 'color-mix(in srgb, var(--color-accent-bold) 88%, var(--color-text))', color: 'var(--color-text-inverse)' }),
+      ...stateColorKnobs('active', { background: 'var(--color-accent-bold)', color: 'var(--color-text-inverse)' }),
+      ...focusKnobs({ ringColor: 'var(--color-accent)', color: 'var(--color-text-inverse)' }),
+      ...disabledKnobs('var(--color-text-inverse)'),
       // Shared style — always visible.
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 24, step: 1, unit: 'px' },
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 20, min: 4, max: 48, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 2, max: 24, step: 2, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 24, step: 1, unit: 'px' },
-      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', followsBrand: true, options: ['400', '500', '600', '700'] },
-      { key: 'textTransform', label: 'Text Transform', control: 'select', defaultValue: 'none', options: ['none', 'uppercase', 'capitalize', 'lowercase'] },
-      { key: 'letterSpacing', label: 'Letter Spacing', control: 'number', defaultValue: 0, min: -0.05, max: 0.2, step: 0.01, unit: 'em' },
-      { key: 'whiteSpace', label: 'Label Wrapping', control: 'select', defaultValue: 'inherit', options: ['inherit', 'normal', 'nowrap'] },
+      ...labelTypeKnobs('600'),
       { key: 'gap', label: 'Icon Gap', control: 'number', defaultValue: 8, min: 0, max: 16, step: 1, unit: 'px' },
     ],
-    layoutVariants: [
-      {
-        key: 'state',
-        label: 'State',
-        options: [
-          { value: 'default', label: 'Default' },
-          { value: 'hover', label: 'Hover' },
-          { value: 'active', label: 'Pressed' },
-          { value: 'focus', label: 'Focus' },
-          { value: 'disabled', label: 'Disabled' },
-        ],
-        defaultValue: 'default',
-      },
-    ],
+    layoutVariants: [STATE_VARIANT],
     events: [
       { name: 'onClick', description: 'Fires on mouse click or Enter/Space activation while focused.', payload: 'MouseEvent<HTMLButtonElement>' },
       { name: 'onFocus', description: 'Fires when the button receives keyboard focus.', payload: 'FocusEvent' },
@@ -77,53 +55,21 @@ export const buttonsDefs: ComponentDef[] = [
     category: 'Buttons',
     description: 'Secondary button with border outline.',
     styleProperties: [
-      // Default
-      { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'color', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'borderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'default' } },
-      // Hover
-      { key: 'hoverBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-accent-subtle)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'hover' } },
-      // Pressed
-      { key: 'activeBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'active' } },
-      // Focus
-      { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      // Negative draws the ring inside the button (an inset ring).
-      { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'focus' } },
-      // Disabled
-      { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'states', showWhen: { state: 'disabled' } },
-      { key: 'disabledColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'disabled' } },
+      ...stateColorKnobs('default', { background: 'var(--color-card)', color: 'var(--color-accent-bold)', border: 'var(--color-accent-bold)' }),
+      ...stateColorKnobs('hover', { background: 'var(--color-accent-subtle)', color: 'var(--color-accent-bold)', border: 'var(--color-accent-bold)' }),
+      ...stateColorKnobs('active', { background: 'var(--color-accent-bold)', color: 'var(--color-text-inverse)', border: 'var(--color-accent-bold)' }),
+      ...focusKnobs({ ringColor: 'var(--color-accent)', color: 'var(--color-accent-bold)' }),
+      ...disabledKnobs('var(--color-accent-bold)'),
       // Shared style
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 24, step: 1, unit: 'px' },
       { key: 'borderWidth', label: 'Border Width', control: 'number', defaultValue: 1.5, min: 0, max: 4, step: 0.5, unit: 'px' },
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 20, min: 4, max: 48, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 2, max: 24, step: 2, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 24, step: 1, unit: 'px' },
-      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', followsBrand: true, options: ['400', '500', '600', '700'] },
-      { key: 'textTransform', label: 'Text Transform', control: 'select', defaultValue: 'none', options: ['none', 'uppercase', 'capitalize', 'lowercase'] },
-      { key: 'letterSpacing', label: 'Letter Spacing', control: 'number', defaultValue: 0, min: -0.05, max: 0.2, step: 0.01, unit: 'em' },
-      { key: 'whiteSpace', label: 'Label Wrapping', control: 'select', defaultValue: 'inherit', options: ['inherit', 'normal', 'nowrap'] },
+      ...labelTypeKnobs('600'),
       { key: 'gap', label: 'Icon Gap', control: 'number', defaultValue: 8, min: 0, max: 16, step: 1, unit: 'px' },
     ],
-    layoutVariants: [
-      {
-        key: 'state',
-        label: 'State',
-        options: [
-          { value: 'default', label: 'Default' },
-          { value: 'hover', label: 'Hover' },
-          { value: 'active', label: 'Pressed' },
-          { value: 'focus', label: 'Focus' },
-          { value: 'disabled', label: 'Disabled' },
-        ],
-        defaultValue: 'default',
-      },
-    ],
+    layoutVariants: [STATE_VARIANT],
     events: [
       { name: 'onClick', description: 'Fires on mouse click or Enter/Space activation while focused.', payload: 'MouseEvent<HTMLButtonElement>' },
       { name: 'onFocus', description: 'Fires when the button receives keyboard focus.', payload: 'FocusEvent' },
@@ -136,53 +82,21 @@ export const buttonsDefs: ComponentDef[] = [
     category: 'Buttons',
     description: 'Neutral outlined button for Cancel-style and supporting actions.',
     styleProperties: [
-      // Default
-      { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'transparent', section: 'states', showWhen: { state: 'default' } },
-      { key: 'color', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'borderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-border)', section: 'states', showWhen: { state: 'default' } },
-      // Hover
-      { key: 'hoverBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-surface-alt)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-border)', section: 'states', showWhen: { state: 'hover' } },
-      // Pressed
-      { key: 'activeBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-surface)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { state: 'active' } },
-      // Focus
-      { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      // Negative draws the ring inside the button (an inset ring).
-      { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'focus' } },
-      // Disabled
-      { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'states', showWhen: { state: 'disabled' } },
-      { key: 'disabledColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { state: 'disabled' } },
+      ...stateColorKnobs('default', { background: 'transparent', color: 'var(--color-text)', border: 'var(--color-border)' }),
+      ...stateColorKnobs('hover', { background: 'var(--color-surface-alt)', color: 'var(--color-text)', border: 'var(--color-border)' }),
+      ...stateColorKnobs('active', { background: 'var(--color-surface)', color: 'var(--color-text)', border: 'var(--color-text-muted)' }),
+      ...focusKnobs({ ringColor: 'var(--color-accent)', color: 'var(--color-text)' }),
+      ...disabledKnobs('var(--color-text-muted)'),
       // Shared style
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 24, step: 1, unit: 'px' },
       { key: 'borderWidth', label: 'Border Width', control: 'number', defaultValue: 1, min: 0, max: 4, step: 0.5, unit: 'px' },
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 20, min: 4, max: 48, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 2, max: 24, step: 2, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 24, step: 1, unit: 'px' },
-      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', followsBrand: true, options: ['400', '500', '600', '700'] },
-      { key: 'textTransform', label: 'Text Transform', control: 'select', defaultValue: 'none', options: ['none', 'uppercase', 'capitalize', 'lowercase'] },
-      { key: 'letterSpacing', label: 'Letter Spacing', control: 'number', defaultValue: 0, min: -0.05, max: 0.2, step: 0.01, unit: 'em' },
-      { key: 'whiteSpace', label: 'Label Wrapping', control: 'select', defaultValue: 'inherit', options: ['inherit', 'normal', 'nowrap'] },
+      ...labelTypeKnobs('600'),
       { key: 'gap', label: 'Icon Gap', control: 'number', defaultValue: 8, min: 0, max: 16, step: 1, unit: 'px' },
     ],
-    layoutVariants: [
-      {
-        key: 'state',
-        label: 'State',
-        options: [
-          { value: 'default', label: 'Default' },
-          { value: 'hover', label: 'Hover' },
-          { value: 'active', label: 'Pressed' },
-          { value: 'focus', label: 'Focus' },
-          { value: 'disabled', label: 'Disabled' },
-        ],
-        defaultValue: 'default',
-      },
-    ],
+    layoutVariants: [STATE_VARIANT],
     events: [
       { name: 'onClick', description: 'Fires on mouse click or Enter/Space activation while focused.', payload: 'MouseEvent<HTMLButtonElement>' },
       { name: 'onFocus', description: 'Fires when the button receives keyboard focus.', payload: 'FocusEvent' },
@@ -196,48 +110,21 @@ export const buttonsDefs: ComponentDef[] = [
     description: 'Transparent button with text-only styling.',
     styleProperties: [
       // Default — no bg fill, text only.
-      { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'transparent', section: 'states', showWhen: { state: 'default' } },
-      { key: 'color', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'default' } },
+      ...stateColorKnobs('default', { background: 'transparent', color: 'var(--color-accent-bold)' }),
       // Hover — get a subtle surface fill to telegraph interactivity.
-      { key: 'hoverBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-surface-alt)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'hover' } },
-      // Pressed
-      { key: 'activeBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-surface)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'active' } },
-      // Focus
-      { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      // Negative draws the ring inside the button (an inset ring).
-      { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'focus' } },
-      // Disabled
-      { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'states', showWhen: { state: 'disabled' } },
-      { key: 'disabledColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'disabled' } },
+      ...stateColorKnobs('hover', { background: 'var(--color-surface-alt)', color: 'var(--color-accent-bold)' }),
+      ...stateColorKnobs('active', { background: 'var(--color-surface)', color: 'var(--color-accent)' }),
+      ...focusKnobs({ ringColor: 'var(--color-accent)', color: 'var(--color-accent-bold)' }),
+      ...disabledKnobs('var(--color-accent-bold)'),
       // Shared style
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 24, step: 1, unit: 'px' },
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 20, min: 4, max: 48, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 2, max: 24, step: 2, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 24, step: 1, unit: 'px' },
-      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600', '700'] },
-      { key: 'textTransform', label: 'Text Transform', control: 'select', defaultValue: 'none', options: ['none', 'uppercase', 'capitalize', 'lowercase'] },
-      { key: 'letterSpacing', label: 'Letter Spacing', control: 'number', defaultValue: 0, min: -0.05, max: 0.2, step: 0.01, unit: 'em' },
-      { key: 'whiteSpace', label: 'Label Wrapping', control: 'select', defaultValue: 'inherit', options: ['inherit', 'normal', 'nowrap'] },
+      ...labelTypeKnobs('500'),
       { key: 'gap', label: 'Icon Gap', control: 'number', defaultValue: 8, min: 0, max: 16, step: 1, unit: 'px' },
     ],
-    layoutVariants: [
-      {
-        key: 'state',
-        label: 'State',
-        options: [
-          { value: 'default', label: 'Default' },
-          { value: 'hover', label: 'Hover' },
-          { value: 'active', label: 'Pressed' },
-          { value: 'focus', label: 'Focus' },
-          { value: 'disabled', label: 'Disabled' },
-        ],
-        defaultValue: 'default',
-      },
-    ],
+    layoutVariants: [STATE_VARIANT],
     events: [
       { name: 'onClick', description: 'Fires on mouse click or Enter/Space activation while focused.', payload: 'MouseEvent<HTMLButtonElement>' },
       { name: 'onFocus', description: 'Fires when the button receives keyboard focus.', payload: 'FocusEvent' },
@@ -251,52 +138,23 @@ export const buttonsDefs: ComponentDef[] = [
     description: 'Destructive (danger) action button for irreversible operations — Delete, Remove, Discard. Outlined/subtle by default (danger-tinted surface + danger text + danger border); pressing deepens to a solid danger fill so the commit-to-destroy moment reads clearly. Reuses the semantic danger token trio — no new palette tokens. Reserve for genuinely destructive actions; everything else uses the primary/secondary/tertiary family.',
     styleProperties: [
       // Default — danger-tinted surface, danger text + border.
-      { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-danger-bg)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'color', label: 'Text Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'borderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-danger-border)', section: 'states', showWhen: { state: 'default' } },
+      ...stateColorKnobs('default', { background: 'var(--color-danger-bg)', color: 'var(--color-danger-text)', border: 'var(--color-danger-border)' }),
       // Hover — deepen the tint toward the danger text colour.
-      { key: 'hoverBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-danger-border)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'hover' } },
+      ...stateColorKnobs('hover', { background: 'var(--color-danger-border)', color: 'var(--color-danger-text)', border: 'var(--color-danger-text)' }),
       // Pressed — solid danger fill, inverse text.
-      { key: 'activeBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'active' } },
-      // Focus
-      { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      // Negative draws the ring inside the button (an inset ring).
-      { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'focus' } },
-      // Disabled
-      { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'states', showWhen: { state: 'disabled' } },
-      { key: 'disabledColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'states', showWhen: { state: 'disabled' } },
+      ...stateColorKnobs('active', { background: 'var(--color-danger-text)', color: 'var(--color-text-inverse)', border: 'var(--color-danger-text)' }),
+      ...focusKnobs({ ringColor: 'var(--color-danger-text)', color: 'var(--color-danger-text)' }),
+      ...disabledKnobs('var(--color-danger-text)'),
       // Shared style
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 24, step: 1, unit: 'px' },
       { key: 'borderWidth', label: 'Border Width', control: 'number', defaultValue: 1, min: 0, max: 4, step: 0.5, unit: 'px' },
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 20, min: 4, max: 48, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 10, min: 2, max: 24, step: 2, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 24, step: 1, unit: 'px' },
-      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '600', followsBrand: true, options: ['400', '500', '600', '700'] },
-      { key: 'textTransform', label: 'Text Transform', control: 'select', defaultValue: 'none', options: ['none', 'uppercase', 'capitalize', 'lowercase'] },
-      { key: 'letterSpacing', label: 'Letter Spacing', control: 'number', defaultValue: 0, min: -0.05, max: 0.2, step: 0.01, unit: 'em' },
-      { key: 'whiteSpace', label: 'Label Wrapping', control: 'select', defaultValue: 'inherit', options: ['inherit', 'normal', 'nowrap'] },
+      ...labelTypeKnobs('600'),
       { key: 'gap', label: 'Icon Gap', control: 'number', defaultValue: 8, min: 0, max: 16, step: 1, unit: 'px' },
     ],
-    layoutVariants: [
-      {
-        key: 'state',
-        label: 'State',
-        options: [
-          { value: 'default', label: 'Default' },
-          { value: 'hover', label: 'Hover' },
-          { value: 'active', label: 'Pressed' },
-          { value: 'focus', label: 'Focus' },
-          { value: 'disabled', label: 'Disabled' },
-        ],
-        defaultValue: 'default',
-      },
-    ],
+    layoutVariants: [STATE_VARIANT],
     events: [
       { name: 'onClick', description: 'Fires on mouse click or Enter/Space activation while focused.', payload: 'MouseEvent<HTMLButtonElement>' },
       { name: 'onFocus', description: 'Fires when the button receives keyboard focus.', payload: 'FocusEvent' },
@@ -324,58 +182,29 @@ export const buttonsDefs: ComponentDef[] = [
       // Default — text-muted border (a step darker than tertiary's
       // `--color-border`) gives this atom a more visible outline without
       // the accent shout. Tertiary stays softer with the lightest grey border.
-      { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'color', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'borderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-border)', section: 'states', showWhen: { state: 'default' } },
+      ...stateColorKnobs('default', { background: 'var(--color-card)', color: 'var(--color-text-muted)', border: 'var(--color-border)' }),
       // Hover — a faint accent-subtle wash (like button-secondary), border to
       // accent and text to `--color-text`. Defaults mirror the atom's
       // `--uxm-button-with-icon-hover-*` fallbacks so the studio default equals
       // the shipped default.
-      { key: 'hoverBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-accent-subtle)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'hover' } },
+      ...stateColorKnobs('hover', { background: 'var(--color-accent-subtle)', color: 'var(--color-text)', border: 'var(--color-accent)' }),
       // Active — pressing settles back to the resting card fill (like the rest
       // of the family), keeping the hover border/text. Mirrors the atom's
       // `--uxm-button-with-icon-active-*` fallbacks.
-      { key: 'activeBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-card)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeBorderColor', label: 'Border Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'active' } },
-      // Focus
-      { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusRingWidth', label: 'Ring Width', control: 'number', defaultValue: 2, min: 1, max: 4, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      // Negative draws the ring inside the button (an inset ring).
-      { key: 'focusRingOffset', label: 'Ring Offset', control: 'number', defaultValue: 2, min: -4, max: 6, step: 1, unit: 'px', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'focus' } },
-      // Disabled
-      { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'states', showWhen: { state: 'disabled' } },
-      { key: 'disabledColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { state: 'disabled' } },
+      ...stateColorKnobs('active', { background: 'var(--color-card)', color: 'var(--color-text)', border: 'var(--color-accent)' }),
+      ...focusKnobs({ ringColor: 'var(--color-accent)', color: 'var(--color-text)' }),
+      ...disabledKnobs('var(--color-text-muted)'),
       // Shared style
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 4, min: 0, max: 20, step: 1, unit: 'px' },
       { key: 'borderWidth', label: 'Border Width', control: 'number', defaultValue: 1, min: 0, max: 4, step: 0.5, unit: 'px' },
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 12, min: 4, max: 32, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 8, min: 2, max: 16, step: 1, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 18, step: 1, unit: 'px' },
-      { key: 'fontWeight', label: 'Font Weight', control: 'select', defaultValue: '500', followsBrand: true, options: ['400', '500', '600', '700'] },
-      { key: 'textTransform', label: 'Text Transform', control: 'select', defaultValue: 'none', options: ['none', 'uppercase', 'capitalize', 'lowercase'] },
-      { key: 'letterSpacing', label: 'Letter Spacing', control: 'number', defaultValue: 0, min: -0.05, max: 0.2, step: 0.01, unit: 'em' },
-      { key: 'whiteSpace', label: 'Label Wrapping', control: 'select', defaultValue: 'inherit', options: ['inherit', 'normal', 'nowrap'] },
+      ...labelTypeKnobs('500'),
       { key: 'iconSize', label: 'Icon Size', control: 'number', defaultValue: 15, min: 12, max: 24, step: 1, unit: 'px' },
       { key: 'gap', label: 'Icon Gap', control: 'number', defaultValue: 8, min: 2, max: 16, step: 1, unit: 'px' },
     ],
-    layoutVariants: [
-      {
-        key: 'state',
-        label: 'State',
-        options: [
-          { value: 'default', label: 'Default' },
-          { value: 'hover', label: 'Hover' },
-          { value: 'active', label: 'Pressed' },
-          { value: 'focus', label: 'Focus' },
-          { value: 'disabled', label: 'Disabled' },
-        ],
-        defaultValue: 'default',
-      },
-    ],
+    layoutVariants: [STATE_VARIANT],
     events: [
       { name: 'onClick', description: 'Fires on mouse click or Enter/Space activation while focused.', payload: 'MouseEvent<HTMLButtonElement>' },
       { name: 'onFocus', description: 'Fires when the button receives keyboard focus.', payload: 'FocusEvent' },
@@ -393,21 +222,11 @@ export const buttonsDefs: ComponentDef[] = [
       // convention (colors per type). Every state owns both background
       // and icon color so designers can tune contrast independently
       // (e.g. inverse icon on a bold pressed bg).
-      // Default
-      { key: 'backgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-surface-alt)', section: 'states', showWhen: { state: 'default' } },
-      { key: 'color', label: 'Icon Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'default' } },
-      // Hover
-      { key: 'hoverBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-accent-subtle)', section: 'states', showWhen: { state: 'hover' } },
-      { key: 'hoverColor', label: 'Icon Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'hover' } },
-      // Pressed
-      { key: 'activeBackgroundColor', label: 'Background', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'states', showWhen: { state: 'active' } },
-      { key: 'activeColor', label: 'Icon Color', control: 'color', defaultValue: 'var(--color-text-inverse)', section: 'states', showWhen: { state: 'active' } },
-      // Focus
-      { key: 'focusRingColor', label: 'Ring Color', control: 'color', defaultValue: 'var(--color-accent)', section: 'states', showWhen: { state: 'focus' } },
-      { key: 'focusColor', label: 'Icon Color', control: 'color', defaultValue: 'var(--color-text)', section: 'states', showWhen: { state: 'focus' } },
-      // Disabled
-      { key: 'disabledOpacity', label: 'Opacity', control: 'slider', defaultValue: 0.4, min: 0.1, max: 1, step: 0.05, section: 'states', showWhen: { state: 'disabled' } },
-      { key: 'disabledColor', label: 'Icon Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'states', showWhen: { state: 'disabled' } },
+      ...stateColorKnobs('default', { background: 'var(--color-surface-alt)', color: 'var(--color-text)' }, 'Icon Color'),
+      ...stateColorKnobs('hover', { background: 'var(--color-accent-subtle)', color: 'var(--color-text)' }, 'Icon Color'),
+      ...stateColorKnobs('active', { background: 'var(--color-accent-bold)', color: 'var(--color-text-inverse)' }, 'Icon Color'),
+      ...focusKnobs({ ringColor: 'var(--color-accent)', color: 'var(--color-text)' }, { ring: false, colorLabel: 'Icon Color' }),
+      ...disabledKnobs('var(--color-text-muted)', 'Icon Color'),
       // Always-visible sizing — shared across all states.
       { key: 'size', label: 'Size', control: 'number', defaultValue: 40, min: 24, max: 64, step: 4, unit: 'px' },
       { key: 'borderRadius', label: 'Border Radius', control: 'slider', defaultValue: 8, min: 0, max: 32, step: 1, unit: 'px' },
@@ -420,18 +239,7 @@ export const buttonsDefs: ComponentDef[] = [
         options: ICON_OPTIONS,
         defaultValue: 'plus',
       },
-      {
-        key: 'state',
-        label: 'State',
-        options: [
-          { value: 'default', label: 'Default' },
-          { value: 'hover', label: 'Hover' },
-          { value: 'active', label: 'Pressed' },
-          { value: 'focus', label: 'Focus' },
-          { value: 'disabled', label: 'Disabled' },
-        ],
-        defaultValue: 'default',
-      },
+      STATE_VARIANT,
     ],
     events: [
       { name: 'onClick', description: 'Fires on mouse click or Enter/Space activation while focused.', payload: 'MouseEvent<HTMLButtonElement>' },
