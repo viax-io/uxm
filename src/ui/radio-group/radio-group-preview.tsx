@@ -1,5 +1,6 @@
 import { type CSSProperties } from 'react';
 
+import { DemoSection } from '@/previews/demo-section';
 import type { PreviewProps } from '@/previews/types';
 import { RadioGroup, RadioOption } from '@/ui';
 
@@ -169,14 +170,6 @@ export function RadioGroupPreview({ styles, variants }: PreviewProps) {
     '--uxm-radio-card-bg': styles.cardBg as string,
   };
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   // Pair the state and direction into the interactive `key` so that
   // toggling either variant resets the radio group cleanly (matches the
   // freshly-{re,dis}abled UX and clears any stale selection when the user
@@ -186,21 +179,19 @@ export function RadioGroupPreview({ styles, variants }: PreviewProps) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <ShowcaseRow selected={false} state={state} styles={styles} label="Unselected" variant={variant} indicator={indicator} />
           <ShowcaseRow selected={true} state={state} styles={styles} label="Selected" variant={variant} indicator={indicator} />
         </div>
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — uncontrolled so the browser owns the
           checked state. React (and the canvas's event-capture re-renders)
           can't fight the DOM here, so click/keyboard navigation toggle
           reliably between options. Three options share a unique `name`
           so the browser's radio-group semantics work natively. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <RadioGroup
           key={interactiveKey}
           name={`uxm-radio-preview-${interactiveKey}`}
@@ -231,7 +222,7 @@ export function RadioGroupPreview({ styles, variants }: PreviewProps) {
             </RadioOption>
           ))}
         </RadioGroup>
-      </div>
+      </DemoSection>
     </div>
   );
 }

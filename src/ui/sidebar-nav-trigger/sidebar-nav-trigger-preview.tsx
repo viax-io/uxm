@@ -1,4 +1,5 @@
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Avatar, Icon } from '@/ui';
@@ -72,20 +73,9 @@ export function SidebarNavTriggerPreview({ styles, variants }: PreviewProps & { 
 
   const cssVars = buildVars(styles);
 
-  const sectionLabel: CSSProperties = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase',
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>
-          {state} state · {variant}{collapsed ? ' · collapsed' : ''}
-        </div>
+      <DemoSection label={<>{state} state · {variant}{collapsed ? ' · collapsed' : ''}</>}>
         {/* A rail-width column: these rows are always full-bleed inside a
             sidebar, and reviewing one at page width would hide every
             truncation decision the atom makes. Collapsed drops to the 64px
@@ -110,7 +100,7 @@ export function SidebarNavTriggerPreview({ styles, variants }: PreviewProps & { 
             {isAccount ? 'dan@acme.com' : 'order-processing'}
           </SidebarNavTrigger>
         </div>
-      </div>
+      </DemoSection>
     </div>
   );
 }

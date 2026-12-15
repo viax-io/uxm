@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { ICONS, Icon } from '@/ui';
@@ -373,23 +374,13 @@ export function ListboxPreview({ styles, variants }: PreviewProps & { componentI
 
   const cssVars = buildVars(styles);
 
-  const sectionLabel: CSSProperties = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase',
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase state={state} mode={mode} />
-      </div>
+      </DemoSection>
 
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Open panel</div>
+      <DemoSection label="Open panel" divided>
         <OpenPanel
           withSearch={withSearch}
           withGroups={withGroups}
@@ -398,7 +389,7 @@ export function ListboxPreview({ styles, variants }: PreviewProps & { componentI
           showCheckbox={showCheckbox}
           columns={columns}
         />
-      </div>
+      </DemoSection>
     </div>
   );
 }

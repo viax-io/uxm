@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { RangeSlider } from '@/ui';
@@ -59,14 +60,6 @@ export function SliderPreview({ styles, variants }: PreviewProps) {
       : {}),
   };
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   // Showcase value is fixed so the thumb sits in a consistent place
   // across states (designer compares colors, not value positions). The
   // interactive instance owns its own state from useState above.
@@ -75,8 +68,7 @@ export function SliderPreview({ styles, variants }: PreviewProps) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <div style={{ ...showcaseVars, ...showcaseExtras } as CSSProperties}>
           {mode === 'range' ? (
             <RangeSlider
@@ -105,7 +97,7 @@ export function SliderPreview({ styles, variants }: PreviewProps) {
             />
           )}
         </div>
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — uses the production <Slider> / <RangeSlider>
           atoms with controlled state. Drag now works smoothly thanks to
@@ -113,8 +105,7 @@ export function SliderPreview({ styles, variants }: PreviewProps) {
           commit 7cae344) — previously the per-pixel input events caused
           a re-render cascade that stuttered the thumb. `key={mode}`
           resets value shape when designers flip between single and range. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <div style={interactiveVars}>
           {mode === 'range' ? (
             <RangeSlider
@@ -132,7 +123,7 @@ export function SliderPreview({ styles, variants }: PreviewProps) {
             <Slider key="single" value={single} onChange={setSingle} min={0} max={100} step={1} />
           )}
         </div>
-      </div>
+      </DemoSection>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon, IconTile } from '@/ui';
@@ -225,20 +226,11 @@ export function ListItemPreview({ styles, variants }: PreviewProps) {
   const [picked, setPicked] = useState<string[]>(['plan', 'owner']);
   const cssVars = buildVars(styles);
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, minWidth: 380, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase mode={mode} state={state} showValue={showValue} leading={leading} container={container} selectable={selectable} />
-      </div>
+      </DemoSection>
 
       {/* List — interactivity is driven by the `mode` variant. Trailing
           slot is set by the preview to the canonical example for each
@@ -252,8 +244,7 @@ export function ListItemPreview({ styles, variants }: PreviewProps) {
           (hover / focus / active) are filtered out of the State picker
           via the registry's showWhen. `disabled` still applies to divs
           via `[aria-disabled]`. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>{selectable ? 'Selectable' : mode === 'interactive' ? 'Interactive' : 'Static'}</div>
+      <DemoSection label={<>{selectable ? 'Selectable' : mode === 'interactive' ? 'Interactive' : 'Static'}</>} divided>
         <List variant={container}>
           {ROWS.map((row, i) => {
             const isInteractive = mode === 'interactive';
@@ -288,7 +279,7 @@ export function ListItemPreview({ styles, variants }: PreviewProps) {
             );
           })}
         </List>
-      </div>
+      </DemoSection>
     </div>
   );
 }

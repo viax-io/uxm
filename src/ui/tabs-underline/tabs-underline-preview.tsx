@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
@@ -81,28 +82,18 @@ export function TabsUnderlinePreview({ styles, variants }: PreviewProps) {
   const [overflowActive, setOverflowActive] = useState(OVERFLOW_TABS[0].value);
   const cssVars = buildVars(styles);
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase state={state} />
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — full <TabsUnderline> atom with three
           options. Real `:hover` / `:focus-visible` / selection toggles
           exercise the production CSS via the projected vars above. The
           State dropdown only carries through to `disabled` here; the
           remaining states are exercised by real pointer + keyboard. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <TabsUnderline
           value={active}
           onChange={setActive}
@@ -113,13 +104,12 @@ export function TabsUnderlinePreview({ styles, variants }: PreviewProps) {
             disabled: state === 'disabled',
           }))}
         />
-      </div>
+      </DemoSection>
 
       {/* overflow="menu" in a frame that can be dragged narrower or wider
           (bottom-right corner): the tabs that don't fit fold into "+n more",
           and the active one always stays in the row. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Overflow menu</div>
+      <DemoSection label="Overflow menu" divided>
         <div style={{ width: 420, minWidth: 160, maxWidth: '100%', resize: 'horizontal', overflow: 'auto', paddingBottom: 4 }}>
           <TabsUnderline
             overflow="menu"
@@ -129,7 +119,7 @@ export function TabsUnderlinePreview({ styles, variants }: PreviewProps) {
             options={OVERFLOW_TABS}
           />
         </div>
-      </div>
+      </DemoSection>
     </div>
   );
 }

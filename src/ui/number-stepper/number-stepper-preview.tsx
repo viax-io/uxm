@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { FieldError, Icon, IconButton, NumberStepper } from '@/ui';
@@ -114,20 +115,11 @@ function NumberStepperDemo({ state, styles }: { state: string; styles: Styles })
   const isInvalid = value < 0 || value > 64;
   const cssVars = buildVars(styles);
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, minWidth: 200, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase state={state} />
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — real <NumberStepper> atom. Real
           `:hover` / `:focus-visible` exercise the production CSS via
@@ -136,8 +128,7 @@ function NumberStepperDemo({ state, styles }: { state: string; styles: Styles })
           `error`; the rest fire on real input. The atom owns the
           error-message rendering (reads the projected `--uxm-number-
           stepper-error-*` vars), so the preview doesn't add its own. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <NumberStepper
           value={value}
           onChange={setValue}
@@ -148,7 +139,7 @@ function NumberStepperDemo({ state, styles }: { state: string; styles: Styles })
           disabled={state === 'disabled'}
           error={isInvalid ? 'Value must be between 0 and 64.' : undefined}
         />
-      </div>
+      </DemoSection>
     </div>
   );
 }

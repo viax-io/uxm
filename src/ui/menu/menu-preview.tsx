@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection, demoSectionLabel } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon, ViewSwitcher } from '@/ui';
@@ -282,25 +283,16 @@ export function MenuPreview({ styles, variants }: PreviewProps & { componentId: 
     window.dispatchEvent(new Event('resize'));
   }, [layoutSignature]);
 
-  const sectionLabel: CSSProperties = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase',
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase
           state={state}
           withIcons={withIcons}
           withSubtitles={withSubtitles}
           withHints={withHints}
         />
-      </div>
+      </DemoSection>
 
       {/* The real atom, HELD OPEN. Requiring a click made the section useless
           for tuning: the panel is portaled and dismisses on outside click, so
@@ -327,7 +319,7 @@ export function MenuPreview({ styles, variants }: PreviewProps & { componentId: 
           paddingTop: 16,
         }}
       >
-        <div style={sectionLabel}>Live {shape === 'switcher' ? 'switcher' : 'action menu'}</div>
+        <div style={demoSectionLabel}>Live {shape === 'switcher' ? 'switcher' : 'action menu'}</div>
         <Menu
           // Remount on a shape change. The panel is held open, so `open` never
           // flips and the atom's open-transition effect would not re-run —

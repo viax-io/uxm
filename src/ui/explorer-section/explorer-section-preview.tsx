@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { ExplorerSection } from '@/ui';
@@ -90,20 +91,11 @@ export function ExplorerSectionPreview({ styles, variants }: PreviewProps) {
   );
   const cssVars = buildVars(styles);
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, minWidth: 280, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase state={state} open={initialOpen} />
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — three real <ExplorerSection> atoms.
           Real `:hover` / `:focus-visible` exercise the production CSS
@@ -111,8 +103,7 @@ export function ExplorerSectionPreview({ styles, variants }: PreviewProps) {
           chevron + `aria-expanded`. The State dropdown carries through
           to `disabled` (applied to the second section); the rest fire
           on real input. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           {SECTIONS.map((s, i) => (
             <ExplorerSection
@@ -139,7 +130,7 @@ export function ExplorerSectionPreview({ styles, variants }: PreviewProps) {
             </ExplorerSection>
           ))}
         </div>
-      </div>
+      </DemoSection>
     </div>
   );
 }

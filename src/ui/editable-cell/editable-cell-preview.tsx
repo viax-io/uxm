@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import {
@@ -13,14 +14,6 @@ import {
 } from '@/ui';
 
 type Styles = PreviewProps['styles'];
-
-const sectionLabel = {
-  fontSize: 11,
-  color: 'var(--color-text-muted)',
-  marginBottom: 12,
-  letterSpacing: 0.5,
-  textTransform: 'uppercase' as const,
-};
 
 function buildVars(styles: Styles): CSSProperties {
   return {
@@ -258,18 +251,16 @@ export function EditableCellPreview({ styles, variants }: PreviewProps & { compo
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-      <div>
-        <div style={sectionLabel}>{type} cell ({size}, {align}) — {state}</div>
+      <DemoSection label={<>{type} cell ({size}, {align}) — {state}</>}>
         <div style={vars}>{showcaseCell}</div>
-      </div>
+      </DemoSection>
 
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive — {type}</div>
+      <DemoSection label={<>Interactive — {type}</>} divided>
         {/* Mirrors the Type knob: a real, click-to-edit cell of the SAME type
             as the showcase (no forced state), so designers can exercise the
             selected editor. */}
         <div style={vars}>{interactiveCell}</div>
-      </div>
+      </DemoSection>
     </div>
   );
 }

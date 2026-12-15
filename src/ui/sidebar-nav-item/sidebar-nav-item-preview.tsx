@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
@@ -90,20 +91,11 @@ export function SidebarNavItemPreview({ styles, variants }: PreviewProps) {
     return undefined;
   };
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, minWidth: 260, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase state={state} />
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — three real <SidebarNavItem> atoms in a
           vertical list. Real `:hover` / `:focus-visible` and the
@@ -113,8 +105,7 @@ export function SidebarNavItemPreview({ styles, variants }: PreviewProps) {
           `disabled` here (applied to the second item so the disabled
           styling reads alongside enabled rows); the rest are exercised
           by real pointer + keyboard. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           {INTERACTIVE_ITEMS.map((it, i) => (
             <SidebarNavItem
@@ -136,7 +127,7 @@ export function SidebarNavItemPreview({ styles, variants }: PreviewProps) {
             </SidebarNavItem>
           ))}
         </div>
-      </div>
+      </DemoSection>
     </div>
   );
 }
