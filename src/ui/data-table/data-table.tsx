@@ -74,7 +74,7 @@ export type DataTableSortDirection = 'asc' | 'desc';
  * what stops the glyph, the next-click direction and `aria-sort` from
  * disagreeing about a value none of them recognise.
  */
-export function resolveSortDirection(
+function resolveSortDirection(
   sort: DataTableSort | null | undefined,
   sortKey: string | undefined,
 ): DataTableSortDirection | null {
@@ -83,7 +83,7 @@ export function resolveSortDirection(
 }
 
 /** The sort a click on this column should produce, given what is in force. */
-export function nextSort(
+function nextSort(
   sortKey: string,
   active: DataTableSortDirection | null,
   firstSortDirection: DataTableSortDirection = 'asc',
@@ -102,12 +102,12 @@ export function nextSort(
  * previously meant the cell rendered with no label at all in stacked mode,
  * silently; `label` is how that gets fixed without stringifying JSX.
  */
-export function columnLabel<T>(column: DataTableColumn<T>): string | undefined {
+function columnLabel<T>(column: DataTableColumn<T>): string | undefined {
   return column.label ?? (typeof column.header === 'string' ? column.header : undefined);
 }
 
 /** The glyph for a column in the given state. One source for all renderers. */
-export function sortGlyph(active: DataTableSortDirection | null): 'sort-none' | 'sort-asc' | 'sort-desc' {
+function sortGlyph(active: DataTableSortDirection | null): 'sort-none' | 'sort-asc' | 'sort-desc' {
   return active === null ? 'sort-none' : active === 'asc' ? 'sort-asc' : 'sort-desc';
 }
 

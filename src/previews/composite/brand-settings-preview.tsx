@@ -1259,6 +1259,3 @@ function LightDarkTabs({ value, onChange, t }: {
     />
   );
 }
-
-// Re-exported: consumers and the registry import it from the preview barrel.
-export { FONT_OPTIONS } from './brand-settings-options';
