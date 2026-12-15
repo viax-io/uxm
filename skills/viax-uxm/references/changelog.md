@@ -3095,3 +3095,17 @@ reached the published library; now shipped in 2.8.0.
 
 - **`Card`** `interactive`: the pointer cursor now shows only on a card that is a button (`onClick`, or any `role`). With `interactive` alone the click target is a link inside, which shows its own.
 - **Studio**: a button's or field's focus **Ring Width** can no longer be set below 1px, so a saved theme can't remove the focus indicator.
+
+### New in 4.137.0
+
+- **A theme with no shadows** (tokens): `flatShadowTokens()` from `uxm/tokens` is the set a
+  theme writes per light/dark into `brand.tokens` — every `--shadow-*` box-shadow `none`,
+  every shadow colour `transparent` — and every elevation shadow an atom paints follows it
+  (SideFlexpane, Modal, Toast, the Menu / Listbox / Calendar / BulkActionBar panels, popovers,
+  thumbs, active pills, DataTable's scroll seam, …). Focus rings and inset bars stay. Brand Settings → Shadows has the
+  one-click **Remove shadows, light and dark**. Don't override `.uxm-*` `box-shadow` locally
+  for a flat app. See `references/design-tokens.md` → Elevation.
+- **New token `--shadow-ink`** (`#000000`, in `shadowTokens`; `isShadowColorToken()` tells the
+  colour entries apart): the ink Menu, Listbox, Calendar, BulkActionBar and DataTable's scroll
+  seam mix their default shadow colour from, each at its own strength — the same
+  `rgba(0, 0, 0, 0.10 / 0.12 / 0.16 / 0.18)` as before. Tint it to tint those shadows; their `--uxm-*-shadow-color` knobs still win.

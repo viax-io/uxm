@@ -1,3 +1,10 @@
+## [4.141.1](https://github.com/viax-io/uxm/compare/v4.141.0...v4.141.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* let escape close only the date or colour picker, not the dialog under it ([6850126](https://github.com/viax-io/uxm/commit/6850126cb0abba331f82a4485aa0fa40a6a4bcfd))
+
 # [4.141.0](https://github.com/viax-io/uxm/compare/v4.140.1...v4.141.0) (2026-12-14)
 
 
