@@ -85,6 +85,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **`DateInput`**: inside a `Dialog` or `Popover`, Escape now closes only the open calendar; it used to close the surrounding layer with it.
+
 ## Workflow
 
 ### Where the documentation lives

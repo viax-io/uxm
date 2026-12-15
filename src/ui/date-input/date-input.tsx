@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 
 import { cn } from '@/helpers';
 
+import { useDismiss } from '../../hooks/use-dismiss';
 import { useFocusOnMount } from '../../hooks/use-focus-on-mount';
 import { Calendar, type CalendarValue } from '../calendar';
 import { FieldError } from '../field-error';
@@ -242,25 +243,12 @@ export function DateInput({
     setInvalid(false);
   }, [mode, format]);
 
-  // Close on click outside or Escape. Mounting only when `isOpen` is true
-  // keeps the global listeners off when the popover is closed.
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleClick = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsOpen(false);
-    };
-    document.addEventListener('mousedown', handleClick);
-    document.addEventListener('keydown', handleKey);
-    return () => {
-      document.removeEventListener('mousedown', handleClick);
-      document.removeEventListener('keydown', handleKey);
-    };
-  }, [isOpen]);
+  // Close on click outside or Escape. Through the shared `useDismiss` so the
+  // calendar joins the Escape stack: inside a Dialog one Escape closes the
+  // calendar only, not the dialog under it as well.
+  const dismissRefs = useMemo(() => [containerRef], []);
+  const closeCalendar = useCallback(() => setIsOpen(false), []);
+  useDismiss({ enabled: isOpen, onDismiss: closeCalendar, refs: dismissRefs });
 
   // No focus restoration on close: the field opens the popover on input
   // `onFocus`, so restoring focus to the input after an outside-click close

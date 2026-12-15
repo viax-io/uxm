@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState, useEffect, useCallback, useId, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 
+import { useDismiss } from '@/hooks';
 import { lightDark, splitLightDark } from '@/lib/light-dark';
 import { themeTokens, findToken, isTokenValue, resolveHex, type ThemeToken } from '@/tokens';
 import { Icon } from '@/ui';
@@ -221,34 +222,21 @@ function SingleColorPicker({
     updatePosition();
   }, [open, updatePosition]);
 
-  // Close on outside click
-  useEffect(() => {
-    if (!open) return;
-    function handleClick(e: MouseEvent) {
-      const target = e.target as Node;
-      if (
-        triggerRef.current?.contains(target) ||
-        dropdownRef.current?.contains(target)
-      ) return;
-      setOpen(false);
-      setCustomMode(false);
-    }
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
-  }, [open]);
-
-  // Close on Escape, restoring focus to the trigger
-  useEffect(() => {
-    if (!open) return;
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key !== 'Escape') return;
-      setOpen(false);
-      setCustomMode(false);
-      triggerRef.current?.focus();
-    }
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [open]);
+  // Close on outside click or Escape through the shared `useDismiss`, so the
+  // dropdown joins the Escape stack (inside a Dialog, one Escape closes the
+  // dropdown only). Two layers of the hook because the paths differ: Escape
+  // returns focus to the trigger, an outside click leaves it where it landed.
+  const dismissRefs = useMemo(() => [triggerRef, dropdownRef], []);
+  const close = useCallback(() => {
+    setOpen(false);
+    setCustomMode(false);
+  }, []);
+  const closeAndRefocus = useCallback(() => {
+    close();
+    triggerRef.current?.focus();
+  }, [close]);
+  useDismiss({ enabled: open, onDismiss: close, refs: dismissRefs, closeOnEscape: false });
+  useDismiss({ enabled: open, onDismiss: closeAndRefocus, refs: dismissRefs, closeOnOutsideClick: false });
 
   function selectToken(t: ThemeToken) {
     onChange(t.variable);
