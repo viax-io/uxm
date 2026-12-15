@@ -2,12 +2,13 @@
 
 import { cn } from '@/helpers';
 
-import { Banner } from '../banner';
 import { Calendar, type CalendarValue } from '../calendar';
 import { FORMAT_SPEC, maskDate } from '../date-input';
 import { HoverTooltip } from '../hover-tooltip';
 import { Icon } from '../icon';
 import { Popover } from '../popover';
+
+import { EditableCellClearButton, EditableCellErrorPopover } from './editable-cell-parts';
 
 import type { EditableCellViewProps } from './use-editable-cell';
 
@@ -167,21 +168,7 @@ export function EditableCellDateView({ props, cell }: EditableCellViewProps) {
             hidden while the draft is empty — the reserved gutter stays, so
             typing never shifts the text. */}
         {clearable && !submitting && draft !== '' && (
-          <button
-            type="button"
-            className="uxm-editable-cell__clear"
-            // Out of the tab order (the in-field-clear convention). Tab must
-            // keep moving to the next real control: the blur it fires commits
-            // and leaves edit mode, which unmounts this button mid-focus-shift
-            // and would drop focus to <body>. Pointer-only; select-all +
-            // Delete is the keyboard path to the same result.
-            tabIndex={-1}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={handleClearDraft}
-            aria-label={clearDateLabel}
-          >
-            <Icon glyph="close" size={12} />
-          </button>
+          <EditableCellClearButton label={clearDateLabel} onClear={handleClearDraft} />
         )}
         <button
           type="button"
@@ -235,28 +222,7 @@ export function EditableCellDateView({ props, cell }: EditableCellViewProps) {
             <Calendar value={calendarValue} onChange={handlePick} />
           </div>
         </Popover>
-        <Popover
-          open={Boolean(shownError)}
-          onOpenChange={(next) => {
-            if (!next) setError(null);
-          }}
-          anchor={wrapRef}
-          placement="bottom-start"
-          closeOnEscape={false}
-          closeOnOutsideClick={false}
-          restoreFocus={false}
-          role="presentation"
-        >
-          {shownError && (
-            <Banner
-              variant={shownError.severity}
-              id="uxm-editable-cell__error"
-              className="uxm-editable-cell__error-banner"
-            >
-              {shownError.message}
-            </Banner>
-          )}
-        </Popover>
+        <EditableCellErrorPopover anchor={wrapRef} error={shownError} onDismiss={() => setError(null)} />
       </span>
     );
   }

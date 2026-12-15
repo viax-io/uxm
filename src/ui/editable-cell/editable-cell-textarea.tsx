@@ -2,11 +2,11 @@
 
 import { cn } from '@/helpers';
 
-import { Banner } from '../banner';
 import { ExpandableTextToggle } from '../expandable-text/expandable-text-toggle';
 import { Icon } from '../icon';
 import { Textarea } from '../input';
-import { Popover } from '../popover';
+
+import { EditableCellClearButton, EditableCellErrorPopover } from './editable-cell-parts';
 
 import type { EditableCellViewProps } from './use-editable-cell';
 
@@ -173,42 +173,9 @@ export function EditableCellTextareaView({ props, cell }: EditableCellViewProps)
         aria-describedby={shownError ? 'uxm-editable-cell__error' : undefined}
       />
       {clearable && !submitting && draft !== '' && (
-        <button
-          type="button"
-          className="uxm-editable-cell__clear"
-          // Out of the tab order and mousedown-swallowing, same as the
-          // single-line editor's ✕: the blur a click would cause commits and
-          // unmounts the button before the click lands.
-          tabIndex={-1}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={handleClearDraft}
-          aria-label={clearValueLabel}
-        >
-          <Icon glyph="close" size={12} />
-        </button>
+        <EditableCellClearButton label={clearValueLabel} onClear={handleClearDraft} />
       )}
-      <Popover
-        open={Boolean(shownError)}
-        onOpenChange={(next) => {
-          if (!next) setError(null);
-        }}
-        anchor={wrapRef}
-        placement="bottom-start"
-        closeOnEscape={false}
-        closeOnOutsideClick={false}
-        restoreFocus={false}
-        role="presentation"
-      >
-        {shownError && (
-          <Banner
-            variant={shownError.severity}
-            id="uxm-editable-cell__error"
-            className="uxm-editable-cell__error-banner"
-          >
-            {shownError.message}
-          </Banner>
-        )}
-      </Popover>
+      <EditableCellErrorPopover anchor={wrapRef} error={shownError} onDismiss={() => setError(null)} />
     </span>
   );
 }

@@ -3,10 +3,10 @@
 import { cn } from '@/helpers';
 import { maskNumeric } from '@/lib/numeric';
 
-import { Banner } from '../banner';
 import { HoverTooltip } from '../hover-tooltip';
 import { Icon } from '../icon';
-import { Popover } from '../popover';
+
+import { EditableCellClearButton, EditableCellErrorPopover } from './editable-cell-parts';
 
 import type { EditableCellViewProps } from './use-editable-cell';
 
@@ -159,49 +159,9 @@ export function EditableCellTextView({ props, cell }: EditableCellViewProps) {
           keeps focus; hidden while the draft is already empty. The gutter is
           reserved via `--clearable` so its appearance never shifts text. */}
       {clearable && !submitting && draft !== '' && (
-        <button
-          type="button"
-          className="uxm-editable-cell__clear"
-          // Out of the tab order — see the date branch's note: the blur Tab
-          // fires commits and unmounts this button, so leaving it focusable
-          // would strand focus on a removed node instead of advancing to the
-          // next cell.
-          tabIndex={-1}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={handleClearDraft}
-          aria-label={clearValueLabel}
-        >
-          <Icon glyph="close" size={12} />
-        </button>
+        <EditableCellClearButton label={clearValueLabel} onClear={handleClearDraft} />
       )}
-      {/* Problems hang under the cell in a portal'd popover so the table
-          row never changes height. The popover must not manage focus —
-          the input keeps it for in-place correction / retry. Escape and
-          outside clicks already have edit-mode semantics (cancel / blur-
-          commit), so the popover's own close triggers are disabled; it
-          opens and closes purely with the error state. */}
-      <Popover
-        open={Boolean(shownError)}
-        onOpenChange={(next) => {
-          if (!next) setError(null);
-        }}
-        anchor={wrapRef}
-        placement="bottom-start"
-        closeOnEscape={false}
-        closeOnOutsideClick={false}
-        restoreFocus={false}
-        role="presentation"
-      >
-        {shownError && (
-          <Banner
-            variant={shownError.severity}
-            id="uxm-editable-cell__error"
-            className="uxm-editable-cell__error-banner"
-          >
-            {shownError.message}
-          </Banner>
-        )}
-      </Popover>
+      <EditableCellErrorPopover anchor={wrapRef} error={shownError} onDismiss={() => setError(null)} />
     </span>
   );
 }
