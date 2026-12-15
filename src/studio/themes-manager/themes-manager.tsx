@@ -11,11 +11,10 @@ import {
   isThemeNameTaken,
   listThemes,
   matchingTheme,
-  parseFullConfigFile,
   parseThemeFile,
   parseThemesFile,
 } from '@/themes';
-import type { ThemeFile, ThemeSummary, UxmConfigDocument } from '@/themes';
+import type { ThemeFile, ThemeSummary } from '@/themes';
 import {
   Avatar,
   ButtonDanger,
@@ -47,6 +46,7 @@ import {
   styles,
   useConfigDocument,
   useFilePicker,
+  useFullConfig,
   useSummaryText,
 } from './shared';
 
@@ -60,7 +60,6 @@ type Screen =
   | { kind: 'delete'; row: ThemeSummary }
   | { kind: 'import-theme'; file: ThemeFile; name: string; target: string }
   | ({ kind: 'import-bulk' } & BulkImportState)
-  | { kind: 'restore'; doc: UxmConfigDocument }
   | { kind: 'init' };
 
 const rowStyle: CSSProperties = {
@@ -104,12 +103,8 @@ function ThemesManagerView({
   const tp = useStudioTp();
   const summaryText = useSummaryText();
   const uiTheme = useGlobalTheme();
-  const { doc, loadFailed, busy, error, setError, reload, run, apply, accept } = useConfigDocument(
-    controller,
-    open,
-    onChange,
-    t('chrome', 'Saving themes failed. Please try again.'),
-  );
+  const config = useConfigDocument(controller, open, onChange, t('chrome', 'Saving themes failed. Please try again.'));
+  const { doc, loadFailed, busy, error, setError, reload, run, apply } = config;
 
   const titleId = useId();
   const [screen, setScreen] = useState<Screen>({ kind: 'list' });
@@ -121,6 +116,7 @@ function ThemesManagerView({
   const taken = (name: string, exceptId?: string) => !!doc && !!name.trim() && isThemeNameTaken(doc, name, exceptId);
   const missing = loadFailed || (!!doc && Object.keys(doc).length === 0);
   const slug = fileSlug(exportName ?? 'default', 'default');
+  const full = useFullConfig({ controller, config, slug, onReplaced: onActiveThemeReplaced });
 
   const back = () => {
     setScreen({ kind: 'list' });
@@ -128,6 +124,7 @@ function ThemesManagerView({
   };
   const closeAll = () => {
     setScreen({ kind: 'list' });
+    full.cancel();
     setEditing(null);
     setError('');
     setNotice('');
@@ -166,11 +163,6 @@ function ThemesManagerView({
       downloadJson(exportThemes(await controller.read()), `uxm-themes-${slug}-${fileTimestamp()}.json`);
     }, t('chrome', 'Exporting failed. Please try again.'));
 
-  const exportFull = () =>
-    run(async () => {
-      downloadJson(await controller.read(), `uxm-config-${slug}-${fileTimestamp()}.json`);
-    }, t('chrome', 'Exporting the configuration failed. Please try again.'));
-
   const themeFile = useFilePicker((raw) => {
     setError('');
     const file = parseThemeFile(raw);
@@ -193,13 +185,6 @@ function ThemesManagerView({
     setScreen({ kind: 'import-bulk', what: 'themes', raw, total, existing, mode: 'merge', onConflict: 'skip' });
   });
 
-  const fullFile = useFilePicker((raw) => {
-    setError('');
-    const parsed = parseFullConfigFile(raw);
-    if (!parsed) return setError(t('chrome', 'This file is not a valid UXM configuration export.'));
-    setScreen({ kind: 'restore', doc: parsed });
-  });
-
   const importTheme = async (s: Extract<Screen, { kind: 'import-theme' }>) => {
     const r = await apply({
       type: 'theme.import',
@@ -218,16 +203,6 @@ function ThemesManagerView({
     if (r.summary && (r.summary.overwritten || r.summary.removed)) onActiveThemeReplaced?.(r.doc);
     setNotice(`${t('chrome', 'Themes imported:')} ${r.summary ? summaryText(r.summary) : ''}`);
     back();
-  };
-
-  const restore = async (next: UxmConfigDocument) => {
-    const ok = await run(async () => {
-      await controller.replaceAll!(next);
-      accept(next);
-      onActiveThemeReplaced?.(next);
-      return true;
-    });
-    if (ok) back();
   };
 
   const init = async () => {
@@ -355,21 +330,7 @@ function ThemesManagerView({
     );
   }
 
-  if (screen.kind === 'restore') {
-    return frame(
-      t('chrome', 'Import configuration'),
-      <p style={styles.text}>
-        {t('chrome', 'Replace the entire configuration with this file? Every theme and portal assignment — including the Default theme, which published products use live — will be overwritten. This cannot be undone.')}
-      </p>,
-      <ConfirmFooter
-        busy={busy}
-        onCancel={back}
-        onConfirm={() => void restore(screen.doc)}
-        confirmLabel={t('chrome', 'Replace')}
-        confirm={ButtonDanger}
-      />,
-    );
-  }
+  if (full.confirm) return frame(full.confirm.title, full.confirm.body, full.confirm.footer);
 
   if (screen.kind === 'init') {
     return frame(
@@ -392,13 +353,7 @@ function ThemesManagerView({
   const menu: MenuEntry[] = [
     { key: 'export-themes', label: t('chrome', 'Export all themes'), icon: 'save', onSelect: () => void exportAll(), disabled: !doc },
     { key: 'import-themes', label: t('chrome', 'Import themes…'), icon: 'upload', onSelect: themesFile.open, disabled: !doc },
-    ...(controller.replaceAll
-      ? ([
-          { separator: true, key: 'sep' },
-          { key: 'export-full', label: t('chrome', 'Export full configuration'), icon: 'save', onSelect: () => void exportFull(), disabled: !doc },
-          { key: 'import-full', label: t('chrome', 'Import full configuration…'), icon: 'upload', onSelect: fullFile.open, disabled: !doc, danger: true },
-        ] satisfies MenuEntry[])
-      : []),
+    ...full.menu,
   ];
 
   const newTaken = taken(newName);
@@ -457,7 +412,7 @@ function ThemesManagerView({
             )}
           />
           {themesFile.input}
-          {fullFile.input}
+          {full.input}
         </div>
 
         {!doc && !loadFailed && (

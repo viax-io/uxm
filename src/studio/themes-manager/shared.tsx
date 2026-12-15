@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
-import { isUxmConfigOpError } from '@/themes';
+import { fileTimestamp, isUxmConfigOpError, parseFullConfigFile } from '@/themes';
 import type {
   ImportConflict,
   ImportMode,
@@ -14,6 +14,7 @@ import type {
 } from '@/themes';
 import {
   Banner,
+  ButtonDanger,
   ButtonSecondary,
   ButtonTertiary,
   Dialog,
@@ -23,7 +24,7 @@ import {
   RadioGroup,
   RadioOption,
 } from '@/ui';
-import type { ModalSize } from '@/ui';
+import type { MenuEntry, ModalSize } from '@/ui';
 
 import { StudioI18nProvider, useStudioT, useStudioTp } from '../i18n';
 
@@ -33,7 +34,8 @@ import type { CSSProperties, ChangeEvent, ReactNode } from 'react';
 /*
  * What the theme manager and the portal manager share: the frame (a modal, or
  * a plain section a host places itself), loading the document, running ops,
- * the error copy, file download/upload, and the bulk-import screen.
+ * the error copy, file download/upload, the bulk-import screen, and the
+ * full-configuration backup.
  *
  * Styling is the atoms' own plus a few inline rules on design tokens — no
  * Tailwind — so a manager renders the same in a host that loads only
@@ -495,3 +497,83 @@ export function BulkImportBody({
   );
 }
 
+
+// ── Full-configuration backup ──────────────────────────────────────────────
+
+/**
+ * The whole-document backup both managers offer when the controller has
+ * `replaceAll`: the two menu entries, the hidden file input, and the
+ * "replace everything?" confirmation. It keeps the picked document itself, so
+ * the managers' screen unions don't carry it; `cancel` drops it (call it from
+ * the manager's close-all too).
+ */
+export function useFullConfig({
+  controller,
+  config,
+  slug,
+  onReplaced,
+}: {
+  controller: UxmThemesController;
+  config: Pick<ReturnType<typeof useConfigDocument>, 'doc' | 'busy' | 'setError' | 'run' | 'accept'>;
+  slug: string;
+  onReplaced?: (doc: UxmConfigDocument) => void;
+}) {
+  const t = useStudioT();
+  const { doc, busy, setError, run, accept } = config;
+  const [pending, setPending] = useState<UxmConfigDocument | null>(null);
+
+  const cancel = () => {
+    setPending(null);
+    setError('');
+  };
+
+  const exportFull = () =>
+    run(async () => {
+      downloadJson(await controller.read(), `uxm-config-${slug}-${fileTimestamp()}.json`);
+    }, t('chrome', 'Exporting the configuration failed. Please try again.'));
+
+  const file = useFilePicker((raw) => {
+    setError('');
+    const parsed = parseFullConfigFile(raw);
+    if (!parsed) return setError(t('chrome', 'This file is not a valid UXM configuration export.'));
+    setPending(parsed);
+  });
+
+  const restore = async (next: UxmConfigDocument) => {
+    const ok = await run(async () => {
+      await controller.replaceAll!(next);
+      accept(next);
+      onReplaced?.(next);
+      return true;
+    });
+    if (ok) cancel();
+  };
+
+  const menu: MenuEntry[] = controller.replaceAll
+    ? [
+        { separator: true, key: 'sep' },
+        { key: 'export-full', label: t('chrome', 'Export full configuration'), icon: 'save', onSelect: () => void exportFull(), disabled: !doc },
+        { key: 'import-full', label: t('chrome', 'Import full configuration…'), icon: 'upload', onSelect: file.open, disabled: !doc, danger: true },
+      ]
+    : [];
+
+  const confirm = pending && {
+    title: t('chrome', 'Import configuration'),
+    body: (
+      <p style={styles.text}>
+        {t('chrome', 'Replace the entire configuration with this file? Every theme and portal assignment — including the Default theme, which published products use live — will be overwritten. This cannot be undone.')}
+      </p>
+    ),
+    footer: (
+      <ConfirmFooter
+        busy={busy}
+        onCancel={cancel}
+        onConfirm={() => void restore(pending)}
+        confirmLabel={t('chrome', 'Replace')}
+        confirm={ButtonDanger}
+      />
+    ),
+  };
+
+  return { menu, input: file.input, confirm, cancel };
+}
