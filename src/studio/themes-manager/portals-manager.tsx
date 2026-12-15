@@ -11,10 +11,8 @@ import {
   isValidPortalId,
   listThemes,
   normalizePortals,
-  parseFullConfigFile,
   parsePortalsFile,
 } from '@/themes';
-import type { UxmConfigDocument } from '@/themes';
 import {
   ButtonDanger,
   ButtonSecondary,
@@ -42,6 +40,7 @@ import {
   styles,
   useConfigDocument,
   useFilePicker,
+  useFullConfig,
   useSummaryText,
 } from './shared';
 
@@ -60,8 +59,7 @@ interface PortalRow {
 type Screen =
   | { kind: 'list' }
   | { kind: 'remove'; row: PortalRow }
-  | ({ kind: 'import-bulk' } & BulkImportState)
-  | { kind: 'restore'; doc: UxmConfigDocument };
+  | ({ kind: 'import-bulk' } & BulkImportState);
 
 const idStyle: CSSProperties = {
   fontFamily: 'var(--font-mono, ui-monospace, monospace)',
@@ -82,12 +80,8 @@ function PortalsManagerView({
 }: UxmPortalsManagerProps & { mode: 'modal' | 'inline'; open?: boolean; onClose?: () => void }) {
   const t = useStudioT();
   const summaryText = useSummaryText();
-  const { doc, loadFailed, busy, error, setError, run, apply, accept } = useConfigDocument(
-    controller,
-    open,
-    onChange,
-    t('chrome', 'Saving portals failed. Please try again.'),
-  );
+  const config = useConfigDocument(controller, open, onChange, t('chrome', 'Saving portals failed. Please try again.'));
+  const { doc, loadFailed, busy, error, setError, run, apply } = config;
 
   const titleId = useId();
   const [screen, setScreen] = useState<Screen>({ kind: 'list' });
@@ -120,12 +114,14 @@ function PortalsManagerView({
   const themeLabel = (id: string) => themeOptions.find((o) => o.value === id)?.label ?? themeOptions[0].label;
 
   const slug = fileSlug(exportName ?? 'default', 'default');
+  const full = useFullConfig({ controller, config, slug });
   const back = () => {
     setScreen({ kind: 'list' });
     setError('');
   };
   const closeAll = () => {
     setScreen({ kind: 'list' });
+    full.cancel();
     setEditing(null);
     setError('');
     setNotice('');
@@ -161,11 +157,6 @@ function PortalsManagerView({
       downloadJson(exportPortals(await controller.read()), `uxm-portals-${slug}-${fileTimestamp()}.json`);
     }, t('chrome', 'Exporting failed. Please try again.'));
 
-  const exportFull = () =>
-    run(async () => {
-      downloadJson(await controller.read(), `uxm-config-${slug}-${fileTimestamp()}.json`);
-    }, t('chrome', 'Exporting the configuration failed. Please try again.'));
-
   const listFile = useFilePicker((raw) => {
     setError('');
     const file = parsePortalsFile(raw);
@@ -175,13 +166,6 @@ function PortalsManagerView({
     setScreen({ kind: 'import-bulk', what: 'portals', raw, total: ids.length, existing, mode: 'merge', onConflict: 'skip' });
   });
 
-  const fullFile = useFilePicker((raw) => {
-    setError('');
-    const parsed = parseFullConfigFile(raw);
-    if (!parsed) return setError(t('chrome', 'This file is not a valid UXM configuration export.'));
-    setScreen({ kind: 'restore', doc: parsed });
-  });
-
   const importBulk = async (s: BulkImportState) => {
     const r = await apply({ type: 'portals.import', file: s.raw, options: { mode: s.mode, onConflict: s.onConflict } });
     if (!r) return;
@@ -189,14 +173,6 @@ function PortalsManagerView({
     back();
   };
 
-  const restore = async (next: UxmConfigDocument) => {
-    const ok = await run(async () => {
-      await controller.replaceAll!(next);
-      accept(next);
-      return true;
-    });
-    if (ok) back();
-  };
 
   // ── Screens ──
 
@@ -241,21 +217,7 @@ function PortalsManagerView({
     );
   }
 
-  if (screen.kind === 'restore') {
-    return frame(
-      t('chrome', 'Import configuration'),
-      <p style={styles.text}>
-        {t('chrome', 'Replace the entire configuration with this file? Every theme and portal assignment — including the Default theme, which published products use live — will be overwritten. This cannot be undone.')}
-      </p>,
-      <ConfirmFooter
-        busy={busy}
-        onCancel={back}
-        onConfirm={() => void restore(screen.doc)}
-        confirmLabel={t('chrome', 'Replace')}
-        confirm={ButtonDanger}
-      />,
-    );
-  }
+  if (full.confirm) return frame(full.confirm.title, full.confirm.body, full.confirm.footer);
 
   // ── The list ──
 
@@ -367,13 +329,7 @@ function PortalsManagerView({
   const menu: MenuEntry[] = [
     { key: 'export-list', label: t('chrome', 'Export the portal list'), icon: 'save', onSelect: () => void exportList(), disabled: !doc },
     { key: 'import-list', label: t('chrome', 'Import a portal list…'), icon: 'upload', onSelect: listFile.open, disabled: !doc },
-    ...(controller.replaceAll
-      ? ([
-          { separator: true, key: 'sep' },
-          { key: 'export-full', label: t('chrome', 'Export full configuration'), icon: 'save', onSelect: () => void exportFull(), disabled: !doc },
-          { key: 'import-full', label: t('chrome', 'Import full configuration…'), icon: 'upload', onSelect: fullFile.open, disabled: !doc, danger: true },
-        ] satisfies MenuEntry[])
-      : []),
+    ...full.menu,
   ];
 
   return (
@@ -434,7 +390,7 @@ function PortalsManagerView({
             )}
           />
           {listFile.input}
-          {fullFile.input}
+          {full.input}
         </div>
 
         {!doc && !loadFailed && (
