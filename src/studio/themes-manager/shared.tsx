@@ -67,7 +67,7 @@ export function ManagerI18n({ locale, children }: { locale?: string; children: R
 }
 
 /** The message for a refused op, in the user's language. */
-export function useOpErrorText() {
+function useOpErrorText() {
   const t = useStudioT();
   return useCallback(
     (code: UxmConfigOpErrorCode): string => {
@@ -205,7 +205,7 @@ export function downloadJson(data: unknown, filename: string) {
 }
 
 /** The picked file's JSON, `undefined` when it isn't JSON. Clears the input so the same file can be picked again. */
-export async function readJsonFile(e: ChangeEvent<HTMLInputElement>): Promise<unknown> {
+async function readJsonFile(e: ChangeEvent<HTMLInputElement>): Promise<unknown> {
   const file = e.target.files?.[0];
   e.target.value = '';
   if (!file) return undefined;

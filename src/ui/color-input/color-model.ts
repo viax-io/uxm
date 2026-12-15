@@ -34,7 +34,7 @@ export interface HSVA {
  * slider), but saturation/value use the HSV formulas — that's what a
  * rectangular saturation/brightness area needs.
  */
-export function rgbToHsv(rgb: RGB): { h: number; s: number; v: number } {
+function rgbToHsv(rgb: RGB): { h: number; s: number; v: number } {
   const { h } = rgbToHsl(rgb);
   const max = Math.max(rgb.r, rgb.g, rgb.b) / 255;
   const min = Math.min(rgb.r, rgb.g, rgb.b) / 255;
@@ -43,7 +43,7 @@ export function rgbToHsv(rgb: RGB): { h: number; s: number; v: number } {
 }
 
 /** HSV → RGB (channels 0–255). Inverse of `rgbToHsv`. */
-export function hsvToRgb({ h, s, v }: { h: number; s: number; v: number }): RGB {
+function hsvToRgb({ h, s, v }: { h: number; s: number; v: number }): RGB {
   const sn = clamp(s, 0, 100) / 100;
   const vn = clamp(v, 0, 100) / 100;
   const c = vn * sn;
