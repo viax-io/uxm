@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Disclosure } from '@/ui';
@@ -81,28 +82,18 @@ export function DisclosurePreview({ styles, variants }: PreviewProps) {
   const [interactiveOpen, setInteractiveOpen] = useState(true);
   const cssVars = buildVars(styles);
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, minWidth: 380, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase state={state} open={open} />
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — real <Disclosure> atom. Real `:hover` /
           `:focus-visible` exercise the production CSS via the projected
           vars above. Clicking the header toggles `aria-expanded` and
           rotates the chevron. The State dropdown only carries through
           to `disabled` here; the rest are exercised by real input. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <Disclosure
           icon={
             <IconTile style={ICON_TILE_STYLE}>
@@ -114,7 +105,7 @@ export function DisclosurePreview({ styles, variants }: PreviewProps) {
           onOpenChange={setInteractiveOpen}
           disabled={state === 'disabled'}
         />
-      </div>
+      </DemoSection>
     </div>
   );
 }

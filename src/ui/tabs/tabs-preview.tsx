@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
@@ -89,20 +90,11 @@ export function TabsPreview({ styles, variants }: PreviewProps) {
   const [active, setActive] = useState(INTERACTIVE_TABS[0].key);
   const cssVars = buildVars(styles);
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase state={state} />
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — full <Tabs> atom with three options.
           Real `:hover` / `:focus-visible` / selection toggles exercise
@@ -110,8 +102,7 @@ export function TabsPreview({ styles, variants }: PreviewProps) {
           dropdown only carries through for the `disabled` case — the
           remaining states (hover, focus, active) are exercised by
           actually hovering, tabbing, and clicking the tabs. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <Tabs
           value={active}
           onChange={setActive}
@@ -123,7 +114,7 @@ export function TabsPreview({ styles, variants }: PreviewProps) {
           }))}
           style={{ width: 320 }}
         />
-      </div>
+      </DemoSection>
     </div>
   );
 }

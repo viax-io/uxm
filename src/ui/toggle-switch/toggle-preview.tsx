@@ -1,5 +1,6 @@
 import { type CSSProperties } from 'react';
 
+import { DemoSection } from '@/previews/demo-section';
 import type { PreviewProps } from '@/previews/types';
 import { ToggleSwitch } from '@/ui';
 
@@ -112,23 +113,14 @@ export function TogglePreview({ styles, variants }: PreviewProps) {
       styles.errorMessageSize != null ? `${styles.errorMessageSize}px` : undefined,
   };
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <ShowcaseRow on={false} state={state} styles={styles} label="Off" />
           <ShowcaseRow on={true} state={state} styles={styles} label="On" />
         </div>
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — uncontrolled so the browser owns the
           checked state. React (and the canvas's event-capture re-renders)
@@ -137,8 +129,7 @@ export function TogglePreview({ styles, variants }: PreviewProps) {
           `--uxm-toggle-switch-*` vars on the wrapper above. The `key={state}`
           resets the toggle when designers flip into and out of disabled
           so the visual matches the freshly-disabled UX. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <ToggleSwitch
           key={state}
           disabled={state === 'disabled'}
@@ -146,7 +137,7 @@ export function TogglePreview({ styles, variants }: PreviewProps) {
         >
           Click, hover, or Tab-focus this toggle
         </ToggleSwitch>
-      </div>
+      </DemoSection>
     </div>
   );
 }

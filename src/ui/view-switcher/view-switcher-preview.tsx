@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon } from '@/ui';
@@ -71,28 +72,18 @@ export function ViewSwitcherPreview({ styles, variants }: PreviewProps) {
   const [view, setView] = useState<View>('grid');
   const cssVars = buildVars(styles);
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase state={state} />
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — full <ViewSwitcher> atom with two icon
           buttons. Real `:hover` / `:focus-visible` / selection toggles
           exercise the production CSS via the projected vars above. The
           State dropdown only carries through to `disabled` here; the
           rest are exercised by real pointer + keyboard. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <ViewSwitcher
           value={view}
           onChange={(v) => setView(v as View)}
@@ -111,7 +102,7 @@ export function ViewSwitcherPreview({ styles, variants }: PreviewProps) {
             },
           ]}
         />
-      </div>
+      </DemoSection>
     </div>
   );
 }

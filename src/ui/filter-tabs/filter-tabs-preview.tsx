@@ -1,6 +1,7 @@
 import { useState, type AnchorHTMLAttributes, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { FilterTabs } from '@/ui';
@@ -85,28 +86,18 @@ export function FilterTabsPreview({ styles, variants }: PreviewProps) {
   const [page, setPage] = useState('reviews');
   const cssVars = buildVars(styles);
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>{state} state</div>
+      <DemoSection label={<>{state} state</>}>
         <StaticShowcase state={state} />
-      </div>
+      </DemoSection>
 
       {/* Interactive instance — full <FilterTabs> atom with four options.
           Real `:hover` / `:focus-visible` / selection toggles exercise
           the production CSS via the projected vars above. The State
           dropdown only carries through to `disabled` here; the rest are
           exercised by real pointer + keyboard. */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Interactive</div>
+      <DemoSection label="Interactive" divided>
         <FilterTabs
           value={active}
           onChange={setActive}
@@ -116,13 +107,12 @@ export function FilterTabsPreview({ styles, variants }: PreviewProps) {
             disabled: state === 'disabled',
           }))}
         />
-      </div>
+      </DemoSection>
 
       {/* Navigation with `more`: the More pill is a tab like the others, and
           shows as current while the page is one of its entries. The links
           only report the pick here (the hash never changes the canvas). */}
-      <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
-        <div style={sectionLabel}>Navigation with More</div>
+      <DemoSection label="Navigation with More" divided>
         <FilterTabs
           aria-label="Preview navigation"
           value={page}
@@ -131,7 +121,7 @@ export function FilterTabsPreview({ styles, variants }: PreviewProps) {
           options={NAV_TABS.map((t) => ({ ...t, disabled: state === 'disabled' }))}
           more={{ items: NAV_MORE }}
         />
-      </div>
+      </DemoSection>
     </div>
   );
 }

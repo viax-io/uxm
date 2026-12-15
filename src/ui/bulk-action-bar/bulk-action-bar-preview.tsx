@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 
@@ -52,25 +53,16 @@ export function BulkActionBarPreview({ styles }: PreviewProps & { componentId: s
     { key: 'delete', label: 'Delete', icon: 'trash', danger: true, onClick: run('Delete') },
   ];
 
-  const sectionLabel: CSSProperties = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase',
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <div>
-        <div style={sectionLabel}>Bulk action bar</div>
+      <DemoSection label="Bulk action bar">
         <BulkActionBar
           count={count}
           actions={actions}
           onClear={() => setStatus('Selection cleared')}
           style={cssVars}
         />
-      </div>
+      </DemoSection>
       <div style={{ fontSize: 12, color: 'var(--color-text-subtle)' }}>
         {status ?? 'No action yet'}
       </div>

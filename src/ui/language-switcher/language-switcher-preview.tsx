@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 
 import { cn } from '@/helpers';
+import { DemoSection } from '@/previews/demo-section';
 import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Icon, LanguageSwitcher } from '@/ui';
@@ -65,27 +66,15 @@ export function LanguageSwitcherPreview({ styles, variants }: PreviewProps) {
   const [locale, setLocale] = useState('en-US');
   const cssVars = buildVars(styles);
 
-  const sectionLabel = {
-    fontSize: 11,
-    color: 'var(--color-text-muted)',
-    marginBottom: 12,
-    letterSpacing: 0.5,
-    textTransform: 'uppercase' as const,
-  };
-
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 32, ...cssVars } as CSSProperties}>
-      <div>
-        <div style={sectionLabel}>
-          {variant} · {state} state
-        </div>
+      <DemoSection label={<>{variant} · {state} state</>}>
         <StaticShowcase state={state} variant={variant} />
-      </div>
+      </DemoSection>
 
       {/* Live instance — the real atom, exercising the production :hover /
           :focus-visible / open rules through the same projected vars. */}
-      <div>
-        <div style={sectionLabel}>interactive</div>
+      <DemoSection label="interactive">
         <LanguageSwitcher
           locales={DEMO_LOCALES}
           value={locale}
@@ -93,14 +82,13 @@ export function LanguageSwitcherPreview({ styles, variants }: PreviewProps) {
           variant={variant}
           disabled={state === 'disabled'}
         />
-      </div>
+      </DemoSection>
 
       {/* The zero-cost-absence rule, shown rather than described: the same atom
           with a single configured locale emits nothing. A realm with one
           language depends on this, and it is easy to regress into a disabled
           control, so it earns a slot. */}
-      <div>
-        <div style={sectionLabel}>one locale configured → renders nothing</div>
+      <DemoSection label="one locale configured → renders nothing">
         <div
           style={{
             border: '1px dashed var(--color-border)',
@@ -113,7 +101,7 @@ export function LanguageSwitcherPreview({ styles, variants }: PreviewProps) {
           <LanguageSwitcher locales={['en-US']} value="en-US" onChange={() => {}} />
           (empty — no wrapper, no disabled control)
         </div>
-      </div>
+      </DemoSection>
     </div>
   );
 }
