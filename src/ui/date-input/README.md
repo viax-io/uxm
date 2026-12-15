@@ -139,7 +139,7 @@ In `single` mode the field validates typed input itself:
 
 - The trailing calendar control is a real `<button type="button">` with `aria-label="Open calendar"` and `aria-expanded` reflecting the popover state.
 - Popover is wrapped in `role="dialog"`. There is **no** focus trap or initial-focus management — keyboard focus stays on the trigger when the popover opens.
-- Popover closes on outside `mousedown` and on `Escape`; listeners are mounted only while open.
+- Popover closes on outside `mousedown` and on `Escape`, through the shared `useDismiss` (only while open). Escape closes the innermost layer only: inside a `Dialog` or `Popover`, one press closes the calendar and leaves the surrounding layer open.
 - Clear button: `<button aria-label="Clear">`; `onMouseDown` is prevented so clearing doesn't refocus the input and re-open the calendar.
 - The inner `<input>` uses `inputMode="numeric"` so mobile keyboards surface the digit pad.
 - In `range` mode the input is rendered with `readOnly` — assistive tech announces it as non-editable; the calendar popover is the only entry path.
