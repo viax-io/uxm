@@ -79,7 +79,7 @@ Variant → glyph mapping:
 
 Note the deliberate asymmetry: the **variant key is `error`** while the **token family is `danger`** (`--uxm-banner-error-bg` falls back to `--color-danger-bg`). The variant name matches the other three semantic words; the token name matches existing brand-token naming. Studio saves emit `--uxm-banner-error-*`.
 
-**A coloured bar down one side.** Set `--uxm-banner-border-width: 0` and `--uxm-banner-border-start-width: 3px` for the alert style many systems use (Carbon's inline notification): no border, a 3px bar on the leading edge in the variant's border colour. Both widths take the variant's border colour, so no other knob changes.
+**A coloured bar down one side.** Set `--uxm-banner-border-width: 0` and `--uxm-banner-border-start-width: 3px` for the alert style many systems use (Carbon's inline notification): no border, a 3px bar on the leading edge in the variant's border colour. Both widths take the variant's border colour, so no other knob changes. The default border colours are pale tints of the background (`--color-info-border` on `--color-info-bg` is about 1.3:1), so for a bar that reads, also set a stronger `--uxm-banner-<variant>-border`.
 
 The close button, title and content declare no variables of their own — the button inherits the variant's text colour via `color: inherit`, and its hover wash is a 6% mix of `--color-text`.
 

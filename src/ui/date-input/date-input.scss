@@ -46,7 +46,10 @@
   &__popover {
     /* Calendar inside owns its own bg / border / radius / padding, so the
        popover wrapper just needs positioning + a drop shadow. Using a filter
-       drop-shadow follows the Calendar's rounded outline cleanly. */
+       drop-shadow follows the Calendar's rounded outline cleanly.
+       A flat theme sets `--shadow-xl: none`; `drop-shadow(none)` is invalid at
+       computed-value time, so `filter` falls back to its initial `none`, which
+       is the intended no-shadow result. */
     filter: drop-shadow(var(--uxm-date-input-popover-shadow, var(--shadow-xl)));
     left: 0;
     position: absolute;
