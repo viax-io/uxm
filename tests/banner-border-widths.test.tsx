@@ -1,11 +1,11 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { BannerPreview } from '@/ui/banner/banner-preview';
 
 import { registry } from '@/studio/lib/registry';
 import type { BrandConfig } from '@/studio/lib/types';
 import { generateOverridesCss } from '@/studio/persistence/generate-css';
+import { BannerPreview } from '@/ui/banner/banner-preview';
 
 import { compiledCss } from './compiled-css';
 

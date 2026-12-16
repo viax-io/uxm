@@ -47,7 +47,9 @@ const internals = new Map<string, string>();
 
 function decls(kind: Kind): Decl[] {
   const out: Decl[] = [];
-  for (const file of globSync('*/*.scss', { cwd: UI_DIR })) {
+  // Every stylesheet at any depth; partials (`_*.scss`) are compiled through
+  // the files that use them.
+  for (const file of globSync('**/*.scss', { cwd: UI_DIR }).filter((f) => !/(^|\/)_[^/]*$/.test(f))) {
     postcss.parse(sass.compile(resolve(UI_DIR, file)).css).walkRules((rule) => {
       const local = new Map<string, string>();
       rule.walkDecls((d) => {
@@ -114,7 +116,10 @@ function isElevation(layer: string): boolean {
   const v = layer.trim();
   if (v === 'none' || v === '') return false;
   if (/\binset\b/.test(v)) return false; // a bar or rail drawn inside the box
-  if (/^0(px)? 0(px)? 0(px)? /.test(v)) return false; // a ring: spread only, no offset or blur
+  // A ring: no offset or blur and a narrow spread. A wide spread would be a
+  // halo standing off the surface, which is elevation.
+  const ring = /^0(?:px)? 0(?:px)? 0(?:px)? ([\d.]+)px\b/.exec(v);
+  if (ring && Number(ring[1]) <= 4) return false;
   // An invisible colour: `transparent`, or ink mixed from `transparent`.
   const colour = v.replace(/^(-?[\d.]+(px)?\s+){2,4}/, '');
   return !INVISIBLE.test(colour);
