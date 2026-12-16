@@ -1,3 +1,4 @@
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import type { EmptyStateSize, EmptyStateVariant } from '@/ui';
 import { ButtonPrimary } from '@/ui';
@@ -38,17 +39,19 @@ export function EmptyStatePreview({ styles, variants }: PreviewProps) {
       variant={variant}
       size={size}
       style={{
-        // Registry knobs map to `--uxm-empty-state-*` variables.
-        ['--uxm-empty-state-icon-color' as string]: styles.iconColor as string,
-        ['--uxm-empty-state-title-color' as string]: styles.titleColor as string,
-        ['--uxm-empty-state-description-color' as string]: styles.descriptionColor as string,
-        ['--uxm-empty-state-align' as string]: styles.align as string,
-        ['--uxm-empty-state-description-max-width' as string]: styles.descriptionMaxWidth as string,
-        ['--uxm-empty-state-first-run-background' as string]: styles.firstRunBackground as string,
-        ['--uxm-empty-state-first-run-border-color' as string]: styles.firstRunBorderColor as string,
-        ['--uxm-empty-state-first-run-border-width' as string]: `${styles.firstRunBorderWidth}px`,
-        ['--uxm-empty-state-first-run-border-style' as string]: styles.firstRunBorderStyle as string,
-        ['--uxm-empty-state-first-run-radius' as string]: `${styles.firstRunRadius}px`,
+        ...knobVars('empty-state', styles, {
+          raw: [
+            'iconColor',
+            'titleColor',
+            'descriptionColor',
+            'align',
+            'descriptionMaxWidth',
+            'firstRunBackground',
+            'firstRunBorderColor',
+            'firstRunBorderStyle',
+          ],
+          px: ['firstRunBorderWidth', 'firstRunRadius'],
+        }),
         ...projected,
       } as CSSProperties}
       icon={<Icon glyph={noResults ? 'search' : 'archive-x'} />}

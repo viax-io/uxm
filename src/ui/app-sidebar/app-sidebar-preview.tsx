@@ -1,3 +1,4 @@
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { AppSidebar } from '@/ui';
 import { Avatar, Icon, SidebarNavTrigger } from '@/ui';
@@ -101,19 +102,25 @@ export function AppSidebarPreview({ styles, variants, shell }: PreviewProps) {
       : brand.iconUrl || '/viax-icon.svg';
 
   const cssVars: CSSProperties = {
-    ['--uxm-app-sidebar-background-color' as string]: styles.backgroundColor as string,
-    ['--uxm-app-sidebar-border-color' as string]: styles.borderColor as string,
     // Projected, not decorative: `leadPadding` rides generate-css's kebab
     // fallback to `--uxm-app-sidebar-lead-padding`, and a knob the live preview
     // does not project only dies once a brand is SAVED.
-    ['--uxm-app-sidebar-lead-padding' as string]: `${styles.leadPadding as number}px`,
-    ['--uxm-app-sidebar-footer-padding' as string]: `${styles.footerPadding as number}px`,
-    ['--uxm-app-sidebar-nav-padding-top' as string]: `${styles.navPaddingTop as number}px`,
-    ['--uxm-app-sidebar-heading-color' as string]: styles.headingColor as string,
-    ['--uxm-app-sidebar-footer-color' as string]: styles.footerColor as string,
-    ['--uxm-app-sidebar-heading-text-transform' as string]: styles.headingTextTransform as string,
-    ['--uxm-app-sidebar-heading-letter-spacing' as string]: `${styles.headingLetterSpacing as number}em`,
-    ['--uxm-app-sidebar-heading-font-size' as string]: `${styles.headingFontSize as number}px`,
+    ...knobVars('app-sidebar', styles, {
+      raw: [
+        'backgroundColor',
+        'borderColor',
+        'headingColor',
+        'footerColor',
+        'headingTextTransform',
+        'edgeToggleOffsetY',
+        'edgeToggleBackgroundColor',
+        'edgeToggleColor',
+        'edgeToggleHoverColor',
+        'edgeToggleFocusRingColor',
+      ],
+      px: ['leadPadding', 'footerPadding', 'navPaddingTop', 'headingFontSize', 'edgeToggleSize'],
+      em: ['headingLetterSpacing'],
+    }),
     // Projected only once moved off the default. Unset, the heading follows
     // `--font-weight-strong`, which Brand Settings' strong weight sets; a
     // projected '600' would pin it and hide that (same trap as the header
@@ -129,12 +136,6 @@ export function AppSidebarPreview({ styles, variants, shell }: PreviewProps) {
     ...(styles.headerHeight !== HEADER_HEIGHT_DEFAULT && {
       ['--uxm-app-sidebar-header-height' as string]: `${styles.headerHeight as number}px`,
     }),
-    ['--uxm-app-sidebar-edge-toggle-size' as string]: `${styles.edgeToggleSize as number}px`,
-    ['--uxm-app-sidebar-edge-toggle-offset-y' as string]: styles.edgeToggleOffsetY as string,
-    ['--uxm-app-sidebar-edge-toggle-background-color' as string]: styles.edgeToggleBackgroundColor as string,
-    ['--uxm-app-sidebar-edge-toggle-color' as string]: styles.edgeToggleColor as string,
-    ['--uxm-app-sidebar-edge-toggle-hover-color' as string]: styles.edgeToggleHoverColor as string,
-    ['--uxm-app-sidebar-edge-toggle-focus-ring-color' as string]: styles.edgeToggleFocusRingColor as string,
     width: collapsed ? (styles.collapsedWidth as number) : (styles.expandedWidth as number),
     height: 480,
   };
