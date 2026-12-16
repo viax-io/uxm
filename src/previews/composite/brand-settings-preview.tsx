@@ -810,18 +810,28 @@ function ThemeTokensEditor({ shell }: { shell: PreviewShellContext }) {
 
   // "No shadows" is a theme-wide look, so it writes BOTH themes at once: every
   // whole shadow `none`, every shadow colour `transparent` (flatShadowTokens).
-  // Flat already, the same action puts the library's shadows back — it drops
-  // every shadow override in both themes, colours untouched.
+  // Flat already, the same action takes the flat values out again, colours
+  // untouched. The shadow overrides "Remove" replaced are kept so "Restore"
+  // puts them back instead of losing a designer's tuned shadows; that memory
+  // lasts while Brand Settings stays open — after it, Restore gives the
+  // library's shadows.
   const flat = flatShadowTokens();
   const isFlat = (['light', 'dark'] as const).every((th) =>
     Object.entries(flat).every(([cssVar, value]) => brand.tokens?.[th]?.[cssVar] === value));
+  const beforeFlat = useRef<Partial<Record<'light' | 'dark', Record<string, string>>> | null>(null);
   const setFlat = (on: boolean) => {
-    const apply = (map: Record<string, string> | undefined) => {
+    const shadowsOf = (map: Record<string, string> | undefined) =>
+      Object.fromEntries(Object.entries(map ?? {}).filter(([cssVar]) => cssVar in flat));
+    if (on) beforeFlat.current = { light: shadowsOf(brand.tokens?.light), dark: shadowsOf(brand.tokens?.dark) };
+    const restored = on ? null : beforeFlat.current;
+    const apply = (th: 'light' | 'dark') => {
+      const map = brand.tokens?.[th];
       const next = Object.fromEntries(Object.entries(map ?? {}).filter(([cssVar]) => !(cssVar in flat)));
-      if (on) Object.assign(next, flat);
+      Object.assign(next, on ? flat : restored?.[th]);
       return Object.keys(next).length ? next : undefined;
     };
-    setBrand({ tokens: { ...brand.tokens, light: apply(brand.tokens?.light), dark: apply(brand.tokens?.dark) } });
+    setBrand({ tokens: { ...brand.tokens, light: apply('light'), dark: apply('dark') } });
+    if (!on) beforeFlat.current = null;
   };
 
   return (
