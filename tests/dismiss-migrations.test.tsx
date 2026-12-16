@@ -64,7 +64,7 @@ describe('ColorPicker dropdown dismissal', () => {
   const dropdownOpen = () => screen.queryByText('None', { selector: 'span' }) !== null;
 
   it('Escape closes it and returns focus to the trigger', () => {
-    render(<ColorPicker label="Fill" value="var(--color-accent-bold)" onChange={() => {}} />);
+    render(<ColorPicker label="Fill" value="var(--color-accent-bold)" onChange={() => {}} allowNone />);
     const trigger = openPicker();
     expect(dropdownOpen()).toBe(true);
     (document.body as HTMLElement).focus();
@@ -76,7 +76,7 @@ describe('ColorPicker dropdown dismissal', () => {
   it('an outside mousedown closes it without moving focus; one inside does not', () => {
     render(
       <>
-        <ColorPicker label="Fill" value="var(--color-accent-bold)" onChange={() => {}} />
+        <ColorPicker label="Fill" value="var(--color-accent-bold)" onChange={() => {}} allowNone />
         <button type="button">elsewhere</button>
       </>,
     );
@@ -95,7 +95,7 @@ describe('ColorPicker dropdown dismissal', () => {
     render(
       <Dialog open onOpenChange={onOpenChange} aria-labelledby="t">
         <h2 id="t">Theme</h2>
-        <ColorPicker label="Fill" value="var(--color-accent-bold)" onChange={() => {}} />
+        <ColorPicker label="Fill" value="var(--color-accent-bold)" onChange={() => {}} allowNone />
       </Dialog>,
     );
     openPicker();
