@@ -1,11 +1,11 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { ModalPreview } from '@/ui/modal/modal-preview';
 
 import { registry } from '@/studio/lib/registry';
 import type { BrandConfig } from '@/studio/lib/types';
 import { generateOverridesCss } from '@/studio/persistence/generate-css';
+import { ModalPreview } from '@/ui/modal/modal-preview';
 
 import { compiledCss } from './compiled-css';
 

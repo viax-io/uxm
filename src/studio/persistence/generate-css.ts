@@ -1,3 +1,5 @@
+import { colorKnobTakesNone } from '../lib/none-color';
+
 import { safeFontFamily, safeFontWeight, safeLetterSpacing, safeLineHeight, safeMediumFontWeight, safeTextTransform, safeTokenKey, safeTokenValue, safeTypeScale, safeUrl } from './css-sanitizers';
 import { PER_COMPONENT_MAPPING, PER_COMPONENT_SELECTOR, PREVIEW_ONLY_KEYS, RETIRED_KEYS } from './generate-css-mapping';
 import { DARK_TOKENS_SELECTOR, LIGHT_TOKENS_SELECTOR } from './theme-selectors';
@@ -89,12 +91,14 @@ function formatValue(value: string | number | boolean, key: string): string {
     if (key === 'speed' || /(Speed|Duration)$/.test(key)) return `${value}ms`;
     return `${value}px`;
   }
-  // "None" on a colour knob was saved as `none` before the picker wrote
-  // `transparent`. No colour property takes `none`: the declaration went
-  // invalid and painted `currentColor` (a border in the text colour). The
-  // registry isn't loaded here (apps run this at runtime), so every key is
-  // read as a colour except the ones where `none` is a real value.
-  if (value.trim().toLowerCase() === 'none' && !NONE_IS_A_VALUE.test(key)) return 'transparent';
+  // "None" on a border or background colour was saved as `none` before the
+  // picker wrote `transparent`. No colour property takes `none`: the
+  // declaration went invalid and painted `currentColor` (a border in the text
+  // colour). The registry isn't loaded here (apps run this at runtime), so the
+  // key decides. A text, icon or ring colour keeps `none` and so its old
+  // `currentColor` look: None is not offered there, and `transparent` would
+  // hide the text or the focus ring.
+  if (value.trim().toLowerCase() === 'none' && colorKnobTakesNone(key) && !NONE_IS_A_VALUE.test(key)) return 'transparent';
   // String style-override values are user/attacker-controlled and persisted
   // to a stylesheet served to every browser session — sanitise the same way
   // as brand token values so one can't break out of the declaration (e.g.

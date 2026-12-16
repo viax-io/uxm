@@ -538,6 +538,9 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   /* Above the cells (z-index 1) but below the arrows (2). */
   z-index: 1;
 }
+/* `#000000` after `--shadow-ink` (here and in the scroll shadows below) mirrors
+   that token's value, for an app that loads this stylesheet without
+   tokens/index.css. */
 .uxm-data-table--scrollable.uxm-data-table--scrolled-start:not(:has(.uxm-data-table__td--sticky-start))::before {
   inset-inline-start: 0;
   background: linear-gradient(to right, color-mix(in srgb, var(--shadow-ink, #000000) 18%, transparent), transparent);

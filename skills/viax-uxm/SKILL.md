@@ -75,6 +75,12 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Studio overrides CSS** (`generateOverridesCss`): a saved `none` on a text, icon or
+  focus-ring colour knob is emitted as `none` again, so it paints `currentColor` as it did
+  before 4.140.1, instead of `transparent`, which hid the text or the focus ring. Border
+  and background colours still turn `none` into `transparent`. Studio offers None only on
+  those.
+
 ## Workflow
 
 ### Where the documentation lives

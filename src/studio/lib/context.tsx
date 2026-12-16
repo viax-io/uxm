@@ -3,6 +3,7 @@ import { createContext, useContext, useState, useCallback, useEffect, useReducer
 import { RETIRED_KEYS } from '../persistence/generate-css-mapping';
 import { createReadOnlyPersistence } from '../persistence/read-only';
 
+import { colorKnobTakesNone } from './none-color';
 import { getComponentDef, registry } from './registry';
 
 import type { BrandConfig, StyleOverrides } from './types';
@@ -145,9 +146,14 @@ function stripVariantKeysFromOverrides(
     const filtered: StyleOverrides = {};
     for (const [k, v] of Object.entries(compOverrides)) {
       if (variantKeys.has(k)) continue;
-      // A colour knob set to None before the picker wrote `transparent` holds
-      // `none`, which no colour property takes; load it as what it meant.
-      filtered[k] = colorKeys.has(k) && typeof v === 'string' && v.trim().toLowerCase() === 'none' ? 'transparent' : v;
+      // A border or background colour set to None before the picker wrote
+      // `transparent` holds `none`, which no colour property takes; load it as
+      // what it meant. On a text, icon or ring colour it stays `none`: it has
+      // always painted `currentColor` there, and None is not offered for them.
+      filtered[k] =
+        colorKeys.has(k) && colorKnobTakesNone(k) && typeof v === 'string' && v.trim().toLowerCase() === 'none'
+          ? 'transparent'
+          : v;
     }
     if (Object.keys(filtered).length > 0) cleaned[compId] = filtered;
   }

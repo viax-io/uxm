@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { ColorPicker } from '@/studio/editors/color-picker';
 import { UxmProvider, useUxm } from '@/studio/lib/context';
+import { colorKnobTakesNone } from '@/studio/lib/none-color';
 import { registry } from '@/studio/lib/registry';
 import type { BrandConfig } from '@/studio/lib/types';
 import { generateOverridesCss } from '@/studio/persistence/generate-css';
@@ -16,7 +17,7 @@ import type { StudioPersistence } from '@/studio/persistence/types';
 describe('None on a colour knob', () => {
   it('is written transparent by the picker', () => {
     const onChange = vi.fn();
-    const { container } = render(<ColorPicker label="Border Color" value="var(--color-border)" onChange={onChange} />);
+    const { container } = render(<ColorPicker label="Border Color" value="var(--color-border)" onChange={onChange} allowNone />);
     fireEvent.click(container.querySelector('button[aria-haspopup]')!);
     fireEvent.click(screen.getByText('None'));
     expect(onChange).toHaveBeenCalledWith('transparent');
@@ -30,12 +31,39 @@ describe('None on a colour knob', () => {
     }
   });
 
-  it('writes an old save’s none as transparent for every colour knob', () => {
+  it('is offered only where the panel allows it', () => {
+    const { container } = render(<ColorPicker label="Text Color" value="var(--color-text)" onChange={() => {}} />);
+    fireEvent.click(container.querySelector('button[aria-haspopup]')!);
+    expect(screen.queryByText('None')).toBeNull();
+  });
+
+  it('is allowed on border and background colours, never on text, icon or ring colours', () => {
+    const takes: string[] = [];
+    const refuses: string[] = [];
+    for (const def of registry) {
+      for (const p of def.styleProperties) {
+        if (p.control === 'color') (colorKnobTakesNone(p.key) ? takes : refuses).push(p.key);
+      }
+    }
+    // Spot checks on both sides of the split, so a widened pattern shows up here.
+    for (const key of ['borderColor', 'backgroundColor', 'hoverBg', 'triggerBorder', 'onTrack', 'fillColor', 'dividerColor', 'lineColor']) {
+      expect(takes, key).toContain(key);
+    }
+    for (const key of ['textColor', 'iconColor', 'focusRing', 'focusRingColor', 'currentRing', 'triggerFocusRing', 'placeholderColor', 'filledColor', 'shadowColor', 'thumbColor']) {
+      expect(refuses, key).toContain(key);
+    }
+    expect(refuses.filter((k) => /ring|text|icon/i.test(k) && colorKnobTakesNone(k))).toEqual([]);
+  });
+
+  it('writes an old save’s none as transparent on border and background colours only', () => {
     for (const def of registry) {
       for (const p of def.styleProperties) {
         if (p.control !== 'color') continue;
         const css = generateOverridesCss({ [def.id]: { [p.key]: 'none' } }, {} as BrandConfig);
-        expect(css, `${def.id}.${p.key}`).not.toMatch(/:\s*none;/);
+        // A text, icon or ring colour keeps `none`: invalid, so it paints
+        // `currentColor` as it always has, never an invisible `transparent`.
+        if (colorKnobTakesNone(p.key)) expect(css, `${def.id}.${p.key}`).not.toMatch(/:\s*none;/);
+        else expect(css, `${def.id}.${p.key}`).not.toMatch(/:\s*transparent;/);
       }
     }
   });
@@ -58,7 +86,7 @@ describe('None on a colour knob', () => {
 
   it('loads an old save’s none on a colour knob as transparent in Studio', async () => {
     const persistence: StudioPersistence = {
-      load: async () => ({ overrides: { 'button-secondary': { hoverBorderColor: 'none', textTransform: 'none' } } }),
+      load: async () => ({ overrides: { 'button-secondary': { hoverBorderColor: 'none', focusRingColor: 'none', textTransform: 'none' } } }),
       save: async () => {},
       uploadAsset: async () => ({ url: '' }),
       capabilities: { persist: false, upload: false },
@@ -70,6 +98,6 @@ describe('None on a colour knob', () => {
       return null;
     }
     render(<UxmProvider persistence={persistence}><Probe /></UxmProvider>);
-    await waitFor(() => expect(read()).toEqual({ hoverBorderColor: 'transparent', textTransform: 'none' }));
+    await waitFor(() => expect(read()).toEqual({ hoverBorderColor: 'transparent', focusRingColor: 'none', textTransform: 'none' }));
   });
 });

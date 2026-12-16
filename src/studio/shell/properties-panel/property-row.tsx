@@ -11,6 +11,7 @@ import { SelectInput } from '../../editors/select-input';
 import { SliderInput } from '../../editors/slider-input';
 import { TextInput } from '../../editors/text-input';
 import { ToggleInput } from '../../editors/toggle-input';
+import { colorKnobTakesNone } from '../../lib/none-color';
 
 import type { ComponentDef } from '../../lib/types';
 
@@ -26,7 +27,7 @@ export function renderEditor(
   const { label, value, onChange, prop } = args;
   switch (control) {
     case 'color':
-      return <ColorPicker label={label} value={value as string} onChange={onChange} />;
+      return <ColorPicker label={label} value={value as string} onChange={onChange} allowNone={colorKnobTakesNone(prop.key)} />;
     case 'number':
       return (
         <NumberInput

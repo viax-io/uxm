@@ -144,7 +144,7 @@ describe('ColorPicker with a dark value', () => {
   it('edits each half in its own row, and removes the dark one', () => {
     const onChange = vi.fn();
     const { container } = render(
-      <ColorPicker label="Background" value="light-dark(#ffd7d9, #a2191f)" onChange={onChange} />,
+      <ColorPicker label="Background" value="light-dark(#ffd7d9, #a2191f)" onChange={onChange} allowNone />,
     );
     const triggers = container.querySelectorAll('button[aria-haspopup]');
     expect(triggers).toHaveLength(2);
