@@ -15,6 +15,12 @@ interface ColorPickerProps {
   label: string;
   value: string;
   onChange: (value: string | number | boolean) => void;
+  /**
+   * Offer "None" (written `transparent`). Only for a border or background
+   * colour (`colorKnobTakesNone`): on a text, icon or focus-ring colour it
+   * would hide what the colour is for.
+   */
+  allowNone?: boolean;
 }
 
 interface SingleColorPickerProps extends ColorPickerProps {
@@ -125,7 +131,7 @@ function opaqueHex(hex: string): string {
  * The light row keeps its place in the tree whether or not the dark row is
  * there, so its trigger keeps focus across Add, and Remove hands focus to it.
  */
-export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
+export function ColorPicker({ label, value, onChange, allowNone = false }: ColorPickerProps) {
   const t = useStudioT();
   const lightTriggerRef = useRef<HTMLButtonElement>(null);
   const pair = splitLightDark(value);
@@ -135,6 +141,7 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
       <SingleColorPicker
         label={label}
         value={light}
+        allowNone={allowNone}
         scheme={pair ? 'light' : undefined}
         triggerRef={lightTriggerRef}
         onChange={(v) => onChange(pair ? lightDark(String(v), pair.dark) : v)}
@@ -146,6 +153,7 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
           subordinate
           scheme="dark"
           value={pair.dark}
+          allowNone={allowNone}
           onChange={(v) => onChange(lightDark(pair.light, String(v)))}
           labelAddon={(
             <button
@@ -168,7 +176,7 @@ export function ColorPicker({ label, value, onChange }: ColorPickerProps) {
 }
 
 function SingleColorPicker({
-  label, value, onChange, onAddDark, labelAddon, subordinate, scheme, triggerRef: outerTriggerRef,
+  label, value, onChange, allowNone, onAddDark, labelAddon, subordinate, scheme, triggerRef: outerTriggerRef,
 }: SingleColorPickerProps) {
   const t = useStudioT();
   const labelId = useId();
@@ -264,32 +272,35 @@ function SingleColorPicker({
           {!customMode && (
             <div className="max-h-[280px] overflow-y-auto py-1">
               {/* "None": written `transparent`. `none` is no colour value, so in a
-                  colour property it was invalid and painted `currentColor`. */}
-              <button
-                onClick={() => { onChange('transparent'); setOpen(false); }}
-                className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[12px] transition-colors ${
-                  isNone
-                    ? 'bg-accent-subtle/50 text-text font-medium'
-                    : 'text-text-strong hover:bg-surface-alt'
-                }`}
-              >
-                <span
-                  className="h-4 w-4 flex-shrink-0 rounded border border-border/60 relative overflow-hidden"
-                  style={{ backgroundColor: 'transparent' }}
-                  aria-hidden
+                  colour property it was invalid and painted `currentColor`.
+                  Offered on border and background colours only. */}
+              {allowNone && (
+                <button
+                  onClick={() => { onChange('transparent'); setOpen(false); }}
+                  className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left text-[12px] transition-colors ${
+                    isNone
+                      ? 'bg-accent-subtle/50 text-text font-medium'
+                      : 'text-text-strong hover:bg-surface-alt'
+                  }`}
                 >
                   <span
-                    className="absolute inset-0"
-                    style={{
-                      background: 'linear-gradient(to top right, transparent calc(50% - 1px), var(--color-danger-text) calc(50% - 1px), var(--color-danger-text) calc(50% + 1px), transparent calc(50% + 1px))',
-                    }}
-                  />
-                </span>
-                <span className="flex-1 truncate">None</span>
-                {isNone && (
-                  <Icon glyph="check" size={14} strokeWidth={2.5} className="flex-shrink-0 text-accent" />
-                )}
-              </button>
+                    className="h-4 w-4 flex-shrink-0 rounded border border-border/60 relative overflow-hidden"
+                    style={{ backgroundColor: 'transparent' }}
+                    aria-hidden
+                  >
+                    <span
+                      className="absolute inset-0"
+                      style={{
+                        background: 'linear-gradient(to top right, transparent calc(50% - 1px), var(--color-danger-text) calc(50% - 1px), var(--color-danger-text) calc(50% + 1px), transparent calc(50% + 1px))',
+                      }}
+                    />
+                  </span>
+                  <span className="flex-1 truncate">{t('label', 'None')}</span>
+                  {isNone && (
+                    <Icon glyph="check" size={14} strokeWidth={2.5} className="flex-shrink-0 text-accent" />
+                  )}
+                </button>
+              )}
               {grouped.map((group) => (
                 <div key={group.key}>
                   <div className="px-3 pt-2 pb-1">
