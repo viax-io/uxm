@@ -1,3 +1,11 @@
+## [4.141.2](https://github.com/viax-io/uxm/compare/v4.141.1...v4.141.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **brand-settings:** restore the shadows that Remove shadows replaced ([80db385](https://github.com/viax-io/uxm/commit/80db385473ef1245387d4986aca0b59cddbb4f18))
+* **studio:** offer None only on border and background colours ([663c1cf](https://github.com/viax-io/uxm/commit/663c1cfa4dd8859c9480c72ef44d9fe678c7e861))
+
 ## [4.141.1](https://github.com/viax-io/uxm/compare/v4.141.0...v4.141.1) (2026-12-15)
 
 

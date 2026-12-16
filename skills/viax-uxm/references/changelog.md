@@ -3109,3 +3109,10 @@ reached the published library; now shipped in 2.8.0.
   colour entries apart): the ink Menu, Listbox, Calendar, BulkActionBar and DataTable's scroll
   seam mix their default shadow colour from, each at its own strength — the same
   `rgba(0, 0, 0, 0.10 / 0.12 / 0.16 / 0.18)` as before. Tint it to tint those shadows; their `--uxm-*-shadow-color` knobs still win.
+
+### New in 4.138.0
+
+- **Banner border widths** — `--uxm-banner-border-width` sets every side (`1px`) and
+  `--uxm-banner-border-start-width` the leading edge, winning over it. `0` and `3px` draw an
+  alert's coloured bar down one side (Carbon's inline notification) in the variant's border
+  colour. Studio: Banner → Border Width / Start Border Width.
