@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { knobVars } from '@/previews/knob-vars';
 import type { PreviewProps } from '@/previews/types';
 import { Card, Cluster, EditableCell, FormField, Stack } from '@/ui';
 
@@ -96,19 +97,20 @@ export function CardPreview({ styles, variants }: PreviewProps) {
       interactive={interactive}
       className={state === 'hover' || state === 'focus' ? `uxm-card--state-${state}` : undefined}
       style={{
+        // Knobs whose var is their kebab-case name (the shadow parts are the
+        // same var surface a production consumer re-themes). The ones below
+        // differ in name (bg, radius) or stay unset at their default.
+        ...knobVars('card', styles, {
+          raw: ['borderColor', 'shadowColor', 'hoverBorderColor', 'focusRingColor'],
+          px: ['borderWidth', 'shadowBlur', 'shadowOffsetY'],
+        }),
         ['--uxm-card-bg' as string]: styles.backgroundColor as string,
         ['--uxm-card-background' as string]: (styles.background as string) || undefined,
-        ['--uxm-card-border-color' as string]: styles.borderColor as string,
-        ['--uxm-card-border-width' as string]: styles.borderWidth != null ? `${styles.borderWidth}px` : undefined,
         ['--uxm-card-border-top-width' as string]: edgeWidth(styles.borderTopWidth),
         ['--uxm-card-border-top-color' as string]: edgeColor(styles.borderTopColor),
         ['--uxm-card-border-bottom-width' as string]: edgeWidth(styles.borderBottomWidth),
         ['--uxm-card-border-bottom-color' as string]: edgeColor(styles.borderBottomColor),
         ['--uxm-card-radius' as string]: `${styles.borderRadius}px`,
-        // Tunable shadow — same var surface a production consumer re-themes.
-        ['--uxm-card-shadow-color' as string]: styles.shadowColor as string,
-        ['--uxm-card-shadow-blur' as string]: `${styles.shadowBlur}px`,
-        ['--uxm-card-shadow-offset-y' as string]: `${styles.shadowOffsetY}px`,
         // Empty = unset, so the parts above (and no base shadow) paint.
         ['--uxm-card-shadow' as string]: (styles.shadow as string) || undefined,
         ['--uxm-card-base-shadow' as string]: (styles.baseShadow as string) || undefined,
@@ -118,9 +120,7 @@ export function CardPreview({ styles, variants }: PreviewProps) {
           styles.hoverBackgroundColor && styles.hoverBackgroundColor !== 'var(--color-card)'
             ? (styles.hoverBackgroundColor as string)
             : undefined,
-        ['--uxm-card-hover-border-color' as string]: styles.hoverBorderColor as string,
         ['--uxm-card-hover-shadow' as string]: (styles.hoverShadow as string) || undefined,
-        ['--uxm-card-focus-ring-color' as string]: styles.focusRingColor as string,
       }}
     >
       {/* Optional header — NOT a Card prop, just composed content the page
