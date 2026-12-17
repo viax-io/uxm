@@ -10,7 +10,7 @@ BEM-classed components, a single design-token layer, and themable previews. Fram
 
 - **UI primitives** (`@viax.io/uxm/ui`) — BEM-classed React 19 components.
 - **Icon registry** (`@viax.io/uxm/ui`) — `ICONS`, `ICON_IDS`, `ICON_OPTIONS`, `getIcon`, `registerIcons`, `matchesIconQuery`, `IconDef`, `IconName`, `IconOption` for tooling that enumerates or searches the bundled icon set, and for adding your own glyphs to it; see [`icon`](src/ui/icon/README.md).
-- **Design tokens** (`@viax.io/uxm/tokens`) — the canonical `themeTokens` array, the `shadowTokens` elevation array, helpers (`findToken`, `resolveHex`, `isTokenValue`), and the `ThemeToken` and `ShadowToken` types.
+- **Design tokens** (`@viax.io/uxm/tokens`) — the canonical `themeTokens` array, the `shadowTokens` elevation array, helpers (`findToken`, `resolveHex`, `isTokenValue`, `flatShadowTokens`, `isShadowColorToken`), and the `ThemeToken` and `ShadowToken` types.
 - **Behaviour hooks** (`@viax.io/uxm/hooks`) — `useDismiss`, `useFocusTrap`, `useFocusOnMount`, `useRovingTabIndex`, `useScrollLock`, `usePortal`, `useToastStore` for hosts composing their own floating layers or keyboard widgets.
 - **Themable previews** (`@viax.io/uxm/previews`) — preview components (one per atom, plus composite previews) used by host shells like MODO's brand-settings editor to render live, knob-driven theme exploration.
 - **Studio** (`@viax.io/uxm/studio`) — `UxmApp`, the full design workbench MODO serves at `/uxm`, backend-decoupled through the `StudioPersistence` contract; see [Studio](#studio).
@@ -112,7 +112,7 @@ import { ButtonPrimary, themeTokens } from '@viax.io/uxm';
 | `@viax.io/uxm` | Root barrel — re-exports `ui` + `tokens` + WCAG helpers. |
 | `@viax.io/uxm/ui` | All UI primitives + icon registry. Tree-shake-friendly per-component imports. |
 | `@viax.io/uxm/ui.css` | Compiled component stylesheet — required for visual output. |
-| `@viax.io/uxm/tokens` | `themeTokens` array + `findToken` / `resolveHex` / `isTokenValue` + `ThemeToken` type. |
+| `@viax.io/uxm/tokens` | `themeTokens` and `shadowTokens` arrays + `findToken` / `resolveHex` / `isTokenValue` / `flatShadowTokens` / `isShadowColorToken` + `ThemeToken` and `ShadowToken` types. |
 | `@viax.io/uxm/tokens.css` | `--color-*` declarations on `:root`. |
 | `@viax.io/uxm/base.css` | Opt-in page baseline — `border-box` reset, the height chain `PageShell` needs, the brand font and surface colours on the document; every rule in `:where()`. See [Quick start](#quick-start). |
 | `@viax.io/uxm/hooks` | The behaviour hooks the atoms are built on — `useDismiss`, `useFocusTrap`, `useFocusOnMount`, `useRovingTabIndex`, `useScrollLock`, `usePortal`, `useToastStore` — for hosts composing their own floating layers or keyboard widgets. Pure React, no atom imports. Client-only: the modules carry no `'use client'` (a hook isn't a server/client boundary), so call them from a module that has it. |
@@ -329,6 +329,8 @@ The canonical token catalogue lives in `src/tokens/index.ts` as the `themeTokens
 - `identity` (optional) — promotes the token into the brand editor's Identity section as a top-level knob; reserved for tokens that fan out (the accent base drives the whole ramp)
 
 Elevation lives apart, in `shadowTokens` (`ShadowToken`: `name`, `cssVar`, `light`, `dark`): each entry is a whole `box-shadow` value per theme for a `--shadow-*` variable, because a shadow has no hex, swatch or contrast to check. Brand Settings edits them as text in its **Shadows** group, into the same token map as the colours. Card, TableCard, Menu, Listbox, Calendar and BulkActionBar also take a whole `--uxm-<component>-shadow` that wins over their shadow parts when set.
+
+**A flat theme** comes from the token layer alone: `flatShadowTokens()` returns every `--shadow-*` box-shadow as `none` and every shadow colour (`--shadow-card-color`, and `--shadow-ink`, the black that Menu, Listbox, Calendar and BulkActionBar mix their own shadow from) as `transparent`. Write it into both modes of `brand.tokens` and no atom paints elevation; focus rings, inset bars and DataTable's scroll seam are not elevation and stay. In Studio it is one click — Brand Settings → **Shadows** → **Remove shadows, light and dark**, undone by **Restore default shadows**. The recipe is in [`skills/viax-uxm/references/design-tokens.md`](skills/viax-uxm/references/design-tokens.md).
 
 `tokens.css` and the two catalogues must stay in lockstep — `npm run check:drift` fails when a `--color-*` variable exists on one side only, or when a `shadowTokens` value differs from the `--shadow-*` declared for that theme.
 
