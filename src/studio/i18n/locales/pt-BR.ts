@@ -1222,6 +1222,7 @@ export const messages: StudioMessages = {
   },
   section: {
     'Brand Slot': 'Slot da marca',
+    'Card Labels': 'Rótulos do cartão',
     'Checked': 'Marcado',
     'Colors': 'Cores',
     'Control Row': 'Linha de controle',

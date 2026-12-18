@@ -84,6 +84,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **DataTable stacked labels.** `--uxm-data-table-stacked-label-transform` (default `uppercase`) and `--uxm-data-table-stacked-label-letter-spacing` (default `0.04em`) theme a stacked card's field labels; `none` / `normal` gives sentence case. All five label knobs now reach both card shapes, with roles or without.
+
 ## Workflow
 
 ### Where the documentation lives

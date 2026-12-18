@@ -255,11 +255,14 @@ describe('DataTable stackedRole — the stylesheet', () => {
     // {display:flex}` carries no role name, so a name-filtered check let
     // dropping its gate through — every table went flex-column in card mode
     // with the suite green.
-    // The eight `--uxm-data-table-stacked-*` knobs are read by role rules and
+    // The `--uxm-data-table-stacked-*` knobs are read by role rules and
     // nothing else, so a rule that references one IS a role rule however its
     // selector is spelled. Keying off `display: flex` instead would sweep in
-    // the stylesheet's many pre-existing flex rules.
+    // the stylesheet's many pre-existing flex rules. The exception is the
+    // `-stacked-label-*` set (#289): it themes the labels of both card shapes,
+    // so the `data-label` pseudo of a card without roles reads it too.
     const ROLE_DECLS = ['--uxm-data-table-stacked-'];
+    const SHARED_DECLS = /--uxm-data-table-stacked-label-[a-z-]+/g;
     const ROLE_NAMES = ['stacked-title', 'stacked-field', 'stacked-actions', 'stacked-hidden', '__field'];
     // Comments first: this file's are long, contain commas and name the very
     // knobs below, so left in they parse as selectors and the check drowns.
@@ -271,7 +274,7 @@ describe('DataTable stackedRole — the stylesheet', () => {
     const roleRules = rules.filter(
       (r) =>
         r.selectors.some((sel) => ROLE_NAMES.some((n) => sel.includes(n))) ||
-        ROLE_DECLS.some((d) => r.body.includes(d)),
+        ROLE_DECLS.some((d) => r.body.replace(SHARED_DECLS, '').includes(d)),
     );
     expect(roleRules.length, 'no role rules found — the check would pass vacuously').toBeGreaterThan(8);
     const ungated = roleRules.flatMap((r) => r.selectors).filter((sel) => !sel.includes('--stacked-roles'));

@@ -157,6 +157,8 @@ function tableVars(styles: Styles): CSSProperties {
     }),
     // 0 is the registry's "unset": the stylesheet falls back to `auto`, so
     // the row is sized by its padding, as in an app with no saved height.
+    '--uxm-data-table-stacked-label-transform': styles.stackedLabelTransform as string,
+    '--uxm-data-table-stacked-label-letter-spacing': `${styles.stackedLabelLetterSpacing as number}em`,
     ...(typeof styles.rowHeight === 'number' && styles.rowHeight > 0 && {
       '--uxm-data-table-row-height': `${styles.rowHeight}px`,
     }),
