@@ -404,6 +404,7 @@ export const feedbackDefs: ComponentDef[] = [
       { key: 'paddingX', label: 'Padding X', control: 'number', defaultValue: 10, min: 4, max: 24, step: 2, unit: 'px' },
       { key: 'paddingY', label: 'Padding Y', control: 'number', defaultValue: 6, min: 2, max: 16, step: 2, unit: 'px' },
       { key: 'fontSize', label: 'Font Size', control: 'number', defaultValue: 12, min: 10, max: 16, step: 1, unit: 'px' },
+      { key: 'maxWidth', label: 'Max Width', control: 'select', defaultValue: 'none', options: ['none', '200px', '240px', '280px', '320px', '360px', '400px', '480px'] },
       { key: 'showArrow', label: 'Show Arrow', control: 'toggle', defaultValue: true, previewOnly: true },
     ],
     layoutVariants: [],

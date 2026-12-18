@@ -1127,7 +1127,7 @@ export function DataTable<T>({
                     }
                   />
                 ) : c.maxWidth != null ? (
-                  <HoverTooltip content={staticContent}>
+                  <HoverTooltip content={staticContent} tooltipClassName="uxm-data-table__clamp-tooltip">
                     <span
                       className="uxm-data-table__clamp"
                       style={{ maxWidth: c.maxWidth }}
