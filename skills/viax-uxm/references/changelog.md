@@ -3143,3 +3143,11 @@ reached the published library; now shipped in 2.8.0.
   before 4.140.1, instead of `transparent`, which hid the text or the focus ring. Border
   and background colours still turn `none` into `transparent`. Studio offers None only on
   those.
+
+### New in 4.141.3
+
+- **NumberInput keeps its value readable in a narrow field.** Its ✕ reserved 42px at the trailing
+  edge whatever the width, so in a narrow column (a 76px quantity column) the value had no room
+  and the field showed only the ✕. When the field is too narrow to keep about four digits beside
+  the ✕, the button and its reserved room are now dropped. No prop change; `clearable={false}`
+  still turns it off everywhere.
