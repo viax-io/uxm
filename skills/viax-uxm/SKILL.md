@@ -84,6 +84,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **DataTable / TableCard sticky header.** `stickyHeader` keeps the column-header row in view. Without `scrollable` it sticks to the page, `--uxm-data-table-sticky-top` (default `0px`) below its top. With `scrollable` the scroller is capped at `--uxm-data-table-max-height` (default `70vh`) and the header sticks inside it. A pinned column's header cell sticks on both axes.
+
 ## Workflow
 
 ### Where the documentation lives

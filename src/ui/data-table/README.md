@@ -351,6 +351,32 @@ Theming: `--uxm-data-table-stacked-title-{font-size,font-weight,color}`,
 
 In UXM Studio this is the Data Table's "Card Shape" layout variant.
 
+### Sticky header
+
+`stickyHeader` keeps the column headers in view on a long table:
+
+```tsx
+<DataTable columns={columns} rows={rows} rowKey={(r) => r.id} stickyHeader />
+```
+
+- **Without `scrollable`**, the header row sticks to the page (the nearest scrolling ancestor).
+  `--uxm-data-table-sticky-top` (default `0px`) sets how far below that box's top it stops, so it
+  can sit under the app's own sticky bars.
+- **With `scrollable`** (or any `sticky` column), the scroller is a scroll box on both axes, so
+  a page-level header can't stick through it. The scroller is capped at
+  `--uxm-data-table-max-height` (default `70vh`) instead, and the header sticks to its top; the
+  sticky-top offset doesn't apply there. Horizontal scrolling and pinned columns work as before,
+  and a pinned column's header cell sticks on both axes.
+- The root clips its corners with `overflow: clip` rather than `hidden`, so it isn't the box the
+  header sticks to, and the table uses separated borders (as a scrollable table already does) so
+  the stuck header keeps its bottom rule. Both look the same as before.
+- The header cells are opaque (`--uxm-data-table-header-bg`), so rows pass beneath them.
+- A stacked card has no header row, so nothing sticks there, and the scroller's height cap is
+  lifted.
+
+In UXM Studio, the Data Table's Sticky Header variant turns it on; the preview always scrolls, so
+a short Max Height shows the header sticking.
+
 ### Scroll reset
 
 A scrolled table that swaps its rows for a filter or a sort leaves the reader mid-table on
@@ -470,6 +496,7 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'children'>` — any standard div 
 | `scrollArrowLabel` | `(direction, tableLabel) => string` | `Scroll {label} back` / `… forward` | Names the two arrows. A callback, not a prefix, so a translation can place the table's name where its grammar needs it. Not "left"/"right" by default — those are physical, and in RTL the start arrow sits on the right. |
 | `tableLabelledBy` | `string` | – | Id of the element that names the `<table>` (`aria-labelledby`), usually the heading above it. Without it the table is announced unnamed. `TableCard` sets it to its title. |
 | `stickyActions` | `boolean` | `false` | Pins the generated `rowActions` column to the trailing edge. It needs its own prop because that column has no `column` object to carry `sticky`. Mutually exclusive with a data column that sets `sticky: 'end'`. |
+| `stickyHeader` | `boolean` | `false` | Keeps the column-header row in view while the rows scroll past. See [Sticky header](#sticky-header). |
 
 ### `DataTableColumn<T>`
 

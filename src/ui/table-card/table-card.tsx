@@ -89,6 +89,7 @@ export function TableCard<T>({
   sortHref,
   renderSortLink,
   tableLabelledBy,
+  stickyHeader,
   framed: _framed,
   ...rest
 }: TableCardProps<T>) {
@@ -108,6 +109,7 @@ export function TableCard<T>({
         hasHeader && 'uxm-table-card--has-header',
         hideHeaderRow && 'uxm-table-card--no-header-row',
         shadow && 'uxm-table-card--shadow',
+        stickyHeader && 'uxm-table-card--sticky-header',
         className,
       )}
       {...rest}
@@ -167,6 +169,7 @@ export function TableCard<T>({
             sortHref={sortHref}
             renderSortLink={renderSortLink}
             tableLabelledBy={labelledBy}
+            stickyHeader={stickyHeader}
           />
         )}
       </div>

@@ -41,7 +41,7 @@ const columns: DataTableColumn<Deal>[] = [
 | `hideHeaderRow` | `boolean` | `false` | Drop the column-header strip. The header cells stay in the DOM at zero height, so assistive tech still hears the column names. Don't combine it with sortable columns: their buttons would stay focusable and invisible. |
 | `empty` | `ReactNode` | – | Shown in the body, in place of the table, when `rows` is empty. Without it an empty table renders its header row. |
 | `shadow` | `boolean` | `false` | Lift the card (`--uxm-table-card-shadow-*`). |
-| …`DataTableProps` | | | `columns`, `rows`, `rowKey`, `density`, `stackAt`, `sort`, `onSortChange`, `rowActions`, `onRowClick`, `rowProps`, `scrollable`, … |
+| …`DataTableProps` | | | `columns`, `rows`, `rowKey`, `density`, `stackAt`, `sort`, `onSortChange`, `rowActions`, `onRowClick`, `rowProps`, `scrollable`, `stickyHeader`, … |
 
 No header row is rendered when none of `title`, `icon`, `count`, `description` and `actions` is given. When it is, the root also carries `uxm-table-card--has-header`, a hook for your own CSS; the library's styles don't use it.
 
@@ -97,3 +97,4 @@ Hover, focus, active-row and stacked (card-list) states are the table's own. In 
 
 - `framed` is a `DataTable` prop (default `true`). `TableCard` always passes `false`; it is not accepted on `TableCard`. Use `DataTable framed={false}` directly only when you lay out your own surface.
 - The root clips its children (`overflow: hidden`) so the rows follow the card's rounded corners. A popover that is not portalled out of a cell would be clipped.
+- With `stickyHeader` (unreleased) the card clips with `overflow: clip` instead, so it isn't the box the header sticks to, and the column-header row takes the card's surface (or `--uxm-table-card-header-row-bg`) so rows pass beneath it. See DataTable's [Sticky header](../data-table/README.md#sticky-header).

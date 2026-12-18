@@ -683,6 +683,41 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 
 /* At an end: still present and still focusable (unmounting the button you are
    pressing throws focus to <body>), but visibly inert. */
+/* ── Sticky header (`stickyHeader`) ──────────────────────────────────────
+   The root's `overflow: hidden` makes it the box a sticky cell sticks to,
+   and it never scrolls. `clip` clips the corners the same way without
+   being a scroll container, so the header sticks to the page instead. */
+.uxm-data-table--sticky-header {
+  overflow: clip;
+}
+/* Collapsed borders belong to the table, so a stuck header cell would leave
+   its bottom rule behind. The separated model with no spacing looks the
+   same (every rule here is on a cell), as the scrollable table already uses. */
+.uxm-data-table--sticky-header .uxm-data-table__table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+/* Opaque, so rows pass beneath it, and above the pinned body cells (1). */
+.uxm-data-table--sticky-header .uxm-data-table__th {
+  position: sticky;
+  top: var(--uxm-data-table-sticky-top, 0px);
+  z-index: 2;
+  background-color: var(--uxm-data-table-header-bg, var(--color-surface-alt));
+}
+/* A pinned column's header cell sticks on both axes, above both. */
+.uxm-data-table--sticky-header .uxm-data-table__th--sticky-start,
+.uxm-data-table--sticky-header .uxm-data-table__th--sticky-end {
+  z-index: 3;
+}
+/* With a scroller, the scroller is the scroll box on both axes (its
+   `overflow-x` turns `overflow-y` to auto), so it gets a height for the
+   header to stick inside. The page-level offset doesn't apply there. */
+.uxm-data-table--sticky-header > .uxm-data-table__scroller {
+  max-height: var(--uxm-data-table-max-height, 70vh);
+}
+.uxm-data-table--sticky-header.uxm-data-table--scrollable .uxm-data-table__th {
+  top: 0;
+}
 .uxm-data-table .uxm-data-table__scroll-arrow--disabled {
   opacity: 0.4;
   cursor: default;
@@ -692,7 +727,9 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
    stops scrolling, pinned cells un-pin, and the arrows would point at nothing. */
 @mixin stacked-no-scroll($self) {
   // The scroller and the arrows are the root's own children.
-  #{$self} > .uxm-data-table__scroller { overflow-x: visible; }
+  // `overflow` and `max-height` too: a `stickyHeader` scroller's height cap
+  // would hold the cards in a scroll box.
+  #{$self} > .uxm-data-table__scroller { overflow: visible; max-height: none; }
   #{own-table($self)} {
     #{$head-cell} .uxm-data-table__th--sticky-start,
     #{$body-cell} .uxm-data-table__td--sticky-start,

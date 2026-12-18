@@ -160,6 +160,8 @@ function tableVars(styles: Styles): CSSProperties {
     ...(typeof styles.rowHeight === 'number' && styles.rowHeight > 0 && {
       '--uxm-data-table-row-height': `${styles.rowHeight}px`,
     }),
+    '--uxm-data-table-sticky-top': `${styles.stickyTop as number}px`,
+    '--uxm-data-table-max-height': styles.maxHeight as string,
     '--uxm-data-table-sort-color': styles.sortColor as string,
     '--uxm-data-table-sort-hover-color': styles.sortHoverColor as string,
     '--uxm-data-table-sort-active-color': styles.sortActiveColor as string,
@@ -351,6 +353,9 @@ export function DataTablePreview({ styles, variants }: PreviewProps & { componen
       onRowClick={(r) => setActiveRowId(r.id)}
       rowActions={rowActions}
       stickyActions
+      // The preview always scrolls (its actions column is pinned), so the
+      // header sticks inside the scroller: a short Max Height shows it.
+      stickyHeader={variants.stickyHeader === 'on'}
       scrollLabel="Opportunities"
     />
   );

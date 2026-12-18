@@ -399,6 +399,18 @@ export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 
   /** Id of the element naming the `<table>` (`aria-labelledby`), e.g. its heading. */
   tableLabelledBy?: string;
   /**
+   * Keep the column-header row in view while the rows scroll past it.
+   *
+   * Without `scrollable`, the header sticks to the page (the nearest scrolling
+   * ancestor), `--uxm-data-table-sticky-top` below its top, so it can sit
+   * under the app's own sticky bars. With `scrollable` (or a `sticky` column),
+   * the scroller is a scroll box on both axes, so it is capped at
+   * `--uxm-data-table-max-height` (default `70vh`) and the header sticks to
+   * its top instead. A pinned column's header cell sticks on both axes.
+   * Nothing sticks in a stacked card, which has no header row.
+   */
+  stickyHeader?: boolean;
+  /**
    * Pin the generated `rowActions` column to the trailing edge while scrolling.
    *
    * It needs its own prop because that column is generated, so there is no
@@ -776,6 +788,7 @@ export function DataTable<T>({
   scrollLabel = 'Table',
   scrollArrowLabel = defaultScrollArrowLabel,
   tableLabelledBy,
+  stickyHeader,
   stickyActions,
   activeRowId,
   rowProps,
@@ -897,6 +910,7 @@ export function DataTable<T>({
         scrollArrows === 'hover' && 'uxm-data-table--arrows-hover',
         scrollArrows !== undefined && scrollArrows !== 'none' && 'uxm-data-table--arrows-inset',
         scrolls && 'uxm-data-table--scrollable',
+        stickyHeader && 'uxm-data-table--sticky-header',
         scrolls && edges.start && 'uxm-data-table--scrolled-start',
         scrolls && edges.end && 'uxm-data-table--scrolled-end',
         className,

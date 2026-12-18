@@ -70,7 +70,10 @@ const BUDGET_GZIP_KB = {
   'uxm.esm.js': 64,
   'uxm-generate-css.esm.js': 8,
   'uxm.standalone.js': 132,
-  'uxm.css': 40,
+  // 39.95 KB gz on 4.142.1 (18-12-2026), at the line, so the next rules
+  // crossed it: DataTable `clampLines` (40.03) and `stickyHeader` (40.04).
+  // Raised on purpose to 41.
+  'uxm.css': 41,
   // The opt-in page baseline (base.css): a handful of rules, ~0.5 KB gz.
   'uxm-base.css': 1,
   // Types grow with every documented prop: 80.3 KB gz on 4.105 + ResponsiveGrid
