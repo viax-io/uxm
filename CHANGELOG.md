@@ -1,3 +1,15 @@
+# [4.146.0](https://github.com/viax-io/uxm/compare/v4.145.0...v4.146.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* **data-table:** review fixes for stickyHeader ([c225b7b](https://github.com/viax-io/uxm/commit/c225b7bdcb10176bac1bf24859c61401271b1a69))
+
+
+### Features
+
+* **data-table:** stickyHeader, so a long table keeps its column headers in view ([ef7354c](https://github.com/viax-io/uxm/commit/ef7354c55796939c0f8ea47e4074772975451a59)), closes [#290](https://github.com/viax-io/uxm/issues/290)
+
 # [4.145.0](https://github.com/viax-io/uxm/compare/v4.144.0...v4.145.0) (2026-12-18)
 
 

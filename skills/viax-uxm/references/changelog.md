@@ -3151,3 +3151,11 @@ reached the published library; now shipped in 2.8.0.
   and the field showed only the ✕. When the field is too narrow to keep about four digits beside
   the ✕, the button and its reserved room are now dropped. No prop change; `clearable={false}`
   still turns it off everywhere.
+
+### New in 4.142.0
+
+- **Select (single) can turn its clear off.** A placeholder option (`<option value="" disabled>`)
+  made a single `Select` clearable with no way out, so a choice that should only be changed (a
+  billing period, a status) could be emptied, and in a narrow column the ✕ truncated the label.
+  `clearable={false}` now keeps the placeholder for the first pick but drops the trigger ✕ and the
+  panel "Clear". Default `true`, so nothing changes unless you pass it.
