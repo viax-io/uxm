@@ -3131,3 +3131,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.141.0
 
 - **Types**: `RadioGroupVariant` (`'default' | 'card'`), `RadioGroupIndicator` (`'hidden' | 'corner'`) and `ColorInputLabels` (ColorInput's `labels` prop) are now exported from `uxm/ui`, so a wrapper can type those props without `RadioGroupProps['variant']`-style lookups.
+
+### New in 4.141.1
+
+- **`DateInput`**: inside a `Dialog` or `Popover`, Escape now closes only the open calendar; it used to close the surrounding layer with it.
