@@ -1,3 +1,15 @@
+# [4.145.0](https://github.com/viax-io/uxm/compare/v4.144.0...v4.145.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* **data-table:** review fixes for clampLines ([170ba69](https://github.com/viax-io/uxm/commit/170ba69b4e0d70cf99c2064c940d525c1509f556))
+
+
+### Features
+
+* **data-table:** clampLines, and a maxWidth clamp that wraps in a stacked card ([7f59f2a](https://github.com/viax-io/uxm/commit/7f59f2a40f2eee73266579893dfdb801f02b17ec)), closes [#287](https://github.com/viax-io/uxm/issues/287)
+
 # [4.144.0](https://github.com/viax-io/uxm/compare/v4.143.0...v4.144.0) (2026-12-18)
 
 
