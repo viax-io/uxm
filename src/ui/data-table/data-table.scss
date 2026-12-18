@@ -362,7 +362,9 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   display: inline-block;
   max-width: var(--_uxm-data-table-clamp-cap, var(--_uxm-data-table-clamp-max-width, 100%));
   overflow: hidden;
-  overflow-wrap: anywhere;
+  /* `break-word`, not `anywhere`: it breaks a long word only where it must,
+     without shrinking the column's min-content to a character. */
+  overflow-wrap: break-word;
   text-overflow: ellipsis;
   white-space: var(--_uxm-data-table-clamp-wrap, nowrap);
   vertical-align: bottom;
@@ -373,7 +375,6 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   -webkit-box-orient: vertical;
   display: -webkit-box;
   -webkit-line-clamp: var(--_uxm-data-table-clamp-lines);
-  line-clamp: var(--_uxm-data-table-clamp-lines);
   white-space: normal;
 }
 .uxm-data-table__row:last-child .uxm-data-table__td {

@@ -62,6 +62,18 @@ describe('DataTable clamps (#287)', () => {
     unmount();
   });
 
+  it("ignores a 1px rounding gap on an anchor that isn't cut", () => {
+    vi.useFakeTimers();
+    render(
+      <HoverTooltip content="Full value">
+        <span data-testid="anchor">Full value</span>
+      </HoverTooltip>,
+    );
+    const anchor = screen.getByTestId('anchor');
+    size(anchor, { scrollWidth: 120, clientWidth: 120, scrollHeight: 21, clientHeight: 20 });
+    expect(hoverOpens(anchor)).toBe(false);
+  });
+
   it('still opens on a one-line ellipsis', () => {
     vi.useFakeTimers();
     render(

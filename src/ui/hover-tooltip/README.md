@@ -33,7 +33,7 @@ Does **not** extend a native attribute interface — the prop list is closed and
 | `content` | `ReactNode` | – | **Required.** What the tooltip shows — typically the full, un-truncated value. Nothing opens if this is `null`/`undefined`/`''`. |
 | `children` | `ReactElement` | – | **Required.** The trigger. Cloned to receive a ref and the four handlers. |
 | `placement` | `'top' \| 'bottom'` | `'top'` | Side the tooltip appears on. Maps to Popover's `top-start` / `bottom-start`. |
-| `truncatedOnly` | `boolean` | `true` | Only open when the anchor actually overflows: sideways for a one-line ellipsis (`scrollWidth > clientWidth`), or downwards for a line clamp (`scrollHeight > clientHeight`, unreleased). |
+| `truncatedOnly` | `boolean` | `true` | Only open when the anchor actually overflows: sideways for a one-line ellipsis (`scrollWidth > clientWidth`), or downwards for a line clamp (`scrollHeight` more than 1px over `clientHeight`, unreleased). |
 | `openDelay` | `number` | `300` | Milliseconds of hover/focus before opening. |
 | `disabled` | `boolean` | – | Never open. |
 | `showArrow` | `boolean` | – | Forwarded to the inner `Tooltip`. The arrow sits over the trigger's centre horizontally, not the bubble's — the panel is `*-start` aligned, so the two coincide only when the bubble happens to be as wide as the trigger, which `truncatedOnly` makes rare by definition. Which *side* it draws on still follows the `placement` you asked for, so a panel that `Popover` flips for lack of room keeps its arrow on the requested side. |
