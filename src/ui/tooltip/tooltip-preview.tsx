@@ -16,6 +16,7 @@ export function TooltipPreview({ styles }: PreviewProps) {
     '--uxm-tooltip-padding-x': `${styles.paddingX}px`,
     '--uxm-tooltip-padding-y': `${styles.paddingY}px`,
     '--uxm-tooltip-font-size': `${styles.fontSize}px`,
+    '--uxm-tooltip-max-width': styles.maxWidth as string,
   } as CSSProperties;
 
   return (
@@ -24,6 +25,10 @@ export function TooltipPreview({ styles }: PreviewProps) {
         Copy to clipboard
       </Tooltip>
       <ButtonSecondary>Hover target</ButtonSecondary>
+      {/* A long value, to show Max Width: one line until it is set, then wrapped. */}
+      <Tooltip style={cssVars} placement="bottom" showArrow={styles.showArrow !== false}>
+        Northwind Traders: annual plan with priority support, renewed every January
+      </Tooltip>
     </div>
   );
 }

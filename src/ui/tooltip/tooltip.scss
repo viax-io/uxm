@@ -1,7 +1,9 @@
 /* ── tooltip ── */
 
 .uxm-tooltip {
-  display: inline-block;
+  // A flex box sizes to its body exactly, whatever line height the page
+  // gives it, so the arrow sits centred on the body's edge.
+  display: inline-flex;
   position: relative;
 
   &__body {
@@ -10,7 +12,18 @@
     color: var(--uxm-tooltip-color, var(--color-text-inverse));
     font-size: calc(var(--uxm-tooltip-font-size, 12px) * var(--type-scale, 1));
     padding: var(--uxm-tooltip-padding-y, 6px) var(--uxm-tooltip-padding-x, 10px);
-    white-space: nowrap;
+    // One line by default: with no max width the body is as wide as its text.
+    // Set `--uxm-tooltip-max-width` and a longer value wraps at that width.
+    // `flex: none` keeps it from shrinking into a narrow container (it runs
+    // past it on one line, as it always has), and `line-height: normal` keeps
+    // the bubble the height it was as an inline span, whatever the page's line
+    // height. `white-space` is set so a tooltip inside a `pre-wrap` container
+    // doesn't take that container's newlines.
+    flex: none;
+    line-height: normal;
+    max-width: var(--uxm-tooltip-max-width, none);
+    overflow-wrap: anywhere;
+    white-space: normal;
   }
 
   // Same colour as the body, so a tooltip with its own background keeps an

@@ -922,6 +922,7 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
     paddingX: '--uxm-tooltip-padding-x',
     paddingY: '--uxm-tooltip-padding-y',
     fontSize: '--uxm-tooltip-font-size',
+    maxWidth: '--uxm-tooltip-max-width',
   },
   'content-tooltip': {
     backgroundColor: '--uxm-content-tooltip-background-color',

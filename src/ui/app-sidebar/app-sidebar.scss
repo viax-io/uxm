@@ -327,6 +327,12 @@
   .uxm-tooltip__body {
     display: block;
   }
+  /* A rail label is a pill on one line: it neither wraps near the window's
+     edge nor takes an app's `--uxm-tooltip-max-width`. */
+  .uxm-tooltip__body {
+    max-width: none;
+    white-space: nowrap;
+  }
 }
 
 /* ── Mobile drawer ──────────────────────────────────────────────────────────

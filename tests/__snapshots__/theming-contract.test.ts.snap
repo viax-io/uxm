@@ -1898,6 +1898,7 @@ exports[`--uxm-* variables read by src/ui stylesheets > exports the pinned varia
   "--uxm-tooltip-border-radius",
   "--uxm-tooltip-color",
   "--uxm-tooltip-font-size",
+  "--uxm-tooltip-max-width",
   "--uxm-tooltip-padding-x",
   "--uxm-tooltip-padding-y",
   "--uxm-typeoverview-accent-color",
