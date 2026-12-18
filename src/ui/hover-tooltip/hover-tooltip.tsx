@@ -71,7 +71,11 @@ export function HoverTooltip({
   const scheduleOpen = useCallback(() => {
     if (disabled || content == null || content === '') return;
     const el = anchorRef.current;
-    if (truncatedOnly && el && el.scrollWidth <= el.clientWidth) return;
+    // Cut either way: a one-line ellipsis overflows sideways, a line clamp
+    // downwards. Downwards by more than a pixel: both heights are rounded, and
+    // a one-line anchor with a tall glyph or icon can read 1px over with
+    // nothing cut, while a clamp hides at least a whole line.
+    if (truncatedOnly && el && el.scrollWidth <= el.clientWidth && el.scrollHeight - el.clientHeight <= 1) return;
     clearTimer();
     timer.current = setTimeout(() => setOpen(true), openDelay);
   }, [disabled, content, truncatedOnly, openDelay, clearTimer]);

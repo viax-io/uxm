@@ -1,3 +1,10 @@
+# [4.144.0](https://github.com/viax-io/uxm/compare/v4.143.0...v4.144.0) (2026-12-18)
+
+
+### Features
+
+* **data-table:** stacked label case and tracking knobs ([7493320](https://github.com/viax-io/uxm/commit/7493320e11cb8fd8f73c2bf4f66e92fbb27747db)), closes [#289](https://github.com/viax-io/uxm/issues/289)
+
 # [4.143.0](https://github.com/viax-io/uxm/compare/v4.142.1...v4.143.0) (2026-12-18)
 
 

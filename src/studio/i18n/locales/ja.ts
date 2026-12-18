@@ -1197,6 +1197,7 @@ export const messages: StudioMessages = {
   },
   section: {
     'Brand Slot': 'ブランドスロット',
+    'Card Labels': 'カードのラベル',
     'Checked': 'オン',
     'Colors': 'カラー',
     'Control Row': 'コントロール行',

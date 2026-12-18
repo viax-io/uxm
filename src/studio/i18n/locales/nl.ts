@@ -1211,6 +1211,7 @@ export const messages: StudioMessages = {
   },
   section: {
     'Brand Slot': 'Merkslot',
+    'Card Labels': 'Kaartlabels',
     'Checked': 'Aangevinkt',
     'Colors': 'Kleuren',
     'Control Row': 'Bedieningsrij',
