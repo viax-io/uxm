@@ -70,8 +70,8 @@ const BUDGET_GZIP_KB = {
   'uxm.esm.js': 64,
   'uxm-generate-css.esm.js': 8,
   'uxm.standalone.js': 132,
-  // 39.95 KB gz on 4.142.1 (18-12-2026), at the line, so the next rules
-  // crossed it: DataTable `clampLines` (40.03) and `stickyHeader` (40.04).
+  // 39.95 KB gz on 4.142.1 (18-12-2026), at the line, so each of the next
+  // DataTable and tooltip changes (#291-#294) crossed it on its own.
   // Raised on purpose to 41.
   'uxm.css': 41,
   // The opt-in page baseline (base.css): a handful of rules, ~0.5 KB gz.
