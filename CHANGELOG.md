@@ -1,3 +1,10 @@
+# [4.142.0](https://github.com/viax-io/uxm/compare/v4.141.3...v4.142.0) (2026-12-18)
+
+
+### Features
+
+* **select:** let a single-choice select turn its clear off ([c2051f8](https://github.com/viax-io/uxm/commit/c2051f8cafc688e14f6b320ab9e80a4334250a88)), closes [#282](https://github.com/viax-io/uxm/issues/282)
+
 ## [4.141.3](https://github.com/viax-io/uxm/compare/v4.141.2...v4.141.3) (2026-12-18)
 
 
