@@ -77,6 +77,12 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Select (single) can turn its clear off.** A placeholder option (`<option value="" disabled>`)
+  made a single `Select` clearable with no way out, so a choice that should only be changed (a
+  billing period, a status) could be emptied, and in a narrow column the ✕ truncated the label.
+  `clearable={false}` now keeps the placeholder for the first pick but drops the trigger ✕ and the
+  panel "Clear". Default `true`, so nothing changes unless you pass it.
+
 ## Workflow
 
 ### Where the documentation lives
