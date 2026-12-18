@@ -3123,3 +3123,7 @@ reached the published library; now shipped in 2.8.0.
   `--uxm-modal-header-divider-width` (under the header) and `--uxm-modal-footer-divider-width`
   (above the footer), each `1px`; `0` hides a line, and `--uxm-modal-border-color` still colours
   all three. Studio: Modal → Border Width / Header Divider Width / Footer Divider Width.
+
+### New in 4.140.0
+
+- **Button — Primary border.** `ButtonPrimary` takes `--uxm-button-primary-border-width` (default `0px`) and `--uxm-button-primary-border-color` (default `transparent`), plus `-hover-border-color` / `-active-border-color`, which fall back to the resting colour; Studio has Border Width and a Border Color per state. Unset, it draws no border, as before. A width above 0 makes the button larger by that much.

@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (104 BEM-classed React components as of v4.141.3, design tokens, per-component/per-state themable
+  (104 BEM-classed React components as of v4.142.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.141.3** (104 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.142.0** (104 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.141.3 — current API surface (overrides training data)
+## v4.142.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -40,10 +40,6 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 `references/changelog.md`, in the same format; read it whenever a consumer is pinned below the
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
-
-### New in 4.140.0
-
-- **Button — Primary border.** `ButtonPrimary` takes `--uxm-button-primary-border-width` (default `0px`) and `--uxm-button-primary-border-color` (default `transparent`), plus `-hover-border-color` / `-active-border-color`, which fall back to the resting colour; Studio has Border Width and a Border Color per state. Unset, it draws no border, as before. A width above 0 makes the button larger by that much.
 
 ### New in 4.141.0
 
@@ -69,6 +65,14 @@ catalog.
   the ✕, the button and its reserved room are now dropped. No prop change; `clearable={false}`
   still turns it off everywhere.
 
+### New in 4.142.0
+
+- **Select (single) can turn its clear off.** A placeholder option (`<option value="" disabled>`)
+  made a single `Select` clearable with no way out, so a choice that should only be changed (a
+  billing period, a status) could be emptied, and in a narrow column the ✕ truncated the label.
+  `clearable={false}` now keeps the placeholder for the first pick but drops the trigger ✕ and the
+  panel "Clear". Default `true`, so nothing changes unless you pass it.
+
 ### Unreleased
 
 <!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
@@ -81,12 +85,6 @@ catalog.
   picked (its 22px ✕ sized the row), and an empty multi `Select` shrank to 36px. The trigger is
   now 39px in every state at the default size, like the other input-family fields, so rows in a
   table no longer differ by whether they have a value.
-
-- **Select (single) can turn its clear off.** A placeholder option (`<option value="" disabled>`)
-  made a single `Select` clearable with no way out, so a choice that should only be changed (a
-  billing period, a status) could be emptied, and in a narrow column the ✕ truncated the label.
-  `clearable={false}` now keeps the placeholder for the first pick but drops the trigger ✕ and the
-  panel "Clear". Default `true`, so nothing changes unless you pass it.
 
 ## Workflow
 
