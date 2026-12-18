@@ -1,3 +1,10 @@
+## [4.142.1](https://github.com/viax-io/uxm/compare/v4.142.0...v4.142.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **select:** keep the trigger one height with and without a value ([7121572](https://github.com/viax-io/uxm/commit/7121572542a9da787d9c7f95f786fc65afb87578)), closes [#283](https://github.com/viax-io/uxm/issues/283)
+
 # [4.142.0](https://github.com/viax-io/uxm/compare/v4.141.3...v4.142.0) (2026-12-18)
 
 

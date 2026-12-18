@@ -3127,3 +3127,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.140.0
 
 - **Button — Primary border.** `ButtonPrimary` takes `--uxm-button-primary-border-width` (default `0px`) and `--uxm-button-primary-border-color` (default `transparent`), plus `-hover-border-color` / `-active-border-color`, which fall back to the resting colour; Studio has Border Width and a Border Color per state. Unset, it draws no border, as before. A width above 0 makes the button larger by that much.
+
+### New in 4.141.0
+
+- **Types**: `RadioGroupVariant` (`'default' | 'card'`), `RadioGroupIndicator` (`'hidden' | 'corner'`) and `ColorInputLabels` (ColorInput's `labels` prop) are now exported from `uxm/ui`, so a wrapper can type those props without `RadioGroupProps['variant']`-style lookups.
