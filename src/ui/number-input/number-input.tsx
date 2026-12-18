@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useId } from 'react';
+import { useCallback, useId, useLayoutEffect, useRef, useState } from 'react';
 
 import { cn, mergeDescribedBy } from '@/helpers';
 import { clampNumeric, maskNumeric } from '@/lib/numeric';
@@ -48,6 +48,10 @@ export interface NumberInputProps
    * On by default (opt out with `clearable={false}`). The component owns the
    * reset — it clears its own uncontrolled state and fires `onChange("")`, so
    * no separate `onClear` is needed (mirrors Select / DateInput).
+   *
+   * The ✕ needs its own room at the trailing edge, so in a field too narrow
+   * to keep a few digits readable beside it (a quantity column, say) the
+   * button is dropped and the value gets the whole width.
    */
   clearable?: boolean;
   /** Accessible name for the clear button. Default `"Clear"`. */
@@ -58,6 +62,43 @@ export interface NumberInputProps
    * below the input. Omit (or pass an empty string) for the normal state.
    */
   error?: string;
+}
+
+/** The clear button (22px) plus its gap to the value — `.uxm-number-input--clearable`'s reserve beyond the side padding. */
+const CLEAR_RESERVE = 30;
+/** The narrowest value room worth keeping the ✕ for: about four digits at the default size. */
+const MIN_VALUE_ROOM = 32;
+
+/**
+ * Whether the ✕ can sit beside the value without hiding it. Measured off the
+ * wrapper, whose width the class swap never changes, so it can't oscillate.
+ * A zero width means "not laid out" (jsdom, a `display: none` panel): the ✕
+ * stays, as before, rather than flicker when the panel opens.
+ */
+function useClearFits(enabled: boolean) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [fits, setFits] = useState(true);
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    const input = wrap?.querySelector('input');
+    if (!enabled || !wrap || !input) return;
+    const read = () => {
+      const width = wrap.getBoundingClientRect().width;
+      if (!width) return setFits(true);
+      const cs = getComputedStyle(input);
+      const padX = parseFloat(cs.paddingLeft) || 0;
+      const borders = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+      setFits(width - borders - padX - (padX + CLEAR_RESERVE) >= MIN_VALUE_ROOM);
+    };
+    read();
+    // No ResizeObserver (an old engine, or jsdom without a stub): the first
+    // read still decides, it just doesn't re-decide on a resize.
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(read);
+    observer.observe(wrap);
+    return () => observer.disconnect();
+  }, [enabled]);
+  return { wrapRef, fits };
 }
 
 /**
@@ -119,7 +160,9 @@ export function NumberInput({
   // onChange(""). Mirrors Select / DateInput (components that hold their own
   // value state, unlike TextInput which needs an onClear).
   const handleClear = useCallback(() => setValue(''), [setValue]);
-  const showClear = clearable && !!current && !disabled;
+  const { wrapRef, fits } = useClearFits(clearable);
+  const reserve = clearable && fits;
+  const showClear = reserve && !!current && !disabled;
 
   const input = (
     // `{...rest}` is spread FIRST so the managed props below always win
@@ -138,7 +181,7 @@ export function NumberInput({
       className={cn(
         'uxm-number-input',
         error && 'uxm-number-input--error',
-        clearable && 'uxm-number-input--clearable',
+        reserve && 'uxm-number-input--clearable',
         className,
       )}
       aria-invalid={error ? true : undefined}
@@ -155,7 +198,7 @@ export function NumberInput({
       {clearable ? (
         // Layout-only wrapper so the clear button sits at the trailing edge;
         // visible chrome stays on `.uxm-number-input` so saved --uxm vars apply.
-        <div className="uxm-number-input-wrap">
+        <div ref={wrapRef} className="uxm-number-input-wrap">
           {input}
           {showClear && (
             <IconButton

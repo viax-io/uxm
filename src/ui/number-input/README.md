@@ -40,7 +40,7 @@ Extends `Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'def
 | `allowNegative` | `boolean` | `false` | Allow a leading `-` sign. |
 | `allowDecimal` | `boolean` | `false` | Allow a single `.` separator. |
 | `decimals` | `number` | `2` | Maximum number of decimal places when `allowDecimal` is true. |
-| `clearable` | `boolean` | `true` | Render a trailing clear (✕) button (the shared `.uxm-field-clear` affordance) when the input has a non-empty value and isn't disabled. Clearing wipes the value and fires `onChange('')`. |
+| `clearable` | `boolean` | `true` | Render a trailing clear (✕) button (the shared `.uxm-field-clear` affordance) when the input has a non-empty value and isn't disabled. Clearing wipes the value and fires `onChange('')`. In a field too narrow to keep about four digits readable beside the ✕ (a quantity column), the button and its reserved room are dropped and the value gets the whole width. |
 | `error` | `string` | – | Non-empty string switches the input to its error state: the `--error` modifier re-tones background/border, `aria-invalid` + `aria-describedby` land on the `<input>`, and the message renders below. |
 | `className` | `string` | – | Merged with `uxm-number-input`. |
 | `onBlur` | `FocusEventHandler` | – | Invoked after blur-time clamping. |
@@ -94,7 +94,7 @@ Extends `Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange' | 'value' | 'def
 | Focus | `:focus` or `--state-focus` modifier | Accent border + 2px accent outline ring with 2px offset. |
 | Disabled | `disabled` attribute | Surface-alt fill, muted text, `not-allowed` cursor, 0.6 opacity. |
 | Error | non-empty `error` prop (or `.uxm-number-input--error` class) | Danger-text border; message rendered below the input. |
-| Clearable | `clearable` (default) + non-empty value | Trailing padding reserved; shared 22×22 `.uxm-field-clear` button with `close` icon. |
+| Clearable | `clearable` (default) + non-empty value + room for it | Trailing padding reserved; shared 22×22 `.uxm-field-clear` button with `close` icon. Dropped, padding included, when the field is too narrow for it. |
 | Decimal mode | `allowDecimal={true}` | Allows a single `.`; trims excess decimal places to `decimals`. `inputMode="decimal"`. |
 | Negative allowed | `allowNegative={true}` | Allows a leading `-`. |
 
