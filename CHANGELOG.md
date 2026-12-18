@@ -1,3 +1,15 @@
+# [4.143.0](https://github.com/viax-io/uxm/compare/v4.142.1...v4.143.0) (2026-12-18)
+
+
+### Bug Fixes
+
+* **tooltip:** keep the rail flyout on one line, and set the body's white-space ([e0c337d](https://github.com/viax-io/uxm/commit/e0c337d48593c9ce0bb3920b07566d066f254365))
+
+
+### Features
+
+* **tooltip:** --uxm-tooltip-max-width, so a long tooltip wraps ([9d32d1c](https://github.com/viax-io/uxm/commit/9d32d1c70be61e0049d3b0900d7a3604a0aaaa27)), closes [#288](https://github.com/viax-io/uxm/issues/288)
+
 ## [4.142.1](https://github.com/viax-io/uxm/compare/v4.142.0...v4.142.1) (2026-12-18)
 
 
