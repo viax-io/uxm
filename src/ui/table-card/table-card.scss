@@ -13,6 +13,19 @@
   /* Rows and the header strip run to the card's edge: clip them to its corners. */
   overflow: hidden;
 
+  /* `stickyHeader`: the card clips its corners without being the box the
+     header sticks to (see DataTable), and the column-header row, transparent
+     on the card's surface by default, takes that surface so rows pass under. */
+  &--sticky-header {
+    overflow: clip;
+  }
+  &--sticky-header &__body {
+    --uxm-data-table-header-bg: var(
+      --uxm-table-card-header-row-bg,
+      var(--uxm-table-card-background, var(--uxm-table-card-bg, var(--color-card)))
+    );
+  }
+
   &--shadow {
     /* `--uxm-table-card-shadow`: a whole `box-shadow`, winning over the parts. */
     box-shadow: var(

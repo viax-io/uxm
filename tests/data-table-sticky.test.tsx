@@ -318,7 +318,10 @@ describe('DataTable sticky/scroll — CSS contracts', () => {
     const tail = stackedStickyBlock();
     expect(tail).toMatch(/position:\s*static/);
     expect(tail).toMatch(/__scroll-arrow\s*\{\s*display:\s*none/);
-    expect(tail).toMatch(/__scroller\s*\{\s*overflow-x:\s*visible/);
+    expect(tail).toMatch(/__scroller\s*\{\s*overflow:\s*visible/);
+    // A `stickyHeader` scroller's height cap would hold the cards in a scroll
+    // box; the lift is compounded with the class so it outranks the cap.
+    expect(tail).toMatch(/--sticky-header > \.uxm-data-table__scroller\s*\{\s*max-height:\s*none/);
   });
 
   it('kills the scroll shadows in stacked mode at matching specificity', () => {

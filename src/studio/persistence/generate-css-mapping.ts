@@ -362,6 +362,10 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
     borderColor: '--uxm-data-table-border-color',
     fontSize: '--uxm-data-table-font-size',
     borderRadius: '--uxm-data-table-border-radius',
+    // `maxHeight` is a real CSS property, which the generic route would write
+    // literally on the root instead of the var.
+    maxHeight: '--uxm-data-table-max-height',
+    stickyTop: '--uxm-data-table-sticky-top',
   },
   'app-sidebar': {
     borderColor: '--uxm-app-sidebar-border-color',

@@ -39,6 +39,12 @@ export const dataTableDef: ComponentDef = {
     // the table stacks: pick a Stack Into Cards width the canvas is under.
     { key: 'stackedLabelTransform', label: 'Text Transform', control: 'select', defaultValue: 'uppercase', options: ['uppercase', 'none', 'capitalize', 'lowercase'], section: 'stackedLabel' },
     { key: 'stackedLabelLetterSpacing', label: 'Letter Spacing', control: 'number', defaultValue: 0.04, min: 0, max: 0.2, step: 0.01, unit: 'em', section: 'stackedLabel' },
+    // `stickyHeader` only. Sticky Top offsets a header stuck to the page (under
+    // an app's own sticky bars); Max Height caps a scrolling table, whose
+    // header sticks inside it. The preview always scrolls, so Max Height is
+    // the one the canvas shows.
+    { key: 'stickyTop', label: 'Sticky Top', control: 'number', defaultValue: 0, min: 0, max: 200, step: 4, unit: 'px', section: 'stickyHeader', showWhen: { stickyHeader: 'on' } },
+    { key: 'maxHeight', label: 'Max Height', control: 'select', defaultValue: '70vh', options: ['70vh', '50vh', '480px', '320px', '200px'], section: 'stickyHeader', showWhen: { stickyHeader: 'on' } },
   ],
   layoutVariants: [
     {
@@ -76,6 +82,15 @@ export const dataTableDef: ComponentDef = {
       options: [
         { value: 'off', label: 'Labelled cells (default)' },
         { value: 'on', label: 'Title, fields and actions' },
+      ],
+      defaultValue: 'off',
+    },
+    {
+      key: 'stickyHeader',
+      label: 'Sticky Header',
+      options: [
+        { value: 'off', label: 'Off (default)' },
+        { value: 'on', label: 'On' },
       ],
       defaultValue: 'off',
     },
