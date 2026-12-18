@@ -81,6 +81,11 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Select keeps one height.** A single `Select` grew from 39px to 44px the moment a value was
+  picked (its 22px ✕ sized the row), and an empty multi `Select` shrank to 36px. The trigger is
+  now 39px in every state at the default size, like the other input-family fields, so rows in a
+  table no longer differ by whether they have a value.
+
 ## Workflow
 
 ### Where the documentation lives
