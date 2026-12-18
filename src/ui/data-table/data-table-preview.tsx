@@ -160,6 +160,11 @@ function tableVars(styles: Styles): CSSProperties {
     ...(typeof styles.rowHeight === 'number' && styles.rowHeight > 0 && {
       '--uxm-data-table-row-height': `${styles.rowHeight}px`,
     }),
+    // Always projected: the registry defaults equal the stylesheet's
+    // fallbacks (check:drift holds them together), so the canvas paints what
+    // an app with no saved value does.
+    '--uxm-data-table-stacked-label-transform': styles.stackedLabelTransform as string,
+    '--uxm-data-table-stacked-label-letter-spacing': `${styles.stackedLabelLetterSpacing as number}em`,
     '--uxm-data-table-sort-color': styles.sortColor as string,
     '--uxm-data-table-sort-hover-color': styles.sortHoverColor as string,
     '--uxm-data-table-sort-active-color': styles.sortActiveColor as string,

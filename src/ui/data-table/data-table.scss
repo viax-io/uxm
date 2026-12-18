@@ -819,11 +819,14 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
          empty string and the pseudo-element collapses. */
       content: attr(data-label);
       display: block;
-      font-size: calc(11px * var(--type-scale, 1));
-      font-weight: var(--font-weight-strong, 600);
-      color: var(--uxm-data-table-header-text, var(--color-text-muted));
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      /* The same knobs as a role card's field term below, so both stacked
+         shapes theme alike. Colour still falls back to the header text, as it
+         always has. */
+      font-size: var(--uxm-data-table-stacked-label-font-size, calc(11px * var(--type-scale, 1)));
+      font-weight: var(--uxm-data-table-stacked-label-font-weight, var(--font-weight-strong, 600));
+      color: var(--uxm-data-table-stacked-label-color, var(--uxm-data-table-header-text, var(--color-text-muted)));
+      text-transform: var(--uxm-data-table-stacked-label-transform, uppercase);
+      letter-spacing: var(--uxm-data-table-stacked-label-letter-spacing, 0.04em);
       margin-bottom: 2px;
     }
   }
@@ -916,8 +919,8 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
       font-size: var(--uxm-data-table-stacked-label-font-size, calc(11px * var(--type-scale, 1)));
       font-weight: var(--uxm-data-table-stacked-label-font-weight, var(--font-weight-strong, 600));
       color: var(--uxm-data-table-stacked-label-color, var(--color-text-muted));
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      text-transform: var(--uxm-data-table-stacked-label-transform, uppercase);
+      letter-spacing: var(--uxm-data-table-stacked-label-letter-spacing, 0.04em);
       margin-bottom: 2px;
     }
 

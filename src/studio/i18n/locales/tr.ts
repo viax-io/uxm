@@ -1208,6 +1208,7 @@ export const messages: StudioMessages = {
   },
   section: {
     'Brand Slot': 'Marka yuvası',
+    'Card Labels': 'Kart etiketleri',
     'Checked': 'İşaretli',
     'Colors': 'Renkler',
     'Control Row': 'Kontrol satırı',
