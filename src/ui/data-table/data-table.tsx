@@ -256,8 +256,22 @@ export interface DataTableColumn<T> {
    * it, editable cells fall back to the atom's own per-size Max Width
    * (320px at `size="small"`, uncapped at `"medium"`) and plain cells are
    * uncapped.
+   *
+   * In a stacked card a plain cell's value wraps instead: the one-line clamp
+   * is a grid concern, and a card is read top to bottom (often on a phone,
+   * where the tooltip can't be hovered). Add `clampLines` to hold it to a few
+   * lines there too.
    */
   maxWidth?: number;
+  /**
+   * Hold a plain cell's value to this many lines, then an ellipsis, in the
+   * grid and in a stacked card alike. The whole value is in a tooltip that
+   * opens only when the clamp actually cuts it. Pair with `maxWidth` to cap
+   * the column's width as well; without it the column is as wide as the
+   * table gives it. Editable cells ignore it (see `EditableCell`'s
+   * `type="textarea"` `lines`).
+   */
+  clampLines?: number;
   /**
    * What this column becomes in a stacked card. See `DataTableStackedRole`.
    *
@@ -1126,11 +1140,26 @@ export function DataTable<T>({
                         : undefined
                     }
                   />
-                ) : c.maxWidth != null ? (
+                ) : c.maxWidth != null || c.clampLines != null ? (
                   <HoverTooltip content={staticContent} tooltipClassName="uxm-data-table__clamp-tooltip">
                     <span
-                      className="uxm-data-table__clamp"
-                      style={{ maxWidth: c.maxWidth }}
+                      className={cn(
+                        'uxm-data-table__clamp',
+                        c.clampLines != null && 'uxm-data-table__clamp--lines',
+                      )}
+                      // Private vars rather than inline `max-width`: a
+                      // stacked card lifts the width cap, and an inline
+                      // declaration would beat its rule.
+                      style={
+                        {
+                          ...(c.maxWidth != null && {
+                            '--_uxm-data-table-clamp-max-width': `${c.maxWidth}px`,
+                          }),
+                          ...(c.clampLines != null && {
+                            '--_uxm-data-table-clamp-lines': Math.max(1, Math.floor(c.clampLines)),
+                          }),
+                        } as CSSProperties
+                      }
                     >
                       {staticContent}
                     </span>

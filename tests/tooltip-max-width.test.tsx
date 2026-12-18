@@ -45,6 +45,26 @@ describe('Tooltip width (#288)', () => {
     expect(screen.getByRole('tooltip')).toHaveClass('uxm-data-table__clamp-tooltip');
   });
 
+  it('gives a clampLines cell the same tooltip class', () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <DataTable
+        columns={[{ key: 'description', header: 'Description', clampLines: 2 }]}
+        rows={[{ id: '1', description: 'A long description' }]}
+        rowKey={(r) => r.id}
+      />,
+    );
+    const clamp = container.querySelector('.uxm-data-table__clamp') as HTMLElement;
+    // Cut downwards: two lines shown, more below.
+    Object.defineProperty(clamp, 'scrollHeight', { value: 80 });
+    Object.defineProperty(clamp, 'clientHeight', { value: 40 });
+    fireEvent.mouseEnter(clamp);
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    expect(screen.getByRole('tooltip')).toHaveClass('uxm-data-table__clamp-tooltip');
+  });
+
   it("keeps the collapsed rail's flyout on one line", () => {
     expect(sidebarCss).toMatch(
       /\.uxm-app-sidebar__flyout \.uxm-tooltip__body \{[^}]*max-width: none;[^}]*white-space: nowrap;/,

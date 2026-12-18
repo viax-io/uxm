@@ -13,6 +13,10 @@
      `stackAt={false}` / `stackAt={320}` by selector instead, see
      `$default-stack` below. */
   container-type: inline-size;
+  /* Set by a stacked card's cells (see the clamp); cleared here so they don't
+     reach the clamps of a table nested in one. */
+  --_uxm-data-table-clamp-cap: initial;
+  --_uxm-data-table-clamp-wrap: initial;
   /* Re-assert the EditableCell composition knobs this table's own cells need.
      Both are inherited custom properties, so a host that sets them on a
      wrapper reaches every cell below it at any depth — `FormField` sets both
@@ -351,14 +355,27 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 /* Per-column content clamp — a column's `maxWidth` truncates plain (non-
    editable) cell content with an ellipsis. Editable cells route the same
    cap through the EditableCell's own max-width var instead, so both cell
-   kinds share one column-width policy. */
+   kinds share one column-width policy. The component sets the cap and the
+   line count as private vars (`--_uxm-…`, not theming knobs), so a stacked
+   card can lift the cap and let the value wrap. */
 .uxm-data-table__clamp {
   display: inline-block;
-  max-width: 100%;
+  max-width: var(--_uxm-data-table-clamp-cap, var(--_uxm-data-table-clamp-max-width, 100%));
   overflow: hidden;
+  /* `break-word`, not `anywhere`: it breaks a long word only where it must,
+     without shrinking the column's min-content to a character. */
+  overflow-wrap: break-word;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: var(--_uxm-data-table-clamp-wrap, nowrap);
   vertical-align: bottom;
+}
+/* `clampLines`: wraps, then an ellipsis after that many lines, in the grid
+   and in a stacked card alike. */
+.uxm-data-table__clamp--lines {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: var(--_uxm-data-table-clamp-lines);
+  white-space: normal;
 }
 /* The clamp's tooltip shows the whole value, which is long by definition, so
    it wraps at 360px instead of running across the page on one line. An app's
@@ -807,6 +824,12 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
     #{$body-cell} .uxm-data-table__td {
       /* Reset table-cell defaults that don't apply once we're block. */
       padding: 4px 0;
+      /* A column's `maxWidth` clamp is a grid concern: in a card, read top to
+         bottom and often on a phone with no hover for its tooltip, the value
+         wraps to the card's width. Read by `.uxm-data-table__clamp`; each
+         table's root clears them, so a table nested in a cell keeps its own. */
+      --_uxm-data-table-clamp-cap: 100%;
+      --_uxm-data-table-clamp-wrap: normal;
       height: auto;
       border-bottom: none;
       text-align: left;
