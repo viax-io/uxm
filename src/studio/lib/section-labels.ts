@@ -48,4 +48,5 @@ export const SECTION_LABELS: Record<string, string> = {
   brandSlot: 'Brand Slot',
   tileCount: 'Icon Count',
   edges: 'Top & Bottom Edges',
+  stackedLabel: 'Card Labels',
 };

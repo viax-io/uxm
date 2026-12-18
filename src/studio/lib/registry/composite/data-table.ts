@@ -35,6 +35,10 @@ export const dataTableDef: ComponentDef = {
     // it is the body cells' height (a minimum, content centred), e.g. 48px
     // rows with Cell Padding Y at 0.
     { key: 'rowHeight', label: 'Row Height', control: 'number', defaultValue: 0, min: 0, max: 80, step: 2, unit: 'px' },
+    // The field labels of a stacked card (both card shapes). Only visible once
+    // the table stacks: pick a Stack Into Cards width the canvas is under.
+    { key: 'stackedLabelTransform', label: 'Text Transform', control: 'select', defaultValue: 'uppercase', options: ['uppercase', 'none', 'capitalize', 'lowercase'], section: 'stackedLabel' },
+    { key: 'stackedLabelLetterSpacing', label: 'Letter Spacing', control: 'number', defaultValue: 0.04, min: 0, max: 0.2, step: 0.01, unit: 'em', section: 'stackedLabel' },
   ],
   layoutVariants: [
     {

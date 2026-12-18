@@ -3135,3 +3135,11 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.141.1
 
 - **`DateInput`**: inside a `Dialog` or `Popover`, Escape now closes only the open calendar; it used to close the surrounding layer with it.
+
+### New in 4.141.2
+
+- **Studio overrides CSS** (`generateOverridesCss`): a saved `none` on a text, icon or
+  focus-ring colour knob is emitted as `none` again, so it paints `currentColor` as it did
+  before 4.140.1, instead of `transparent`, which hid the text or the focus ring. Border
+  and background colours still turn `none` into `transparent`. Studio offers None only on
+  those.

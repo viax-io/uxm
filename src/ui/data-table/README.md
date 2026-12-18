@@ -352,7 +352,14 @@ Theming: `--uxm-data-table-stacked-title-{font-size,font-weight,color}`,
 `--uxm-data-table-stacked-label-{font-size,font-weight,color}`, `--uxm-data-table-stacked-card-padding`,
 `--uxm-data-table-stacked-gap`, `--uxm-data-table-stacked-footer-gap`.
 
-In UXM Studio this is the Data Table's "Card Shape" layout variant.
+The field labels' case and tracking are `--uxm-data-table-stacked-label-transform` (default
+`uppercase`) and `--uxm-data-table-stacked-label-letter-spacing` (default `0.04em`); `none` /
+`normal` gives sentence-case labels. They, and the `-label-{font-size,font-weight,color}` knobs,
+reach both card shapes: a role card's field label and the `data-label` above each cell of a
+card without roles. On the latter the colour still falls back to `--uxm-data-table-header-text`.
+
+In UXM Studio this is the Data Table's "Card Shape" layout variant. The label knobs are in its
+Card Labels section; pick a Stack Into Cards width the canvas is under to see them.
 
 ### Scroll reset
 
