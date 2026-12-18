@@ -84,6 +84,7 @@ The rendered trigger is a `<div role="combobox">`, not a `<select>` — the open
 |------|------|---------|-------------|
 | `value` / `defaultValue` | `string` | – | Controlled / uncontrolled, native-`<select>` duality. |
 | `onChange` | `(e: ChangeEvent<HTMLSelectElement>) => void` | – | Receives a **synthesized** event — `e.target.value` / `e.currentTarget.value` / `type` / `name` are populated. |
+| `clearable` | `boolean` | `true` | Offer the clear (trigger ✕ + panel "Clear") once a value is picked — only ever with a placeholder option, see the clearing rule below. `false` keeps the placeholder for the first pick but makes the choice change-only. |
 
 **`mode="multi"` — `SelectMultiProps`**
 
@@ -95,7 +96,7 @@ The rendered trigger is a `<div role="combobox">`, not a `<select>` — the open
 
 Backed by `MultiListbox` in its default live `commitMode="change"`, with checkbox rows. For a chip-in-trigger multi picker use `PillSelect` instead.
 
-**Clearing rule (single).** There is no `clearable` prop in single mode. A clear (✕) button appears automatically once a value is selected **iff the select declares a placeholder option** — `<option value="" disabled>…</option>`. That placeholder is what marks "no selection" as a valid state, so returning to it via ✕ is meaningful. A select without a placeholder is mandatory (a value is always chosen, like a native `<select>`), so no ✕ is rendered. In short: **want it clearable → give it a placeholder option.** The same condition drives the "Clear" action in the panel footer, so the trigger ✕ and the in-panel action always appear together.
+**Clearing rule (single).** A clear (✕) button appears once a value is selected **iff the select declares a placeholder option** — `<option value="" disabled>…</option>` — and `clearable` is not `false`. That placeholder is what marks "no selection" as a valid state, so returning to it via ✕ is meaningful. A select without a placeholder is mandatory (a value is always chosen, like a native `<select>`), so no ✕ is rendered. In short: **want it clearable → give it a placeholder option.** A placeholder select whose choice, once made, should only be changed (a billing period, a status) passes `clearable={false}`: the placeholder still prompts the first pick, and the label gets the room the ✕ took — which matters in a narrow table column. The same condition drives the "Clear" action in the panel footer, so the trigger ✕ and the in-panel action always appear together.
 
 ## CSS variables
 

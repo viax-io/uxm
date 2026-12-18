@@ -316,7 +316,7 @@ interface SelectCommonProps extends SelectNativeProps {
    * Require a selection. Clearing to empty is still allowed (input-family,
    * live model) but flags the error immediately. An explicit `error` prop
    * takes precedence. Single mode is only clearable with a placeholder
-   * option; multi mode uses `clearable`.
+   * option (and `clearable` not turned off); multi mode uses `clearable`.
    */
   required?: boolean;
   /**
@@ -335,6 +335,14 @@ interface SelectCommonProps extends SelectNativeProps {
 export interface SelectSingleProps extends SelectCommonProps {
   /** Single-choice (default) — one value, cleared only when a placeholder option exists. */
   mode?: 'single';
+  /**
+   * Offer the clear (✕ on the trigger, "Clear" in the panel) once a value is
+   * picked. Default `true`, and it only ever appears when the options include
+   * a placeholder (`<option value="" disabled>`). Pass `false` for a choice
+   * that, once made, can only be changed — the placeholder still shows until
+   * the first pick, and the label gets the room the ✕ took.
+   */
+  clearable?: boolean;
   value?: string;
   defaultValue?: string;
   /** Fires a synthesized `ChangeEvent` (native-`<select>`-compatible) so `e.target.value` works. */
@@ -435,6 +443,7 @@ function SelectSingle({
   searchable = 'auto',
   required = false,
   requiredMessage,
+  clearable = true,
   clearLabel = 'Clear selection',
   'aria-label': ariaLabel,
   ...rest
@@ -452,6 +461,9 @@ function SelectSingle({
 
   const { items, placeholder } = useMemo(() => parseSelectOptions(children), [children]);
   const selected = useMemo(() => items.find((o) => o.value === current) ?? null, [items, current]);
+  // The field can return to empty only when a placeholder stands for "no
+  // selection", and only when the consumer hasn't turned the clear off.
+  const showClear = !!selected && !disabled && clearable && placeholder !== undefined;
 
   const commit = useCallback(
     (nextValue: string) => {
@@ -505,7 +517,7 @@ function SelectSingle({
       // Clear inside the panel (input-family convention: clear on the trigger
       // AND in the dropdown). Shown when a value is picked and the field can be
       // empty (has a placeholder option). Mirrors the trailing ✕ on the trigger.
-      footer={selected && placeholder !== undefined && !disabled
+      footer={showClear
         ? ({ close }: { close: () => void }) => (
             <ButtonGhost
               className="uxm-listbox__footer-clear-option"
@@ -563,8 +575,9 @@ function SelectSingle({
               placeholder option (`<option value="" disabled>`), which stands
               for the "no selection" state. A select without a placeholder is
               mandatory (a value is always picked, native-<select> style), so
-              clearing to empty makes no sense and no ✕ is rendered. */}
-          {selected && !disabled && placeholder !== undefined && (
+              clearing to empty makes no sense and no ✕ is rendered.
+              `clearable={false}` drops it on a placeholder select too. */}
+          {showClear && (
             <IconButton
               aria-label={clearLabel}
               onClick={(e) => {
