@@ -277,6 +277,16 @@ describe('DataTable stackedRole — the stylesheet', () => {
         ROLE_DECLS.some((d) => r.body.replace(SHARED_DECLS, '').includes(d)),
     );
     expect(roleRules.length, 'no role rules found — the check would pass vacuously').toBeGreaterThan(8);
+    // The shared label knobs reach exactly two kinds of rule (each repeated
+    // per stackAt preset): the role card's field term, gated and caught by its
+    // `__field` name, and the `data-label` pseudo of a card without roles. A
+    // third reader would slip past the strip above.
+    // Whole selector text: the comma split above also cuts inside `:is()`.
+    const labelReaders = rules
+      .filter((r) => r.body.includes('--uxm-data-table-stacked-label-'))
+      .map((r) => r.selectors.join(', '))
+      .filter((sel) => !/__field-term$|__td::before$/.test(sel));
+    expect(labelReaders, 'a third rule reads the shared label knobs').toEqual([]);
     const ungated = roleRules.flatMap((r) => r.selectors).filter((sel) => !sel.includes('--stacked-roles'));
     expect(ungated, 'a role rule that any table resolves').toEqual([]);
   });
