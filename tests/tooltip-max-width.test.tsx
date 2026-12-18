@@ -3,12 +3,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { BrandConfig } from '@/studio/lib/types';
 import { generateOverridesCss } from '@/studio/persistence/generate-css';
-import { HoverTooltip } from '@/ui';
+import { DataTable, HoverTooltip } from '@/ui';
 
 import { compiledCss } from './compiled-css';
 
 const tooltipCss = compiledCss('src/ui/tooltip/tooltip.scss');
 const tableCss = compiledCss('src/ui/data-table/data-table.scss');
+const sidebarCss = compiledCss('src/ui/app-sidebar/app-sidebar.scss');
 
 describe('Tooltip width (#288)', () => {
   afterEach(() => vi.useRealTimers());
@@ -21,6 +22,32 @@ describe('Tooltip width (#288)', () => {
   it("wraps DataTable's clamp tooltip at 360px, letting the app's knob win", () => {
     expect(tableCss).toMatch(
       /\.uxm-data-table__clamp-tooltip > \.uxm-tooltip__body \{[^}]*max-width: var\(--uxm-tooltip-max-width, 360px\);/,
+    );
+  });
+
+  it("gives the clamp's tooltip its class, so the 360px rule reaches it", () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <DataTable
+        columns={[{ key: 'description', header: 'Description', maxWidth: 120 }]}
+        rows={[{ id: '1', description: 'A long description' }]}
+        rowKey={(r) => r.id}
+      />,
+    );
+    const clamp = container.querySelector('.uxm-data-table__clamp') as HTMLElement;
+    // jsdom has no layout, so make the clamp read as cut.
+    Object.defineProperty(clamp, 'scrollWidth', { value: 400 });
+    Object.defineProperty(clamp, 'clientWidth', { value: 120 });
+    fireEvent.mouseEnter(clamp);
+    act(() => {
+      vi.advanceTimersByTime(400);
+    });
+    expect(screen.getByRole('tooltip')).toHaveClass('uxm-data-table__clamp-tooltip');
+  });
+
+  it("keeps the collapsed rail's flyout on one line", () => {
+    expect(sidebarCss).toMatch(
+      /\.uxm-app-sidebar__flyout \.uxm-tooltip__body \{[^}]*max-width: none;[^}]*white-space: nowrap;/,
     );
   });
 

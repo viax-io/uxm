@@ -16,11 +16,14 @@
     // Set `--uxm-tooltip-max-width` and a longer value wraps at that width.
     // `flex: none` keeps it from shrinking into a narrow container (it runs
     // past it on one line, as it always has), and `line-height: normal` keeps
-    // the bubble the height it was as an inline span.
+    // the bubble the height it was as an inline span, whatever the page's line
+    // height. `white-space` is set so a tooltip inside a `pre-wrap` container
+    // doesn't take that container's newlines.
     flex: none;
     line-height: normal;
     max-width: var(--uxm-tooltip-max-width, none);
     overflow-wrap: anywhere;
+    white-space: normal;
   }
 
   // Same colour as the body, so a tooltip with its own background keeps an
