@@ -377,6 +377,13 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   -webkit-line-clamp: var(--_uxm-data-table-clamp-lines);
   white-space: normal;
 }
+/* The clamp's tooltip shows the whole value, which is long by definition, so
+   it wraps at 360px instead of running across the page on one line. An app's
+   own `--uxm-tooltip-max-width` still wins. The tooltip renders in a portal,
+   so this can't sit under the table's selector. */
+.uxm-data-table__clamp-tooltip > .uxm-tooltip__body {
+  max-width: var(--uxm-tooltip-max-width, 360px);
+}
 .uxm-data-table__row:last-child .uxm-data-table__td {
   border-bottom: none;
 }

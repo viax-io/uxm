@@ -24,6 +24,8 @@ export interface HoverTooltipProps {
   disabled?: boolean;
   children: ReactElement;
   showArrow?: boolean;
+  /** A class for the tooltip itself (`.uxm-tooltip`), which renders in a portal. */
+  tooltipClassName?: string;
 }
 
 /**
@@ -40,6 +42,7 @@ export function HoverTooltip({
   disabled,
   children,
   showArrow,
+  tooltipClassName,
 }: HoverTooltipProps) {
   const anchorRef = useRef<HTMLElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -137,7 +140,7 @@ export function HoverTooltip({
         role="presentation"
         className="uxm-hover-tooltip"
       >
-        <Tooltip placement={placement} showArrow={showArrow}>
+        <Tooltip placement={placement} showArrow={showArrow} className={tooltipClassName}>
           {content}
         </Tooltip>
       </Popover>

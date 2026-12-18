@@ -100,6 +100,8 @@ Worth knowing:
   unbreakable strings. For real truncation with a tooltip use `maxWidth`, which clamps the
   *content* and is independent of `width` — both together is coherent — or `clampLines`
   for a few lines rather than one.
+  The clamp's tooltip shows the whole value and wraps at 360px; an app that sets
+  `--uxm-tooltip-max-width` gets its own width there instead.
 - The actions column (`rowActions`) sizes itself to its trigger and is never clipped.
 
 ### Active row and row attributes
