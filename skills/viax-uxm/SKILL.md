@@ -84,6 +84,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Tooltip width.** `--uxm-tooltip-max-width` lets a long tooltip wrap at that width instead of running across the page; unset, a tooltip stays one line. `DataTable`'s `maxWidth` clamp tooltip wraps at 360px. `HoverTooltip` takes `tooltipClassName` for the portalled tooltip.
+
 ## Workflow
 
 ### Where the documentation lives

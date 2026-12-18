@@ -48,7 +48,7 @@ Extends `HTMLAttributes<HTMLDivElement>` — all native div attributes are forwa
 
 ## Design tokens (MODO-configurable)
 
-`Tooltip` reads `--uxm-tooltip-background-color`, `--uxm-tooltip-color`, `--uxm-tooltip-font-size`, `--uxm-tooltip-padding-x`, `--uxm-tooltip-padding-y` and `--uxm-tooltip-border-radius`, each falling back to the global token below. `ContentTooltip` has its own `--uxm-content-tooltip-*` set. Note `--uxm-tooltip-border-radius` is not purely cosmetic: the arrow keeps itself clear of the corner it rounds. The arrow takes `--uxm-tooltip-background-color` too, so it always matches the body.
+`Tooltip` reads `--uxm-tooltip-background-color`, `--uxm-tooltip-color`, `--uxm-tooltip-font-size`, `--uxm-tooltip-padding-x`, `--uxm-tooltip-padding-y` and `--uxm-tooltip-border-radius`, each falling back to the global token below. `--uxm-tooltip-max-width` (unset by default) lets a long value wrap: unset, the body stays on one line as wide as its text; set it, and text longer than that width wraps at it, breaking a long word if it has to. `ContentTooltip` has its own `--uxm-content-tooltip-*` set. Note `--uxm-tooltip-border-radius` is not purely cosmetic: the arrow keeps itself clear of the corner it rounds. The arrow takes `--uxm-tooltip-background-color` too, so it always matches the body.
 
 | Token | Group / name | Used for |
 |-------|--------------|----------|
@@ -67,7 +67,8 @@ Extends `HTMLAttributes<HTMLDivElement>` — all native div attributes are forwa
 | `Tooltip` placement: `right` | `placement="right"` | Arrow drawn at left-centre. |
 | `Tooltip` no arrow | `showArrow={false}` | Arrow `<span>` omitted; just the body bubble. |
 | `Tooltip` arrow tracking | the **direct child** of a `Popover` panel (what `HoverTooltip` renders) | A `top` / `bottom` arrow slides along the bubble to sit over the anchor's centre. Kept clear of the rounded corners, and collapsing back to the centre when the bubble is too narrow to offset within. Anywhere else — standalone, or nested deeper inside some other panel — it stays at 50%, unchanged. |
-| `Tooltip` body | – | Dark `--color-text` background, `--color-text-inverse` text, 12px, `white-space: nowrap`. |
+| `Tooltip` body | – | Dark `--color-text` background, `--color-text-inverse` text, 12px, one line as wide as its text. |
+| `Tooltip` wrapped | `--uxm-tooltip-max-width` set | Text longer than the width wraps at it. |
 | `ContentTooltip` default | – | Card-coloured background, 1px border, 8px radius, 12px padding, 320px max width. |
 | `ContentTooltip` shadow | `shadow={true}` | Adds `--shadow-md` drop shadow. |
 
