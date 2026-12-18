@@ -98,7 +98,8 @@ Worth knowing:
 - **It does not truncate wrapping text.** `text-overflow: ellipsis` applies only to a
   single non-wrapping line, so an ordinary cell grows taller instead; the clip catches
   unbreakable strings. For real truncation with a tooltip use `maxWidth`, which clamps the
-  *content* and is independent of `width` — both together is coherent.
+  *content* and is independent of `width` — both together is coherent — or `clampLines`
+  for a few lines rather than one.
 - The actions column (`rowActions`) sizes itself to its trigger and is never clipped.
 
 ### Active row and row attributes
@@ -478,6 +479,8 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'children'>` — any standard div 
 | `key` | `string` | yes | Used for the `<th>`/`<td>` React key and as the default cell value lookup (`row[key]`). |
 | `header` | `ReactNode` | yes | Rendered into the `<th>` cell. Accepts text, icons, or composite nodes. |
 | `render` | `(row: T) => ReactNode` | no | Custom cell renderer. When absent, the table falls back to `(row as Record<string, ReactNode>)[key]`. |
+| `maxWidth` | `number` | no | Caps the column's content, in px. A plain cell holds its value on one line with an ellipsis and the whole value in a tooltip that opens only when it's cut; an editable cell takes the cap as its max width. In a stacked card a plain cell's value wraps to the card instead, since a card is read top to bottom and a phone has no hover for the tooltip. |
+| `clampLines` | `number` | no | Holds a plain cell's value to that many lines, then an ellipsis, in the grid and in a stacked card alike, with the whole value in a tooltip that opens only when the clamp cuts it. Pair with `maxWidth` to cap the column's width too. Editable cells ignore it (use `EditableCell`'s `type="textarea"` `lines`). |
 | `stackedRole` | `'title' \| 'field' \| 'actions' \| 'hidden'` | no | What the column becomes in a stacked card. Naming it on any column switches the table to the card layout; unnamed columns then render as fields. See [Card shape](#card-shape). |
 | `align` | `'left' \| 'right' \| 'center'` | no | Applies `uxm-data-table__{th,td}--{align}` modifier classes; left is the implicit default. |
 | `sortKey` | `string` | no | Makes the column sortable and is the value reported back in `DataTableSort.key`. Separate from `key` on purpose — the column you show and the field you sort by are often different (a "Customer" column sorted by `customer.lastName`). A column without it renders its header exactly as before: no control, no `aria-sort`. |

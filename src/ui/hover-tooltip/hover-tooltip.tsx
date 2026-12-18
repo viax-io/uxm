@@ -68,7 +68,9 @@ export function HoverTooltip({
   const scheduleOpen = useCallback(() => {
     if (disabled || content == null || content === '') return;
     const el = anchorRef.current;
-    if (truncatedOnly && el && el.scrollWidth <= el.clientWidth) return;
+    // Cut either way: a one-line ellipsis overflows sideways, a line clamp
+    // downwards.
+    if (truncatedOnly && el && el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight) return;
     clearTimer();
     timer.current = setTimeout(() => setOpen(true), openDelay);
   }, [disabled, content, truncatedOnly, openDelay, clearTimer]);

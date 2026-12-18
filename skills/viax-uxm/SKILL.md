@@ -84,6 +84,8 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **DataTable clamps.** In a stacked card, a column's `maxWidth` clamp lets a plain cell's value wrap instead of cutting it to one line. A new column option `clampLines` holds a plain cell to that many lines, then an ellipsis, in the grid and in cards, with the whole value in a tooltip that opens only when it's cut. `HoverTooltip`'s `truncatedOnly` now also counts a value cut downwards, so it works on any line-clamped anchor.
+
 ## Workflow
 
 ### Where the documentation lives
