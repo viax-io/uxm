@@ -3116,3 +3116,10 @@ reached the published library; now shipped in 2.8.0.
   `--uxm-banner-border-start-width` the leading edge, winning over it. `0` and `3px` draw an
   alert's coloured bar down one side (Carbon's inline notification) in the variant's border
   colour. Studio: Banner → Border Width / Start Border Width.
+
+### New in 4.139.0
+
+- **Modal line widths** — `--uxm-modal-border-width` (the outer border),
+  `--uxm-modal-header-divider-width` (under the header) and `--uxm-modal-footer-divider-width`
+  (above the footer), each `1px`; `0` hides a line, and `--uxm-modal-border-color` still colours
+  all three. Studio: Modal → Border Width / Header Divider Width / Footer Divider Width.

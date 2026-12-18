@@ -1,3 +1,10 @@
+## [4.141.3](https://github.com/viax-io/uxm/compare/v4.141.2...v4.141.3) (2026-12-18)
+
+
+### Bug Fixes
+
+* **number-input:** drop the clear button where it would hide the value ([4825c89](https://github.com/viax-io/uxm/commit/4825c89c9538bb4fad69b282c9ab09830ec1db31)), closes [#281](https://github.com/viax-io/uxm/issues/281)
+
 ## [4.141.2](https://github.com/viax-io/uxm/compare/v4.141.1...v4.141.2) (2026-12-16)
 
 
