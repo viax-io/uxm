@@ -19,6 +19,23 @@ function rule(source: string, selector: string) {
   return bare.match(new RegExp(`(?:^|[}\\n])\\s*${esc}\\s*\\{([^}]*)\\}`))?.[1] ?? '';
 }
 
+/**
+ * The body of the sticky-header rule whose selector ends in `tail`: every one
+ * is a child path off `own-table()`, so the selector reads
+ * `:is(.uxm-data-table--sticky-header > …) > … > .uxm-data-table__th`.
+ */
+function stickyRule(tail: string, also = '') {
+  const bare = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of bare.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
+    const sel = m[1].trim();
+    if (sel.startsWith(':is(.uxm-data-table--sticky-header') && (sel + ' {').endsWith(tail) && (!also || sel.includes(also))) {
+      if (!also && sel.includes('--scrollable')) continue;
+      return m[2];
+    }
+  }
+  return '';
+}
+
 describe('DataTable stickyHeader (#290)', () => {
   it('is opt-in: the class only with the prop', () => {
     const { container, rerender } = render(<DataTable columns={columns} rows={rows} rowKey={(r) => r.id} />);
@@ -35,22 +52,33 @@ describe('DataTable stickyHeader (#290)', () => {
 
   it('clips without becoming a scroll container, and sticks opaque header cells', () => {
     expect(rule(css, '.uxm-data-table--sticky-header')).toContain('overflow: clip;');
-    const th = rule(css, '.uxm-data-table--sticky-header .uxm-data-table__th');
+    const th = stickyRule(':where(tr) > .uxm-data-table__th {');
     expect(th).toContain('position: sticky;');
     expect(th).toContain('top: var(--uxm-data-table-sticky-top, 0px);');
     expect(th).toContain('background-color: var(--uxm-data-table-header-bg, var(--color-surface-alt));');
     // Above the pinned body cells (z-index 1), and the corner above both.
     expect(th).toContain('z-index: 2;');
-    expect(css).toMatch(/\.uxm-data-table--sticky-header \.uxm-data-table__th--sticky-end\s*\{\s*z-index: 3;/);
+    expect(stickyRule(':where(tr) > .uxm-data-table__th--sticky-end {')).toContain('z-index: 3;');
     // Separated borders, or a stuck cell leaves its bottom rule behind.
-    expect(rule(css, '.uxm-data-table--sticky-header .uxm-data-table__table')).toContain('border-collapse: separate;');
+    expect(stickyRule('> .uxm-data-table__table) {')).toContain('border-collapse: separate;');
+  });
+
+  it("reaches only this table's own header, not one nested in a cell", () => {
+    const bare = css.replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(bare).not.toMatch(/\.uxm-data-table--sticky-header \.uxm-data-table__(th|table)\b/);
+  });
+
+  it('lifts the fades and arrows above the stuck header through private layers', () => {
+    expect(rule(css, '.uxm-data-table--sticky-header')).toMatch(/--_uxm-data-table-fade-z: 3;[^}]*--_uxm-data-table-arrow-z: 4;/);
+    expect(css).toContain('z-index: var(--_uxm-data-table-fade-z, 1);');
+    expect(css).toContain('z-index: var(--_uxm-data-table-arrow-z, 2);');
   });
 
   it('caps a scrolling table and sticks the header inside it', () => {
     expect(rule(css, '.uxm-data-table--sticky-header > .uxm-data-table__scroller')).toContain(
       'max-height: var(--uxm-data-table-max-height, 70vh);',
     );
-    expect(rule(css, '.uxm-data-table--sticky-header.uxm-data-table--scrollable .uxm-data-table__th')).toContain('top: 0;');
+    expect(stickyRule(':where(tr) > .uxm-data-table__th {', '--scrollable')).toContain('top: 0;');
   });
 
   it("gives a TableCard's transparent header row the card's surface", () => {
