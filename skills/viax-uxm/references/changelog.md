@@ -3159,3 +3159,10 @@ reached the published library; now shipped in 2.8.0.
   billing period, a status) could be emptied, and in a narrow column the ✕ truncated the label.
   `clearable={false}` now keeps the placeholder for the first pick but drops the trigger ✕ and the
   panel "Clear". Default `true`, so nothing changes unless you pass it.
+
+### New in 4.142.1
+
+- **Select keeps one height.** A single `Select` grew from 39px to 44px the moment a value was
+  picked (its 22px ✕ sized the row), and an empty multi `Select` shrank to 36px. The trigger is
+  now 39px in every state at the default size, like the other input-family fields, so rows in a
+  table no longer differ by whether they have a value.

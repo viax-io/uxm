@@ -1,3 +1,10 @@
+## [4.146.1](https://github.com/viax-io/uxm/compare/v4.146.0...v4.146.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **media-object:** fill the parent instead of collapsing as a flex item ([5306282](https://github.com/viax-io/uxm/commit/5306282757ac40dfb86e5440b4c628ba72260dc1))
+
 # [4.146.0](https://github.com/viax-io/uxm/compare/v4.145.0...v4.146.0) (2026-12-18)
 
 
