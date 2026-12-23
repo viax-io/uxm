@@ -73,6 +73,12 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Multi-select dropdowns no longer close themselves, or the `Dialog` around them, on a pick.**
+  Unticking an option by pressing its tick (`MultiListbox`, `Select mode="multi"`, multiselect
+  `EditableCell`) and picking any `PillSelect` option read as an outside click, because the
+  pressed node was already gone from the DOM. `useDismiss` now checks the event's
+  `composedPath()`. Drop any `pointer-events: none` workaround on `.uxm-listbox__option-checkbox svg`.
+
 ## Workflow
 
 ### Where the documentation lives
