@@ -1,3 +1,10 @@
+## [4.146.2](https://github.com/viax-io/uxm/compare/v4.146.1...v4.146.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **use-dismiss:** keep layers open when a press removes its own target ([d9c5465](https://github.com/viax-io/uxm/commit/d9c54656a4274f6196eb296739e48017fa823fe3))
+
 ## [4.146.1](https://github.com/viax-io/uxm/compare/v4.146.0...v4.146.1) (2026-12-23)
 
 

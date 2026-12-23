@@ -3166,3 +3166,7 @@ reached the published library; now shipped in 2.8.0.
   picked (its 22px ✕ sized the row), and an empty multi `Select` shrank to 36px. The trigger is
   now 39px in every state at the default size, like the other input-family fields, so rows in a
   table no longer differ by whether they have a value.
+
+### New in 4.143.0
+
+- **Tooltip width.** `--uxm-tooltip-max-width` lets a long tooltip wrap at that width instead of running across the page; unset, a tooltip stays one line. `DataTable`'s `maxWidth` clamp tooltip wraps at 360px. `HoverTooltip` takes `tooltipClassName` for the portalled tooltip.
