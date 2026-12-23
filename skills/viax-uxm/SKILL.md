@@ -72,6 +72,12 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **MediaObject fills a flex parent.** It is a size container, so as a flex item with no width of
+  its own it collapsed to 0: inside a `Listbox` option (`renderItem`) the text broke one word per
+  line at the left edge, under the media. The root is now `width: 100%`, so a `width: 100%` or
+  `flex: 1` workaround is no longer needed. A `MediaObject` with its own horizontal margin should
+  set `width: auto` or move the margin to a wrapper.
+
 ## Workflow
 
 ### Where the documentation lives

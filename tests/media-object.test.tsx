@@ -35,6 +35,16 @@ describe('MediaObject', () => {
     expect((container.firstElementChild as HTMLElement).className).not.toMatch(/--stack-/);
   });
 
+  // jsdom does no layout, so the contract is the declaration itself: a size
+  // container has no intrinsic width, and without this one it is 0 wide as a
+  // flex item, e.g. in a Listbox option.
+  it('fills its parent, so it does not collapse as a flex item', () => {
+    const css = compiledCss('src/ui/media-object/media-object.scss');
+    const root = /\.uxm-media-object\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(root).toMatch(/container-type:\s*inline-size/);
+    expect(root).toMatch(/(^|[\s;])width:\s*100%/);
+  });
+
   it('has a stacking block for every stackAt value', () => {
     const css = compiledCss('src/ui/media-object/media-object.scss');
     for (const bp of [480, 640, 768, 960]) {
