@@ -115,7 +115,8 @@ export interface UseDismissOptions {
    */
   refs: Array<RefObject<HTMLElement | null>>;
   /**
-   * Selectors that also count as "inside" via `closest()`. Use for
+   * Selectors that also count as "inside" when the pressed element or any of
+   * its ancestors matches. Use for
    * portaled child floating layers — a popover/listbox opened INSIDE a
    * dialog mounts to `document.body`, so it's not a DOM descendant of
    * the dialog's panel ref. Without this, picking an option in a nested
@@ -169,14 +170,18 @@ export function useDismiss({
   useEffect(() => {
     if (!enabled || !closeOnOutsideClick) return;
     function onMouseDown(e: MouseEvent) {
-      const target = e.target as Node | null;
-      if (!target) return;
+      // The path is fixed when the event is dispatched; `target`'s ancestors
+      // are not. An option that commits on mousedown can re-render before the
+      // event gets here, removing the very node that was pressed (a checkbox's
+      // tick, a row that leaves the list once picked). Walking up from that
+      // detached node finds no panel, and an inside press reads as an outside one.
+      const path = e.composedPath();
       for (const ref of refs) {
-        if (ref.current?.contains(target)) return;
+        if (ref.current && path.includes(ref.current)) return;
       }
-      if (excludeClosest && target instanceof Element) {
-        for (const selector of excludeClosest) {
-          if (target.closest(selector)) return;
+      if (excludeClosest) {
+        for (const node of path) {
+          if (node instanceof Element && excludeClosest.some((s) => node.matches(s))) return;
         }
       }
       onDismiss();
