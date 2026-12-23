@@ -8,6 +8,11 @@
 .uxm-media-object {
   box-sizing: border-box;
   container-type: inline-size;
+  /* A size container contributes no width of its own, so as a flex item (a
+     `Listbox` option's content, say) an auto width resolved to 0 and the
+     cells piled up at the left edge. Filling the parent is what a block does
+     anyway; in a flex row it still shrinks to leave siblings their room. */
+  width: 100%;
 
   &__inner {
     align-items: center;
