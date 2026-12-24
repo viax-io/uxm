@@ -130,6 +130,9 @@ const CELL_PADDING_DEFAULT = 12;
 /** Must match `sortIconColor` in the studio registry. */
 const SORT_ICON_COLOR_DEFAULT = 'var(--color-text-muted)';
 
+/** Must match `expandedBackground` in the studio registry. */
+const EXPANDED_BACKGROUND_DEFAULT = 'var(--color-card)';
+
 function tableVars(styles: Styles): CSSProperties {
   return {
     '--uxm-data-table-header-bg': styles.headerBg as string,
@@ -167,6 +170,13 @@ function tableVars(styles: Styles): CSSProperties {
     '--uxm-data-table-stacked-label-letter-spacing': `${styles.stackedLabelLetterSpacing as number}em`,
     '--uxm-data-table-sticky-top': `${styles.stickyTop as number}px`,
     '--uxm-data-table-max-height': styles.maxHeight as string,
+    // Omitted at the default: the stylesheet falls back to the row's own fill,
+    // so a tuned Row Bg reaches the details as it does in an app.
+    ...(styles.expandedBackground !== EXPANDED_BACKGROUND_DEFAULT && {
+      '--uxm-data-table-expanded-background': styles.expandedBackground as string,
+    }),
+    '--uxm-data-table-expanded-border-color': styles.expandedBorderColor as string,
+    '--uxm-data-table-expanded-padding': `${styles.expandedPadding as number}px`,
     '--uxm-data-table-sort-color': styles.sortColor as string,
     '--uxm-data-table-sort-hover-color': styles.sortHoverColor as string,
     '--uxm-data-table-sort-active-color': styles.sortActiveColor as string,
@@ -362,6 +372,15 @@ export function DataTablePreview({ styles, variants }: PreviewProps & { componen
       // header sticks inside the scroller: a short Max Height shows it.
       stickyHeader={variants.stickyHeader === 'on'}
       scrollLabel="Opportunities"
+      // The description in full, which the grid clamps. The row with nothing
+      // more to say shows no toggle.
+      renderExpanded={
+        variants.expandedRows === 'on'
+          ? (r) => (r.description.length > 20 ? r.description : null)
+          : undefined
+      }
+      defaultExpandedRowKeys={['r1']}
+      expandLabel={(r) => `Details of ${r.name}`}
     />
   );
 }

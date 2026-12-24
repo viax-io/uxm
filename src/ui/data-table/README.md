@@ -387,6 +387,37 @@ Card Labels section; pick a Stack Into Cards width the canvas is under to see th
 In UXM Studio, the Data Table's Sticky Header variant turns it on; the preview always scrolls, so
 a short Max Height shows the header sticking.
 
+### Expanded rows
+
+`renderExpanded` shows details under a row, across the whole table: a line's chosen options, a
+record's notes.
+
+```tsx
+<DataTable
+  columns={columns}
+  rows={lines}
+  rowKey={(l) => l.id}
+  renderExpanded={(l) => (l.options.length ? <OptionSummary options={l.options} /> : null)}
+  expandLabel={(l) => `Options of ${l.name}`}
+/>
+```
+
+- **Which rows:** return `null` for a row with no details. It gets no toggle.
+- **State:** the table keeps it, starting from `defaultExpandedRowKeys`. To hold it yourself, pass
+  `expandedRowKeys` and `onExpandedChange`; both use `rowKey`'s values.
+- **Toggle:** a column of its own, at the start by default. `expandToggle="end"` puts it after
+  your columns; `expandToggle={false}` leaves it out, for details that are always open
+  (`expandedRowKeys={lines.map((l) => l.id)}`) or opened by a control of your own.
+- **Layout:** opening a row never changes the columns' widths. In a table that scrolls sideways
+  the details keep to the part in view. A leading toggle is pinned along with a pinned first
+  column; otherwise it scrolls with the rest.
+- **Not a record:** the details take no hover, no `onRowClick` and none of `rowProps`. The active
+  row's rail runs on past them, and a striped `TableCard` counts records only.
+- **In a stacked card** the toggle is the card's last line, labelled with `expandColumnLabel`, and
+  the details sit under it in the same card.
+- **Cost:** while the toggle shows, `renderExpanded` runs for every row on every render, since a
+  closed row has to know whether it can open.
+
 ### Scroll reset
 
 A scrolled table that swaps its rows for a filter or a sort leaves the reader mid-table on
@@ -507,6 +538,13 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'children'>` — any standard div 
 | `tableLabelledBy` | `string` | – | Id of the element that names the `<table>` (`aria-labelledby`), usually the heading above it. Without it the table is announced unnamed. `TableCard` sets it to its title. |
 | `stickyActions` | `boolean` | `false` | Pins the generated `rowActions` column to the trailing edge. It needs its own prop because that column has no `column` object to carry `sticky`. Mutually exclusive with a data column that sets `sticky: 'end'`. |
 | `stickyHeader` | `boolean` | `false` | Keeps the column-header row in view while the rows scroll past. See [Sticky header](#sticky-header). |
+| `renderExpanded` | `(row: T) => ReactNode` | – | Details shown under a row, across the whole table. Return `null` for a row with none. See [Expanded rows](#expanded-rows). |
+| `expandedRowKeys` | `string[]` | – | The open rows, by `rowKey`. Controlled; pair with `onExpandedChange`. |
+| `defaultExpandedRowKeys` | `string[]` | `[]` | The rows open at first, when the table keeps the state itself. |
+| `onExpandedChange` | `(keys: string[]) => void` | – | Fires with every open row's key when a toggle is pressed. |
+| `expandToggle` | `'start' \| 'end' \| false` | `'start'` | Where the toggle column sits, or `false` for none. |
+| `expandLabel` | `(row: T) => string` | `expandColumnLabel` | Accessible name of each row's toggle. Name the row where it has a name. |
+| `expandColumnLabel` | `string` | `'Details'` | The toggle column's header, read out but not shown, and the label beside the toggle in a stacked card. Translate it here. |
 
 ### `DataTableColumn<T>`
 
@@ -565,6 +603,9 @@ DataTable reads a small set of `--uxm-data-table-*` custom properties on the roo
 | `--uxm-data-table-cell-padding-x` | – | `12px` | Horizontal cell padding (default density). |
 | `--uxm-data-table-cell-padding-y` | – | `10px` (th) / `12px` (td) | Vertical cell padding (default density). |
 | `--uxm-data-table-row-height` | – | unset (`auto`) | Body cells' height, for fixed rows (Carbon's 48 / 40 / 32px with `--uxm-data-table-cell-padding-y: 0`). A cell treats it as a minimum and centres its content, so a taller cell still grows. Unset, the rows are sized by padding and density. Header cells keep their padding-based height. Not applied to stacked cards. It inherits, so a `DataTable` nested in a cell takes it too unless reset there. In Studio, Row Height 0 means unset. |
+| `--uxm-data-table-expanded-background` | `--uxm-data-table-row-bg` → `--color-card` | – | Fill of the details under an open row. |
+| `--uxm-data-table-expanded-border-color` | – | `transparent` | The line between a row and its details. |
+| `--uxm-data-table-expanded-padding` | – | `12px` | Padding around the details, on top of the indent that lines them up under a leading toggle. |
 
 > **Density override:** the `--compact` and `--relaxed` density modifiers override `padding` directly with fixed values (`6px 12px` and `16px 12px` respectively); the `--uxm-data-table-cell-padding-*` vars only take effect in the `default` density.
 
@@ -618,6 +659,7 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 | Row interactive | `onRowClick` provided | Adds `uxm-data-table__row--interactive` → pointer cursor; `tabIndex={0}`; click, `Enter` and `Space` all fire the handler. |
 | Row focused | `:focus-visible` on an interactive `<tr>`, or the `uxm-data-table__row--state-focus` class | 2px ring from `--uxm-data-table-row-focus-color`, continued across any pinned cells so it is not broken by their `z-index`. |
 | Cell alignment | `column.align` | `--right` / `--center` modifier on `<th>` and `<td>`. Left is the implicit default. |
+| Row expanded | `renderExpanded` returns something and the row's key is open | `uxm-data-table__row--expanded` on the row, then a `<tr class="uxm-data-table__expanded">` with one cell across the table. The chevron turns over. |
 | Last row | Structural | Trailing `<td>`s drop their bottom border so the root border isn't doubled. |
 
 The two `--state-*` classes force a row's hover or focus look with no pointer or keyboard
@@ -650,6 +692,7 @@ Add one through `rowProps`, whose `className` merges with the library's:
     stop, arrow keys between rows) is the APG grid answer and is not built in yet.
 - Column headers (`<th>`) have no `scope` attribute.
 - **The active row** carries `aria-current="true"`, and is cued by an accent rail as well as a tint: at AA the difference between two adjacent row fills is necessarily subtle, and colour alone is not an acceptable sole cue (1.4.1).
+- **An expandable row's toggle** is a button with `aria-expanded`, and `aria-controls` while the details are open. A screen reader meets the details as the next row's single cell. Every toggle is named "Details" unless `expandLabel` names its row.
 - **Sorting** follows the APG sortable-table pattern. A column with `sortKey` renders a `<button>` (or an `<a>` with `sortHref`) inside its `<th>`, and the `<th>` carries `aria-sort`: `ascending` / `descending` on the sorted column, and `none` on every other sortable column. (`none` is ARIA's default, so screen readers announce nothing for it — emitting it explicitly is valid and harmless, and makes the sortable set visible in the DOM. The APG example sets the attribute only on the sorted header.) Non-sortable columns carry no `aria-sort` at all.
   - The control's accessible name is just the column header text. State lives in `aria-sort`, so the control does not also narrate it — and `header` is a `ReactNode`, so there is no string to build "sort by X descending" from.
   - The glyph is the `sort-none` / `sort-asc` / `sort-desc` family, whose three members share one ink box, so the header keeps its weight as the column toggles.

@@ -222,7 +222,7 @@ describe('DataTable fixed layout — the cases CSS alone decides', () => {
     expect(before, 'the clip must be inside a min-width container query').toMatch(
       /@container \(min-width: 481px\)[\s\S]*$/,
     );
-    expect(before).toMatch(/:not\(\.uxm-data-table__td--actions\)/);
+    expect(before).toMatch(/:not\(\.uxm-data-table__td--actions, \.uxm-data-table__td--toggle\)/);
   });
 
   it('keeps the stacked rail override after the base rail rule', () => {

@@ -90,6 +90,13 @@ export function TableCard<T>({
   renderSortLink,
   tableLabelledBy,
   stickyHeader,
+  renderExpanded,
+  expandedRowKeys,
+  defaultExpandedRowKeys,
+  onExpandedChange,
+  expandToggle,
+  expandLabel,
+  expandColumnLabel,
   framed: _framed,
   ...rest
 }: TableCardProps<T>) {
@@ -170,6 +177,13 @@ export function TableCard<T>({
             renderSortLink={renderSortLink}
             tableLabelledBy={labelledBy}
             stickyHeader={stickyHeader}
+            renderExpanded={renderExpanded}
+            expandedRowKeys={expandedRowKeys}
+            defaultExpandedRowKeys={defaultExpandedRowKeys}
+            onExpandedChange={onExpandedChange}
+            expandToggle={expandToggle}
+            expandLabel={expandLabel}
+            expandColumnLabel={expandColumnLabel}
           />
         )}
       </div>
