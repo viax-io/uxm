@@ -3170,3 +3170,7 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.143.0
 
 - **Tooltip width.** `--uxm-tooltip-max-width` lets a long tooltip wrap at that width instead of running across the page; unset, a tooltip stays one line. `DataTable`'s `maxWidth` clamp tooltip wraps at 360px. `HoverTooltip` takes `tooltipClassName` for the portalled tooltip.
+
+### New in 4.144.0
+
+- **DataTable stacked labels.** `--uxm-data-table-stacked-label-transform` (default `uppercase`) and `--uxm-data-table-stacked-label-letter-spacing` (default `0.04em`) theme a stacked card's field labels; `none` / `normal` gives sentence case. All five label knobs now reach both card shapes, with roles or without: an app that set `-stacked-label-{font-size,font-weight,color}` for role cards now sees them on a card without roles too.

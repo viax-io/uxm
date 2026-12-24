@@ -1,3 +1,10 @@
+# [4.147.0](https://github.com/viax-io/uxm/compare/v4.146.2...v4.147.0) (2026-12-24)
+
+
+### Features
+
+* **app-top-bar:** a plain link in the brand slot takes the bar's text colour ([99ad944](https://github.com/viax-io/uxm/commit/99ad944c7ddbea3ba43884b4d0ece73c7e2c56ff)), closes [#301](https://github.com/viax-io/uxm/issues/301)
+
 ## [4.146.2](https://github.com/viax-io/uxm/compare/v4.146.1...v4.146.2) (2026-12-23)
 
 
