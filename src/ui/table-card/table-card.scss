@@ -123,8 +123,8 @@
   /* The knob goes on the row, not the cell: a pinned (sticky) cell paints the
      same variable, so it follows the stripe. Counted among the rows alone: an
      open row's details are a <tr> too, and take their own row's stripe. */
-  &--striped &__body .uxm-data-table__row:nth-child(even of .uxm-data-table__row),
-  &--striped &__body .uxm-data-table__row:nth-child(even of .uxm-data-table__row) + .uxm-data-table__expanded {
+  &--striped &__body .uxm-data-table__row:nth-child(even of :where(.uxm-data-table__row)),
+  &--striped &__body .uxm-data-table__row:nth-child(even of :where(.uxm-data-table__row)) + .uxm-data-table__expanded {
     --uxm-data-table-row-bg: var(--uxm-table-card-stripe-bg, var(--color-surface));
   }
 

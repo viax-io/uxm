@@ -85,6 +85,25 @@ describe('DataTable renderExpanded (#297)', () => {
     expect(cell()).not.toHaveClass('uxm-data-table__td--sticky-start');
   });
 
+  it('measures its own pinned headers for the arrows, not a nested table\'s', () => {
+    const measured = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(() => ({ width: 100 }) as DOMRect);
+    const pinned = base.columns.map((c, i) => (i === 0 ? { ...c, sticky: 'start' as const } : c));
+    const { container } = render(
+      <DataTable
+        {...base}
+        columns={pinned}
+        scrollArrows="always"
+        defaultExpandedRowKeys={['cargo']}
+        renderExpanded={() => <DataTable rows={rows} columns={pinned} rowKey={(r) => r.id} />}
+      />,
+    );
+    // The toggle and the first column, 100px each.
+    expect((container.firstElementChild as HTMLElement).style.getPropertyValue('--_uxm-data-table-pin-start')).toBe('200px');
+    measured.mockRestore();
+  });
+
   it('keeps the row click to the row', () => {
     const onRowClick = vi.fn();
     render(<DataTable {...base} onRowClick={onRowClick} />);
@@ -99,7 +118,7 @@ describe('DataTable renderExpanded (#297)', () => {
     render(<TableCard {...base} title="Items" variant="striped" defaultExpandedRowKeys={['cargo']} />);
     expect(screen.getByText('Carbon frame')).toBeInTheDocument();
     expect(compiledCss('src/ui/table-card/table-card.scss')).toContain(
-      ':nth-child(even of .uxm-data-table__row) + .uxm-data-table__expanded',
+      ':nth-child(even of :where(.uxm-data-table__row)) + .uxm-data-table__expanded',
     );
   });
 

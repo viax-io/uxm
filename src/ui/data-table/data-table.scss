@@ -479,26 +479,29 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   text-align: start;
 }
 .uxm-data-table__expanded:last-child > .uxm-data-table__expanded-cell { border-bottom: none; }
-/* The active row's rail runs on past its details: they are one record. Drawn
-   as a box, not the row's inset shadow, to cross the row's 1px bottom border,
-   which would leave a notch. Physical left, as the row's rail is. */
-.uxm-data-table__expanded--active > .uxm-data-table__expanded-cell {
-  position: relative;
-
-  &::before {
-    background-color: var(--uxm-data-table-row-active-rail, var(--color-accent-bold));
-    content: '';
-    inset: -1px auto 0 0;
-    position: absolute;
-    width: 3px;
-  }
-}
 .uxm-data-table__expanded-content {
   /* The details take the table's width and never set it: without this, opening
      a row would re-share the columns' widths by the length of its text. */
   contain: inline-size;
   overflow-wrap: break-word;
   padding: var(--uxm-data-table-expanded-padding, 12px);
+  position: relative;
+}
+/* The active row's rail runs on past its details: they are one record. Drawn
+   on the content, back at the table's edge, so it stays in view with it while
+   the columns scroll; 1px up, to cross the row's bottom border. */
+.uxm-data-table__expanded--active > * > .uxm-data-table__expanded-content {
+  /* Over the pinned toggle above it (1), whose border it crosses. */
+  z-index: 1;
+
+  &::before {
+    background-color: var(--uxm-data-table-row-active-rail, var(--color-accent-bold));
+    content: '';
+    inset-block: -1px 0;
+    inset-inline-start: calc(-1 * var(--_uxm-data-table-details-indent, 0px));
+    position: absolute;
+    width: 3px;
+  }
 }
 /* In a table wider than its scroller the details keep to the part in view
    (`cqi` is the root's own width) and stay there while the columns scroll. */
@@ -1157,6 +1160,8 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
     }
     #{$body-row} .uxm-data-table__expanded,
     > :where(tbody) > :where(.uxm-data-table__expanded) > .uxm-data-table__expanded-cell {
+      /* No toggle column to line up under. */
+      --_uxm-data-table-details-indent: 0px;
       display: block;
       padding: 0;
       width: 100%;
@@ -1164,7 +1169,7 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   }
   #{own-table('#{$self}.uxm-data-table--scrollable')} > :where(tbody) > :where(.uxm-data-table__expanded) > :where(*) > .uxm-data-table__expanded-content {
     max-width: none;
-    position: static;
+    position: relative;
   }
 }
 

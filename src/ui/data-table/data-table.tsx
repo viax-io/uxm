@@ -475,7 +475,7 @@ export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 
   expandedRowKeys?: string[];
   /** The rows open at first, when the table keeps the state itself. */
   defaultExpandedRowKeys?: string[];
-  /** Fires with every open row's key when a row's toggle is pressed. */
+  /** Fires with the new list of open keys when a row's toggle is pressed. */
   onExpandedChange?: (keys: string[]) => void;
   /**
    * Where the column with each row's toggle sits. Default `'start'`; `'end'`
@@ -694,6 +694,13 @@ function useScrollEdges(ref: RefObject<HTMLDivElement | null>, enabled: boolean)
   return edges;
 }
 
+/** The table's own header cells pinned to an edge, never a nested table's. */
+const ownPinned = (scroller: HTMLElement, edge: 'start' | 'end') => [
+  ...scroller.querySelectorAll<HTMLElement>(
+    `:scope > table > thead > tr > .uxm-data-table__th--sticky-${edge}`,
+  ),
+];
+
 /**
  * The width of the pinned column on each edge, so the arrows can stand at the
  * edges of the area that actually scrolls instead of on top of a pin.
@@ -727,10 +734,10 @@ function usePinnedInsets(
     // cells carry the same widths as the column beneath them.
     const measure = () => {
       // All of them: a details toggle is pinned beside a pinned first column.
-      const starts = el.querySelectorAll('.uxm-data-table__th--sticky-start');
-      const end = el.querySelector<HTMLElement>('.uxm-data-table__th--sticky-end');
+      const starts = ownPinned(el, 'start');
+      const [end] = ownPinned(el, 'end');
       const next = {
-        start: Math.round([...starts].reduce((sum, th) => sum + th.getBoundingClientRect().width, 0)),
+        start: Math.round(starts.reduce((sum, th) => sum + th.getBoundingClientRect().width, 0)),
         end: end ? Math.round(end.getBoundingClientRect().width) : 0,
       };
       // Bail out when nothing moved — this sets state, and the arrows live in
@@ -746,7 +753,7 @@ function usePinnedInsets(
       observer.observe(el);
       // The cells too: a column can change width while the scroller's own box
       // does not, and nothing would fire.
-      for (const cell of el.querySelectorAll('.uxm-data-table__th--sticky-start, .uxm-data-table__th--sticky-end')) {
+      for (const cell of [...ownPinned(el, 'start'), ...ownPinned(el, 'end')]) {
         observer.observe(cell);
       }
     }
@@ -918,7 +925,7 @@ export function DataTable<T>({
   // and with no pins there is nothing to measure either way. It is here
   // because it states that invariant at the call site, and because
   // `useScrollEdges` next door keys off the same thing.
-  const stickySignature = `${columns.map((c) => `${c.key}:${c.sticky ?? ''}`).join('|')}|${stickyActions ?? false}`;
+  const stickySignature = `${columns.map((c) => `${c.key}:${c.sticky ?? ''}`).join('|')}|${stickyActions ?? false}|${togglePinned}`;
   const insets = usePinnedInsets(
     scrollerRef,
     scrolls && scrollArrows !== undefined && scrollArrows !== 'none',

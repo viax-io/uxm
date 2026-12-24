@@ -541,7 +541,7 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'children'>` — any standard div 
 | `renderExpanded` | `(row: T) => ReactNode` | – | Details shown under a row, across the whole table. Return `null` for a row with none. See [Expanded rows](#expanded-rows). |
 | `expandedRowKeys` | `string[]` | – | The open rows, by `rowKey`. Controlled; pair with `onExpandedChange`. |
 | `defaultExpandedRowKeys` | `string[]` | `[]` | The rows open at first, when the table keeps the state itself. |
-| `onExpandedChange` | `(keys: string[]) => void` | – | Fires with every open row's key when a toggle is pressed. |
+| `onExpandedChange` | `(keys: string[]) => void` | – | Fires with the new list of open keys when a toggle is pressed. |
 | `expandToggle` | `'start' \| 'end' \| false` | `'start'` | Where the toggle column sits, or `false` for none. |
 | `expandLabel` | `(row: T) => string` | `expandColumnLabel` | Accessible name of each row's toggle. Name the row where it has a name. |
 | `expandColumnLabel` | `string` | `'Details'` | The toggle column's header, read out but not shown, and the label beside the toggle in a stacked card. Translate it here. |
