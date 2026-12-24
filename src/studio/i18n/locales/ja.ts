@@ -1190,6 +1190,7 @@ export const messages: StudioMessages = {
     'With header': 'ヘッダーあり',
     'With Image': '画像あり',
     'Without header': 'ヘッダーなし',
+    'Wordmark': 'ワードマーク',
     'Wrap': '折り返し',
     'Wrench': 'レンチ',
     'X Circle': '丸囲みX',

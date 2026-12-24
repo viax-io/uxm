@@ -1204,6 +1204,7 @@ export const messages: StudioMessages = {
     'With header': 'Üst bilgili',
     'With Image': 'Görselli',
     'Without header': 'Üst bilgisiz',
+    'Wordmark': 'Yazı Logosu',
     'Wrap': 'Kaydır',
     'Wrench': 'İngiliz anahtarı',
     'X Circle': 'Daire içinde X',

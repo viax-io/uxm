@@ -1218,6 +1218,7 @@ export const messages: StudioMessages = {
     'With header': 'Avec en-tête',
     'With Image': 'Avec image',
     'Without header': 'Sans en-tête',
+    'Wordmark': 'Logotype textuel',
     'Wrap': 'Retour à la ligne',
     'Wrench': 'Clé à molette',
     'X Circle': 'X dans un cercle',

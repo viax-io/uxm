@@ -41,6 +41,16 @@ Extends `HTMLAttributes<HTMLElement>` — any standard attribute (id, style, dat
 | `collapseAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which the bar grows a second row and moves the `search` slot onto it (full width, padded like the bar's sides). The first row keeps the bar's height, with the brand at the left and the actions at the right. Unset, the bar stays one row. |
 | `hideSearchAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which the `search` slot is hidden. For a phone layout whose nav moves into a bottom `AppTabBar`: pass the same value as `PageShell`'s `bottomBarAt`. It wins over `collapseAt`, so no empty second row is left. Unset, the slot shows at every width. |
 
+### A text brand
+
+A plain link in `brand` (an `<a>`, or a router's `Link`) takes the bar's text colour with no underline, and shows a focus ring, so a text wordmark needs no CSS of its own:
+
+```tsx
+<AppTopBar brand={<NextLink href="/">Torvane Cycles</NextLink>} />
+```
+
+`--uxm-app-top-bar-brand-color` colours it. This is only for a link with no class: give the link a class and the bar leaves it alone, so Tailwind utilities or your own class style it from scratch. On a link with no class, each property an ordinary `a { … }` rule sets still wins; a rule inside a cascade layer (`@layer base { a { … } }`) does not.
+
 ### Collapsing on narrow screens
 
 Tabs or a wide search in the `search` slot squeeze the brand and actions as the window narrows, until labels wrap or overlap. `collapseAt` moves the slot onto its own row instead:
@@ -80,6 +90,8 @@ At or below 640px the top bar's tabs go and the bottom bar shows; above it, the 
 | `--uxm-app-top-bar-background` | `--uxm-app-top-bar-background-color` | – | Any `background` value — a gradient, or an image with its position, size and repeat — painted instead of the colour knob. Unset by default. A gradient or an opaque image covers the colour; for a transparent pattern put the colour in the value's last layer (`url(/grid.svg) 0 0 / 30px 30px, var(--color-surface-alt)`). A Studio save keeps only `https://` and root-relative (`/…`) `url()`s; any other url (`data:`, `./…`) drops the whole value, and the colour knob paints. So does `image-set()` / `image()`, a backslash, a `/*` comment, or an unclosed bracket or quote (`linear-gradient(135deg, red`), which would otherwise swallow the rest of the stylesheet. |
 | `--uxm-app-top-bar-border-color` | `--color-border` | – | Bottom border colour. |
 | `--uxm-app-top-bar-border-bottom-width` | – | `1px` | Bottom border width — a heavier brand rule under the bar, or `0px` for none. |
+| `--uxm-app-top-bar-brand-color` | – | inherited | Text colour of a link with no class in the `__brand` slot. |
+| `--uxm-app-top-bar-brand-focus-ring-color` | `--color-accent` | – | Focus ring of a link with no class in the `__brand` slot. |
 | `--uxm-app-top-bar-brand-gap` | – | `16px` | Space after the `__brand` slot. |
 | `--uxm-app-top-bar-brand-height` | – | `24px` | Height of an `<img>` inside the `__brand` slot. |
 | `--uxm-app-top-bar-search-max-width` | – | `320px` | Max width of the `__search` slot inside the left column. |
@@ -92,6 +104,7 @@ When the component-scoped variables above are not overridden, AppTopBar resolves
 |-------|--------------|----------|
 | `--color-surface-alt` | Surfaces / Surface Alt | Root background (mixed at 50% with transparent for a translucent strip). |
 | `--color-border` | Borders / Border | Bottom border. |
+| `--color-accent` | Accent / Accent | Focus ring of a plain link in the brand slot. |
 | `--color-text-strong` | Text / Text Strong | Mobile-menu button text + icon colour. |
 | `--color-surface` | Surfaces / Surface | Mobile-menu button hover background. |
 | `--color-text` | Text / Text | Mobile-menu button hover text. |
