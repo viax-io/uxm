@@ -1,3 +1,15 @@
+# [4.149.0](https://github.com/viax-io/uxm/compare/v4.148.0...v4.149.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **text:** keep hidden text hidden, tooltip text readable, and check its contrast in Studio ([2b394d0](https://github.com/viax-io/uxm/commit/2b394d08eef5b1e6c544c35ab4ebe5b08a077b74))
+
+
+### Features
+
+* **text:** an atom for a run of text with a tone and a size ([96a63c8](https://github.com/viax-io/uxm/commit/96a63c8114ed06c3f1619e6135e996ff81772fbe)), closes [#296](https://github.com/viax-io/uxm/issues/296)
+
 # [4.148.0](https://github.com/viax-io/uxm/compare/v4.147.0...v4.148.0) (2026-12-24)
 
 
