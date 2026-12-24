@@ -1,3 +1,15 @@
+# [4.151.0](https://github.com/viax-io/uxm/compare/v4.150.0...v4.151.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **heading:** save the colour as its variable, keep long words inside, and name it where the brand type is documented ([53cb2db](https://github.com/viax-io/uxm/commit/53cb2db6fc76373574c782e84421c47496d83dac))
+
+
+### Features
+
+* **heading:** a heading whose level and size are set apart ([552855c](https://github.com/viax-io/uxm/commit/552855c2260ffbe37172371f83894218b96439fe)), closes [#299](https://github.com/viax-io/uxm/issues/299)
+
 # [4.150.0](https://github.com/viax-io/uxm/compare/v4.149.0...v4.150.0) (2026-12-24)
 
 

@@ -3190,3 +3190,11 @@ reached the published library; now shipped in 2.8.0.
   line at the left edge, under the media. The root is now `width: 100%`, so a `width: 100%` or
   `flex: 1` workaround is no longer needed. A `MediaObject` with its own horizontal margin should
   set `width: auto` or move the margin to a wrapper.
+
+### New in 4.146.2
+
+- **Multi-select dropdowns no longer close themselves, or the `Dialog` around them, on a pick.**
+  Unticking an option by pressing its tick (`MultiListbox`, `Select mode="multi"`, multiselect
+  `EditableCell`) and picking any `PillSelect` option read as an outside click, because the
+  pressed node was already gone from the DOM. `useDismiss` now checks the event's
+  `composedPath()`. Drop any `pointer-events: none` workaround on `.uxm-listbox__option-checkbox svg`.
