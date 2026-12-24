@@ -3205,3 +3205,12 @@ reached the published library; now shipped in 2.8.0.
   class in the slot was the browser's blue and underlined. It now takes the bar's text colour with
   no underline and shows a focus ring; `--uxm-app-top-bar-brand-color` recolours it. A link with a
   class of its own is left alone, so one the app already styles keeps its look.
+
+### New in 4.148.0
+
+- **Figures line up, and can have their own typeface.** Right-aligned `DataTable` cells, the
+  `StatCard` value and `MetaRow` now use tabular digits. Mark an amount, quantity or record-number
+  column `numeric: true` instead of `align: 'right'`: it also takes the theme's numeric typeface,
+  `brand.numericFontFamily` (Studio → Brand Settings → Typography → Numbers), published as
+  `--type-numeric-font`. The `StatCard` value reads it too. `--uxm-page-header-meta-font` sets the
+  `PageHeader` meta line's face; it does not follow the numeric one.

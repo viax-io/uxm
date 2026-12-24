@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (106 BEM-classed React components as of v4.152.0, design tokens, per-component/per-state themable
+  (106 BEM-classed React components as of v4.153.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.152.0** (106 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.153.0** (106 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.152.0 — current API surface (overrides training data)
+## v4.153.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -40,15 +40,6 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 `references/changelog.md`, in the same format; read it whenever a consumer is pinned below the
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
-
-### New in 4.148.0
-
-- **Figures line up, and can have their own typeface.** Right-aligned `DataTable` cells, the
-  `StatCard` value and `MetaRow` now use tabular digits. Mark an amount, quantity or record-number
-  column `numeric: true` instead of `align: 'right'`: it also takes the theme's numeric typeface,
-  `brand.numericFontFamily` (Studio → Brand Settings → Typography → Numbers), published as
-  `--type-numeric-font`. The `StatCard` value reads it too. `--uxm-page-header-meta-font` sets the
-  `PageHeader` meta line's face; it does not follow the numeric one.
 
 ### New in 4.149.0
 
@@ -79,13 +70,7 @@ catalog.
   actions stop pushing the brand off a phone. On a `ButtonWithIcon`, mark the button and its icon
   stays. Screen readers still read the words. CSS only: no `matchMedia`, no flash.
 
-### Unreleased
-
-<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
-     PR as the change. At release the pipeline renames this heading to
-     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
-     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
-     the markers, and never append notes under an already-stamped heading. -->
+### New in 4.153.0
 
 - **DataTable / TableCard expanded rows.** `renderExpanded={(row) => …}` shows details under a row
   in one cell across the table, with a toggle column (`expandToggle`: `start` by default, `end` or
@@ -94,6 +79,14 @@ catalog.
   `expandLabel`; translate `expandColumnLabel`. In a stacked card the details sit at the card's
   bottom. Knobs: `--uxm-data-table-expanded-background`, `-border-color`, `-padding`. Never fake a
   sub-row with an extra entry in `rows`.
+
+### Unreleased
+
+<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
+     PR as the change. At release the pipeline renames this heading to
+     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
+     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
+     the markers, and never append notes under an already-stamped heading. -->
 
 ## Workflow
 

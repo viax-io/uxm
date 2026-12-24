@@ -1,3 +1,16 @@
+# [4.153.0](https://github.com/viax-io/uxm/compare/v4.152.0...v4.153.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **data-table:** keep the active rail with the details, and measure only the table's own pinned headers ([8ed7fc4](https://github.com/viax-io/uxm/commit/8ed7fc420016286d1fbeb3a591c39a49665ba66e))
+* **data-table:** line a row's details up with the columns whatever the cell padding ([4824de6](https://github.com/viax-io/uxm/commit/4824de6bd6606305b264055cfd80cc0e1d49930d))
+
+
+### Features
+
+* **data-table:** show details under a row ([677e973](https://github.com/viax-io/uxm/commit/677e9737db2995da5f6a536646f7073aa4c0baec)), closes [#297](https://github.com/viax-io/uxm/issues/297)
+
 # [4.152.0](https://github.com/viax-io/uxm/compare/v4.151.0...v4.152.0) (2026-12-24)
 
 
