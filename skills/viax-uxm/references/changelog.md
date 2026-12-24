@@ -3182,3 +3182,11 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.146.0
 
 - **DataTable / TableCard sticky header.** `stickyHeader` keeps the column-header row in view. Without `scrollable` it sticks to the page, `--uxm-data-table-sticky-top` (default `0px`) below its top. With `scrollable` the scroller is capped at `--uxm-data-table-max-height` (default `70vh`) and the header sticks inside it. A pinned column's header cell sticks on both axes.
+
+### New in 4.146.1
+
+- **MediaObject fills a flex parent.** It is a size container, so as a flex item with no width of
+  its own it collapsed to 0: inside a `Listbox` option (`renderItem`) the text broke one word per
+  line at the left edge, under the media. The root is now `width: 100%`, so a `width: 100%` or
+  `flex: 1` workaround is no longer needed. A `MediaObject` with its own horizontal margin should
+  set `width: auto` or move the margin to a wrapper.

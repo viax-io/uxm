@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (105 BEM-classed React components as of v4.149.0, design tokens, per-component/per-state themable
+  (105 BEM-classed React components as of v4.150.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.149.0** (105 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.150.0** (105 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.149.0 — current API surface (overrides training data)
+## v4.150.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -40,14 +40,6 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 `references/changelog.md`, in the same format; read it whenever a consumer is pinned below the
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
-
-### New in 4.146.1
-
-- **MediaObject fills a flex parent.** It is a size container, so as a flex item with no width of
-  its own it collapsed to 0: inside a `Listbox` option (`renderItem`) the text broke one word per
-  line at the left edge, under the media. The root is now `width: 100%`, so a `width: 100%` or
-  `flex: 1` workaround is no longer needed. A `MediaObject` with its own horizontal margin should
-  set `width: auto` or move the margin to a wrapper.
 
 ### New in 4.146.2
 
@@ -81,6 +73,13 @@ catalog.
   whole text in a tooltip when something is cut, which is also how to clamp a description in a
   `Listbox` option you draw with `renderItem`.
 
+### New in 4.150.0
+
+- **Line clamps on list rows.** `ListItem` `titleLines` / `valueLines` and `SearchDropdown`
+  `labelLines` / `descriptionLines` hold a row's text to that many lines, with the whole of it in a
+  tooltip when something is cut. Unset, nothing changes: a `ListItem` wraps freely and a
+  `SearchDropdown` option keeps each to one line.
+
 ### Unreleased
 
 <!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
@@ -88,11 +87,6 @@ catalog.
      "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
-
-- **Line clamps on list rows.** `ListItem` `titleLines` / `valueLines` and `SearchDropdown`
-  `labelLines` / `descriptionLines` hold a row's text to that many lines, with the whole of it in a
-  tooltip when something is cut. Unset, nothing changes: a `ListItem` wraps freely and a
-  `SearchDropdown` option keeps each to one line.
 
 ## Workflow
 
