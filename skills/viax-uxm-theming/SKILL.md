@@ -155,6 +155,7 @@ already does); every other file reads the theme store.
       "headingTextTransform": "uppercase",   // → --brand-heading-text-transform; optional
       "headingLetterSpacing": "0.05em",      // → --brand-heading-letter-spacing; em, -0.05em..0.2em; optional
       "monoFontFamily": "IBM Plex Mono",     // → --brand-mono-font; optional — IDs, code
+      "numericFontFamily": "IBM Plex Mono",  // → --type-numeric-font; optional — DataTable `numeric` columns, StatCard value (ahead of displayFontFamily)
       // Per-role refinements, layered UNDER the umbrella above. Roles: display
       // (StatCard value, ErrorPage code, Heading size="display"), h1 (page titles,
       // Heading xl / lg), h2 (section titles, Heading md / sm).

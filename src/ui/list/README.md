@@ -67,6 +67,14 @@ import { List, ListItem, Thumbnail } from '@viax.io/uxm';
 
 `value` is a `ReactNode`, so a two-line sub-label needs no extra prop — the `.uxm-list-item__content` column stacks whatever it is given.
 
+A long description makes rows uneven. `valueLines` holds it to a few lines, and `titleLines` does the same for the title:
+
+```tsx
+<ListItem interactive value={p.description} valueLines={2}>{p.name}</ListItem>
+```
+
+The tooltip opens on hover; a keyboard user on the row doesn't get it, though a screen reader reads the whole text, so don't clamp away something people need to choose.
+
 The slot forwards its size into `--uxm-thumbnail-size` / `--uxm-avatar-size`, so a `Thumbnail` or `Avatar` sizes itself through its own variables (frame, radius and inner glyph scale together) rather than being clamped from outside; anything else — a bare `<img>`, an `<svg>`, your own node — is stretched to fill the box.
 
 ## Props
@@ -92,6 +100,8 @@ Extends `HTMLAttributes<HTMLDivElement>` — any standard div attribute (id, sty
 | `icon` | `ReactNode` | – | Leading icon — typically an `<Icon />` from `@viax.io/uxm`. Rendered inside a shared `IconTile` (accent-filled rounded tile); the tile owns the glyph size (0.6× the tile via `--uxm-list-item-icon-size`), so any `size` on the passed `<Icon />` is ignored. |
 | `media` | `ReactNode` | – | Leading media rendered **as-is** — no `IconTile`, no accent fill. For a `<Thumbnail />`, `<Avatar />` or bare `<img>`. Mutually exclusive with `icon`: when both are passed, `media` wins. The slot is a square box of `--uxm-list-item-media-size` (36px); `Thumbnail` / `Avatar` get that size forwarded into their own size vars, everything else is stretched to fill. ⚠️ The slot sits **inside** the row's `<button>` / `<a>`, so a described image joins the row's accessible name — pass `alt=""` for media the title already names. Shadows the native `media` attribute of `<a>` on the anchor form of the row. |
 | `value` | `ReactNode` | – | Secondary text shown under the title. Skipped if `undefined` / `null`. Takes any node, so a multi-line sub-label needs no extra prop. |
+| `titleLines` | `number` | – | Hold the title to this many lines, then an ellipsis, with the whole of it in a tooltip when something is cut. For text: the tooltip renders the same node again. Unset, it wraps freely. |
+| `valueLines` | `number` | – | The same for `value`. |
 | `trailing` | `ReactNode` | – | Trailing content — meta text, chevron, or custom node. |
 | `interactive` | `boolean` | `false` | Render as a clickable element (`<button>` by default, or `<a>` if `href` also set). |
 | `active` | `boolean` | `false` | Adds the `--active` modifier; also forwards `aria-pressed` on the button form. Only meaningful when interactive. |

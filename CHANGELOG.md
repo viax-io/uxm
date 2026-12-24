@@ -1,3 +1,34 @@
+# [4.149.0](https://github.com/viax-io/uxm/compare/v4.148.0...v4.149.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **text:** keep hidden text hidden, tooltip text readable, and check its contrast in Studio ([2b394d0](https://github.com/viax-io/uxm/commit/2b394d08eef5b1e6c544c35ab4ebe5b08a077b74))
+
+
+### Features
+
+* **text:** an atom for a run of text with a tone and a size ([96a63c8](https://github.com/viax-io/uxm/commit/96a63c8114ed06c3f1619e6135e996ff81772fbe)), closes [#296](https://github.com/viax-io/uxm/issues/296)
+
+# [4.148.0](https://github.com/viax-io/uxm/compare/v4.147.0...v4.148.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **theming:** follow the numbers typeface in the type sample, and leave app rules on the page header meta alone ([fb24440](https://github.com/viax-io/uxm/commit/fb24440399949ef331efae1bc157ea40d0249359))
+
+
+### Features
+
+* **theming:** figures line up, and a theme can give them their own typeface ([6fe3bfa](https://github.com/viax-io/uxm/commit/6fe3bfaa7551a7e72042bf53e6d26efa492dd9e9)), closes [#295](https://github.com/viax-io/uxm/issues/295)
+
+# [4.147.0](https://github.com/viax-io/uxm/compare/v4.146.2...v4.147.0) (2026-12-24)
+
+
+### Features
+
+* **app-top-bar:** a plain link in the brand slot takes the bar's text colour ([99ad944](https://github.com/viax-io/uxm/commit/99ad944c7ddbea3ba43884b4d0ece73c7e2c56ff)), closes [#301](https://github.com/viax-io/uxm/issues/301)
+
 ## [4.146.2](https://github.com/viax-io/uxm/compare/v4.146.1...v4.146.2) (2026-12-23)
 
 

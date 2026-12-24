@@ -306,6 +306,14 @@ describe('generateOverridesCss', () => {
     expect(lightOnly).not.toContain('[data-theme="light"]');
   });
 
+  it('publishes the numeric typeface as --type-numeric-font, imported once', () => {
+    const css = generateOverridesCss({}, { monoFontFamily: 'IBM Plex Mono', numericFontFamily: 'IBM Plex Mono' } as BrandConfig);
+    expect(css).toContain('--type-numeric-font: "IBM Plex Mono", ');
+    expect(css.match(/@import/g)).toHaveLength(1);
+    expect(generateOverridesCss({}, {} as BrandConfig)).not.toContain('--type-numeric-font');
+    expect(generateOverridesCss({}, { numericFontFamily: 'x"; } body {' } as BrandConfig)).not.toContain('--type-numeric-font');
+  });
+
   it('publishes the mono typeface as --brand-mono-font over a mono stack, imported once', () => {
     const css = generateOverridesCss({}, { fontFamily: 'Manrope', monoFontFamily: 'IBM Plex Mono' } as BrandConfig);
     expect(css).toContain('--brand-mono-font: "IBM Plex Mono", ui-monospace,');

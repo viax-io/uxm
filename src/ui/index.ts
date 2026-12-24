@@ -263,6 +263,8 @@ export { TabsUnderline } from './tabs-underline';
 export type { TabsUnderlineOption, TabsUnderlineOverflow, TabsUnderlineProps } from './tabs-underline';
 export { Tag } from './tag';
 export type { TagColor, TagProps, TagSize, TagType } from './tag';
+export { Text } from './text';
+export type { TextElement, TextProps, TextSize, TextTone } from './text';
 export { Thumbnail } from './thumbnail';
 export type { ThumbnailFit, ThumbnailProps, ThumbnailStatus } from './thumbnail';
 export { TimelineEntry } from './timeline-entry';

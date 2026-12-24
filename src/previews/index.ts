@@ -102,6 +102,7 @@ export { TabsPreview } from '@/ui/tabs/tabs-preview';
 export { TableCardPreview } from '@/ui/table-card/table-card-preview';
 export { TabsUnderlinePreview } from '@/ui/tabs-underline/tabs-underline-preview';
 export { TagPreview } from '@/ui/tag/tag-preview';
+export { TextPreview } from '@/ui/text/text-preview';
 export { TextareaPreview } from '@/ui/input/textarea-preview';
 export { ThumbnailPreview } from '@/ui/thumbnail/thumbnail-preview';
 export { TimeInputPreview } from '@/ui/time-input/time-input-preview';
