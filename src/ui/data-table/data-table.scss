@@ -20,6 +20,8 @@
   /* Set by `stickyHeader`; cleared here so they don't reach a nested table. */
   --_uxm-data-table-fade-z: initial;
   --_uxm-data-table-arrow-z: initial;
+  /* Set by a leading details toggle; cleared here for the same reason. */
+  --_uxm-data-table-details-indent: initial;
   /* Re-assert the EditableCell composition knobs this table's own cells need.
      Both are inherited custom properties, so a host that sets them on a
      wrapper reaches every cell below it at any depth — `FormField` sets both
@@ -119,7 +121,7 @@ $head-cell: '> :where(.uxm-data-table__head) > :where(tr) >';
    never clips the cells of a table nested inside it. */
 @container (min-width: 481px) {
   #{own-table(':where(.uxm-data-table)', '.uxm-data-table__table--fixed')} {
-    #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions),
+    #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions, .uxm-data-table__td--toggle),
     #{$head-cell} .uxm-data-table__th:not(.uxm-data-table__th--actions) {
       overflow: hidden;
       text-overflow: ellipsis;
@@ -131,7 +133,7 @@ $head-cell: '> :where(.uxm-data-table__head) > :where(tr) >';
    at every width, `stackAt={320}` down to 321px. The gate's intent is "while
    this is a table", and these are. */
 #{own-table('.uxm-data-table--stack-off', '.uxm-data-table__table--fixed')} {
-  #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions),
+  #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions, .uxm-data-table__td--toggle),
   #{$head-cell} .uxm-data-table__th:not(.uxm-data-table__th--actions) {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -139,7 +141,7 @@ $head-cell: '> :where(.uxm-data-table__head) > :where(tr) >';
 }
 @container (min-width: 321px) {
   #{own-table('.uxm-data-table--stack-320', '.uxm-data-table__table--fixed')} {
-    #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions),
+    #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions, .uxm-data-table__td--toggle),
     #{$head-cell} .uxm-data-table__th:not(.uxm-data-table__th--actions) {
       overflow: hidden;
       text-overflow: ellipsis;
@@ -434,6 +436,98 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   padding-bottom: 0;
 }
 
+/* ── Expanded rows (`renderExpanded`) ─────────────────────────────────────
+   Details under a row, in one cell across the table. They carry classes of
+   their own, not the row's and the cell's, so no row state, pinned column or
+   density preset reaches them. */
+/* The class twice over: the density presets pad every cell at (0,2,0). */
+.uxm-data-table__th.uxm-data-table__th--toggle,
+.uxm-data-table__td.uxm-data-table__td--toggle {
+  /* Leading padding only, so the gap to the next column isn't doubled. The
+     width shrinks to the button, as the actions column's does. */
+  padding-inline-end: 0;
+  white-space: nowrap;
+  width: 1%;
+}
+.uxm-data-table__td.uxm-data-table__td--toggle {
+  padding-bottom: 0;
+  padding-top: 0;
+}
+.uxm-data-table__table--fixed .uxm-data-table__th.uxm-data-table__th--toggle {
+  width: calc(var(--uxm-icon-button-size, 32px) + var(--uxm-data-table-cell-padding-x, 12px));
+}
+/* The column's name, for a screen reader only. The header cell is its
+   containing block, so it can't add to the page's scroll. */
+.uxm-data-table__th--toggle { position: relative; }
+.uxm-data-table__toggle-heading {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+.uxm-data-table__toggle > svg { transition: transform 0.15s ease; }
+.uxm-data-table__toggle[aria-expanded='true'] > svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .uxm-data-table__toggle > svg { transition: none; }
+}
+
+/* The line between a row and its details. None by default, so the two read as
+   one record; the row's divider sits under the details instead. */
+.uxm-data-table__row--expanded > .uxm-data-table__td {
+  border-bottom-color: var(--uxm-data-table-expanded-border-color, transparent);
+}
+/* Under a leading toggle the details line up with the first column's text. */
+.uxm-data-table--toggle-start {
+  --_uxm-data-table-details-indent: calc(
+    var(--uxm-icon-button-size, 32px) + var(--uxm-data-table-cell-padding-x, 12px)
+  );
+}
+.uxm-data-table__expanded-cell {
+  background-color: var(--uxm-data-table-expanded-background, var(--uxm-data-table-row-bg, var(--color-card)));
+  border-bottom: 1px solid var(--uxm-data-table-border-color, var(--color-border));
+  color: var(--color-text);
+  padding: 0;
+  padding-inline-start: var(--_uxm-data-table-details-indent, 0px);
+  text-align: start;
+}
+.uxm-data-table__expanded:last-child > .uxm-data-table__expanded-cell { border-bottom: none; }
+.uxm-data-table__expanded-content {
+  /* The details take the table's width and never set it: without this, opening
+     a row would re-share the columns' widths by the length of its text. */
+  contain: inline-size;
+  overflow-wrap: break-word;
+  padding: var(--uxm-data-table-expanded-padding, 12px);
+  /* Unset, the sides follow the cells', so the text lines up with the columns. */
+  padding-inline: var(--uxm-data-table-expanded-padding, var(--uxm-data-table-cell-padding-x, 12px));
+  position: relative;
+}
+/* The active row's rail runs on past its details: they are one record. Drawn
+   on the content, back at the table's edge, so it stays in view with it while
+   the columns scroll; 1px up, to cross the row's bottom border. */
+.uxm-data-table__expanded--active > * > .uxm-data-table__expanded-content {
+  /* Over the pinned toggle above it (1), whose border it crosses. */
+  z-index: 1;
+
+  &::before {
+    background-color: var(--uxm-data-table-row-active-rail, var(--color-accent-bold));
+    content: '';
+    inset-block: -1px 0;
+    inset-inline-start: calc(-1 * var(--_uxm-data-table-details-indent, 0px));
+    position: absolute;
+    width: 3px;
+  }
+}
+/* In a table wider than its scroller the details keep to the part in view
+   (`cqi` is the root's own width) and stay there while the columns scroll. */
+#{own-table('.uxm-data-table--scrollable')} > :where(tbody) > :where(.uxm-data-table__expanded) > :where(*) > .uxm-data-table__expanded-content {
+  box-sizing: border-box;
+  inset-inline-start: var(--_uxm-data-table-details-indent, 0px);
+  max-width: calc(100cqi - var(--_uxm-data-table-details-indent, 0px));
+  position: sticky;
+}
+
 /* ── Horizontal scrolling, sticky columns and scroll affordances ───────────
    All of it opt-in: a table that neither scrolls nor pins anything never sees
    a rule in this block, and the root keeps `overflow: hidden`.
@@ -481,6 +575,11 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 .uxm-data-table__td--sticky-start { inset-inline-start: 0; }
 .uxm-data-table__th--sticky-end,
 .uxm-data-table__td--sticky-end { inset-inline-end: 0; }
+/* A pinned first column stands beside its pinned details toggle. */
+.uxm-data-table__th--toggle + .uxm-data-table__th--sticky-start,
+.uxm-data-table__td--toggle + .uxm-data-table__td--sticky-start {
+  inset-inline-start: var(--_uxm-data-table-details-indent, 0px);
+}
 
 /* A pinned cell MUST be opaque. Cells are transparent by default and the fill
    lives on the row, so without this the scrolling content shows straight
@@ -542,6 +641,11 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 .uxm-data-table__row.uxm-data-table__row--state-focus > .uxm-data-table__td--sticky-end,
 .uxm-data-table__row:focus-visible > .uxm-data-table__td--sticky-end {
   background-position: left top, left bottom, right top;
+}
+/* The outer edge is the pinned toggle's, so the column after it draws none. */
+.uxm-data-table__row.uxm-data-table__row--state-focus > .uxm-data-table__td--toggle + .uxm-data-table__td--sticky-start,
+.uxm-data-table__row:focus-visible > .uxm-data-table__td--toggle + .uxm-data-table__td--sticky-start {
+  background-size: 100% 2px, 100% 2px, 0 0;
 }
 .uxm-data-table__row--active > .uxm-data-table__td--sticky-start,
 .uxm-data-table__row--active > .uxm-data-table__td--sticky-end {
@@ -1044,9 +1148,51 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   }
 }
 
+/* Expanded rows in a card: the toggle goes last, a labelled line of its own,
+   and the details sit under it inside the same card. Gated on the class the
+   component sets with a toggle column, so other cards keep their layout. */
+@mixin stacked-expanded($self) {
+  #{own-table('#{$self}.uxm-data-table--expandable')} {
+    #{$body-row} .uxm-data-table__row {
+      display: flex;
+      flex-direction: column;
+    }
+    #{$body-cell} .uxm-data-table__td--toggle {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      order: 2;
+      padding: 4px 0;
+      width: 100%;
+    }
+    #{$body-cell} .uxm-data-table__td--toggle::before { margin-bottom: 0; }
+    #{$body-cell} .uxm-data-table__td--toggle:empty { display: none; }
+  }
+  #{own-table($self)} {
+    /* The class twice over, to outrank the card padding of the roles layout. */
+    #{$body-row} .uxm-data-table__row.uxm-data-table__row--expanded {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    #{$body-row} .uxm-data-table__expanded,
+    > :where(tbody) > :where(.uxm-data-table__expanded) > .uxm-data-table__expanded-cell {
+      /* No toggle column to line up under. */
+      --_uxm-data-table-details-indent: 0px;
+      display: block;
+      padding: 0;
+      width: 100%;
+    }
+  }
+  #{own-table('#{$self}.uxm-data-table--scrollable')} > :where(tbody) > :where(.uxm-data-table__expanded) > :where(*) > .uxm-data-table__expanded-content {
+    max-width: none;
+    position: relative;
+  }
+}
+
 @container (max-width: 480px) {
   @include stacked-cards($default-stack);
   @include stacked-role-cards($default-stack);
+  @include stacked-expanded($default-stack);
 }
 
 /* ── A wider stacking threshold, opt-in via `stackAt` ─────────────────────────
@@ -1086,6 +1232,7 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
     @include stacked-no-scroll($self);
     @include stacked-cards($self);
     @include stacked-role-cards($self);
+    @include stacked-expanded($self);
 
     /* The fixed-layout clip is gated on `min-width: 481px` — a SECOND
        hard-coded 480, and an inverted one, which is why it was easy to miss.
@@ -1097,7 +1244,7 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 
        (0,4,0) against the gate's (0,3,0), so it wins wherever both apply. */
     #{own-table($self, '.uxm-data-table__table--fixed')} {
-      #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions),
+      #{$body-cell} .uxm-data-table__td:not(.uxm-data-table__td--actions, .uxm-data-table__td--toggle),
       #{$head-cell} .uxm-data-table__th:not(.uxm-data-table__th--actions) {
         overflow: visible;
         text-overflow: clip;

@@ -87,6 +87,14 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **DataTable / TableCard expanded rows.** `renderExpanded={(row) => …}` shows details under a row
+  in one cell across the table, with a toggle column (`expandToggle`: `start` by default, `end` or
+  `false`). Return `null` for a row with none. The table keeps the state
+  (`defaultExpandedRowKeys`), or pass `expandedRowKeys` + `onExpandedChange`. Name the toggles with
+  `expandLabel`; translate `expandColumnLabel`. In a stacked card the details sit at the card's
+  bottom. Knobs: `--uxm-data-table-expanded-background`, `-border-color`, `-padding`. Never fake a
+  sub-row with an extra entry in `rows`.
+
 ## Workflow
 
 ### Where the documentation lives

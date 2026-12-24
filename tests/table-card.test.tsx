@@ -120,6 +120,6 @@ describe('table-card stylesheet', () => {
     const css = compiledCss('src/ui/table-card/table-card.scss');
     expect(css).toContain('.uxm-table-card--lines .uxm-table-card__body');
     expect(css).toContain('--uxm-data-table-header-bg: var(--uxm-table-card-header-row-bg, transparent)');
-    expect(css).toContain('.uxm-table-card--striped .uxm-table-card__body .uxm-data-table__row:nth-child(even)');
+    expect(css).toContain('.uxm-table-card--striped .uxm-table-card__body .uxm-data-table__row:nth-child(even of :where(.uxm-data-table__row))');
   });
 });

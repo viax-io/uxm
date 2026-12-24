@@ -41,7 +41,7 @@ const columns: DataTableColumn<Deal>[] = [
 | `hideHeaderRow` | `boolean` | `false` | Drop the column-header strip. The header cells stay in the DOM at zero height, so assistive tech still hears the column names. Don't combine it with sortable columns: their buttons would stay focusable and invisible. |
 | `empty` | `ReactNode` | – | Shown in the body, in place of the table, when `rows` is empty. Without it an empty table renders its header row. |
 | `shadow` | `boolean` | `false` | Lift the card (`--uxm-table-card-shadow-*`). |
-| …`DataTableProps` | | | `columns`, `rows`, `rowKey`, `density`, `stackAt`, `sort`, `onSortChange`, `rowActions`, `onRowClick`, `rowProps`, `scrollable`, `stickyHeader`, … |
+| …`DataTableProps` | | | `columns`, `rows`, `rowKey`, `density`, `stackAt`, `sort`, `onSortChange`, `rowActions`, `onRowClick`, `rowProps`, `scrollable`, `stickyHeader`, `renderExpanded`, … |
 
 No header row is rendered when none of `title`, `icon`, `count`, `description` and `actions` is given. When it is, the root also carries `uxm-table-card--has-header`, a hook for your own CSS; the library's styles don't use it.
 

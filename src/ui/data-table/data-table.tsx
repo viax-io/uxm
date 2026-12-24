@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 
-import { cn } from '@/helpers';
+import { cn, rendersSomething } from '@/helpers';
 
+import { useControllableState } from '../../hooks/use-controllable-state';
 import { EditableCell, type EditableCellOption, type EditableCellType, type EditableCellValue } from '../editable-cell';
 import { HoverTooltip } from '../hover-tooltip';
 import { Icon } from '../icon';
@@ -476,6 +477,38 @@ export interface DataTableProps<T> extends Omit<HTMLAttributes<HTMLDivElement>, 
     'children' | 'dangerouslySetInnerHTML'
   >;
   /**
+   * Details shown under a row, across the whole table: a line's chosen
+   * options, a record's notes. Return `null` for a row that has none, which
+   * then gets no toggle. In a stacked card they sit at the card's bottom.
+   *
+   * While the toggle shows, it runs for every row on every render (a closed
+   * row has to know whether it can open), so keep it cheap.
+   */
+  renderExpanded?: (row: T) => ReactNode;
+  /** The open rows, by `rowKey`. Controlled; pair with `onExpandedChange`. */
+  expandedRowKeys?: string[];
+  /** The rows open at first, when the table keeps the state itself. */
+  defaultExpandedRowKeys?: string[];
+  /** Fires with the new list of open keys when a row's toggle is pressed. */
+  onExpandedChange?: (keys: string[]) => void;
+  /**
+   * Where the column with each row's toggle sits. Default `'start'`; `'end'`
+   * puts it after the columns, before the row actions. `false` leaves it out,
+   * for details that are always open or opened by a control of your own.
+   */
+  expandToggle?: 'start' | 'end' | false;
+  /**
+   * Accessible name of each row's toggle. Defaults to `expandColumnLabel` on
+   * every row, so name the row where it has a name. Whether it is open is `aria-expanded`'s
+   * to say, not the name's.
+   */
+  expandLabel?: (row: T) => string;
+  /**
+   * The toggle COLUMN's header, read out but not shown, and the label beside the
+   * toggle in a stacked card. Default `"Details"`: translate it here.
+   */
+  expandColumnLabel?: string;
+  /**
    * Sort as a LINK: the header renders an `<a href>` instead, built from the
    * sort a click should produce.
    *
@@ -675,6 +708,13 @@ function useScrollEdges(ref: RefObject<HTMLDivElement | null>, enabled: boolean)
   return edges;
 }
 
+/** The table's own header cells pinned to an edge, never a nested table's. */
+const ownPinned = (scroller: HTMLElement, edge: 'start' | 'end') => [
+  ...scroller.querySelectorAll<HTMLElement>(
+    `:scope > table > thead > tr > .uxm-data-table__th--sticky-${edge}`,
+  ),
+];
+
 /**
  * The width of the pinned column on each edge, so the arrows can stand at the
  * edges of the area that actually scrolls instead of on top of a pin.
@@ -707,10 +747,11 @@ function usePinnedInsets(
     // The HEADER cells, not the body's: a header row always exists, and its
     // cells carry the same widths as the column beneath them.
     const measure = () => {
-      const start = el.querySelector<HTMLElement>('.uxm-data-table__th--sticky-start');
-      const end = el.querySelector<HTMLElement>('.uxm-data-table__th--sticky-end');
+      // All of them: a details toggle is pinned beside a pinned first column.
+      const starts = ownPinned(el, 'start');
+      const [end] = ownPinned(el, 'end');
       const next = {
-        start: start ? Math.round(start.getBoundingClientRect().width) : 0,
+        start: Math.round(starts.reduce((sum, th) => sum + th.getBoundingClientRect().width, 0)),
         end: end ? Math.round(end.getBoundingClientRect().width) : 0,
       };
       // Bail out when nothing moved — this sets state, and the arrows live in
@@ -726,7 +767,7 @@ function usePinnedInsets(
       observer.observe(el);
       // The cells too: a column can change width while the scroller's own box
       // does not, and nothing would fire.
-      for (const cell of el.querySelectorAll('.uxm-data-table__th--sticky-start, .uxm-data-table__th--sticky-end')) {
+      for (const cell of [...ownPinned(el, 'start'), ...ownPinned(el, 'end')]) {
         observer.observe(cell);
       }
     }
@@ -823,6 +864,13 @@ export function DataTable<T>({
   onSortChange,
   sortHref,
   renderSortLink,
+  renderExpanded,
+  expandedRowKeys,
+  defaultExpandedRowKeys,
+  onExpandedChange,
+  expandToggle = 'start',
+  expandLabel,
+  expandColumnLabel = 'Details',
   className,
   // Pulled out of `...rest` so the measured pin widths can be merged into
   // it rather than replacing whatever the consumer set.
@@ -854,6 +902,27 @@ export function DataTable<T>({
         'their cards show the value with no label. Give each a `label` (or a string `header`).',
     );
   }, [unnamedFields]);
+  const [openKeys, setOpenKeys] = useControllableState(
+    expandedRowKeys,
+    defaultExpandedRowKeys ?? [],
+    onExpandedChange,
+  );
+  const expandedIds = useId();
+  const togglesAt = renderExpanded ? expandToggle : false;
+  const columnCount = columns.length + (rowActions ? 1 : 0) + (togglesAt ? 1 : 0);
+  // Beside a pinned first column the toggle is pinned too, or it would scroll
+  // away from the row it opens (and take the active row's rail with it).
+  const togglePinned = togglesAt === 'start' && columns[0]?.sticky === 'start';
+  const toggleHeader = togglesAt && (
+    <th
+      className={cn(
+        'uxm-data-table__th uxm-data-table__th--toggle',
+        togglePinned && 'uxm-data-table__th--sticky-start',
+      )}
+    >
+      <span className="uxm-data-table__toggle-heading">{expandColumnLabel}</span>
+    </th>
+  );
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const edges = useScrollEdges(scrollerRef, scrolls);
   // The placement change rides on the prop: without it nothing is measured and
@@ -870,7 +939,7 @@ export function DataTable<T>({
   // and with no pins there is nothing to measure either way. It is here
   // because it states that invariant at the call site, and because
   // `useScrollEdges` next door keys off the same thing.
-  const stickySignature = `${columns.map((c) => `${c.key}:${c.sticky ?? ''}`).join('|')}|${stickyActions ?? false}`;
+  const stickySignature = `${columns.map((c) => `${c.key}:${c.sticky ?? ''}`).join('|')}|${stickyActions ?? false}|${togglePinned}`;
   const insets = usePinnedInsets(
     scrollerRef,
     scrolls && scrollArrows !== undefined && scrollArrows !== 'none',
@@ -939,6 +1008,8 @@ export function DataTable<T>({
         scrollArrows !== undefined && scrollArrows !== 'none' && 'uxm-data-table--arrows-inset',
         scrolls && 'uxm-data-table--scrollable',
         stickyHeader && 'uxm-data-table--sticky-header',
+        togglesAt && 'uxm-data-table--expandable',
+        togglesAt === 'start' && 'uxm-data-table--toggle-start',
         scrolls && edges.start && 'uxm-data-table--scrolled-start',
         scrolls && edges.end && 'uxm-data-table--scrolled-end',
         className,
@@ -997,6 +1068,7 @@ export function DataTable<T>({
       >
         <thead className="uxm-data-table__head">
           <tr>
+            {togglesAt === 'start' && toggleHeader}
             {columns.map((c) => {
               // A column without `sortKey` is untouched: same markup, no
               // aria-sort, no wrapper. Existing tables render byte-identically.
@@ -1038,6 +1110,7 @@ export function DataTable<T>({
                 </th>
               );
             })}
+            {togglesAt === 'end' && toggleHeader}
             {rowActions && (
               // Trailing actions column — header is visually empty (the ⋮
               // affordance speaks for itself) but carries an accessible
@@ -1053,7 +1126,7 @@ export function DataTable<T>({
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => {
+          {rows.map((row, rowIndex) => {
             const id = rowKey(row);
             const isActive = activeRowId != null && activeRowId === id;
             // Spread BEFORE the table's own attributes for className (merged,
@@ -1095,9 +1168,41 @@ export function DataTable<T>({
                     onRowClick(row);
                   }
                 : undefined;
+            // Not called for a closed row nobody can open from here.
+            const wantsOpen = openKeys.includes(id);
+            const details = renderExpanded && (togglesAt || wantsOpen) ? renderExpanded(row) : null;
+            const canExpand = rendersSomething(details);
+            const isOpen = canExpand && wantsOpen;
+            const detailsId = `${expandedIds}-${rowIndex}`;
+            const toggleCell = togglesAt && (
+              <td
+                className={cn(
+                  'uxm-data-table__td uxm-data-table__td--toggle',
+                  togglePinned && 'uxm-data-table__td--sticky-start',
+                )}
+                data-label={expandColumnLabel}
+                // Opening the details must not also fire the row click.
+                onClick={(e) => e.stopPropagation()}
+              >
+                {canExpand && (
+                  <IconButton
+                    className="uxm-data-table__toggle"
+                    aria-label={expandLabel?.(row) ?? expandColumnLabel}
+                    aria-expanded={isOpen}
+                    // Only while the row it names is in the DOM.
+                    aria-controls={isOpen ? detailsId : undefined}
+                    onClick={() =>
+                      setOpenKeys(isOpen ? openKeys.filter((key) => key !== id) : [...openKeys, id])
+                    }
+                  >
+                    <Icon glyph="chevron-down" size={16} />
+                  </IconButton>
+                )}
+              </td>
+            );
             return (
+            <Fragment key={id}>
             <tr
-              key={id}
               aria-current={isActive ? 'true' : undefined}
               // Before the spread, so `rowProps` can override it — the same
               // treatment `aria-current` gets. Only a row that is already a
@@ -1108,11 +1213,13 @@ export function DataTable<T>({
                 'uxm-data-table__row',
                 onRowClick && 'uxm-data-table__row--interactive',
                 isActive && 'uxm-data-table__row--active',
+                isOpen && 'uxm-data-table__row--expanded',
                 rowClassName,
               )}
               onClick={handleClick}
               onKeyDown={handleKeyDown}
             >
+              {togglesAt === 'start' && toggleCell}
               {columns.map((c) => {
                 // Cells fall into three rendering paths:
                 //   1. Editable + this row is editable → EditableCell
@@ -1254,6 +1361,7 @@ export function DataTable<T>({
                   </td>
                 );
               })}
+              {togglesAt === 'end' && toggleCell}
               {rowActions && (() => {
                 const actions = rowActions(row);
                 return (
@@ -1293,6 +1401,19 @@ export function DataTable<T>({
                 );
               })()}
             </tr>
+            {isOpen && (
+              // Its own block, not a `__row`: it isn't a record, so it takes no
+              // hover, no row click and none of `rowProps`.
+              <tr
+                id={detailsId}
+                className={cn('uxm-data-table__expanded', isActive && 'uxm-data-table__expanded--active')}
+              >
+                <td className="uxm-data-table__expanded-cell" colSpan={columnCount}>
+                  <div className="uxm-data-table__expanded-content">{details}</div>
+                </td>
+              </tr>
+            )}
+            </Fragment>
             );
           })}
         </tbody>

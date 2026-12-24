@@ -50,4 +50,5 @@ export const SECTION_LABELS: Record<string, string> = {
   edges: 'Top & Bottom Edges',
   stackedLabel: 'Card Labels',
   stickyHeader: 'Sticky Header',
+  expandedRow: 'Expanded Row',
 };
