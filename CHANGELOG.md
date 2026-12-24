@@ -1,3 +1,15 @@
+# [4.150.0](https://github.com/viax-io/uxm/compare/v4.149.0...v4.150.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **hover-tooltip:** never take a click meant for the row under the tooltip ([034a078](https://github.com/viax-io/uxm/commit/034a078838800ef7510ff332d47f4f6d6685f6dd))
+
+
+### Features
+
+* **list-item, search-dropdown:** hold a row's text to a few lines ([260ddff](https://github.com/viax-io/uxm/commit/260ddff0c663077f0bfdb12506606e9d3c85b650)), closes [#298](https://github.com/viax-io/uxm/issues/298)
+
 # [4.149.0](https://github.com/viax-io/uxm/compare/v4.148.0...v4.149.0) (2026-12-24)
 
 
