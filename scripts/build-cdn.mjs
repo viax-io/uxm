@@ -82,7 +82,9 @@ const BUDGET_GZIP_KB = {
   // `columns` / GridItem (16-11-2026) crossed the old 80. Raised on purpose.
   // 84.1 on 4.121 + DataTable `tableLabelledBy` (24-11-2026): 4.121 sat at the
   // 84 line, so any new documented prop crossed it. Raised on purpose to 88.
-  'uxm.esm.d.ts': 88,
+  // 88.1 on 4.149 with ListItem's and SearchDropdown's line props (24-12-2026),
+  // Heading and DataTable's expanded rows next. Raised on purpose to 92.
+  'uxm.esm.d.ts': 92,
   'uxm-generate-css.esm.d.ts': 4,
   // Studio, measured on v4.71.1 (26-10-2026): esm 125.6 with ui external (a
   // 181 KB figure from an earlier probe still carried a copy of ui), css 6.4,
@@ -93,7 +95,9 @@ const BUDGET_GZIP_KB = {
 };
 
 /** Every `chunks/*.js` (one studio dictionary each, 32–47 KB gz on v4.71.1). */
-const BUDGET_CHUNK_GZIP_KB = 55;
+// Ukrainian, the largest, reached 55.1 on 4.149 (24-12-2026): every new Studio
+// string adds to it. Raised on purpose to 60.
+const BUDGET_CHUNK_GZIP_KB = 60;
 
 const log = (msg) => process.stdout.write(`${msg}\n`);
 const fail = (msg) => {

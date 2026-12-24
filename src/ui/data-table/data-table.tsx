@@ -107,6 +107,11 @@ function columnLabel<T>(column: DataTableColumn<T>): string | undefined {
   return column.label ?? (typeof column.header === 'string' ? column.header : undefined);
 }
 
+/** A `numeric` column is right-aligned unless it says otherwise. */
+function columnAlign<T>(column: DataTableColumn<T>): DataTableColumn<T>['align'] {
+  return column.align ?? (column.numeric ? 'right' : undefined);
+}
+
 /** The glyph for a column in the given state. One source for all renderers. */
 function sortGlyph(active: DataTableSortDirection | null): 'sort-none' | 'sort-asc' | 'sort-desc' {
   return active === null ? 'sort-none' : active === 'asc' ? 'sort-asc' : 'sort-desc';
@@ -124,6 +129,15 @@ export interface DataTableColumn<T> {
   /** Optional cell renderer; defaults to `row[key]`. Ignored when the cell is editable (EditableCell handles display via `formatValue` below). */
   render?: (row: T) => ReactNode;
   align?: 'left' | 'right' | 'center';
+  /**
+   * The column holds figures (an amount, a quantity, a record number): it is
+   * right-aligned unless `align` says otherwise, its digits are one width so
+   * they line up, and it takes the theme's numeric typeface
+   * (`--uxm-data-table-numeric-font`, then `--type-numeric-font`) when there
+   * is one. Any right-aligned column gets the lined-up digits; only this one
+   * gets the typeface, since a right-aligned column may hold buttons.
+   */
+  numeric?: boolean;
   /**
    * Makes the column sortable, and is the value reported back in
    * `DataTableSort.key`. Separate from `key` on purpose: the column you show
@@ -1069,7 +1083,7 @@ export function DataTable<T>({
                   style={c.width != null ? { width: c.width } : undefined}
                   className={cn(
                     'uxm-data-table__th',
-                    c.align && `uxm-data-table__th--${c.align}`,
+                    columnAlign(c) && `uxm-data-table__th--${columnAlign(c)}`,
                     sortable && 'uxm-data-table__th--sortable',
                     c.sticky && `uxm-data-table__th--sticky-${c.sticky}`,
                     c.className,
@@ -1222,7 +1236,7 @@ export function DataTable<T>({
                 const staticContent = c.render
                   ? c.render(row)
                   : (row as Record<string, ReactNode>)[c.key];
-                const cellContent = rowEditable ? (
+                const plainContent = rowEditable ? (
                   <EditableCell
                     value={(row as Record<string, EditableCellValue>)[c.key]}
                     onCommit={(next) => c.onCommit?.(row, next)}
@@ -1237,7 +1251,7 @@ export function DataTable<T>({
                     clearable={c.editorClearable}
                     required={c.editorRequired}
                     requiredMessage={c.editorRequiredMessage}
-                    align={c.align}
+                    align={columnAlign(c)}
                     format={c.formatValue}
                     validate={
                       c.validate
@@ -1288,6 +1302,11 @@ export function DataTable<T>({
                 ) : (
                   staticContent
                 );
+                const cellContent = c.numeric ? (
+                  <div className="uxm-data-table__numeric">{plainContent}</div>
+                ) : (
+                  plainContent
+                );
                 // With roles in play a field cell carries its label as real
                 // markup rather than the `::before` pseudo below. That pseudo
                 // is decorative: `content: attr(data-label)` is not reliably
@@ -1326,7 +1345,8 @@ export function DataTable<T>({
                     data-label={columnLabel(c)}
                     className={cn(
                       'uxm-data-table__td',
-                      c.align && `uxm-data-table__td--${c.align}`,
+                      columnAlign(c) && `uxm-data-table__td--${columnAlign(c)}`,
+                      c.numeric && 'uxm-data-table__td--numeric',
                       rowEditable && 'uxm-data-table__td--editable',
                       c.sticky && `uxm-data-table__td--sticky-${c.sticky}`,
                       role && `uxm-data-table__td--stacked-${role}`,

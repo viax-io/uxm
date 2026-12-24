@@ -40,6 +40,17 @@ Extends `HTMLAttributes<HTMLElement>` — any standard attribute (id, style, dat
 | `menuLabel` | `string` | `'Open navigation'` | Accessible name for the mobile menu trigger. |
 | `collapseAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which the bar grows a second row and moves the `search` slot onto it (full width, padded like the bar's sides). The first row keeps the bar's height, with the brand at the left and the actions at the right. Unset, the bar stays one row. |
 | `hideSearchAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which the `search` slot is hidden. For a phone layout whose nav moves into a bottom `AppTabBar`: pass the same value as `PageShell`'s `bottomBarAt`. It wins over `collapseAt`, so no empty second row is left. Unset, the slot shows at every width. |
+| `compactAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which marked text in `brand` and `actions` is hidden from sight, so the actions stop pushing the brand off a phone. See below. Unset, nothing is hidden. |
+
+### A text brand
+
+A plain link in `brand` (an `<a>`, or a router's `Link`) takes the bar's text colour with no underline, and shows a focus ring, so a text wordmark needs no CSS of its own:
+
+```tsx
+<AppTopBar brand={<NextLink href="/">Torvane Cycles</NextLink>} />
+```
+
+`--uxm-app-top-bar-brand-color` colours it. This is only for a link with no class: give the link a class and the bar leaves it alone, so Tailwind utilities or your own class style it from scratch. On a link with no class, each property an ordinary `a { … }` rule sets still wins; a rule inside a cascade layer (`@layer base { a { … } }`) does not.
 
 ### Collapsing on narrow screens
 
@@ -56,7 +67,37 @@ It's CSS only (one media query per value), so there's no script and no flash on 
 - **Focus order.** The search row sits below the actions but keeps its place in the DOM, so Tab reaches it before the actions: the same order as the wide bar, but not the visual order of the collapsed one (brand, search on row 2, then back up to the actions). That is the trade-off of one DOM serving both widths; reordering it would put the wide bar out of step instead. Keep the actions few where this matters.
 - **Height.** The first row keeps the wide bar's height, padding and border included (with `box-sizing: border-box`, which `@viax.io/uxm/base.css` and the common resets set), so the bar doesn't jump at the breakpoint; the search row adds its own height below.
 - **Use it with a brand or actions.** A bar with only a search slot has nothing to keep on the first row.
-- **Very narrow screens.** If the brand and the actions can't share the first row, the actions wrap onto a row of their own rather than overlap the brand. Shorten a long action label ("Viewing as: …") at that width.
+- **Very narrow screens.** If the brand and the actions can't share the first row, the actions wrap onto a row of their own rather than overlap the brand. Shorten a long action label ("Viewing as: …") at that width with `compactAt`.
+
+### Shorter actions on a phone
+
+The actions don't shrink below their labels, so on a phone they push the brand off. `compactAt` drops the words you mark and keeps the icons:
+
+```tsx
+<AppTopBar
+  compactAt={640}
+  brand={
+    <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <img src="/logo.svg" alt="" />
+      <span data-uxm-wordmark>Torvane Cycles</span>
+    </a>
+  }
+  actions={
+    <>
+      <MenuButton items={people}><span><span data-uxm-label>Viewing as </span>Dana</span></MenuButton>
+      <ButtonWithIcon icon={<Icon glyph="arrow-right-start-on-rectangle" />} data-uxm-label>Sign out</ButtonWithIcon>
+    </>
+  }
+/>
+```
+
+- **`data-uxm-label`** goes on a word in `actions`. On a `ButtonWithIcon` put it on the button itself: its label goes and its icon stays.
+- **Part of a label:** keep the whole label in one element, as above. A button spaces its children, so two of them would show a double space on a wide screen.
+- **Not for a `Tag`'s whole text or a `FormField` label:** each keeps an empty box where the text was. Name a select in the bar with `aria-label` instead.
+- **`data-uxm-wordmark`** goes on the name beside a logo in `brand`.
+- **Mark only what has something visible left.** A button with no icon, or a brand that is only a name, would show empty.
+- **Hidden from sight only.** A screen reader still reads the marked text, so an icon-only action keeps its name.
+- CSS decides, as with the other two, so there's no `matchMedia` and the first paint is already right.
 
 ### Handing the nav to a bottom bar
 
@@ -80,6 +121,8 @@ At or below 640px the top bar's tabs go and the bottom bar shows; above it, the 
 | `--uxm-app-top-bar-background` | `--uxm-app-top-bar-background-color` | – | Any `background` value — a gradient, or an image with its position, size and repeat — painted instead of the colour knob. Unset by default. A gradient or an opaque image covers the colour; for a transparent pattern put the colour in the value's last layer (`url(/grid.svg) 0 0 / 30px 30px, var(--color-surface-alt)`). A Studio save keeps only `https://` and root-relative (`/…`) `url()`s; any other url (`data:`, `./…`) drops the whole value, and the colour knob paints. So does `image-set()` / `image()`, a backslash, a `/*` comment, or an unclosed bracket or quote (`linear-gradient(135deg, red`), which would otherwise swallow the rest of the stylesheet. |
 | `--uxm-app-top-bar-border-color` | `--color-border` | – | Bottom border colour. |
 | `--uxm-app-top-bar-border-bottom-width` | – | `1px` | Bottom border width — a heavier brand rule under the bar, or `0px` for none. |
+| `--uxm-app-top-bar-brand-color` | – | inherited | Text colour of a link with no class in the `__brand` slot. |
+| `--uxm-app-top-bar-brand-focus-ring-color` | `--color-accent` | – | Focus ring of a link with no class in the `__brand` slot. |
 | `--uxm-app-top-bar-brand-gap` | – | `16px` | Space after the `__brand` slot. |
 | `--uxm-app-top-bar-brand-height` | – | `24px` | Height of an `<img>` inside the `__brand` slot. |
 | `--uxm-app-top-bar-search-max-width` | – | `320px` | Max width of the `__search` slot inside the left column. |
@@ -92,6 +135,7 @@ When the component-scoped variables above are not overridden, AppTopBar resolves
 |-------|--------------|----------|
 | `--color-surface-alt` | Surfaces / Surface Alt | Root background (mixed at 50% with transparent for a translucent strip). |
 | `--color-border` | Borders / Border | Bottom border. |
+| `--color-accent` | Accent / Accent | Focus ring of a plain link in the brand slot. |
 | `--color-text-strong` | Text / Text Strong | Mobile-menu button text + icon colour. |
 | `--color-surface` | Surfaces / Surface | Mobile-menu button hover background. |
 | `--color-text` | Text / Text | Mobile-menu button hover text. |
@@ -109,6 +153,7 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 | No actions | `actions` omitted | The right-side `__actions` wrapper is not rendered at all (no empty flex cell). |
 | Collapsed | `collapseAt` set, viewport at or below it | Two rows: brand and actions on a bar-height first row, `search` full width on the second. |
 | Search hidden | `hideSearchAt` set, viewport at or below it | The `search` slot isn't shown (`display: none`), whatever `collapseAt` says. |
+| Compact | `compactAt` set, viewport at or below it | Text marked `data-uxm-label` / `data-uxm-wordmark` isn't seen; it stays in the accessibility tree. |
 
 ## Accessibility
 

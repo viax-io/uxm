@@ -282,7 +282,8 @@ export function DataTablePreview({ styles, variants }: PreviewProps & { componen
     {
       key: 'amount',
       header: 'Amount',
-      align: 'right',
+      // Right-aligned, and in the brand's Numbers typeface when one is set.
+      numeric: true,
       width: 140,
       sortKey: 'amount',
       // A first click on money should open on the largest, not the smallest.

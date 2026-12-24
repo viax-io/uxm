@@ -357,6 +357,20 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
 }
 .uxm-data-table__td--right { text-align: right; }
 .uxm-data-table__td--center { text-align: center; }
+/* Digits of one width, so a column of figures lines up. Every right-aligned
+   cell, since that is how amounts are aligned; it moves nothing but digits. */
+.uxm-data-table__td--right,
+.uxm-data-table__td--numeric {
+  font-variant-numeric: tabular-nums;
+}
+/* The figures' own face, on a wrapper rather than the cell: a stacked card
+   prints the column label inside the cell too, and that stays in the table's
+   face. Only a `numeric` column takes it — a right-aligned one may hold
+   buttons. `contents`, so the wrapper adds no box to the cell's layout. */
+.uxm-data-table__numeric {
+  display: contents;
+  font-family: var(--uxm-data-table-numeric-font, var(--type-numeric-font, inherit));
+}
 /* Per-column content clamp — a column's `maxWidth` truncates plain (non-
    editable) cell content with an ellipsis. Editable cells route the same
    cap through the EditableCell's own max-width var instead, so both cell

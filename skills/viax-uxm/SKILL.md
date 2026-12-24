@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (104 BEM-classed React components as of v4.146.2, design tokens, per-component/per-state themable
+  (106 BEM-classed React components as of v4.152.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.146.2** (104 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.152.0** (106 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.146.2 — current API surface (overrides training data)
+## v4.152.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -41,33 +41,43 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
 
-### New in 4.144.0
+### New in 4.148.0
 
-- **DataTable stacked labels.** `--uxm-data-table-stacked-label-transform` (default `uppercase`) and `--uxm-data-table-stacked-label-letter-spacing` (default `0.04em`) theme a stacked card's field labels; `none` / `normal` gives sentence case. All five label knobs now reach both card shapes, with roles or without: an app that set `-stacked-label-{font-size,font-weight,color}` for role cards now sees them on a card without roles too.
+- **Figures line up, and can have their own typeface.** Right-aligned `DataTable` cells, the
+  `StatCard` value and `MetaRow` now use tabular digits. Mark an amount, quantity or record-number
+  column `numeric: true` instead of `align: 'right'`: it also takes the theme's numeric typeface,
+  `brand.numericFontFamily` (Studio → Brand Settings → Typography → Numbers), published as
+  `--type-numeric-font`. The `StatCard` value reads it too. `--uxm-page-header-meta-font` sets the
+  `PageHeader` meta line's face; it does not follow the numeric one.
 
-### New in 4.145.0
+### New in 4.149.0
 
-- **DataTable clamps.** In a stacked card, a column's `maxWidth` clamp lets a plain cell's value wrap instead of cutting it to one line. A new column option `clampLines` holds a plain cell to that many lines, then an ellipsis, in the grid and in cards, with the whole value in a tooltip that opens only when it's cut. `HoverTooltip`'s `truncatedOnly` now also counts a value cut downwards, so it works on any line-clamped anchor.
+- **New atom: `Text`.** Text with a `tone` (`default`, `muted`, `subtle`, `accent`, `success`,
+  `warning`, `danger`) and a `size` (`xs`–`lg`, 12 / 13 / 14 / 16px), both inheriting when unset,
+  for the secondary lines an app used to write as a bare `<small>`. `lines={2}` clamps it with the
+  whole text in a tooltip when something is cut, which is also how to clamp a description in a
+  `Listbox` option you draw with `renderItem`.
 
-### New in 4.146.0
+### New in 4.150.0
 
-- **DataTable / TableCard sticky header.** `stickyHeader` keeps the column-header row in view. Without `scrollable` it sticks to the page, `--uxm-data-table-sticky-top` (default `0px`) below its top. With `scrollable` the scroller is capped at `--uxm-data-table-max-height` (default `70vh`) and the header sticks inside it. A pinned column's header cell sticks on both axes.
+- **Line clamps on list rows.** `ListItem` `titleLines` / `valueLines` and `SearchDropdown`
+  `labelLines` / `descriptionLines` hold a row's text to that many lines, with the whole of it in a
+  tooltip when something is cut. Unset, nothing changes: a `ListItem` wraps freely and a
+  `SearchDropdown` option keeps each to one line.
 
-### New in 4.146.1
+### New in 4.151.0
 
-- **MediaObject fills a flex parent.** It is a size container, so as a flex item with no width of
-  its own it collapsed to 0: inside a `Listbox` option (`renderItem`) the text broke one word per
-  line at the left edge, under the media. The root is now `width: 100%`, so a `width: 100%` or
-  `flex: 1` workaround is no longer needed. A `MediaObject` with its own horizontal margin should
-  set `width: auto` or move the margin to a wrapper.
+- **New atom: `Heading`.** `level` (1–6, required) sets the element and `size` (`display`, `xl`,
+  `lg`, `md`, `sm`) the look, so a hero is `<Heading level={1} size="display">` instead of a bare
+  `<h1>` a theme can't reach. Each size follows a brand type role (display, page title, section
+  title), with `--uxm-heading-{size}-size` / `-weight` / `-line-height` / `-letter-spacing` over it.
 
-### New in 4.146.2
+### New in 4.152.0
 
-- **Multi-select dropdowns no longer close themselves, or the `Dialog` around them, on a pick.**
-  Unticking an option by pressing its tick (`MultiListbox`, `Select mode="multi"`, multiselect
-  `EditableCell`) and picking any `PillSelect` option read as an outside click, because the
-  pressed node was already gone from the DOM. `useDismiss` now checks the event's
-  `composedPath()`. Drop any `pointer-events: none` workaround on `.uxm-listbox__option-checkbox svg`.
+- **`AppTopBar` `compactAt`** (640, 768, 960 or 1024): at or below that width, words marked
+  `data-uxm-label` in `actions` and `data-uxm-wordmark` in `brand` are hidden from sight, so the
+  actions stop pushing the brand off a phone. On a `ButtonWithIcon`, mark the button and its icon
+  stays. Screen readers still read the words. CSS only: no `matchMedia`, no flash.
 
 ### Unreleased
 

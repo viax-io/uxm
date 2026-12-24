@@ -11,7 +11,7 @@
  * would be shadowed in the canvas for most components. Outside, both a projected
  * default and a saved per-component override still scale.
  *
- * The six heading surfaces additionally carry their role factor, keyed by var
+ * The heading surfaces additionally carry their role factor, keyed by var
  * NAME (line numbers move; names don't). Run `--write` to apply; default is a
  * dry run. Re-running is a no-op — already-wrapped lines are skipped.
  *
@@ -26,7 +26,7 @@ const WRITE = process.argv.includes('--write');
 const CHECK = process.argv.includes('--check');
 
 /**
- * The six heading surfaces already carry their role factor plus --type-scale
+ * The heading surfaces already carry their role factor plus --type-scale
  * (added by hand in 4.28.0). The sweep must NOT touch them; it asserts each is
  * present and already wrapped, so a future edit that drops a role factor turns
  * into a failed sweep rather than a silently unscaled heading.
@@ -38,6 +38,11 @@ const ROLE_VARS = [
   '--uxm-error-page-title-size',
   '--uxm-detail-section-title-size',
   '--uxm-segment-row-title-size',
+  '--uxm-heading-display-size',
+  '--uxm-heading-xl-size',
+  '--uxm-heading-lg-size',
+  '--uxm-heading-md-size',
+  '--uxm-heading-sm-size',
 ];
 
 /**

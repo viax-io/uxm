@@ -191,6 +191,8 @@ export type {
 } from './file-upload';
 export { FormField } from './form-field';
 export type { FormFieldLabelPosition, FormFieldLabelTint, FormFieldLabelVariant, FormFieldProps } from './form-field';
+export { Heading } from './heading';
+export type { HeadingLevel, HeadingProps, HeadingSize } from './heading';
 export { HoverTooltip } from './hover-tooltip';
 export type { HoverTooltipProps } from './hover-tooltip';
 export { NumberInput } from './number-input';
@@ -261,6 +263,8 @@ export { TabsUnderline } from './tabs-underline';
 export type { TabsUnderlineOption, TabsUnderlineOverflow, TabsUnderlineProps } from './tabs-underline';
 export { Tag } from './tag';
 export type { TagColor, TagProps, TagSize, TagType } from './tag';
+export { Text } from './text';
+export type { TextElement, TextProps, TextSize, TextTone } from './text';
 export { Thumbnail } from './thumbnail';
 export type { ThumbnailFit, ThumbnailProps, ThumbnailStatus } from './thumbnail';
 export { TimelineEntry } from './timeline-entry';

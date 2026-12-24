@@ -71,6 +71,23 @@
   }
 }
 
+/* A bare `<a>` (or a router's link) in the `brand` slot: without this a text
+   wordmark is the browser's blue and underlined. Two guards keep a link the
+   app styles as it was. `:where()` makes the rules specificity 0, so any
+   unlayered rule wins. `:not([class])` is for layered ones: an unlayered
+   declaration beats a layered one whatever its specificity, so without it a
+   Tailwind utility on the link would lose to this. (Not `@layer base`: a
+   Tailwind v3 build rejects that name in a file with no `@tailwind base`.) */
+:where(.uxm-app-top-bar__brand a:not([class])) {
+  color: var(--uxm-app-top-bar-brand-color, inherit);
+  text-decoration: none;
+}
+
+:where(.uxm-app-top-bar__brand a:not([class]):focus-visible) {
+  outline: 2px solid var(--uxm-app-top-bar-brand-focus-ring-color, var(--color-accent));
+  outline-offset: 2px;
+}
+
 @media (min-width: 768px) {
   .uxm-app-top-bar {
     &__menu {
@@ -139,6 +156,31 @@
   @media (max-width: #{$bp}px) {
     .uxm-app-top-bar--hide-search-#{$bp} .uxm-app-top-bar__search {
       display: none;
+    }
+  }
+}
+
+/* `compactAt`: at or below the width, marked text goes from sight but stays in
+   the accessibility tree, so an action that keeps only its icon keeps its name
+   (not `display: none`). Out of flow, it leaves no gap behind in the button. A
+   `ButtonWithIcon` wraps its label in a span of its own, so there the mark goes
+   on the button and hides that span. */
+@each $bp in (640, 768, 960, 1024) {
+  @media (max-width: #{$bp}px) {
+    .uxm-app-top-bar--compact-#{$bp} {
+      .uxm-app-top-bar__brand [data-uxm-wordmark],
+      .uxm-app-top-bar__actions [data-uxm-label]:not(.uxm-button-with-icon),
+      .uxm-app-top-bar__actions .uxm-button-with-icon[data-uxm-label] > .uxm-button-with-icon__label {
+        border: 0;
+        clip-path: inset(50%);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+      }
     }
   }
 }

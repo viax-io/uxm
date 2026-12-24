@@ -5,6 +5,7 @@ import { useId, useMemo, type CSSProperties, type ReactNode } from 'react';
 import { cn, mergeDescribedBy } from '@/helpers';
 
 import { FieldError } from '../field-error';
+import { LineClamp } from '../hover-tooltip/line-clamp';
 import { Icon } from '../icon';
 import { IconButton } from '../icon-button';
 import { Listbox } from '../listbox';
@@ -76,6 +77,14 @@ export interface SearchDropdownProps {
   id?: string;
   'aria-describedby'?: string;
 
+  /**
+   * Lines an option's label may take in the list before an ellipsis, with the
+   * whole of it in a tooltip when something is cut. Unset, it keeps to one line
+   * and has no tooltip. The trigger always keeps to one.
+   */
+  labelLines?: number;
+  /** The same for an option's `description`. */
+  descriptionLines?: number;
   /** Accessible name for the clear button. Default `"Clear selection"`. */
   clearLabel?: string;
 }
@@ -115,6 +124,8 @@ export function SearchDropdown({
   'aria-label': ariaLabel,
   id,
   'aria-describedby': describedBy,
+  labelLines,
+  descriptionLines,
   clearLabel = 'Clear selection',
 }: SearchDropdownProps) {
   const errorId = useId();
@@ -228,11 +239,11 @@ export function SearchDropdown({
           )}
           {opt.description ? (
             <span className="uxm-search-dropdown__option-text">
-              <span className="uxm-search-dropdown__option-label">{opt.label}</span>
-              <span className="uxm-search-dropdown__description">{opt.description}</span>
+              <LineClamp lines={labelLines} className="uxm-search-dropdown__option-label">{opt.label}</LineClamp>
+              <LineClamp lines={descriptionLines} className="uxm-search-dropdown__description">{opt.description}</LineClamp>
             </span>
           ) : (
-            <span className="uxm-search-dropdown__option-label">{opt.label}</span>
+            <LineClamp lines={labelLines} className="uxm-search-dropdown__option-label">{opt.label}</LineClamp>
           )}
           {opt.meta && (
             <span className="uxm-search-dropdown__option-meta">{opt.meta}</span>

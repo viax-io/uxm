@@ -44,7 +44,7 @@ The `StatCardTrend` union (`'up' \| 'down' \| 'neutral'`) is exported for consum
 | `--uxm-stat-card-label-text-transform` | – | `inherited` | Label case: `none` \| `uppercase` \| `capitalize` \| `lowercase`. Unset, it inherits, as before. Studio's default is `inherit`; `none` forces sentence case over an ancestor's. |
 | `--uxm-stat-card-label-letter-spacing` | – | `inherited` | Label tracking (Studio saves `em`). Unset, it inherits, as before. |
 | `--uxm-stat-card-value-size` | – | `28px` | Value font size. |
-| `--uxm-stat-card-value-font` | `--type-display-font` → `--brand-heading-font` | `inherit` | Value typeface (**display** role). |
+| `--uxm-stat-card-value-font` | `--type-numeric-font` → `--type-display-font` → `--brand-heading-font` | `inherit` | Value typeface: the theme's numeric face when one is set, else the **display** role. Digits are tabular (one width) either way. |
 | `--uxm-stat-card-value-weight` | `--type-display-weight` → `--brand-heading-weight` | `700` | Value weight (**display** role). |
 | `--uxm-stat-card-trend-up-color` | `--color-success-text` | – | `up` trend chip text/icon colour. |
 | `--uxm-stat-card-trend-down-color` | `--color-danger-text` | – | `down` trend chip text/icon colour. |

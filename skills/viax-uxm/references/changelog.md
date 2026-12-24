@@ -3170,3 +3170,38 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.143.0
 
 - **Tooltip width.** `--uxm-tooltip-max-width` lets a long tooltip wrap at that width instead of running across the page; unset, a tooltip stays one line. `DataTable`'s `maxWidth` clamp tooltip wraps at 360px. `HoverTooltip` takes `tooltipClassName` for the portalled tooltip.
+
+### New in 4.144.0
+
+- **DataTable stacked labels.** `--uxm-data-table-stacked-label-transform` (default `uppercase`) and `--uxm-data-table-stacked-label-letter-spacing` (default `0.04em`) theme a stacked card's field labels; `none` / `normal` gives sentence case. All five label knobs now reach both card shapes, with roles or without: an app that set `-stacked-label-{font-size,font-weight,color}` for role cards now sees them on a card without roles too.
+
+### New in 4.145.0
+
+- **DataTable clamps.** In a stacked card, a column's `maxWidth` clamp lets a plain cell's value wrap instead of cutting it to one line. A new column option `clampLines` holds a plain cell to that many lines, then an ellipsis, in the grid and in cards, with the whole value in a tooltip that opens only when it's cut. `HoverTooltip`'s `truncatedOnly` now also counts a value cut downwards, so it works on any line-clamped anchor.
+
+### New in 4.146.0
+
+- **DataTable / TableCard sticky header.** `stickyHeader` keeps the column-header row in view. Without `scrollable` it sticks to the page, `--uxm-data-table-sticky-top` (default `0px`) below its top. With `scrollable` the scroller is capped at `--uxm-data-table-max-height` (default `70vh`) and the header sticks inside it. A pinned column's header cell sticks on both axes.
+
+### New in 4.146.1
+
+- **MediaObject fills a flex parent.** It is a size container, so as a flex item with no width of
+  its own it collapsed to 0: inside a `Listbox` option (`renderItem`) the text broke one word per
+  line at the left edge, under the media. The root is now `width: 100%`, so a `width: 100%` or
+  `flex: 1` workaround is no longer needed. A `MediaObject` with its own horizontal margin should
+  set `width: auto` or move the margin to a wrapper.
+
+### New in 4.146.2
+
+- **Multi-select dropdowns no longer close themselves, or the `Dialog` around them, on a pick.**
+  Unticking an option by pressing its tick (`MultiListbox`, `Select mode="multi"`, multiselect
+  `EditableCell`) and picking any `PillSelect` option read as an outside click, because the
+  pressed node was already gone from the DOM. `useDismiss` now checks the event's
+  `composedPath()`. Drop any `pointer-events: none` workaround on `.uxm-listbox__option-checkbox svg`.
+
+### New in 4.147.0
+
+- **AppTopBar: a link in `brand` needs no CSS.** An `<a>` (or a router's `Link`) with no
+  class in the slot was the browser's blue and underlined. It now takes the bar's text colour with
+  no underline and shows a focus ring; `--uxm-app-top-bar-brand-color` recolours it. A link with a
+  class of its own is left alone, so one the app already styles keeps its look.
