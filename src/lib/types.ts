@@ -22,6 +22,9 @@ export interface BrandConfig {
   /** Fixed-width typeface for code, IDs and record numbers → `--brand-mono-font`
    *  (and the `--font-mono` token). Unset = each atom's own system mono stack. */
   monoFontFamily?: string;
+  /** Typeface for figures → `--type-numeric-font`: DataTable `numeric` columns
+   *  and the StatCard value. Unset = each follows its own face, as before. */
+  numericFontFamily?: string;
   /** Weight for heading surfaces ('500' | '600' | '700'). Unset = each
    *  component keeps its own default (600, or 700 for the display sizes). */
   headingFontWeight?: string;
@@ -33,8 +36,9 @@ export interface BrandConfig {
   headingLetterSpacing?: string;
   /** Per-role heading refinements, layered UNDER the umbrella above: unset =
    *  the role follows `headingFontFamily` / `headingFontWeight`. Roles are
-   *  display (StatCard value, ErrorPage code), h1 (PageHeader / ErrorPage
-   *  title) and h2 (DetailSection / SegmentRow title). */
+   *  display (StatCard value, ErrorPage code, Heading `display`), h1
+   *  (PageHeader / ErrorPage title, Heading `xl` / `lg`) and h2 (DetailSection /
+   *  SegmentRow title, Heading `md` / `sm`). */
   displayFontFamily?: string;
   displayFontWeight?: string;
   displayScale?: string;

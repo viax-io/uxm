@@ -188,18 +188,21 @@ export const appDefs: ComponentDef[] = [
       { key: 'gap', label: 'Gap', control: 'number', defaultValue: 12, min: 4, max: 24, step: 2, unit: 'px' },
       { key: 'searchMaxWidth', label: 'Search Max Width', control: 'number', defaultValue: 320, min: 160, max: 480, step: 8, unit: 'px' },
       { key: 'brandHeight', label: 'Logo Height', control: 'number', defaultValue: 24, min: 16, max: 40, step: 2, unit: 'px', section: 'brandSlot', showWhen: { brandSlot: 'logo' } },
-      { key: 'brandGap', label: 'Gap After Logo', control: 'number', defaultValue: 16, min: 0, max: 32, step: 2, unit: 'px', section: 'brandSlot', showWhen: { brandSlot: 'logo' } },
+      { key: 'brandColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'brandSlot', showWhen: { brandSlot: 'wordmark' } },
+      { key: 'brandFocusRingColor', label: 'Focus Ring', control: 'color', defaultValue: 'var(--color-accent)', section: 'brandSlot', showWhen: { brandSlot: ['logo', 'wordmark'] } },
+      { key: 'brandGap', label: 'Gap After Logo', control: 'number', defaultValue: 16, min: 0, max: 32, step: 2, unit: 'px', section: 'brandSlot', showWhen: { brandSlot: ['logo', 'wordmark'] } },
     ],
     layoutVariants: [
       {
         // `brand` slot: the logo at the start of a full-width top bar
         // (`PageShell topBarPlacement="above"`). The preview shows the Brand
-        // Settings logo.
+        // Settings logo, or a text wordmark in a bare link.
         key: 'brandSlot',
         label: 'Brand Slot',
         options: [
           { value: 'off', label: 'Off' },
           { value: 'logo', label: 'Logo' },
+          { value: 'wordmark', label: 'Wordmark' },
         ],
         defaultValue: 'off',
       },

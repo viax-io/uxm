@@ -35,7 +35,7 @@ Extends `HTMLAttributes<HTMLDivElement>` — any standard div attribute is forwa
 | Variable | Fallback token | Default | Affects |
 |----------|----------------|---------|---------|
 | `--uxm-meta-row-color` | `--color-text-muted` | – | Text color of all segments. |
-| `--uxm-meta-row-font-size` | – | `12px` | Base font size for segments. |
+| `--uxm-meta-row-font-size` | – | `12px` | Base font size for segments. Digits are tabular (one width), so rows under each other line up. |
 | `--uxm-meta-row-gap` | – | `12px` | Horizontal gap between segments and the dot. |
 | `--uxm-meta-row-dot-color` | `color-mix(--color-text 20%)` | – | Dot fill. Defaults to a 20% mix of `--color-text` so it tracks the brand text colour without a hard-coded grey. |
 | `--uxm-meta-row-dot-size` | – | `4px` | Diameter of the circular dot. |

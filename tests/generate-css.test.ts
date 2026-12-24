@@ -306,6 +306,14 @@ describe('generateOverridesCss', () => {
     expect(lightOnly).not.toContain('[data-theme="light"]');
   });
 
+  it('publishes the numeric typeface as --type-numeric-font, imported once', () => {
+    const css = generateOverridesCss({}, { monoFontFamily: 'IBM Plex Mono', numericFontFamily: 'IBM Plex Mono' } as BrandConfig);
+    expect(css).toContain('--type-numeric-font: "IBM Plex Mono", ');
+    expect(css.match(/@import/g)).toHaveLength(1);
+    expect(generateOverridesCss({}, {} as BrandConfig)).not.toContain('--type-numeric-font');
+    expect(generateOverridesCss({}, { numericFontFamily: 'x"; } body {' } as BrandConfig)).not.toContain('--type-numeric-font');
+  });
+
   it('publishes the mono typeface as --brand-mono-font over a mono stack, imported once', () => {
     const css = generateOverridesCss({}, { fontFamily: 'Manrope', monoFontFamily: 'IBM Plex Mono' } as BrandConfig);
     expect(css).toContain('--brand-mono-font: "IBM Plex Mono", ui-monospace,');
@@ -400,6 +408,21 @@ describe('expandable-text knob mapping', () => {
     const out = css();
     const block = out.slice(out.indexOf('.uxm-expandable-text'), out.indexOf('}', out.indexOf('.uxm-expandable-text')));
     expect(block).not.toMatch(/^\s*(color|font-size|line-height|gap):/m);
+  });
+});
+
+describe('heading knob mapping', () => {
+  it('publishes the colour as the variable, and each size in its own unit', () => {
+    const css = generateOverridesCss(
+      { heading: { color: '#123456', displaySize: 64, displayLetterSpacing: -0.02, displayLineHeight: 1.05, textTransform: 'uppercase' } } as never,
+      brand,
+    );
+    expect(css).toContain('--uxm-heading-color: #123456;');
+    expect(css).not.toMatch(/^\s*(color|text-transform):/m);
+    expect(css).toContain('--uxm-heading-display-size: 64px;');
+    expect(css).toContain('--uxm-heading-display-letter-spacing: -0.02em;');
+    expect(css).toContain('--uxm-heading-display-line-height: 1.05;');
+    expect(css).toContain('--uxm-heading-text-transform: uppercase;');
   });
 });
 
