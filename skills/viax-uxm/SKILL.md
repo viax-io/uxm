@@ -77,6 +77,12 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **New atom: `Text`.** Text with a `tone` (`default`, `muted`, `subtle`, `accent`, `success`,
+  `warning`, `danger`) and a `size` (`xs`–`lg`, 12 / 13 / 14 / 16px), both inheriting when unset,
+  for the secondary lines an app used to write as a bare `<small>`. `lines={2}` clamps it with the
+  whole text in a tooltip when something is cut, which is also how to clamp a description in a
+  `Listbox` option you draw with `renderItem`.
+
 ## Workflow
 
 ### Where the documentation lives

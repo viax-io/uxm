@@ -1,0 +1,68 @@
+/* ── text ── */
+
+/* Colour and size are each opt-in: with no `tone` / `size` the element takes
+   both from around it. `p`'s margin and `small`'s size are the browser's, and
+   are dropped so `as` picks an element, not a look. */
+.uxm-text {
+  font-size: inherit;
+  margin: 0;
+
+  &--default {
+    color: var(--uxm-text-default-color, var(--color-text));
+  }
+
+  &--muted {
+    color: var(--uxm-text-muted-color, var(--color-text-muted));
+  }
+
+  &--subtle {
+    color: var(--uxm-text-subtle-color, var(--color-text-subtle));
+  }
+
+  /* The `-bold` / `-text` steps, not the fills: these are text colours. */
+  &--accent {
+    color: var(--uxm-text-accent-color, var(--color-accent-bold));
+  }
+
+  &--success {
+    color: var(--uxm-text-success-color, var(--color-success-text));
+  }
+
+  &--warning {
+    color: var(--uxm-text-warning-color, var(--color-warning-text));
+  }
+
+  &--danger {
+    color: var(--uxm-text-danger-color, var(--color-danger-text));
+  }
+
+  &--xs {
+    font-size: calc(var(--uxm-text-xs-size, 12px) * var(--type-scale, 1));
+  }
+
+  &--sm {
+    font-size: calc(var(--uxm-text-sm-size, 13px) * var(--type-scale, 1));
+  }
+
+  &--md {
+    font-size: calc(var(--uxm-text-md-size, 14px) * var(--type-scale, 1));
+  }
+
+  &--lg {
+    font-size: calc(var(--uxm-text-lg-size, 16px) * var(--type-scale, 1));
+  }
+
+  /* `lines`: the count is inline (see clamped-text.tsx). */
+  &--clamped {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The clamp's tooltip holds the whole text, long by definition, so it wraps.
+   An app's own `--uxm-tooltip-max-width` still wins. It renders in a portal. */
+.uxm-text__tooltip > .uxm-tooltip__body {
+  max-width: var(--uxm-tooltip-max-width, 360px);
+}

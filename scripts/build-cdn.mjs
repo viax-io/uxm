@@ -73,7 +73,9 @@ const BUDGET_GZIP_KB = {
   // 39.95 KB gz on 4.142.1 (18-12-2026), at the line, so each of the next
   // DataTable and tooltip changes (#291-#294) crossed it on its own.
   // Raised on purpose to 41.
-  'uxm.css': 41,
+  // 40.4 on 4.146.2 (24-12-2026), with two new atoms (Text, Heading) and
+  // DataTable's expanded rows next (#295-#301). Raised on purpose to 43.
+  'uxm.css': 43,
   // The opt-in page baseline (base.css): a handful of rules, ~0.5 KB gz.
   'uxm-base.css': 1,
   // Types grow with every documented prop: 80.3 KB gz on 4.105 + ResponsiveGrid
