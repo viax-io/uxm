@@ -1,3 +1,15 @@
+# [4.148.0](https://github.com/viax-io/uxm/compare/v4.147.0...v4.148.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **theming:** follow the numbers typeface in the type sample, and leave app rules on the page header meta alone ([fb24440](https://github.com/viax-io/uxm/commit/fb24440399949ef331efae1bc157ea40d0249359))
+
+
+### Features
+
+* **theming:** figures line up, and a theme can give them their own typeface ([6fe3bfa](https://github.com/viax-io/uxm/commit/6fe3bfaa7551a7e72042bf53e6d26efa492dd9e9)), closes [#295](https://github.com/viax-io/uxm/issues/295)
+
 # [4.147.0](https://github.com/viax-io/uxm/compare/v4.146.2...v4.147.0) (2026-12-24)
 
 

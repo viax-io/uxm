@@ -2,7 +2,7 @@
 name: viax-uxm
 description: >
   Build React 19 apps and components using @viax.io/uxm — the Viax UI primitive library
-  (104 BEM-classed React components as of v4.147.0, design tokens, per-component/per-state themable
+  (104 BEM-classed React components as of v4.148.0, design tokens, per-component/per-state themable
   previews, and an embeddable studio style editor). TRIGGER
   when: user asks to create, scaffold, or modify a React app/page/component AND mentions
   @viax.io/uxm or the Viax design system; the working directory contains @viax.io/uxm in package.json
@@ -18,7 +18,7 @@ keywords: viax, uxm, viax-uxm, react, react-19, nextjs, design-tokens, design-sy
 
 # @viax.io/uxm — React 19 Component Library
 
-> Documents `@viax.io/uxm` **v4.147.0** (104 components). The version/count markers are stamped by
+> Documents `@viax.io/uxm` **v4.148.0** (104 components). The version/count markers are stamped by
 > the library's release pipeline; a stale marker means the skill copy is behind the published package.
 >
 > ⚠️ **A consumer may install behind the published latest** — check the project's `@viax.io/uxm` pin
@@ -31,7 +31,7 @@ This skill turns Claude into a competent consumer of `@viax.io/uxm`. It does not
 apps — for that, use `viax-mfa-component` instead. It assumes the target framework is React 19
 (Next.js App Router or Vite SPA) and that `@viax.io/uxm` is or will be a dependency of the project.
 
-## v4.147.0 — current API surface (overrides training data)
+## v4.148.0 — current API surface (overrides training data)
 
 The library ships on a fast release train; if your knowledge of it or old code conflicts
 with this list, THIS list wins. The sections below cover the **five most recent releases** plus
@@ -40,10 +40,6 @@ breaking changes in 3.0.0 (`Select` clear button) and 4.0.0 — lives in
 `references/changelog.md`, in the same format; read it whenever a consumer is pinned below the
 oldest version listed here (check its `package.json`) or a name in old code is not in the
 catalog.
-
-### New in 4.145.0
-
-- **DataTable clamps.** In a stacked card, a column's `maxWidth` clamp lets a plain cell's value wrap instead of cutting it to one line. A new column option `clampLines` holds a plain cell to that many lines, then an ellipsis, in the grid and in cards, with the whole value in a tooltip that opens only when it's cut. `HoverTooltip`'s `truncatedOnly` now also counts a value cut downwards, so it works on any line-clamped anchor.
 
 ### New in 4.146.0
 
@@ -72,13 +68,7 @@ catalog.
   no underline and shows a focus ring; `--uxm-app-top-bar-brand-color` recolours it. A link with a
   class of its own is left alone, so one the app already styles keeps its look.
 
-### Unreleased
-
-<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
-     PR as the change. At release the pipeline renames this heading to
-     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
-     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
-     the markers, and never append notes under an already-stamped heading. -->
+### New in 4.148.0
 
 - **Figures line up, and can have their own typeface.** Right-aligned `DataTable` cells, the
   `StatCard` value and `MetaRow` now use tabular digits. Mark an amount, quantity or record-number
@@ -86,6 +76,14 @@ catalog.
   `brand.numericFontFamily` (Studio → Brand Settings → Typography → Numbers), published as
   `--type-numeric-font`. The `StatCard` value reads it too. `--uxm-page-header-meta-font` sets the
   `PageHeader` meta line's face; it does not follow the numeric one.
+
+### Unreleased
+
+<!-- Notes for changes merged but not yet published. Add a bullet here in the SAME
+     PR as the change. At release the pipeline renames this heading to
+     "New in X.Y.Z", stamps the version/count markers, and re-opens a fresh
+     "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
+     the markers, and never append notes under an already-stamped heading. -->
 
 ## Workflow
 
