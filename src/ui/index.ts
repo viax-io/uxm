@@ -191,6 +191,8 @@ export type {
 } from './file-upload';
 export { FormField } from './form-field';
 export type { FormFieldLabelPosition, FormFieldLabelTint, FormFieldLabelVariant, FormFieldProps } from './form-field';
+export { Heading } from './heading';
+export type { HeadingLevel, HeadingProps, HeadingSize } from './heading';
 export { HoverTooltip } from './hover-tooltip';
 export type { HoverTooltipProps } from './hover-tooltip';
 export { NumberInput } from './number-input';

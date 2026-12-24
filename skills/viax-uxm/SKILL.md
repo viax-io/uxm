@@ -88,6 +88,11 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **New atom: `Heading`.** `level` (1–6, required) sets the element and `size` (`display`, `xl`,
+  `lg`, `md`, `sm`) the look, so a hero is `<Heading level={1} size="display">` instead of a bare
+  `<h1>` a theme can't reach. Each size follows a brand type role (display, page title, section
+  title), with `--uxm-heading-{size}-size` / `-weight` / `-line-height` / `-letter-spacing` over it.
+
 ## Workflow
 
 ### Where the documentation lives

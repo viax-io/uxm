@@ -157,7 +157,8 @@ already does); every other file reads the theme store.
       "monoFontFamily": "IBM Plex Mono",     // → --brand-mono-font; optional — IDs, code
       "numericFontFamily": "IBM Plex Mono",  // → --type-numeric-font; optional — DataTable `numeric` columns, StatCard value (ahead of displayFontFamily)
       // Per-role refinements, layered UNDER the umbrella above. Roles: display
-      // (StatCard value, ErrorPage code), h1 (page titles), h2 (section titles).
+      // (StatCard value, ErrorPage code, Heading size="display"), h1 (page titles,
+      // Heading xl / lg), h2 (section titles, Heading md / sm).
       "pageTitleFontFamily": "Figtree", "pageTitleFontWeight": "700", "pageTitleScale": "1.25",
       "displayScale": "1.5", "sectionTitleFontWeight": "500",
       "typeScale": "1.125",                  // → --type-scale, multiplies every size
@@ -340,7 +341,7 @@ id it picked. Don't write the lookup by hand.
 - **Heading typography is opt-in, and a stale `@viax.io/uxm` silently swallows it.** `brand.headingFontFamily`
   / `headingFontWeight` publish as `--brand-heading-font` / `--brand-heading-weight`, which only the
   heading surfaces read (`PageHeader` / `DetailSection` / `SegmentRow` titles, `ErrorPage` code + title,
-  `StatCard` value). Unset is *not* a bug — every surface keeps its own literal fallback, so nothing
+  `StatCard` value, `Heading`). Unset is *not* a bug — every surface keeps its own literal fallback, so nothing
   changes until a heading font is chosen. Two consequences: a host whose server regenerates the CSS with
   an older `@viax.io/uxm` persists the JSON but emits no heading vars (bump the package, not the config),
   and an old published sheet predates the vars entirely — the studio's live mirror re-declares them as

@@ -605,7 +605,7 @@ export function BrandSettingsPreview({ shell }: PreviewProps) {
               {levelsOpen && (
                 <Stack id="uxm-typography-levels-panel" gap={10}>
                   <p style={{ margin: 0, fontSize: 'calc(12px * var(--type-scale, 1))', color: 'var(--color-text-muted)', lineHeight: 'var(--type-body-line-height, 1.5)' }}>
-                    {t('Each level inherits the settings above until you change it here. Display covers metric values and error codes.')}
+                    {t('Each level inherits the settings above until you change it here. Display covers metric values, error codes and hero headlines.')}
                   </p>
                   {/* Selects (not segments) in here: three controls share one
                       row, so the compact form is the one that fits. */}

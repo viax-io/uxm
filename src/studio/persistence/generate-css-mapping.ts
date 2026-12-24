@@ -343,6 +343,11 @@ export const PER_COMPONENT_MAPPING: Record<string, Record<string, string>> = {
     lineHeight: '--uxm-expandable-text-line-height',
     gap: '--uxm-expandable-text-gap',
   },
+  // `color` is a real CSS property, so without this a save would write it bare
+  // and beat a `--uxm-heading-color` an app sets around the heading.
+  heading: {
+    color: '--uxm-heading-color',
+  },
   // The card knobs read `--uxm-radio-card-*` (radio-group.scss styles the
   // `uxm-radio--card` item, not the group), so the default
   // `--uxm-radio-group-card-*` name reached nothing.
