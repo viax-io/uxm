@@ -56,4 +56,23 @@ describe('line clamps on list rows (#298)', () => {
     expect(option.querySelector('.uxm-search-dropdown__description')).toHaveClass('uxm-line-clamp');
     expect(option.querySelector('.uxm-search-dropdown__option-label')).not.toHaveClass('uxm-line-clamp');
   });
+
+  it('clamps an option with a label alone, and only when asked', () => {
+    const picker = (labelLines?: number) => (
+      <SearchDropdown aria-label="Product" value="" onChange={() => {}} options={[{ value: 'a', label: LONG }]} labelLines={labelLines} />
+    );
+    const { rerender } = render(picker());
+    fireEvent.click(screen.getByRole('combobox'));
+    const label = () => document.querySelector('[role="option"] .uxm-search-dropdown__option-label');
+    expect(label()).not.toHaveClass('uxm-line-clamp');
+    rerender(picker(2));
+    expect(label()).toHaveClass('uxm-line-clamp');
+  });
+
+  it('keeps the tooltip out of the way of a click on the row', () => {
+    render(<ListItem interactive titleLines={1}>{LONG}</ListItem>);
+    const title = screen.getByText(LONG);
+    size(title, 80);
+    expect(hover(title)?.closest<HTMLElement>('.uxm-hover-tooltip')?.style.pointerEvents).toBe('none');
+  });
 });

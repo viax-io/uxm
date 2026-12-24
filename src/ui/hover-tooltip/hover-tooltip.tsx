@@ -139,6 +139,10 @@ export function HoverTooltip({
         restoreFocus={false}
         role="presentation"
         className="uxm-hover-tooltip"
+        // Never a click target: a portaled tooltip is still a React child of its
+        // anchor, so a tap on it would press the row the anchor sits in. Inline,
+        // because Popover sets its own `pointerEvents` inline.
+        style={{ pointerEvents: 'none' }}
       >
         <Tooltip placement={placement} showArrow={showArrow} className={tooltipClassName}>
           {content}

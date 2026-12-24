@@ -84,7 +84,8 @@ export interface ListItemProps {
   /** Secondary text shown under the title (e.g. a value). */
   value?: ReactNode;
   /** Hold the title to this many lines, then an ellipsis. The whole of it is in
-   *  a tooltip that opens only when something is cut. Unset, it wraps freely. */
+   *  a tooltip that opens only when something is cut. For text: the tooltip
+   *  renders the same node again. Unset, it wraps freely. */
   titleLines?: number;
   /** The same for `value`: a long description under a product's name. */
   valueLines?: number;
