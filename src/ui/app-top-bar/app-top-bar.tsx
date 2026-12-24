@@ -36,6 +36,14 @@ export interface AppTopBarProps extends HTMLAttributes<HTMLElement> {
    * empty second row is left. Unset, the slot shows at every width.
    */
   hideSearchAt?: AppTopBarCollapseAt;
+  /**
+   * Viewport width at or below which marked text in the bar is hidden from
+   * sight, so the actions stop pushing the brand off a phone. Mark a word in
+   * `actions` with `data-uxm-label` (on a `ButtonWithIcon`, the button itself,
+   * which then shows only its icon) and the name beside a logo in `brand` with
+   * `data-uxm-wordmark`. Screen readers still read it. Unset, nothing is hidden.
+   */
+  compactAt?: AppTopBarCollapseAt;
 }
 
 export function AppTopBar({
@@ -46,6 +54,7 @@ export function AppTopBar({
   menuLabel = 'Open navigation',
   collapseAt,
   hideSearchAt,
+  compactAt,
   className,
   ...rest
 }: AppTopBarProps) {
@@ -55,6 +64,7 @@ export function AppTopBar({
         'uxm-app-top-bar',
         collapseAt !== undefined && `uxm-app-top-bar--collapse-${collapseAt}`,
         hideSearchAt !== undefined && `uxm-app-top-bar--hide-search-${hideSearchAt}`,
+        compactAt !== undefined && `uxm-app-top-bar--compact-${compactAt}`,
         className,
       )}
       {...rest}

@@ -142,3 +142,28 @@
     }
   }
 }
+
+/* `compactAt`: at or below the width, marked text goes from sight but stays in
+   the accessibility tree, so an action that keeps only its icon keeps its name
+   (not `display: none`). Out of flow, it leaves no gap behind in the button. A
+   `ButtonWithIcon` wraps its label in a span of its own, so there the mark goes
+   on the button and hides that span. */
+@each $bp in (640, 768, 960, 1024) {
+  @media (max-width: #{$bp}px) {
+    .uxm-app-top-bar--compact-#{$bp} {
+      .uxm-app-top-bar__brand [data-uxm-wordmark],
+      .uxm-app-top-bar__actions [data-uxm-label]:not(.uxm-button-with-icon),
+      .uxm-app-top-bar__actions .uxm-button-with-icon[data-uxm-label] > .uxm-button-with-icon__label {
+        border: 0;
+        clip-path: inset(50%);
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        padding: 0;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+      }
+    }
+  }
+}
