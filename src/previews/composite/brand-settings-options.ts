@@ -45,6 +45,12 @@ export const MONO_FONT_OPTIONS: { value: string }[] = [
   { value: 'Space Mono' },
 ];
 
+/** Typefaces for `numericFontFamily`: any text face, plus the fixed-width ones. */
+export const NUMERIC_FONT_OPTIONS: { value: string }[] = [
+  ...FONT_OPTIONS.slice(1).map((f) => ({ value: f.value })),
+  ...MONO_FONT_OPTIONS.filter((m) => !FONT_OPTIONS.some((f) => f.value === m.value)),
+];
+
 /** Only these font labels carry translatable words; the rest are brand names. */
 export const TRANSLATABLE_FONT_LABELS = ['Inter (default)'];
 

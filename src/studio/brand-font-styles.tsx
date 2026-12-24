@@ -41,6 +41,7 @@ export function BrandFontStyles() {
   const headingFontFamily = safeFontFamily(brand.headingFontFamily);
   const headingFontWeight = safeFontWeight(brand.headingFontWeight);
   const monoFontFamily = safeFontFamily(brand.monoFontFamily);
+  const numericFontFamily = safeFontFamily(brand.numericFontFamily);
   const headingTextTransform = safeTextTransform(brand.headingTextTransform);
   const headingLetterSpacing = safeLetterSpacing(brand.headingLetterSpacing);
   const roles = resolveTypeRoles(brand);
@@ -51,7 +52,7 @@ export function BrandFontStyles() {
 
   // One <link> per distinct family; React 19 also dedupes by href.
   const families = [...new Set(
-    [fontFamily, headingFontFamily, monoFontFamily, ...roles.map((r) => r.family)].filter((f): f is string => !!f),
+    [fontFamily, headingFontFamily, monoFontFamily, numericFontFamily, ...roles.map((r) => r.family)].filter((f): f is string => !!f),
   )];
   const stack = (f: string) => `"${f}", var(--font-inter), system-ui, sans-serif`;
   // `initial` = guaranteed-invalid = genuinely unset, so each line cancels a
@@ -75,6 +76,7 @@ export function BrandFontStyles() {
   --brand-heading-text-transform: ${headingTextTransform ?? 'initial'};
   --brand-heading-letter-spacing: ${headingLetterSpacing ?? 'initial'};
   --brand-mono-font: ${monoFontFamily ? `"${monoFontFamily}", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace` : 'initial'};
+  --type-numeric-font: ${numericFontFamily ? stack(numericFontFamily) : 'initial'};
 ${roleVars}
   --type-scale: ${typeScale ?? 'initial'};
   --type-body-line-height: ${bodyLineHeight ?? 'initial'};

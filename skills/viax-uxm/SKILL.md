@@ -77,6 +77,13 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Figures line up, and can have their own typeface.** Right-aligned `DataTable` cells, the
+  `StatCard` value and `MetaRow` now use tabular digits. Mark an amount, quantity or record-number
+  column `numeric: true` instead of `align: 'right'`: it also takes the theme's numeric typeface,
+  `brand.numericFontFamily` (Studio → Brand Settings → Typography → Numbers), published as
+  `--type-numeric-font`. The `StatCard` value reads it too. `--uxm-page-header-meta-font` sets the
+  `PageHeader` meta line's face; it does not follow the numeric one.
+
 ## Workflow
 
 ### Where the documentation lives

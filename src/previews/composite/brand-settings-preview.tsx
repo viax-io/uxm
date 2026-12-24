@@ -11,7 +11,7 @@ import {
 } from '@/ui';
 
 import {
-  ASSETS, FONT_OPTIONS, HEADING_CASE_OPTIONS, HEADING_TRACKING_OPTIONS, LINE_HEIGHT_OPTIONS, MEDIUM_WEIGHT_OPTIONS, MONO_FONT_OPTIONS, ROLES, SCALE_OPTIONS, WEIGHT_OPTIONS,
+  ASSETS, FONT_OPTIONS, HEADING_CASE_OPTIONS, HEADING_TRACKING_OPTIONS, LINE_HEIGHT_OPTIONS, MEDIUM_WEIGHT_OPTIONS, MONO_FONT_OPTIONS, NUMERIC_FONT_OPTIONS, ROLES, SCALE_OPTIONS, WEIGHT_OPTIONS,
 } from './brand-settings-options';
 
 type TypeTab = 'body' | 'headings';
@@ -335,7 +335,8 @@ export function BrandSettingsPreview({ shell }: PreviewProps) {
   // Which tab carries a non-default value, for the dot on the tab label.
   const bodyDirty = Boolean(
     brand.fontFamily || brand.typeScale || brand.bodyLineHeight
-      || brand.strongFontWeight || brand.mediumFontWeight || brand.monoFontFamily,
+      || brand.strongFontWeight || brand.mediumFontWeight || brand.monoFontFamily
+      || brand.numericFontFamily,
   );
   const headingsDirty = Boolean(
     brand.headingFontFamily || brand.headingFontWeight || brand.headingTextTransform || brand.headingLetterSpacing
@@ -441,6 +442,24 @@ export function BrandSettingsPreview({ shell }: PreviewProps) {
                 >
                   <option value="" disabled>{t('System monospace (default)')}</option>
                   {MONO_FONT_OPTIONS.map((f) => (
+                    <option key={f.value} value={f.value}>{f.value}</option>
+                  ))}
+                </Select>
+              </FormField>
+
+              <FormField
+                label={t('Numbers')}
+                labelPosition="side"
+                hint={t('Amounts in tables and stat card values.')}
+              >
+                <Select
+                  value={brand.numericFontFamily ?? ''}
+                  onChange={(e) => setBrand({ numericFontFamily: e.target.value || undefined })}
+                  aria-label={t('Numbers typeface')}
+                  style={{ width: '100%' }}
+                >
+                  <option value="" disabled>{t('Not set (default)')}</option>
+                  {NUMERIC_FONT_OPTIONS.map((f) => (
                     <option key={f.value} value={f.value}>{f.value}</option>
                   ))}
                 </Select>

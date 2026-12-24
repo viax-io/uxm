@@ -147,6 +147,7 @@ export function generateOverridesCss(allOverrides: AllOverrides, brand: BrandCon
   const headingTextTransform = safeTextTransform(brand.headingTextTransform);
   const headingLetterSpacing = safeLetterSpacing(brand.headingLetterSpacing);
   const monoFontFamily = safeFontFamily(brand.monoFontFamily);
+  const numericFontFamily = safeFontFamily(brand.numericFontFamily);
   // Per-role refinements, layered under the umbrella heading vars above.
   const roles = resolveTypeRoles(brand);
   const typeScale = safeTypeScale(brand.typeScale);
@@ -174,6 +175,11 @@ export function generateOverridesCss(allOverrides: AllOverrides, brand: BrandCon
   if (monoFontFamily && !imported.has(monoFontFamily)) {
     imported.add(monoFontFamily);
     lines.push(`@import url("${fontFileUrl(monoFontFamily)}");`);
+    lines.push('');
+  }
+  if (numericFontFamily && !imported.has(numericFontFamily)) {
+    imported.add(numericFontFamily);
+    lines.push(`@import url("${fontFileUrl(numericFontFamily)}");`);
     lines.push('');
   }
   for (const { family } of roles) {
@@ -205,6 +211,9 @@ export function generateOverridesCss(allOverrides: AllOverrides, brand: BrandCon
   // load must still be fixed-width.
   if (monoFontFamily) {
     brandRules.push(`  --brand-mono-font: "${monoFontFamily}", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;`);
+  }
+  if (numericFontFamily) {
+    brandRules.push(`  --type-numeric-font: "${numericFontFamily}", var(--font-inter), system-ui, sans-serif;`);
   }
   // Role vars sit between the component var and the umbrella in each atom's
   // chain, so an unset role simply falls through to the umbrella.
