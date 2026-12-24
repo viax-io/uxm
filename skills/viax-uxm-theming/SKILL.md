@@ -156,7 +156,8 @@ already does); every other file reads the theme store.
       "headingLetterSpacing": "0.05em",      // → --brand-heading-letter-spacing; em, -0.05em..0.2em; optional
       "monoFontFamily": "IBM Plex Mono",     // → --brand-mono-font; optional — IDs, code
       // Per-role refinements, layered UNDER the umbrella above. Roles: display
-      // (StatCard value, ErrorPage code), h1 (page titles), h2 (section titles).
+      // (StatCard value, ErrorPage code, Heading size="display"), h1 (page titles,
+      // Heading xl / lg), h2 (section titles, Heading md / sm).
       "pageTitleFontFamily": "Figtree", "pageTitleFontWeight": "700", "pageTitleScale": "1.25",
       "displayScale": "1.5", "sectionTitleFontWeight": "500",
       "typeScale": "1.125",                  // → --type-scale, multiplies every size

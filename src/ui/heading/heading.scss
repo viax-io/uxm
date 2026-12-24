@@ -1,0 +1,54 @@
+/* ── heading ── */
+
+/* Each size takes a brand type role: `display` the display role, `xl` / `lg`
+   the page title's, `md` / `sm` the section title's. A knob wins over the role,
+   and the role over the brand's heading type. */
+.uxm-heading {
+  color: var(--uxm-heading-color, var(--color-text));
+  margin: 0;
+  /* One long word at 48px is wider than a phone. */
+  overflow-wrap: break-word;
+  /* Case and tracking end without a fallback, as on PageHeader's title: unset,
+     these inherited properties inherit. */
+  text-transform: var(--uxm-heading-text-transform, var(--brand-heading-text-transform));
+
+  &--display {
+    font-family: var(--uxm-heading-font, var(--type-display-font, var(--brand-heading-font, inherit)));
+    font-size: calc(var(--uxm-heading-display-size, 48px) * var(--type-display-scale, 1) * var(--type-scale, 1));
+    font-weight: var(--uxm-heading-display-weight, var(--type-display-weight, var(--brand-heading-weight, 700)));
+    letter-spacing: var(--uxm-heading-display-letter-spacing, var(--brand-heading-letter-spacing));
+    line-height: var(--uxm-heading-display-line-height, 1.1);
+  }
+
+  &--xl {
+    font-family: var(--uxm-heading-font, var(--type-page-title-font, var(--brand-heading-font, inherit)));
+    font-size: calc(var(--uxm-heading-xl-size, 32px) * var(--type-page-title-scale, 1) * var(--type-scale, 1));
+    font-weight: var(--uxm-heading-xl-weight, var(--type-page-title-weight, var(--brand-heading-weight, 600)));
+    letter-spacing: var(--uxm-heading-xl-letter-spacing, var(--brand-heading-letter-spacing));
+    line-height: var(--uxm-heading-xl-line-height, 1.2);
+  }
+
+  &--lg {
+    font-family: var(--uxm-heading-font, var(--type-page-title-font, var(--brand-heading-font, inherit)));
+    font-size: calc(var(--uxm-heading-lg-size, 22px) * var(--type-page-title-scale, 1) * var(--type-scale, 1));
+    font-weight: var(--uxm-heading-lg-weight, var(--type-page-title-weight, var(--brand-heading-weight, 600)));
+    letter-spacing: var(--uxm-heading-lg-letter-spacing, var(--brand-heading-letter-spacing));
+    line-height: var(--uxm-heading-lg-line-height, 1.25);
+  }
+
+  &--md {
+    font-family: var(--uxm-heading-font, var(--type-section-title-font, var(--brand-heading-font, inherit)));
+    font-size: calc(var(--uxm-heading-md-size, 18px) * var(--type-section-title-scale, 1) * var(--type-scale, 1));
+    font-weight: var(--uxm-heading-md-weight, var(--type-section-title-weight, var(--brand-heading-weight, 600)));
+    letter-spacing: var(--uxm-heading-md-letter-spacing, var(--brand-heading-letter-spacing));
+    line-height: var(--uxm-heading-md-line-height, 1.3);
+  }
+
+  &--sm {
+    font-family: var(--uxm-heading-font, var(--type-section-title-font, var(--brand-heading-font, inherit)));
+    font-size: calc(var(--uxm-heading-sm-size, 15px) * var(--type-section-title-scale, 1) * var(--type-scale, 1));
+    font-weight: var(--uxm-heading-sm-weight, var(--type-section-title-weight, var(--brand-heading-weight, 600)));
+    letter-spacing: var(--uxm-heading-sm-letter-spacing, var(--brand-heading-letter-spacing));
+    line-height: var(--uxm-heading-sm-line-height, 1.4);
+  }
+}
