@@ -87,6 +87,11 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **`AppTopBar` `compactAt`** (640, 768, 960 or 1024): at or below that width, words marked
+  `data-uxm-label` in `actions` and `data-uxm-wordmark` in `brand` are hidden from sight, so the
+  actions stop pushing the brand off a phone. On a `ButtonWithIcon`, mark the button and its icon
+  stays. Screen readers still read the words. CSS only: no `matchMedia`, no flash.
+
 ## Workflow
 
 ### Where the documentation lives

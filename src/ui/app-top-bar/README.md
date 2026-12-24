@@ -40,6 +40,7 @@ Extends `HTMLAttributes<HTMLElement>` — any standard attribute (id, style, dat
 | `menuLabel` | `string` | `'Open navigation'` | Accessible name for the mobile menu trigger. |
 | `collapseAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which the bar grows a second row and moves the `search` slot onto it (full width, padded like the bar's sides). The first row keeps the bar's height, with the brand at the left and the actions at the right. Unset, the bar stays one row. |
 | `hideSearchAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which the `search` slot is hidden. For a phone layout whose nav moves into a bottom `AppTabBar`: pass the same value as `PageShell`'s `bottomBarAt`. It wins over `collapseAt`, so no empty second row is left. Unset, the slot shows at every width. |
+| `compactAt` | `640 \| 768 \| 960 \| 1024` | – | Viewport width at or below which marked text in `brand` and `actions` is hidden from sight, so the actions stop pushing the brand off a phone. See below. Unset, nothing is hidden. |
 
 ### A text brand
 
@@ -66,7 +67,37 @@ It's CSS only (one media query per value), so there's no script and no flash on 
 - **Focus order.** The search row sits below the actions but keeps its place in the DOM, so Tab reaches it before the actions: the same order as the wide bar, but not the visual order of the collapsed one (brand, search on row 2, then back up to the actions). That is the trade-off of one DOM serving both widths; reordering it would put the wide bar out of step instead. Keep the actions few where this matters.
 - **Height.** The first row keeps the wide bar's height, padding and border included (with `box-sizing: border-box`, which `@viax.io/uxm/base.css` and the common resets set), so the bar doesn't jump at the breakpoint; the search row adds its own height below.
 - **Use it with a brand or actions.** A bar with only a search slot has nothing to keep on the first row.
-- **Very narrow screens.** If the brand and the actions can't share the first row, the actions wrap onto a row of their own rather than overlap the brand. Shorten a long action label ("Viewing as: …") at that width.
+- **Very narrow screens.** If the brand and the actions can't share the first row, the actions wrap onto a row of their own rather than overlap the brand. Shorten a long action label ("Viewing as: …") at that width with `compactAt`.
+
+### Shorter actions on a phone
+
+The actions don't shrink below their labels, so on a phone they push the brand off. `compactAt` drops the words you mark and keeps the icons:
+
+```tsx
+<AppTopBar
+  compactAt={640}
+  brand={
+    <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <img src="/logo.svg" alt="" />
+      <span data-uxm-wordmark>Torvane Cycles</span>
+    </a>
+  }
+  actions={
+    <>
+      <MenuButton items={people}><span><span data-uxm-label>Viewing as </span>Dana</span></MenuButton>
+      <ButtonWithIcon icon={<Icon glyph="arrow-right-start-on-rectangle" />} data-uxm-label>Sign out</ButtonWithIcon>
+    </>
+  }
+/>
+```
+
+- **`data-uxm-label`** goes on a word in `actions`. On a `ButtonWithIcon` put it on the button itself: its label goes and its icon stays.
+- **Part of a label:** keep the whole label in one element, as above. A button spaces its children, so two of them would show a double space on a wide screen.
+- **Not for a `Tag`'s whole text or a `FormField` label:** each keeps an empty box where the text was. Name a select in the bar with `aria-label` instead.
+- **`data-uxm-wordmark`** goes on the name beside a logo in `brand`.
+- **Mark only what has something visible left.** A button with no icon, or a brand that is only a name, would show empty.
+- **Hidden from sight only.** A screen reader still reads the marked text, so an icon-only action keeps its name.
+- CSS decides, as with the other two, so there's no `matchMedia` and the first paint is already right.
 
 ### Handing the nav to a bottom bar
 
@@ -122,6 +153,7 @@ The token group / name pairs map 1-to-1 to entries in `themeTokens` (`src/tokens
 | No actions | `actions` omitted | The right-side `__actions` wrapper is not rendered at all (no empty flex cell). |
 | Collapsed | `collapseAt` set, viewport at or below it | Two rows: brand and actions on a bar-height first row, `search` full width on the second. |
 | Search hidden | `hideSearchAt` set, viewport at or below it | The `search` slot isn't shown (`display: none`), whatever `collapseAt` says. |
+| Compact | `compactAt` set, viewport at or below it | Text marked `data-uxm-label` / `data-uxm-wordmark` isn't seen; it stays in the accessibility tree. |
 
 ## Accessibility
 
