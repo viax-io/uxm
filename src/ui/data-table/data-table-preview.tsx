@@ -176,7 +176,10 @@ function tableVars(styles: Styles): CSSProperties {
       '--uxm-data-table-expanded-background': styles.expandedBackground as string,
     }),
     '--uxm-data-table-expanded-border-color': styles.expandedBorderColor as string,
-    '--uxm-data-table-expanded-padding': `${styles.expandedPadding as number}px`,
+    // Omitted at the default too: the sides then follow the cell padding.
+    ...(Number(styles.expandedPadding) !== 12 && {
+      '--uxm-data-table-expanded-padding': `${styles.expandedPadding as number}px`,
+    }),
     '--uxm-data-table-sort-color': styles.sortColor as string,
     '--uxm-data-table-sort-hover-color': styles.sortHoverColor as string,
     '--uxm-data-table-sort-active-color': styles.sortActiveColor as string,

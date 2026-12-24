@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
@@ -102,6 +103,14 @@ describe('DataTable renderExpanded (#297)', () => {
     // The toggle and the first column, 100px each.
     expect((container.firstElementChild as HTMLElement).style.getPropertyValue('--_uxm-data-table-pin-start')).toBe('200px');
     measured.mockRestore();
+  });
+
+  it('lines the details up with the columns when the cell padding changes', () => {
+    // `TableCard` sets its own cell padding, so a fixed 12px put them out of line.
+    const css = readFileSync('src/ui/data-table/data-table.scss', 'utf8');
+    expect(css).toContain(
+      'padding-inline: var(--uxm-data-table-expanded-padding, var(--uxm-data-table-cell-padding-x, 12px));',
+    );
   });
 
   it('keeps the row click to the row', () => {

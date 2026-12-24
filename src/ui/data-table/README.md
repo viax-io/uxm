@@ -607,7 +607,7 @@ DataTable reads a small set of `--uxm-data-table-*` custom properties on the roo
 | `--uxm-data-table-row-height` | – | unset (`auto`) | Body cells' height, for fixed rows (Carbon's 48 / 40 / 32px with `--uxm-data-table-cell-padding-y: 0`). A cell treats it as a minimum and centres its content, so a taller cell still grows. Unset, the rows are sized by padding and density. Header cells keep their padding-based height. Not applied to stacked cards. It inherits, so a `DataTable` nested in a cell takes it too unless reset there. In Studio, Row Height 0 means unset. |
 | `--uxm-data-table-expanded-background` | `--uxm-data-table-row-bg` → `--color-card` | – | Fill of the details under an open row. |
 | `--uxm-data-table-expanded-border-color` | – | `transparent` | The line between a row and its details. |
-| `--uxm-data-table-expanded-padding` | – | `12px` | Padding around the details, on top of the indent that lines them up under a leading toggle. |
+| `--uxm-data-table-expanded-padding` | – | `12px`, the sides as the cells' | Padding around the details, on top of the indent that lines them up under a leading toggle. |
 
 > **Density override:** the `--compact` and `--relaxed` density modifiers override `padding` directly with fixed values (`6px 12px` and `16px 12px` respectively); the `--uxm-data-table-cell-padding-*` vars only take effect in the `default` density.
 

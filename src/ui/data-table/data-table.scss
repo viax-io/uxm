@@ -499,6 +499,8 @@ $default-stack: ':where(.uxm-data-table:not(.uxm-data-table--stack-off):not(.uxm
   contain: inline-size;
   overflow-wrap: break-word;
   padding: var(--uxm-data-table-expanded-padding, 12px);
+  /* Unset, the sides follow the cells', so the text lines up with the columns. */
+  padding-inline: var(--uxm-data-table-expanded-padding, var(--uxm-data-table-cell-padding-x, 12px));
   position: relative;
 }
 /* The active row's rail runs on past its details: they are one record. Drawn
