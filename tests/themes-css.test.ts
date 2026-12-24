@@ -7,7 +7,7 @@ import type { UxmTheme } from '@/themes';
 const fullBrand: UxmTheme = {
   overrides: { badge: { backgroundColor: 'red', paddingX: 4 }, card: { backgroundColor: 'blue' } },
   brand: {
-    fontFamily: 'Inter', headingFontFamily: 'Lora', monoFontFamily: 'Fira Code',
+    fontFamily: 'Inter', headingFontFamily: 'Lora', monoFontFamily: 'Fira Code', numericFontFamily: 'DM Mono',
     headingFontWeight: '700', headingTextTransform: 'uppercase', headingLetterSpacing: '0.04em',
     displayFontFamily: 'Lora', displayFontWeight: '700', displayScale: '1.2',
     pageTitleFontFamily: 'Lora', pageTitleFontWeight: '600', pageTitleScale: '1.1',

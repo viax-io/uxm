@@ -50,6 +50,7 @@ Extends `Omit<HTMLAttributes<HTMLDivElement>, 'title'>` — any standard div att
 | `--uxm-page-header-title-text-transform` | `--brand-heading-text-transform` | `inherited` | Title case: `none` \| `uppercase` \| `capitalize` \| `lowercase`. Unset, the brand's heading case (Studio: Brand Settings → Typography → Headings → Case), else it inherits, as before. Studio's default is `inherit` (follow the brand); `none` forces sentence case over a brand in capitals. |
 | `--uxm-page-header-title-letter-spacing` | `--brand-heading-letter-spacing` | `inherited` | Title tracking (Studio saves `em`). Unset, the brand's heading tracking, else it inherits, as before. |
 | `--uxm-page-header-meta-color` | `--color-text-muted` | – | Meta text colour. |
+| `--uxm-page-header-meta-font` | – | `inherit` | Meta typeface. It does not follow `--type-numeric-font`, since the line is mostly words. |
 | `--uxm-page-header-meta-size` | – | `13px` | Meta font size. |
 | `--uxm-page-header-icon-bg` | `--color-accent-subtle` | – | Icon tile background (bridged to `--uxm-icon-tile-bg`). |
 | `--uxm-page-header-icon-color` | `--color-accent-bold` | – | Icon tile glyph colour (bridged to `--uxm-icon-tile-color`). |

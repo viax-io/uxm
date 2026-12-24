@@ -681,6 +681,64 @@ export const displayDefs: ComponentDef[] = [
   },
 
   {
+    id: 'text',
+    name: 'Text',
+    category: 'Display',
+    description: 'A run of text with a tone and a size: a secondary line, a note, an inline status.',
+    styleProperties: [
+      { key: 'defaultColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text)', section: 'colors', showWhen: { tone: 'default' } },
+      { key: 'mutedColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-muted)', section: 'colors', showWhen: { tone: 'muted' } },
+      { key: 'subtleColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-text-subtle)', section: 'colors', showWhen: { tone: 'subtle' } },
+      { key: 'accentColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-accent-bold)', section: 'colors', showWhen: { tone: 'accent' } },
+      { key: 'successColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-success-text)', section: 'colors', showWhen: { tone: 'success' } },
+      { key: 'warningColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-warning-text)', section: 'colors', showWhen: { tone: 'warning' } },
+      { key: 'dangerColor', label: 'Text Color', control: 'color', defaultValue: 'var(--color-danger-text)', section: 'colors', showWhen: { tone: 'danger' } },
+      { key: 'xsSize', label: 'Font Size', control: 'number', defaultValue: 12, min: 10, max: 24, step: 1, unit: 'px', showWhen: { size: 'xs' } },
+      { key: 'smSize', label: 'Font Size', control: 'number', defaultValue: 13, min: 10, max: 24, step: 1, unit: 'px', showWhen: { size: 'sm' } },
+      { key: 'mdSize', label: 'Font Size', control: 'number', defaultValue: 14, min: 10, max: 24, step: 1, unit: 'px', showWhen: { size: 'md' } },
+      { key: 'lgSize', label: 'Font Size', control: 'number', defaultValue: 16, min: 10, max: 24, step: 1, unit: 'px', showWhen: { size: 'lg' } },
+    ],
+    layoutVariants: [
+      {
+        key: 'tone',
+        label: 'Tone',
+        options: [
+          { value: 'default', label: 'Default' },
+          { value: 'muted', label: 'Muted' },
+          { value: 'subtle', label: 'Subtle' },
+          { value: 'accent', label: 'Accent' },
+          { value: 'success', label: 'Success' },
+          { value: 'warning', label: 'Warning' },
+          { value: 'danger', label: 'Danger' },
+        ],
+        defaultValue: 'muted',
+      },
+      {
+        key: 'size',
+        label: 'Size',
+        options: [
+          { value: 'xs', label: 'Extra Small' },
+          { value: 'sm', label: 'Small' },
+          { value: 'md', label: 'Medium' },
+          { value: 'lg', label: 'Large' },
+        ],
+        defaultValue: 'md',
+      },
+    ],
+    api: {
+      importPath: '@viax.io/uxm/ui',
+      importNames: 'Text',
+      props: [
+        { name: 'tone', type: "'default' | 'muted' | 'subtle' | 'accent' | 'success' | 'warning' | 'danger'", description: 'What the text means, as a colour. Unset, it takes the colour around it.' },
+        { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg'", description: '12 / 13 / 14 / 16px. Unset, it takes the size around it.' },
+        { name: 'as', type: "'span' | 'p' | 'small' | 'div'", defaultValue: "'span'", description: 'The element to render.' },
+        { name: 'lines', type: 'number', description: 'Hold the text to this many lines, with the whole text in a tooltip when something is cut.' },
+        { name: '...rest', type: 'HTMLAttributes<HTMLElement>', description: 'Native attributes pass through to the element.' },
+      ],
+    },
+  },
+
+  {
     id: 'expandable-text',
     name: 'Expandable Text',
     category: 'Display',

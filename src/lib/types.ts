@@ -22,6 +22,9 @@ export interface BrandConfig {
   /** Fixed-width typeface for code, IDs and record numbers → `--brand-mono-font`
    *  (and the `--font-mono` token). Unset = each atom's own system mono stack. */
   monoFontFamily?: string;
+  /** Typeface for figures → `--type-numeric-font`: DataTable `numeric` columns
+   *  and the StatCard value. Unset = each follows its own face, as before. */
+  numericFontFamily?: string;
   /** Weight for heading surfaces ('500' | '600' | '700'). Unset = each
    *  component keeps its own default (600, or 700 for the display sizes). */
   headingFontWeight?: string;

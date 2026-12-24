@@ -3170,3 +3170,15 @@ reached the published library; now shipped in 2.8.0.
 ### New in 4.143.0
 
 - **Tooltip width.** `--uxm-tooltip-max-width` lets a long tooltip wrap at that width instead of running across the page; unset, a tooltip stays one line. `DataTable`'s `maxWidth` clamp tooltip wraps at 360px. `HoverTooltip` takes `tooltipClassName` for the portalled tooltip.
+
+### New in 4.144.0
+
+- **DataTable stacked labels.** `--uxm-data-table-stacked-label-transform` (default `uppercase`) and `--uxm-data-table-stacked-label-letter-spacing` (default `0.04em`) theme a stacked card's field labels; `none` / `normal` gives sentence case. All five label knobs now reach both card shapes, with roles or without: an app that set `-stacked-label-{font-size,font-weight,color}` for role cards now sees them on a card without roles too.
+
+### New in 4.145.0
+
+- **DataTable clamps.** In a stacked card, a column's `maxWidth` clamp lets a plain cell's value wrap instead of cutting it to one line. A new column option `clampLines` holds a plain cell to that many lines, then an ellipsis, in the grid and in cards, with the whole value in a tooltip that opens only when it's cut. `HoverTooltip`'s `truncatedOnly` now also counts a value cut downwards, so it works on any line-clamped anchor.
+
+### New in 4.146.0
+
+- **DataTable / TableCard sticky header.** `stickyHeader` keeps the column-header row in view. Without `scrollable` it sticks to the page, `--uxm-data-table-sticky-top` (default `0px`) below its top. With `scrollable` the scroller is capped at `--uxm-data-table-max-height` (default `70vh`) and the header sticks inside it. A pinned column's header cell sticks on both axes.

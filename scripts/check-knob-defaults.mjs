@@ -35,6 +35,7 @@ const ALLOWED = {
   'timeline-entry.contentPadding': 'CSS default is `6px 12px`; the preview omits it at the default',
   'stat-card.padding': 'CSS default is `16px 20px`; the preview omits it at the default',
   'data-table.sortIconColor': 'CSS default is `currentColor`; the preview omits it at the default',
+  'app-top-bar.brandColor': 'CSS default is `inherit`; the preview omits it at the default',
   'icon.color': 'CSS default is `inherit`; the preview omits it at the default',
   'data-table.rowHeight': 'CSS default is `auto` (0 = unset); the preview omits it at the default',
   'input-text.borderBottomWidth': '0 = same as Border Width (CSS falls back to it); the preview omits it at the default',
