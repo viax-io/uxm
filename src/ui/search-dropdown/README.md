@@ -46,6 +46,8 @@ function CountryPicker() {
 | `className` | `string` | – | Merged with `uxm-search-dropdown` via `cn`. |
 | `style` | `CSSProperties` | – | Inline style on the wrapper. |
 | `aria-label` | `string` | – | Forwarded to the trigger button. |
+| `labelLines` | `number` | – | Lines an option's label may take in the list before an ellipsis, with the whole of it in a tooltip when something is cut. Unset, one line and no tooltip. The trigger always keeps to one line. |
+| `descriptionLines` | `number` | – | The same for an option's `description`. The tooltip opens on hover; a keyboard user on the row doesn't get it, though a screen reader reads the whole text, so don't clamp away something people need to choose. |
 | `clearLabel` | `string` | `'Clear selection'` | Accessible name for the clear button. |
 | `id` / `aria-describedby` | `string` | – | Forwarded to the `role="combobox"` trigger. `FormField` injects both (label association + hint), so the atom is hint-associable; describedby merges with the atom's own error-message id, consumer ids first. |
 

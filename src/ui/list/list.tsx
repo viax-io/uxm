@@ -2,6 +2,7 @@
 
 import { cn } from '@/helpers';
 
+import { LineClamp } from '../hover-tooltip/line-clamp';
 import { Icon } from '../icon';
 import { IconTile } from '../icon-tile';
 
@@ -82,6 +83,12 @@ export interface ListItemProps {
   media?: ReactNode;
   /** Secondary text shown under the title (e.g. a value). */
   value?: ReactNode;
+  /** Hold the title to this many lines, then an ellipsis. The whole of it is in
+   *  a tooltip that opens only when something is cut. For text: the tooltip
+   *  renders the same node again. Unset, it wraps freely. */
+  titleLines?: number;
+  /** The same for `value`: a long description under a product's name. */
+  valueLines?: number;
   /** Trailing content — meta text, chevron icon, or a custom node. */
   trailing?: ReactNode;
   /** Primary label. */
@@ -136,6 +143,8 @@ export function ListItem({
   icon,
   media,
   value,
+  titleLines,
+  valueLines,
   trailing,
   children,
   interactive,
@@ -216,9 +225,9 @@ export function ListItem({
         )
       )}
       <span className="uxm-list-item__content">
-        <span className="uxm-list-item__title">{children}</span>
+        <LineClamp lines={titleLines} className="uxm-list-item__title">{children}</LineClamp>
         {value !== undefined && value !== null && (
-          <span className="uxm-list-item__value">{value}</span>
+          <LineClamp lines={valueLines} className="uxm-list-item__value">{value}</LineClamp>
         )}
       </span>
       {trailing && <span className="uxm-list-item__trailing">{trailing}</span>}
