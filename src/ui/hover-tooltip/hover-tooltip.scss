@@ -9,3 +9,19 @@
   border-radius: 0;
   box-shadow: none;
 }
+
+/* The internal `LineClamp` (line-clamp.tsx). Two classes, so it wins over the
+   one-line ellipsis a slot may set for itself, whatever the order. The line
+   count is inline. */
+.uxm-line-clamp.uxm-line-clamp {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+/* The tooltip holds the whole text, long by definition, so it wraps. An app's
+   own `--uxm-tooltip-max-width` still wins. */
+.uxm-line-clamp__tooltip > .uxm-tooltip__body {
+  max-width: var(--uxm-tooltip-max-width, 360px);
+}

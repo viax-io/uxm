@@ -77,6 +77,11 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Line clamps on list rows.** `ListItem` `titleLines` / `valueLines` and `SearchDropdown`
+  `labelLines` / `descriptionLines` hold a row's text to that many lines, with the whole of it in a
+  tooltip when something is cut. Unset, nothing changes: a `ListItem` wraps freely and a
+  `SearchDropdown` option keeps each to one line.
+
 ## Workflow
 
 ### Where the documentation lives
