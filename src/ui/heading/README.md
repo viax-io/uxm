@@ -27,6 +27,14 @@ Extends `HTMLAttributes<HTMLHeadingElement>`: any standard attribute is forwarde
 | `className` | `string` | – | Merged with the root class via `cn`. |
 | _(any native attribute)_ | – | – | Spread onto the heading. |
 
+## DOM
+
+```html
+<h1 class="uxm-heading uxm-heading--display">Built to carry the day.</h1>
+```
+
+The element follows `level`, the `--{size}` modifier `size`.
+
 ## Type roles
 
 Each size follows one of the brand's type roles, so Brand Settings → Typography reaches it:
@@ -53,7 +61,13 @@ A knob wins over the role, and the role over the brand's heading type (`--brand-
 | `--uxm-heading-{size}-letter-spacing` | `--brand-heading-letter-spacing` | inherited | Letter spacing. |
 | `--uxm-heading-text-transform` | `--brand-heading-text-transform` | inherited | Case, every size. |
 
-The size doesn't change with the screen. For a smaller hero on a phone, set the knob in a media query on an element around it.
+The size doesn't change with the screen. For a smaller hero on a phone, set the knob on the heading itself, in a media query and under a more specific selector than the theme's own `.uxm-heading`:
+
+```css
+@media (max-width: 640px) {
+  .hero .uxm-heading { --uxm-heading-display-size: 36px; }
+}
+```
 
 ## Accessibility
 

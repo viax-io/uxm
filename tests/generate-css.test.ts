@@ -403,6 +403,21 @@ describe('expandable-text knob mapping', () => {
   });
 });
 
+describe('heading knob mapping', () => {
+  it('publishes the colour as the variable, and each size in its own unit', () => {
+    const css = generateOverridesCss(
+      { heading: { color: '#123456', displaySize: 64, displayLetterSpacing: -0.02, displayLineHeight: 1.05, textTransform: 'uppercase' } } as never,
+      brand,
+    );
+    expect(css).toContain('--uxm-heading-color: #123456;');
+    expect(css).not.toMatch(/^\s*(color|text-transform):/m);
+    expect(css).toContain('--uxm-heading-display-size: 64px;');
+    expect(css).toContain('--uxm-heading-display-letter-spacing: -0.02em;');
+    expect(css).toContain('--uxm-heading-display-line-height: 1.05;');
+    expect(css).toContain('--uxm-heading-text-transform: uppercase;');
+  });
+});
+
 describe('page-header knob mapping', () => {
   const css = (overrides: Record<string, unknown>) =>
     generateOverridesCss({ 'page-header': overrides } as never, brand);

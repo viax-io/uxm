@@ -6,7 +6,10 @@
 .uxm-heading {
   color: var(--uxm-heading-color, var(--color-text));
   margin: 0;
-  /* One long word at 48px is wider than a phone. */
+  /* One long word at 48px is wider than a phone, and in a centred column or a
+     flex row it would set the heading's width. */
+  max-width: 100%;
+  min-width: 0;
   overflow-wrap: break-word;
   /* Case and tracking end without a fallback, as on PageHeader's title: unset,
      these inherited properties inherit. */

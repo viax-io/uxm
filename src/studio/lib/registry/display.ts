@@ -714,7 +714,7 @@ export const displayDefs: ComponentDef[] = [
         key: 'size',
         label: 'Size',
         options: [
-          { value: 'display', label: 'Display' },
+          { value: 'display', label: 'Headline (display)' },
           { value: 'xl', label: 'Extra Large' },
           { value: 'lg', label: 'Large' },
           { value: 'md', label: 'Medium' },

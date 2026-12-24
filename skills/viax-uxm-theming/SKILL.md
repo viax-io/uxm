@@ -340,7 +340,7 @@ id it picked. Don't write the lookup by hand.
 - **Heading typography is opt-in, and a stale `@viax.io/uxm` silently swallows it.** `brand.headingFontFamily`
   / `headingFontWeight` publish as `--brand-heading-font` / `--brand-heading-weight`, which only the
   heading surfaces read (`PageHeader` / `DetailSection` / `SegmentRow` titles, `ErrorPage` code + title,
-  `StatCard` value). Unset is *not* a bug — every surface keeps its own literal fallback, so nothing
+  `StatCard` value, `Heading`). Unset is *not* a bug — every surface keeps its own literal fallback, so nothing
   changes until a heading font is chosen. Two consequences: a host whose server regenerates the CSS with
   an older `@viax.io/uxm` persists the JSON but emits no heading vars (bump the package, not the config),
   and an old published sheet predates the vars entirely — the studio's live mirror re-declares them as
