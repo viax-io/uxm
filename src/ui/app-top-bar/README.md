@@ -66,10 +66,15 @@ The actions don't shrink below their labels, so on a phone they push the brand o
 ```tsx
 <AppTopBar
   compactAt={640}
-  brand={<a href="/"><Logo /><span data-uxm-wordmark>Torvane Cycles</span></a>}
+  brand={
+    <a href="/" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <img src="/logo.svg" alt="" />
+      <span data-uxm-wordmark>Torvane Cycles</span>
+    </a>
+  }
   actions={
     <>
-      <MenuButton items={people}><span data-uxm-label>Viewing as </span>Dana</MenuButton>
+      <MenuButton items={people}><span><span data-uxm-label>Viewing as </span>Dana</span></MenuButton>
       <ButtonWithIcon icon={<Icon glyph="arrow-right-start-on-rectangle" />} data-uxm-label>Sign out</ButtonWithIcon>
     </>
   }
@@ -77,6 +82,8 @@ The actions don't shrink below their labels, so on a phone they push the brand o
 ```
 
 - **`data-uxm-label`** goes on a word in `actions`. On a `ButtonWithIcon` put it on the button itself: its label goes and its icon stays.
+- **Part of a label:** keep the whole label in one element, as above. A button spaces its children, so two of them would show a double space on a wide screen.
+- **Not for a `Tag`'s whole text or a `FormField` label:** each keeps an empty box where the text was. Name a select in the bar with `aria-label` instead.
 - **`data-uxm-wordmark`** goes on the name beside a logo in `brand`.
 - **Mark only what has something visible left.** A button with no icon, or a brand that is only a name, would show empty.
 - **Hidden from sight only.** A screen reader still reads the marked text, so an icon-only action keeps its name.
