@@ -52,8 +52,9 @@
     font-size: calc(var(--uxm-text-lg-size, 16px) * var(--type-scale, 1));
   }
 
-  /* `lines`: the count is inline (see clamped-text.tsx). */
-  &--clamped {
+  /* `lines`: the count is inline (see clamped-text.tsx). Not on a `hidden`
+     element, whose `display: none` this `display` would beat. */
+  &--clamped:not([hidden]) {
     -webkit-box-orient: vertical;
     display: -webkit-box;
     overflow: hidden;
@@ -65,4 +66,10 @@
    An app's own `--uxm-tooltip-max-width` still wins. It renders in a portal. */
 .uxm-text__tooltip > .uxm-tooltip__body {
   max-width: var(--uxm-tooltip-max-width, 360px);
+}
+
+/* A toned `Text` inside a clamped one: its colour is picked for the page, not
+   for the tooltip's dark bubble. */
+.uxm-text__tooltip .uxm-text {
+  color: inherit;
 }

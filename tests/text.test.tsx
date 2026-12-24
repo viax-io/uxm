@@ -42,6 +42,20 @@ describe('Text lines', () => {
     expect(el.style.webkitLineClamp).toBe('2');
   });
 
+  it('takes a usable count from an odd one', () => {
+    render(<><Text lines={0}>zero</Text><Text lines={2.7}>part</Text><Text lines={NaN}>none</Text></>);
+    expect(screen.getByText('zero').style.webkitLineClamp).toBe('1');
+    expect(screen.getByText('part').style.webkitLineClamp).toBe('2');
+    expect(screen.getByText('none').style.webkitLineClamp).toBe('1');
+  });
+
+  it('still calls the caller\'s own hover handler', () => {
+    const onMouseEnter = vi.fn();
+    render(<Text lines={2} onMouseEnter={onMouseEnter}>Long text</Text>);
+    fireEvent.mouseEnter(screen.getByText('Long text'));
+    expect(onMouseEnter).toHaveBeenCalledOnce();
+  });
+
   it('opens the whole text in a tooltip only when the clamp cuts it', () => {
     render(<Text lines={2}>Long text</Text>);
     const el = screen.getByText('Long text');

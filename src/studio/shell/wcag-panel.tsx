@@ -87,6 +87,9 @@ function isForeground(key: string): boolean {
 function isBackground(key: string): boolean {
   return BACKGROUND_KEYS.has(key) || BACKGROUND_SUFFIX_RE.test(key);
 }
+// Components whose every colour is a text colour, named for its meaning
+// (`mutedColor`, `dangerColor`) rather than for the part it paints.
+const TEXT_ONLY_IDS = new Set(['text']);
 const CANVAS_BG_FALLBACK = 'var(--color-card)';
 
 function stemOf(key: string, side: 'fg' | 'bg'): string {
@@ -115,7 +118,7 @@ function findPairs(
     return true;
   });
   const bgProps = visibleColorProps.filter((p) => isBackground(p.key));
-  const fgProps = visibleColorProps.filter((p) => isForeground(p.key));
+  const fgProps = visibleColorProps.filter((p) => TEXT_ONLY_IDS.has(def.id) || isForeground(p.key));
 
   // Default `backgroundColor` for fall-through pairing — search across ALL
   // bg color knobs (not just the currently-visible set). In non-default

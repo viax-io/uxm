@@ -73,10 +73,10 @@ Extends `HTMLAttributes<HTMLElement>`: any standard attribute (id, style, title,
 
 ## Accessibility
 
-- **`subtle` is for text nobody has to read.** Its colour clears 3:1 but not the 4.5:1 that text needs, so keep it to decoration and placeholders of absence ("–"). Use `muted` for a real secondary line.
+- **`subtle` is for text nobody has to read.** Its colour is about 3:1 on the page (a little under on `--color-surface-alt` in dark), where text needs 4.5:1, so keep it to decoration and placeholders of absence ("–"). Use `muted` for a real secondary line.
 - **A tone is a colour, and a colour alone says nothing to some readers.** Let the words carry the status ("Payment failed", not "Payment" in red).
 - `Text` adds no role. An error that appears while the page is open needs `role="alert"` (or a `Banner`); pass it through.
-- With `lines` the whole text stays in the document, so assistive technology reads all of it. The tooltip opens on hover only, unless the text or something in it can take focus; for text that people must be able to open, use `ExpandableText`.
+- With `lines` the whole text stays in the document, so assistive technology reads all of it. The tooltip opens on hover only, unless the text or something in it can take focus; for text that people must be able to open, use `ExpandableText`. That also holds for text that switches between cut and whole: adding or removing `lines` renders a new element.
 
 ## Server components
 
