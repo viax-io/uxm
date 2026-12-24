@@ -1204,6 +1204,7 @@ export const messages: StudioMessages = {
     'With header': 'Met koptekst',
     'With Image': 'Met afbeelding',
     'Without header': 'Zonder koptekst',
+    'Wordmark': 'Woordmerk',
     'Wrap': 'Afbreken',
     'Wrench': 'Moersleutel',
     'X Circle': 'X in cirkel',

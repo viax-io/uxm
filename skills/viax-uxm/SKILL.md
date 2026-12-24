@@ -77,6 +77,11 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **AppTopBar: a link in `brand` needs no CSS.** An `<a>` (or a router's `Link`) with no
+  class in the slot was the browser's blue and underlined. It now takes the bar's text colour with
+  no underline and shows a focus ring; `--uxm-app-top-bar-brand-color` recolours it. A link with a
+  class of its own is left alone, so one the app already styles keeps its look.
+
 ## Workflow
 
 ### Where the documentation lives

@@ -61,6 +61,8 @@ exports[`--uxm-* variables read by src/ui stylesheets > exports the pinned varia
   "--uxm-app-top-bar-background-color",
   "--uxm-app-top-bar-border-bottom-width",
   "--uxm-app-top-bar-border-color",
+  "--uxm-app-top-bar-brand-color",
+  "--uxm-app-top-bar-brand-focus-ring-color",
   "--uxm-app-top-bar-brand-gap",
   "--uxm-app-top-bar-brand-height",
   "--uxm-app-top-bar-gap",

@@ -1232,6 +1232,7 @@ export const messages: StudioMessages = {
     'With header': 'З заголовком',
     'With Image': 'Із зображенням',
     'Without header': 'Без заголовка',
+    'Wordmark': 'Текстовий логотип',
     'Wrap': 'Перенесення',
     'Wrench': 'Гайковий ключ',
     'X Circle': 'Хрестик у колі',

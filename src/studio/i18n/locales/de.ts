@@ -1204,6 +1204,7 @@ export const messages: StudioMessages = {
     'With header': 'Mit Kopfzeile',
     'With Image': 'Mit Bild',
     'Without header': 'Ohne Kopfzeile',
+    'Wordmark': 'Wortmarke',
     'Wrap': 'Umbruch',
     'Wrench': 'Schraubenschlüssel',
     'X Circle': 'X im Kreis',
