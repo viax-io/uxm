@@ -3198,3 +3198,10 @@ reached the published library; now shipped in 2.8.0.
   `EditableCell`) and picking any `PillSelect` option read as an outside click, because the
   pressed node was already gone from the DOM. `useDismiss` now checks the event's
   `composedPath()`. Drop any `pointer-events: none` workaround on `.uxm-listbox__option-checkbox svg`.
+
+### New in 4.147.0
+
+- **AppTopBar: a link in `brand` needs no CSS.** An `<a>` (or a router's `Link`) with no
+  class in the slot was the browser's blue and underlined. It now takes the bar's text colour with
+  no underline and shows a focus ring; `--uxm-app-top-bar-brand-color` recolours it. A link with a
+  class of its own is left alone, so one the app already styles keeps its look.

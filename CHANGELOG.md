@@ -1,3 +1,10 @@
+# [4.152.0](https://github.com/viax-io/uxm/compare/v4.151.0...v4.152.0) (2026-12-24)
+
+
+### Features
+
+* **app-top-bar:** drop marked labels on a narrow screen ([5edadaf](https://github.com/viax-io/uxm/commit/5edadaf9e8a5715661d8f95d6c1b1f95690f294f)), closes [#300](https://github.com/viax-io/uxm/issues/300)
+
 # [4.151.0](https://github.com/viax-io/uxm/compare/v4.150.0...v4.151.0) (2026-12-24)
 
 
