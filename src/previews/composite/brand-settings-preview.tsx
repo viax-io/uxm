@@ -450,7 +450,7 @@ export function BrandSettingsPreview({ shell }: PreviewProps) {
               <FormField
                 label={t('Numbers')}
                 labelPosition="side"
-                hint={t('Amounts in tables and stat card values.')}
+                hint={t('Numeric table columns and stat card values, ahead of the Display typeface.')}
               >
                 <Select
                   value={brand.numericFontFamily ?? ''}
@@ -677,7 +677,11 @@ export function BrandSettingsPreview({ shell }: PreviewProps) {
                   key={r.key}
                   style={{
                     margin: r.key === 'display' ? 0 : '10px 0 0',
-                    fontFamily: specimenStack(brand[r.familyKey] as string | undefined),
+                    // The display sample is a stat card value, which follows
+                    // the numbers face ahead of its own role.
+                    fontFamily: r.key === 'display' && brand.numericFontFamily
+                      ? `"${brand.numericFontFamily}", system-ui, sans-serif`
+                      : specimenStack(brand[r.familyKey] as string | undefined),
                     fontSize: specimenSize(r.basePx, brand[r.scaleKey] as string | undefined, brand.typeScale),
                     fontWeight: Number(
                       (brand[r.weightKey] as string | undefined) || headingFontWeight || r.baseWeight,

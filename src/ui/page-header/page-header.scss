@@ -91,9 +91,6 @@
 
   &__meta {
     color: var(--uxm-page-header-meta-color, var(--color-text-muted));
-    /* Not `--type-numeric-font`: the line is mostly words (a customer, a
-       status), so a theme-wide face for figures must not take it over. */
-    font-family: var(--uxm-page-header-meta-font, inherit);
     font-size: calc(var(--uxm-page-header-meta-size, 13px) * var(--type-scale, 1));
     margin: 2px 0 0;
   }
@@ -106,4 +103,11 @@
        conditional (`{icon && <IconTile …>}`), so a fixed icon-width margin
        would indent the actions of every header that has no icon. */
   }
+}
+
+/* Its own knob, not `--type-numeric-font`: the line is mostly words (a
+   customer, a status), so a theme-wide face for figures must not take it over.
+   In `:where()` so an app's own `font-family` on the meta still wins. */
+:where(.uxm-page-header__meta) {
+  font-family: var(--uxm-page-header-meta-font, inherit);
 }
