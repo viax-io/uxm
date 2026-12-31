@@ -1,3 +1,10 @@
+## [4.153.1](https://github.com/viax-io/uxm/compare/v4.153.0...v4.153.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **editable-cell:** keep Escape in the cell while editing ([0be6661](https://github.com/viax-io/uxm/commit/0be6661b4d877daa21f5f95c86310d5d03be589f)), closes [#311](https://github.com/viax-io/uxm/issues/311)
+
 # [4.153.0](https://github.com/viax-io/uxm/compare/v4.152.0...v4.153.0) (2026-12-24)
 
 

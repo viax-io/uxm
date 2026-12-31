@@ -3214,3 +3214,11 @@ reached the published library; now shipped in 2.8.0.
   `brand.numericFontFamily` (Studio → Brand Settings → Typography → Numbers), published as
   `--type-numeric-font`. The `StatCard` value reads it too. `--uxm-page-header-meta-font` sets the
   `PageHeader` meta line's face; it does not follow the numeric one.
+
+### New in 4.149.0
+
+- **New atom: `Text`.** Text with a `tone` (`default`, `muted`, `subtle`, `accent`, `success`,
+  `warning`, `danger`) and a `size` (`xs`–`lg`, 12 / 13 / 14 / 16px), both inheriting when unset,
+  for the secondary lines an app used to write as a bare `<small>`. `lines={2}` clamps it with the
+  whole text in a tooltip when something is cut, which is also how to clamp a description in a
+  `Listbox` option you draw with `renderItem`.
