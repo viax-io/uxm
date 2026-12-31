@@ -2,7 +2,41 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { EditableCell } from '@/ui';
+import { Dialog, EditableCell } from '@/ui';
+
+describe('EditableCell — Escape inside a Dialog', () => {
+  // Every type that edits in an input. `useDismiss` listens on `document`, so
+  // the key must not get that far. Asserting on the dialog alone would miss
+  // `date`: jsdom, unlike a browser, doesn't let React unmount the calendar
+  // between two listeners, so there the calendar takes the key.
+  it.each([
+    ['text', 'Ada'],
+    ['number', '5'],
+    ['date', '2026-12-01'],
+    ['textarea', 'Ada'],
+  ] as const)('%s: cancels the edit and leaves the dialog open', async (type, value) => {
+    const onOpenChange = vi.fn();
+    const onDocumentKeyDown = vi.fn();
+    render(
+      <Dialog open onOpenChange={onOpenChange}>
+        <EditableCell type={type} value={value} aria-label="Field" onCommit={vi.fn()} />
+      </Dialog>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Field' }));
+    await waitFor(() => expect(document.activeElement).toHaveClass('uxm-editable-cell__input'));
+
+    document.addEventListener('keydown', onDocumentKeyDown);
+    await userEvent.keyboard('{Escape}');
+    document.removeEventListener('keydown', onDocumentKeyDown);
+    expect(onDocumentKeyDown).not.toHaveBeenCalled();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(await screen.findByRole('button', { name: 'Field' })).toBeInTheDocument();
+
+    // Back in display mode there is nothing to cancel, so the dialog gets it.
+    await userEvent.keyboard('{Escape}');
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+});
 
 // Behavioural baseline for the EditableCell split: every commit / cancel /
 // error path per type. Written against the single-file component first, so

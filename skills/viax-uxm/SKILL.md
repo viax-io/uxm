@@ -88,6 +88,10 @@ catalog.
      "### Unreleased" below it (scripts/stamp-skill-version.mjs) — never hand-edit
      the markers, and never append notes under an already-stamped heading. -->
 
+- **Escape in an editing `EditableCell` stays in the cell.** For `text`, `number` and `date`, as
+  for `textarea`, it cancels the edit without also closing the `Dialog` or pane around it. Remove
+  any wrapper an app added to stop the key.
+
 ## Workflow
 
 ### Where the documentation lives
