@@ -378,8 +378,7 @@ export function useEditableCell(props: EditableCellResolvedProps) {
         } else if (e.key === 'Escape') {
           e.preventDefault();
           // Cancelling an edit must not also dismiss the pane or dialog the
-          // cell sits in. The single-line types leave Escape to bubble; this
-          // one is new, so it can start out right.
+          // cell sits in.
           e.stopPropagation();
           returnFocusRef.current = true;
           handleCancel();
@@ -392,6 +391,10 @@ export function useEditableCell(props: EditableCellResolvedProps) {
         handleCommit();
       } else if (e.key === 'Escape') {
         e.preventDefault();
+        // As above. A date cell needs it even with its calendar open: a browser
+        // lets React unmount the calendar before the key reaches `document`, so
+        // the Escape meant for it would go to the dialog underneath.
+        e.stopPropagation();
         returnFocusRef.current = true;
         handleCancel();
       }
